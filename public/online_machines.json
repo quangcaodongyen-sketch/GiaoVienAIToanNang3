@@ -8,12 +8,12 @@
     "last_seen": "23:22:09 28/11/2026"
   },
   "DVT-2028-C986": {
-    "url": "https://api.trycloudflare.com",
-    "local_ip": "192.168.100.27",
+    "url": "https://weather-term-capable-buttons.trycloudflare.com",
+    "local_ip": "192.168.1.13",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1795887173.2499359,
-    "last_seen": "00:32:53 29/11/2026"
+    "timestamp": 1795887183.6668882,
+    "last_seen": "00:33:03 29/11/2026"
   },
   "DVT-23A9-CB7E": {
     "url": "https://amenities-emily-builders-everyday.trycloudflare.com",
