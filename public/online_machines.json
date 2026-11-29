@@ -4,8 +4,8 @@
     "local_ip": "192.168.1.14",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1795914198.0845277,
-    "last_seen": "08:03:18 29/11/2026"
+    "timestamp": 1795914322.5292659,
+    "last_seen": "08:05:22 29/11/2026"
   },
   "DVT-2028-C986": {
     "url": "https://weather-term-capable-buttons.trycloudflare.com",
