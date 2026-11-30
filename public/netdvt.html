@@ -303,12 +303,44 @@
           redirectUrl += (redirectUrl.includes("#") ? "&" : "#") + "target_mid=" + encodeURIComponent(machineId);
           if (deviceParamName) redirectUrl += "&target_name=" + encodeURIComponent(deviceParamName);
           if (deviceParamType) redirectUrl += "&target_dtype=" + encodeURIComponent(deviceParamType);
+          let savedDevs = "";
+          let savedAuth = "";
           try {
-            const savedDevs = localStorage.getItem("netdvt_managed_devices");
+            savedDevs = localStorage.getItem("netdvt_managed_devices") || "";
             if (savedDevs && !redirectUrl.includes("&devices=")) {
               redirectUrl += "&devices=" + encodeURIComponent(savedDevs);
             }
+            savedAuth = localStorage.getItem("netdvt_saved_auth_" + (machineId || "DEFAULT").toUpperCase())
+              || localStorage.getItem("netdvt_saved_auth_DEFAULT") || "";
+            if (savedAuth) {
+              redirectUrl += "&saved_auth=" + encodeURIComponent(savedAuth);
+            }
           } catch(e) {}
+
+          // Nếu URL đích là HTTPS (Cloudflare Tunnel): nhúng Iframe toàn màn hình để GIỮ NGUYÊN CỔNG CỐ ĐỊNH dekiemtraso.com
+          // Nhờ vậy: không bao giờ mất mật khẩu, không bao giờ hỏng shortcut Màn hình chính, không cần quét lại QR!
+          if (cleanUrl.startsWith("https://")) {
+            console.log(`[Portal] URL sống hợp lệ (${sourceLabel}): ${cleanUrl} -> Mở trong khung cố định!`);
+            let frame = document.getElementById("kidoAppFrame");
+            if (!frame) {
+              frame = document.createElement("iframe");
+              frame.id = "kidoAppFrame";
+              frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:none;z-index:99999;background:#071426;";
+              frame.setAttribute("allow", "clipboard-write; clipboard-read; camera");
+              document.body.appendChild(frame);
+            }
+            frame.onload = () => {
+              try {
+                frame.contentWindow.postMessage({
+                  type: "NETDVT_RESTORE_STATE",
+                  devices: savedDevs,
+                  savedAuth: savedAuth
+                }, "*");
+              } catch(e) {}
+            };
+            frame.src = redirectUrl;
+            return true;
+          }
 
           console.log(`[Portal] URL sống hợp lệ (${sourceLabel}): ${cleanUrl} -> Chuyển hướng ngay!`);
           window.location.href = redirectUrl;
@@ -621,6 +653,30 @@
       }
       window.location.href = val;
     }
+
+    // Lắng nghe đồng bộ mật khẩu & danh sách máy từ Iframe để lưu vĩnh viễn trên cổng cố định
+    window.addEventListener("message", (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || typeof msg !== "object") return;
+      try {
+        if (msg.type === "NETDVT_SAVE_AUTH" && msg.cred) {
+          const midKey = "netdvt_saved_auth_" + (msg.machineId || machineId || "DEFAULT").toUpperCase();
+          localStorage.setItem(midKey, msg.cred);
+          localStorage.setItem("netdvt_saved_auth_DEFAULT", msg.cred);
+        } else if (msg.type === "NETDVT_CLEAR_AUTH") {
+          const midKey = "netdvt_saved_auth_" + (msg.machineId || machineId || "DEFAULT").toUpperCase();
+          localStorage.removeItem(midKey);
+          localStorage.removeItem("netdvt_saved_auth_DEFAULT");
+        } else if (msg.type === "NETDVT_SAVE_DEVICES" && msg.devices) {
+          localStorage.setItem("netdvt_managed_devices", msg.devices);
+        } else if (msg.type === "NETDVT_RECONNECT") {
+          const f = document.getElementById("kidoAppFrame");
+          if (f) f.remove();
+          hasRedirected = false;
+          triggerCheck(true);
+        }
+      } catch(e) {}
+    });
 
     // Bắt đầu kiểm tra ngay khi mở trang
     triggerCheck();
