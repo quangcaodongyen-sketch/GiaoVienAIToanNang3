@@ -549,20 +549,31 @@
       }
     }
 
-    // 4. Kiểm tra qua GitHub Static JSON (Cực kỳ chính xác, tốc độ 0.1s, không bao giờ rate limit)
+    // 4. Kiểm tra qua GitHub API Raw (0ms cache - luôn mới nhất) + fallback Raw CDN
     async function checkGitHubRawJsonOnline() {
       if (hasRedirected) return true;
-      try {
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 2000);
-        const rawUrl = `https://raw.githubusercontent.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/main/public/online_machines.json?t=${Date.now()}`;
-        const res = await fetch(rawUrl, {
-          signal: controller.signal,
-          cache: "no-store"
-        });
-        clearTimeout(tid);
-        if (!res.ok) return false;
-        const data = await res.json();
+      const endpoints = [
+        {
+          url: `https://api.github.com/repos/quangcaodongyen-sketch/GiaoVienAIToanNang3/contents/public/online_machines.json?t=${Date.now()}`,
+          headers: { "Accept": "application/vnd.github.v3.raw" }
+        },
+        {
+          url: `https://raw.githubusercontent.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/main/public/online_machines.json?t=${Date.now()}`,
+          headers: {}
+        }
+      ];
+      for (const ep of endpoints) {
+        try {
+          const controller = new AbortController();
+          const tid = setTimeout(() => controller.abort(), 2200);
+          const res = await fetch(ep.url, {
+            signal: controller.signal,
+            headers: ep.headers,
+            cache: "no-store"
+          });
+          clearTimeout(tid);
+          if (!res.ok) continue;
+          const data = await res.json();
         // Lấy đúng máy, không bao giờ fallback bừa bãi
         const targetMid = (machineId || "").toUpperCase();
         let item = data[machineId];
@@ -577,9 +588,11 @@
             machine_id: machineId,
             status: item.status || "ONLINE"
           }, true);
-          return await probeAndRedirect(item.url, "GitHub Cloud JSON");
-        }
-      } catch(e) {}
+            const ok = await probeAndRedirect(item.url, "GitHub Cloud JSON");
+            if (ok) return true;
+          }
+        } catch(e) {}
+      }
       return false;
     }
 
@@ -762,13 +775,14 @@
 
     // Bắt đầu kiểm tra ngay khi mở trang
     triggerCheck();
-    // Lặp lại định kỳ: giãn dần thời gian để không bị rate limit
+    // Tự động dò nhanh mỗi 3 giây khi chưa kết nối được (đến khi vào bảng điều khiển)
     setInterval(() => {
+      if (hasRedirected) return;
       pollCount++;
-      if (pollCount < 5 || pollCount % 3 === 0) {
+      if (pollCount <= 20 || pollCount % 2 === 0) {
         triggerCheck();
       }
-    }, 5000);
+    }, 3000);
   </script>
 </body>
 </html>
