@@ -16,11 +16,11 @@
     "last_seen": "10:39:16 01/12/2026"
   },
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.100.27:8888",
+    "url": "https://pee-verified-stripes-label.trycloudflare.com",
     "local_ip": "192.168.100.27",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1796109818.0377765,
-    "last_seen": "14:23:38 01/12/2026"
+    "timestamp": 1796109913.4221144,
+    "last_seen": "14:25:13 01/12/2026"
   }
 }
