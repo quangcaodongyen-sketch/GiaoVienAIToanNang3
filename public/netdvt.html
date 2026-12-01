@@ -358,7 +358,7 @@
 
       try {
         const probeCtrl = new AbortController();
-        const pTid = setTimeout(() => probeCtrl.abort(), 1800);
+        const pTid = setTimeout(() => probeCtrl.abort(), 5000);
         const pRes = await fetch(cleanUrl + "/api/status", {
           method: "GET",
           cache: "no-store",
@@ -565,7 +565,7 @@
       for (const ep of endpoints) {
         try {
           const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 2200);
+          const tid = setTimeout(() => controller.abort(), 4000);
           const res = await fetch(ep.url, {
             signal: controller.signal,
             headers: ep.headers,
@@ -696,7 +696,7 @@
         pGh.then(ok => ok ? "github" : Promise.reject()),
         pHub.then(ok => ok ? "hub" : Promise.reject()),
         pLan.then(ok => ok ? "lan" : Promise.reject()),
-        new Promise((_, reject) => setTimeout(reject, 2800))
+        new Promise((_, reject) => setTimeout(reject, 6000))
       ]).catch(() => null);
 
       if (raceWinner) return;
