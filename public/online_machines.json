@@ -1,11 +1,11 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://internal-increase-starts-quantities.trycloudflare.com",
+    "url": "http://192.168.1.14:8888",
     "local_ip": "192.168.1.14",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1796129940.8693223,
-    "last_seen": "19:59:00 01/12/2026"
+    "timestamp": 1796130014.9190087,
+    "last_seen": "20:00:14 01/12/2026"
   },
   "DVT-2028-C986": {
     "url": "https://miniature-actions-craig-peoples.trycloudflare.com",
