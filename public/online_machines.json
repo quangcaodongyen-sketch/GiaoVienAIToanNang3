@@ -16,11 +16,11 @@
     "last_seen": "10:39:16 01/12/2026"
   },
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.100.27:8888",
-    "local_ip": "192.168.100.27",
+    "url": "https://satisfied-room-studying-electron.trycloudflare.com",
+    "local_ip": "192.168.1.13",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1796119727.1582308,
-    "last_seen": "17:08:47 01/12/2026"
+    "timestamp": 1796119734.9104884,
+    "last_seen": "17:08:54 01/12/2026"
   }
 }
