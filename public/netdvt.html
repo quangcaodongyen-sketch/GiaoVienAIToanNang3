@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://dekiemtraso.com/kidodesk_icon_192.png">
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://dekiemtraso.com/kidodesk_icon_192.png">
   <link rel="apple-touch-icon" href="https://dekiemtraso.com/kidodesk_icon.png">
-  <link rel="manifest" href="https://dekiemtraso.com/manifest.json">
+  <link id="dynamicManifest" rel="manifest" href="https://dekiemtraso.com/manifest.json">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -199,6 +199,15 @@
 
     <div class="machine-tag">Mã máy tính: <b id="displayMachineId">--</b> <span id="displayDeviceBadge" style="margin-left: 6px; color: #fef08a; font-weight: 700;"></span></div>
 
+    <div id="missingMachineBox" style="display: none; background: rgba(15, 23, 42, 0.95); border: 1.5px solid #38bdf8; border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
+      <div style="font-size: 0.88rem; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">🔗 Nhập hoặc chọn Mã Máy Tính của con:</div>
+      <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+        <input type="text" id="manualMachineIdInput" placeholder="VD: DVT-XXXX-XXXX" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-weight: 700; text-transform: uppercase;">
+        <button type="button" onclick="applyManualMachineId()" style="padding: 10px 14px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-weight: 800; cursor: pointer;">Kết Nối</button>
+      </div>
+      <div id="onlineMachinesQuickList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+    </div>
+
     <!-- Nút Vào Bảng Điều Khiển Chính -->
     <a id="btnConnectLive" href="#" class="action-btn btn-primary" style="display: none;">
       <span>🚀 VÀO BẢNG ĐIỀU KHIỂN NGAY</span>
@@ -262,8 +271,81 @@
       if (devBadge) devBadge.innerText = "• " + deviceParamName;
     }
 
-    const hubTopic = machineId ? ("dvt_hub_" + machineId.replace(/-/g, "_")) : "";
-    const cacheKey = "netdvt_cache_" + machineId;
+    let hubTopic = machineId ? ("dvt_hub_" + machineId.replace(/-/g, "_")) : "";
+    let cacheKey = "netdvt_cache_" + machineId;
+
+    // Tạo manifest động giữ nguyên ?id=DVT-XXXX khi Thêm vào Màn hình chính trên iPhone/Android
+    function updateDynamicManifest(mid) {
+      try {
+        const startUrl = mid ? (`/netdvt.html?id=${encodeURIComponent(mid)}`) : "/netdvt.html";
+        const mf = {
+          name: "DT KidoDesk",
+          short_name: "DT KidoDesk",
+          start_url: startUrl,
+          display: "standalone",
+          background_color: "#050a17",
+          theme_color: "#0284c7",
+          icons: [
+            { src: "https://dekiemtraso.com/kidodesk_icon_192.png", sizes: "192x192", type: "image/png" },
+            { src: "https://dekiemtraso.com/kidodesk_icon_512.png", sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
+        const el = document.getElementById("dynamicManifest");
+        if (el) el.href = "data:application/manifest+json;base64," + b64;
+      } catch(e) {}
+    }
+    updateDynamicManifest(machineId);
+
+    function selectMachineId(mid) {
+      const clean = (mid || "").trim().toUpperCase();
+      if (!clean) return;
+      machineId = clean;
+      try { localStorage.setItem("netdvt_active_machine_id", machineId); } catch(e) {}
+      document.getElementById("displayMachineId").innerText = machineId;
+      hubTopic = "dvt_hub_" + machineId.replace(/-/g, "_");
+      cacheKey = "netdvt_cache_" + machineId;
+      updateDynamicManifest(machineId);
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("id", machineId);
+        history.replaceState(null, "", u.toString());
+      } catch(e) {}
+      const box = document.getElementById("missingMachineBox");
+      if (box) box.style.display = "none";
+      hasRedirected = false;
+      triggerCheck(true);
+    }
+
+    function applyManualMachineId() {
+      const inp = document.getElementById("manualMachineIdInput");
+      if (inp && inp.value.trim()) selectMachineId(inp.value);
+    }
+
+    async function loadOnlineMachinesForPicker() {
+      const box = document.getElementById("missingMachineBox");
+      const listEl = document.getElementById("onlineMachinesQuickList");
+      if (box) box.style.display = "block";
+      if (!listEl) return;
+      try {
+        const res = await fetch("https://raw.githubusercontent.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/main/public/online_machines.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const keys = Object.keys(data || {});
+        if (keys.length === 1) {
+          // Nếu chỉ có duy nhất 1 máy đang online -> tự động chọn luôn cho bố mẹ khỏi nhập!
+          selectMachineId(keys[0]);
+          return;
+        }
+        if (keys.length > 0) {
+          listEl.innerHTML = keys.map(k => `<button type="button" onclick="selectMachineId('${k}')" style="padding:6px 10px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.18);color:#34d399;font-size:0.82rem;font-weight:700;cursor:pointer;">🖥️ ${k}</button>`).join("");
+        }
+      } catch(e) {}
+    }
+
+    if (!machineId) {
+      loadOnlineMachinesForPicker();
+    }
     let autoRedirectTimer = null;
     let pollCount = 0;
     let activePayload = null;
