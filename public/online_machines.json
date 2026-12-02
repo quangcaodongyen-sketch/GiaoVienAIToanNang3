@@ -16,11 +16,11 @@
     "last_seen": "08:20:30 02/12/2026"
   },
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.100.27:8888",
+    "url": "https://gotta-ian-encouraged-semi.trycloudflare.com",
     "local_ip": "192.168.100.27",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1796174565.7182763,
-    "last_seen": "08:22:45 02/12/2026"
+    "timestamp": 1796174575.4157474,
+    "last_seen": "08:22:55 02/12/2026"
   }
 }
