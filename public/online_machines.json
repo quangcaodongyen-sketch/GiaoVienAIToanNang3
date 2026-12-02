@@ -1,13 +1,13 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://forty-minute-analysis-memories.trycloudflare.com",
+    "url": "http://192.168.1.14:8888",
     "local_ip": "192.168.1.14",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796227957.2706676,
-    "last_seen": "23:12:37 02/12/2026"
+    "timestamp": 1796253064.533657,
+    "last_seen": "06:11:04 03/12/2026"
   },
   "DVT-2028-C986": {
     "url": "https://subjective-supposed-directors-warranties.trycloudflare.com",
