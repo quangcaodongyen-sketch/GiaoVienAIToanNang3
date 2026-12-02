@@ -1,1 +1,12 @@
-{}
+{
+  "DVT-0EE2-9995": {
+    "url": "https://drinking-witnesses-qld-displaying.trycloudflare.com",
+    "local_ip": "192.168.1.14",
+    "port": 8888,
+    "computer_name": "Admin",
+    "app_version": "2027.1.0",
+    "status": "ONLINE",
+    "timestamp": 1796196406.2042198,
+    "last_seen": "14:26:46 02/12/2026"
+  }
+}
