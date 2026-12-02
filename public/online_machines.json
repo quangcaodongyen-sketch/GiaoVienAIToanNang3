@@ -22,8 +22,8 @@
     "local_ip": "192.168.100.27",
     "port": 8888,
     "status": "ONLINE",
-    "timestamp": 1796184313.159387,
-    "last_seen": "11:05:13 02/12/2026"
+    "timestamp": 1796184440.3512669,
+    "last_seen": "11:07:20 02/12/2026"
   },
   "DVT-BFF0-105F": {
     "url": "https://chorus-races-browser-example.trycloudflare.com",
