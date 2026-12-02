@@ -1,11 +1,13 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://fireplace-atomic-rubber-explaining.trycloudflare.com",
+    "url": "http://192.168.1.14:8888",
     "local_ip": "192.168.1.14",
     "port": 8888,
+    "computer_name": "Admin",
+    "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796178682.561537,
-    "last_seen": "09:31:22 02/12/2026"
+    "timestamp": 1796178811.6357563,
+    "last_seen": "09:33:31 02/12/2026"
   },
   "DVT-2028-C986": {
     "url": "https://particle-attend-leon-mature.trycloudflare.com",
