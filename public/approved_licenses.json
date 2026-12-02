@@ -1,12 +1,14 @@
 [
   {
     "machine_id": "DVT-0EE2-9995",
-    "license_key": "DVT-YEAR1-20271202-6wXEoi8OOJNEpKHD6kRU_2fvv9KffH5QhLoIURNBWiFJs_lflJk_TNGMDZuxhKUCp95aBsQajA0x6ZYJYYbABA",
-    "tier": "YEAR1",
-    "tier_name": "Bản Quyền 1 Năm (Duy Nhất) - DT KidoDesk Pro",
-    "fullname": "Thành PC",
+    "license_key": "DVT-YEAR3-20291202-DxHq3ayH9eyH9add3m_cT5GDMB-t9PgYH8s4cFVXScaxmCMCIZ8uFv_Y3qp2qDAQMYGrGZfsSl6PkIqEzX-nDQ",
+    "tier": "YEAR3",
+    "tier_name": "Bản Quyền 3 Năm - Kido-Desk Pro",
+    "fullname": "Đ Thành PC",
     "phone": "0915213717",
-    "approved_at": "22:07:40 2/12/2026"
+    "status": "APPROVED",
+    "revoked": false,
+    "approved_at": "22:40:46 2/12/2026"
   },
   {
     "machine_id": "DVT-23A9-CB7E",
