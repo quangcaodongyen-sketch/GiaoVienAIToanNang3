@@ -16,5 +16,15 @@
     "status": "ONLINE",
     "timestamp": 1796201838.2707074,
     "last_seen": "15:57:18 02/12/2026"
+  },
+  "DVT-23A9-CB7E": {
+    "url": "https://expo-bowl-discounts-nails.trycloudflare.com",
+    "local_ip": "192.168.1.13",
+    "port": 8888,
+    "computer_name": "Thanh",
+    "app_version": "2027.1.0",
+    "status": "ONLINE",
+    "timestamp": 1796201910.2524693,
+    "last_seen": "15:58:30 02/12/2026"
   }
 }
