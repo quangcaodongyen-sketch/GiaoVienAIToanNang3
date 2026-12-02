@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Atc-KidiDesk - Kích Hoạt Pro DT KidoDesk</title>
+  <title>Atc-KidiDesk - Kích Hoạt Pro Kido-Desk</title>
   
   <!-- Cấu hình chuẩn PWA & iOS Safari Add to Home Screen -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -243,6 +243,12 @@
       cursor: pointer;
     }
 
+    .btn-chip.active-chip {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+
     /* Registration Item Card */
     .reg-card {
       background: #ffffff;
@@ -384,7 +390,7 @@
       <h3 style="color: #0f172a; font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Admin Thầy Đinh Thành</h3>
       <p style="color: #475569; font-size: 0.85rem; margin-bottom: 16px;">Nhập mã PIN Quản trị viên để truy cập trung tâm kích hoạt:</p>
       
-      <input type="password" id="pinInput" placeholder="Mã PIN (Mặc định 1234)" maxlength="8" 
+      <input type="password" id="pinInput" placeholder="Nhập mã PIN quản trị" maxlength="8" 
              style="text-align: center; font-size: 1.3rem; letter-spacing: 4px; font-weight: 800; margin-bottom: 14px;"
              onkeyup="if(event.key==='Enter') verifyAdminPin()">
       
@@ -448,8 +454,17 @@
 
     <!-- TAB 2: DANH SÁCH ĐÃ KÍCH HOẠT -->
     <div id="tabApprovedContent" style="display: none;">
+      <div class="card" style="padding: 12px; margin-bottom: 12px;">
+        <input type="text" id="approvedSearchInput" placeholder="🔍 Tìm theo tên, SĐT hoặc ID máy..." oninput="onApprovedFilterChange()" style="margin-bottom: 8px; padding: 9px 12px; font-size: 0.9rem;">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="btn-chip active-chip" id="appFilterALL" onclick="setApprovedFilter('ALL')">📌 Tất Cả (<span id="fCntAll">0</span>)</button>
+          <button type="button" class="btn-chip" id="appFilterACTIVE" onclick="setApprovedFilter('ACTIVE')">🟢 Còn Hạn (<span id="fCntActive">0</span>)</button>
+          <button type="button" class="btn-chip" id="appFilterSOON" onclick="setApprovedFilter('SOON')">⚠️ Sắp Hết (<span id="fCntSoon">0</span>)</button>
+          <button type="button" class="btn-chip" id="appFilterREVOKED" onclick="setApprovedFilter('REVOKED')">🚫 Hết/Thu Hồi (<span id="fCntRevoked">0</span>)</button>
+        </div>
+      </div>
       <div id="approvedList">
-        <div style="text-align: center; padding: 40px; color: #94a3b8;">
+        <div style="text-align: center; padding: 40px; color: #64748b;">
           Đang tải danh sách bản quyền đã duyệt...
         </div>
       </div>
@@ -458,18 +473,18 @@
     <!-- TAB 3: TẠO KEY THỦ CÔNG THEO YÊU CẦU -->
     <div id="tabManualContent" style="display: none;">
       <div class="card">
-        <h3 style="font-size: 1.15rem; font-weight: 800; color: #38bdf8; margin-bottom: 12px;">
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #0284c7; margin-bottom: 12px;">
           ✍️ Cấp Mã Bản Quyền Cho Khách Hàng
         </h3>
 
         <div class="form-group">
           <label>Mã ID Máy Tính Khách Hàng:</label>
-          <input type="text" id="manualMidInput" placeholder="Ví dụ: DVT-0915213717 hoặc DVT-XXXX-XXXX" style="font-family: monospace; text-transform: uppercase;">
+          <input type="text" id="manualMidInput" placeholder="Ví dụ: DVT-0EE2-9995" style="font-family: monospace; text-transform: uppercase;">
         </div>
 
         <div class="form-group">
           <label>Họ và tên Khách Hàng (Tùy chọn):</label>
-          <input type="text" id="manualNameInput" placeholder="Ví dụ: Quý Thầy/Cô, Anh/Chị...">
+          <input type="text" id="manualNameInput" placeholder="Ví dụ: Quý Thầy/Cô, Phụ huynh...">
         </div>
 
         <div class="form-group">
@@ -478,11 +493,14 @@
         </div>
 
         <div class="form-group">
-          <label>Gói bản quyền (Gói duy nhất 1 Năm - Dùng thử nghiệm & Bảo hành chuẩn):</label>
+          <label>Chọn Gói Bản Quyền:</label>
           <select id="manualTierSelect">
-            <option value="YEAR1" selected>🌟 Gói 1 Năm (Khuyên Dùng Duy Nhất)</option>
-            <option value="TRIAL7">🎁 Gói Dùng Thử 7 Ngày (TRIAL7)</option>
-            <option value="TRIAL15">🎁 Gói Dùng Thử 15 Ngày (TRIAL15)</option>
+            <option value="YEAR1" selected>🌟 Gói 1 Năm (365 Ngày)</option>
+            <option value="YEAR2">🌟 Gói 2 Năm (730 Ngày)</option>
+            <option value="YEAR3">🌟 Gói 3 Năm (1095 Ngày)</option>
+            <option value="TRIAL15">🎁 Dùng Thử 15 Ngày (TRIAL15)</option>
+            <option value="TRIAL7">🎁 Dùng Thử 7 Ngày (TRIAL7)</option>
+            <option value="LIFETIME">👑 Gói Vĩnh Viễn (LIFETIME)</option>
           </select>
         </div>
 
@@ -497,9 +515,10 @@
           <div style="font-size: 0.82rem; color: #475569; margin-bottom: 4px;">Mã License Key:</div>
           <input type="text" id="manualKeyOutput" readonly style="font-family: monospace; font-size: 0.85rem; color: #0369a1; background: #ffffff; border: 1.5px solid #93c5fd; margin-bottom: 10px;">
           
-          <div style="display: flex; gap: 8px;">
-            <button class="btn btn-primary" onclick="copyManualKey()">📋 Sao Chép Key</button>
-            <button class="btn btn-zalo" id="manualZaloBtn" onclick="openManualZalo()">💬 Nhắn Zalo Khách</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-primary" style="flex: 1; min-width: 120px;" onclick="copyManualKey()">📋 Chép Key</button>
+            <button class="btn btn-success" style="flex: 1; min-width: 130px;" onclick="copyManualZaloMsg()">📝 Chép Tin Zalo</button>
+            <button class="btn btn-zalo" style="flex: 1; min-width: 120px;" id="manualZaloBtn" onclick="openManualZalo()">💬 Mở Zalo</button>
           </div>
         </div>
       </div>
@@ -507,11 +526,11 @@
 
     <!-- Hướng dẫn lưu PWA lên màn hình chính iPhone -->
     <div class="card" style="text-align: center; border-color: #93c5fd; background: linear-gradient(135deg, #f0f9ff, #ffffff);">
-      <div style="font-size: 0.95rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">
-        📲 Cách Thêm App Này Vào Màn Hình Chính iPhone:
+      <div style="font-size: 0.95rem; font-weight: 800; color: #0284c7; margin-bottom: 4px;">
+        📲 Thêm App Vào Màn Hình Chính iPhone:
       </div>
-      <div style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.5;">
-        Bấm nút <b>Chia sẻ (Share)</b> ở đáy màn hình Safari ➔ Chọn <b>"Thêm vào Màn hình chính" (Add to Home Screen)</b>. Sau này chỉ cần 1 chạm mở app là kích hoạt từ xa 24/24!
+      <div style="font-size: 0.82rem; color: #334155; line-height: 1.5;">
+        Bấm <b>Chia sẻ (Share)</b> trên Safari ➔ Chọn <b>"Thêm vào Màn hình chính"</b> để kích hoạt Pro từ xa 1 chạm 24/24!
       </div>
     </div>
   </div>
@@ -578,7 +597,8 @@
         expStr = `${y}${m}${d}`;
       } else {
         let addYears = 1;
-        if (tier === "YEAR3") addYears = 3;
+        if (tier === "YEAR2") addYears = 2;
+        else if (tier === "YEAR3") addYears = 3;
         else if (tier === "YEAR5") addYears = 5;
         
         const expDate = new Date(today);
@@ -768,9 +788,73 @@
       return await res.json();
     }
 
-    // ========================================================
-    // LẤY & RENDER DANH SÁCH YÊU CẦU ĐĂNG KÝ
-    // ========================================================
+    const TIER_INFO_MAP = {
+      YEAR1:    { short: "1N",   label: "1 Năm (365 Ngày)",        full: "Bản Quyền 1 Năm - Kido-Desk Pro" },
+      YEAR2:    { short: "2N",   label: "2 Năm (730 Ngày)",        full: "Bản Quyền 2 Năm - Kido-Desk Pro" },
+      YEAR3:    { short: "3N",   label: "3 Năm (1095 Ngày)",       full: "Bản Quyền 3 Năm - Kido-Desk Pro" },
+      YEAR5:    { short: "5N",   label: "5 Năm",                   full: "Bản Quyền 5 Năm - Kido-Desk Pro" },
+      TRIAL15:  { short: "15N",  label: "Dùng Thử 15 Ngày",        full: "Bản Quyền Dùng Thử 15 Ngày - Kido-Desk" },
+      TRIAL7:   { short: "7N",   label: "Dùng Thử 7 Ngày",         full: "Bản Quyền Dùng Thử 7 Ngày - Kido-Desk" },
+      LIFETIME: { short: "Vĩnh Viễn", label: "Vĩnh Viễn (Lifetime)", full: "Bản Quyền Vĩnh Viễn - Kido-Desk Pro" }
+    };
+
+    let currentApprovedFilter = "ALL";
+    let _pendingMap = {};
+    let _approvedMap = {};
+    let _lastManualMsg = "";
+
+    function normalizeTier(rawTier) {
+      const t = String(rawTier || "YEAR1").trim().toUpperCase();
+      return TIER_INFO_MAP[t] ? t : "YEAR1";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function parseKeyMeta(licKey, tierHint) {
+      const tier = normalizeTier(tierHint || (licKey ? licKey.split("-")[1] : "YEAR1"));
+      if (tier === "LIFETIME") return { daysLeft: 99999, expText: "Vĩnh viễn", status: "ACTIVE" };
+      const parts = String(licKey || "").split("-");
+      if (parts.length >= 3 && /^\d{8}$/.test(parts[2])) {
+        const y = parseInt(parts[2].slice(0, 4), 10);
+        const m = parseInt(parts[2].slice(4, 6), 10) - 1;
+        const d = parseInt(parts[2].slice(6, 8), 10);
+        const expDate = new Date(y, m, d);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const daysLeft = Math.round((expDate - today) / 86400000);
+        const expText = `${String(d).padStart(2, "0")}/${String(m + 1).padStart(2, "0")}/${y}`;
+        const status = daysLeft <= 0 ? "EXPIRED" : (daysLeft <= 7 ? "SOON" : "ACTIVE");
+        return { daysLeft, expText, status };
+      }
+      return { daysLeft: 365, expText: "--/--/----", status: "ACTIVE" };
+    }
+
+    function buildTierOptionsHtml(selectedTier) {
+      const order = ["YEAR1", "YEAR2", "YEAR3", "TRIAL15", "TRIAL7", "LIFETIME"];
+      return order.map(k => `<option value="${k}" ${k === selectedTier ? "selected" : ""}>${TIER_INFO_MAP[k].label}</option>`).join("");
+    }
+
+    function buildZaloActivationMessage(name, mid, tier, licKey) {
+      const info = TIER_INFO_MAP[normalizeTier(tier)];
+      const meta = parseKeyMeta(licKey, tier);
+      return [
+        `Kính gửi ${name || "Quý Phụ huynh / Thầy Cô"},`,
+        `Thầy Đinh Thành gửi mã kích hoạt Kido-Desk Pro:`,
+        ``,
+        `🔑 MÃ BẢN QUYỀN:`,
+        licKey,
+        ``,
+        `🖥️ Mã Máy: ${mid}`,
+        `🌟 Gói: ${info.full}`,
+        `📅 Hạn dùng: ${meta.expText}`,
+        ``,
+        `⚡ Mở Kido-Desk -> tab [🔑 Bản Quyền] -> dán mã trên và bấm [🚀 Kích Hoạt Key] (hoặc [⚡ Nhận Online Ngay]).`,
+        `📞 Zalo hỗ trợ: 0915.213717 (Thầy Đinh Thành)`
+      ].join("\n");
+    }
+
     async function refreshRegistrations(isManual = false) {
       try {
         const [regResult, appResult] = await Promise.all([
@@ -778,14 +862,13 @@
           fetchGitHubJson("public/approved_licenses.json").catch(() => ({ sha: null, data: [] }))
         ]);
 
-        registrations = regResult.data || [];
-        approvedLicenses = appResult.data || [];
+        registrations = Array.isArray(regResult.data) ? regResult.data : [];
+        approvedLicenses = Array.isArray(appResult.data) ? appResult.data : [];
 
         const pending = registrations.filter(r => r.status === "PENDING");
-        const approved = registrations.filter(r => r.status === "APPROVED");
 
         document.getElementById("countPending").textContent = pending.length;
-        document.getElementById("countApproved").textContent = approved.length + approvedLicenses.length;
+        document.getElementById("countApproved").textContent = approvedLicenses.length;
 
         // Phát hiện khách hàng mới gửi yêu cầu để rung chuông
         let hasNew = false;
@@ -802,7 +885,7 @@
         }
 
         renderPendingList(pending);
-        renderApprovedList(approved, approvedLicenses);
+        renderApprovedList();
 
         if (isManual) showToast("Đã làm mới dữ liệu thành công!");
       } catch (e) {
@@ -811,15 +894,38 @@
       }
     }
 
+    function setApprovedFilter(f) {
+      currentApprovedFilter = f;
+      ["ALL", "ACTIVE", "SOON", "REVOKED"].forEach(k => {
+        const el = document.getElementById("appFilter" + k);
+        if (el) el.classList.toggle("active-chip", k === f);
+      });
+      renderApprovedList();
+    }
+
+    function onApprovedFilterChange() {
+      renderApprovedList();
+    }
+
+    function onPendingTierSelectChange(mid) {
+      const sel = document.getElementById(`pendingTier_${mid}`);
+      const btn = document.getElementById(`pendingApproveBtn_${mid}`);
+      if (sel && btn) {
+        const t = normalizeTier(sel.value);
+        btn.textContent = `⚡ Duyệt ${TIER_INFO_MAP[t].short}`;
+      }
+    }
+
     function renderPendingList(items) {
       const container = document.getElementById("pendingList");
+      _pendingMap = {};
       if (items.length === 0) {
         container.innerHTML = `
           <div class="card" style="text-align: center; padding: 36px 16px;">
             <div style="font-size: 2.2rem; margin-bottom: 8px;">🟢</div>
-            <div style="font-weight: 800; font-size: 1.1rem; color: #ffffff;">Không Có Yêu Cầu Nào Đang Chờ</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">
-              Tất cả các máy tính của phụ huynh đã được kích hoạt hoàn tất!
+            <div style="font-weight: 800; font-size: 1.08rem; color: #0f172a;">Không Có Yêu Cầu Nào Đang Chờ</div>
+            <div style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">
+              Tất cả yêu cầu của phụ huynh đã được xử lý!
             </div>
           </div>
         `;
@@ -828,111 +934,172 @@
 
       let html = "";
       items.forEach(it => {
-        const safeName = (it.fullname || "Khách Hàng").replace(/"/g, '&quot;');
-        const safeMid = (it.machine_id || "").trim();
-        const safePhone = (it.phone || "").trim();
-        const cleanPhone = safePhone.replace(/[^0-9]/g, '');
+        const rawMid = String(it.machine_id || "").trim().toUpperCase();
+        if (!rawMid) return;
+        _pendingMap[rawMid] = it;
+
+        const name = it.fullname || "Khách Hàng";
+        const phone = String(it.phone || "").trim();
+        const cleanPhone = phone.replace(/[^0-9]/g, "");
+        const safeTier = normalizeTier(it.tier);
+        const tierInfo = TIER_INFO_MAP[safeTier];
 
         html += `
           <div class="reg-card pending">
             <div class="reg-header">
               <div>
-                <div class="reg-name">👤 ${safeName}</div>
-                <div class="reg-phone">📞 ${safePhone || "Chưa có SĐT"}</div>
+                <div class="reg-name">👤 ${escapeHtml(name)}</div>
+                <div class="reg-phone">📞 ${escapeHtml(phone || "Chưa có SĐT")}</div>
               </div>
-              <div class="reg-time">${it.createdAt || ""}</div>
+              <div class="reg-time">${escapeHtml(it.createdAt || "")}</div>
             </div>
 
             <div>
-              <span class="reg-mid">💻 ID: ${safeMid}</span>
+              <span class="reg-mid">💻 ID: ${escapeHtml(rawMid)}</span>
             </div>
 
             <div class="reg-tier">
-              🎯 Gói yêu cầu: <b>${it.tier_name || it.tier || "Gói 1 Năm"}</b>
+              🎯 Khách chọn: <b>${escapeHtml(it.tier_name || tierInfo.label)}</b>
             </div>
 
-            <div class="action-grid" style="grid-template-columns: 1fr 1fr 1.2fr;">
-              <a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn btn-zalo">
-                💬 Zalo
-              </a>
-              <button class="btn" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color:#fff; border:none;" onclick="grantTrialExtension('${safeMid}', '${safeName}', '${safePhone}', 7)">
-                🎁 Thử 7N
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <label style="margin: 0; font-size: 0.8rem; white-space: nowrap; color: #0369a1;">Gói duyệt:</label>
+              <select id="pendingTier_${escapeHtml(rawMid)}" onchange="onPendingTierSelectChange('${escapeHtml(rawMid)}')" style="padding: 8px 10px; font-size: 0.86rem; font-weight: 700;">
+                ${buildTierOptionsHtml(safeTier)}
+              </select>
+            </div>
+
+            <div class="action-grid" style="grid-template-columns: 1fr 1fr 1.25fr;">
+              ${cleanPhone ? `<a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn btn-zalo" style="padding: 10px 8px; font-size: 0.86rem;">💬 Zalo</a>` : `<button type="button" class="btn-chip" onclick="deletePendingRecord('${escapeHtml(rawMid)}')">🗑️ Xóa</button>`}
+              <button type="button" class="btn" style="background: linear-gradient(135deg, #0284c7, #38bdf8); color:#fff; border:none; padding: 10px 8px; font-size: 0.86rem;" onclick="grantTrialFromMap('${escapeHtml(rawMid)}', 15, 'pending')">
+                🎁 Thử 15N
               </button>
-              <button class="btn btn-success" onclick="approveRegistration('${safeMid}', 'YEAR1', '${safeName}', '${safePhone}')">
-                ⚡ Duyệt 1N
+              <button type="button" id="pendingApproveBtn_${escapeHtml(rawMid)}" class="btn btn-success" style="padding: 10px 8px; font-size: 0.88rem;" onclick="approveFromPending('${escapeHtml(rawMid)}')">
+                ⚡ Duyệt ${tierInfo.short}
               </button>
             </div>
+            ${cleanPhone ? `<div style="margin-top: 8px; text-align: right;"><button type="button" class="btn-chip" style="color:#dc2626; border-color:#fecaca; background:#fef2f2;" onclick="deletePendingRecord('${escapeHtml(rawMid)}')">🗑️ Xóa đơn này</button></div>` : ""}
           </div>
         `;
       });
       container.innerHTML = html;
     }
 
-    function renderApprovedList(approvedRegs, approvedCloud) {
+    function renderApprovedList() {
       const container = document.getElementById("approvedList");
-      const combined = [...approvedCloud];
+      const combined = Array.isArray(approvedLicenses) ? [...approvedLicenses] : [];
+      _approvedMap = {};
 
-      if (combined.length === 0) {
+      let cntAll = combined.length, cntActive = 0, cntSoon = 0, cntRevoked = 0;
+      const q = (document.getElementById("approvedSearchInput")?.value || "").trim().toLowerCase();
+
+      const enriched = combined.map(it => {
+        const rawMid = String(it.machine_id || "").trim().toUpperCase();
+        if (rawMid) _approvedMap[rawMid] = it;
+        const isRevoked = it.status === "REVOKED" || it.revoked === true;
+        const meta = parseKeyMeta(it.license_key, it.tier);
+        const cat = isRevoked ? "REVOKED" : meta.status;
+        if (cat === "REVOKED" || cat === "EXPIRED") cntRevoked++;
+        else if (cat === "SOON") { cntSoon++; cntActive++; }
+        else cntActive++;
+        return { it, rawMid, isRevoked, meta, cat };
+      });
+
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setText("fCntAll", cntAll);
+      setText("fCntActive", cntActive);
+      setText("fCntSoon", cntSoon);
+      setText("fCntRevoked", cntRevoked);
+
+      const filtered = enriched.filter(({ it, rawMid, cat }) => {
+        if (currentApprovedFilter === "ACTIVE" && !(cat === "ACTIVE" || cat === "SOON")) return false;
+        if (currentApprovedFilter === "SOON" && cat !== "SOON") return false;
+        if (currentApprovedFilter === "REVOKED" && !(cat === "REVOKED" || cat === "EXPIRED")) return false;
+        if (q) {
+          const hay = `${it.fullname || ""} ${it.phone || ""} ${rawMid} ${it.tier_name || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
         container.innerHTML = `
           <div class="card" style="text-align: center; padding: 36px 16px;">
-            <div style="font-weight: 700; color: #94a3b8;">Chưa có bản quyền nào trong danh sách.</div>
+            <div style="font-weight: 700; color: #64748b;">Không có bản quyền nào khớp bộ lọc.</div>
           </div>
         `;
         return;
       }
 
       let html = "";
-      combined.forEach(it => {
-        const isRevoked = it.status === "REVOKED" || it.revoked === true;
-        const safeName = (it.fullname || "Khách Hàng").replace(/"/g, '&quot;');
-        const safeMid = (it.machine_id || "").trim();
-        const safePhone = (it.phone || "").trim();
-        const cleanPhone = safePhone.replace(/[^0-9]/g, '');
+      filtered.forEach(({ it, rawMid, isRevoked, meta }) => {
+        const name = it.fullname || "Khách Hàng";
+        const phone = String(it.phone || "").trim();
+        const cleanPhone = phone.replace(/[^0-9]/g, "");
+        const origTier = normalizeTier(it.tier);
+        const defaultRestoreTier = (origTier === "TRIAL7" || origTier === "TRIAL15") ? "YEAR1" : origTier;
 
         if (isRevoked) {
           html += `
             <div class="reg-card" style="border-left: 6px solid #ef4444; border-color: #fca5a5; background: linear-gradient(to right, #fef2f2, #ffffff 40%);">
               <div class="reg-header">
                 <div>
-                  <div class="reg-name" style="color: #991b1b;">🚫 ${safeName}</div>
-                  <div class="reg-phone">📞 ${safePhone || "Chưa có SĐT"}</div>
+                  <div class="reg-name" style="color: #991b1b;">🚫 ${escapeHtml(name)}</div>
+                  <div class="reg-phone">📞 ${escapeHtml(phone || "Chưa có SĐT")}</div>
                 </div>
-                <div class="reg-time" style="color: #ef4444;">${it.revoked_at || it.approved_at || ""}</div>
+                <div class="reg-time" style="color: #ef4444;">${escapeHtml(it.revoked_at || it.approved_at || "")}</div>
               </div>
-              <div class="reg-mid" style="border-color: #fca5a5; color: #991b1b; background: #fee2e2;">💻 ID: ${safeMid}</div>
-              <div style="font-size: 0.85rem; color: #dc2626; font-weight: 800; margin-bottom: 8px;">
-                🚫 ĐÃ THU HỒI PRO (${it.revoke_reason || "Chưa thanh toán"})
+              <div class="reg-mid" style="border-color: #fca5a5; color: #991b1b; background: #fee2e2;">💻 ID: ${escapeHtml(rawMid)}</div>
+              <div style="font-size: 0.84rem; color: #dc2626; font-weight: 800; margin-bottom: 8px;">
+                🚫 ĐÃ THU HỒI (${escapeHtml(it.revoke_reason || "Chưa thanh toán")})
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 8px;">
+                <select id="approvedTier_${escapeHtml(rawMid)}" style="padding: 6px 8px; font-size: 0.82rem; font-weight: 700; flex: 1;">
+                  ${buildTierOptionsHtml(defaultRestoreTier)}
+                </select>
+                <button type="button" class="btn-chip" style="background:#059669; border-color:#10b981; color:#fff; padding: 7px 10px;" onclick="upgradeFromApproved('${escapeHtml(rawMid)}')">🟢 Khôi Phục</button>
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                <button class="btn-chip" style="background:#059669; border-color:#10b981; color:#fff;" onclick="approveRegistration('${safeMid}', 'YEAR1', '${safeName}', '${safePhone}')">🟢 Khôi Phục Pro</button>
-                <button class="btn-chip" style="background:#0284c7; border-color:#38bdf8; color:#fff;" onclick="grantTrialExtension('${safeMid}', '${safeName}', '${safePhone}', 7)">🎁 Mở Thử (+7N)</button>
-                ${cleanPhone ? `<a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn-chip" style="text-decoration:none;">💬 Zalo</a>` : ''}
-                <button class="btn-chip" style="background:#7f1d1d; border-color:#ef4444; color:#fff;" onclick="deleteApprovedRecord('${safeMid}')">🗑️ Xóa</button>
+                <button type="button" class="btn-chip" style="background:#0284c7; border-color:#38bdf8; color:#fff;" onclick="grantTrialFromMap('${escapeHtml(rawMid)}', 7, 'approved')">🎁 +7N Thử</button>
+                ${cleanPhone ? `<a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn-chip" style="text-decoration:none;">💬 Zalo</a>` : ""}
+                <button type="button" class="btn-chip" style="background:#7f1d1d; border-color:#ef4444; color:#fff;" onclick="deleteApprovedRecord('${escapeHtml(rawMid)}')">🗑️ Xóa</button>
               </div>
             </div>
           `;
         } else {
-          const isTrial = it.tier === "TRIAL7" || it.tier === "TRIAL15";
-          const badgeColor = isTrial ? "#38bdf8" : "#34d399";
-          const badgeText = isTrial ? `🎁 ${it.tier_name || 'DÙNG THỬ'}` : `✅ ${it.tier_name || 'BẢN QUYỀN PRO 1 NĂM'}`;
+          const isTrial = origTier === "TRIAL7" || origTier === "TRIAL15";
+          const badgeColor = meta.status === "EXPIRED" ? "#dc2626" : (isTrial ? "#0284c7" : "#059669");
+          const badgeText = isTrial ? `🎁 ${it.tier_name || TIER_INFO_MAP[origTier].full}` : `✅ ${it.tier_name || TIER_INFO_MAP[origTier].full}`;
+          const expLine = origTier === "LIFETIME" ? "Vĩnh viễn" : `HSD: ${meta.expText} • Còn ${meta.daysLeft} ngày`;
           html += `
             <div class="reg-card approved">
               <div class="reg-header">
                 <div>
-                  <div class="reg-name">✅ ${safeName}</div>
-                  <div class="reg-phone">📞 ${safePhone || ""}</div>
+                  <div class="reg-name">✅ ${escapeHtml(name)}</div>
+                  <div class="reg-phone">📞 ${escapeHtml(phone || "")}</div>
                 </div>
-                <div class="reg-time">${it.approved_at || ""}</div>
+                <div class="reg-time">${escapeHtml(it.approved_at || "")}</div>
               </div>
-              <div class="reg-mid">💻 ID: ${safeMid}</div>
-              <div style="font-size: 0.85rem; color: ${badgeColor}; font-weight: 800; margin-bottom: 8px;">
-                ${badgeText}
+              <div class="reg-mid">💻 ID: ${escapeHtml(rawMid)}</div>
+              <div style="font-size: 0.85rem; color: ${badgeColor}; font-weight: 800; margin-bottom: 2px;">
+                ${escapeHtml(badgeText)}
+              </div>
+              <div style="font-size: 0.8rem; color: #475569; font-weight: 700; margin-bottom: 8px;">
+                📅 ${escapeHtml(expLine)}
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 8px;">
+                <select id="approvedTier_${escapeHtml(rawMid)}" style="padding: 6px 8px; font-size: 0.82rem; font-weight: 700; flex: 1;">
+                  ${buildTierOptionsHtml(origTier)}
+                </select>
+                <button type="button" class="btn-chip" style="background:#0284c7; border-color:#0369a1; color:#fff; padding: 7px 10px;" onclick="upgradeFromApproved('${escapeHtml(rawMid)}')">⚡ Đổi/Gia Hạn</button>
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                <button class="btn-chip" onclick="copyText('${it.license_key}', 'Đã sao chép License Key!')">📋 Chép Key</button>
-                ${cleanPhone ? `<a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn-chip" style="text-decoration:none;">💬 Zalo</a>` : ''}
-                <button class="btn-chip" style="background:#dc2626; border-color:#ef4444; color:#fff;" onclick="revokeLicense('${safeMid}', '${safeName}')">🚫 Thu Hồi Pro</button>
-                <button class="btn-chip" style="background:#0284c7; border-color:#38bdf8; color:#fff;" onclick="grantTrialExtension('${safeMid}', '${safeName}', '${safePhone}', 7)">🎁 +7N Thử</button>
+                <button type="button" class="btn-chip" onclick="copyApprovedKey('${escapeHtml(rawMid)}')">📋 Chép Key</button>
+                <button type="button" class="btn-chip" onclick="copyApprovedZalo('${escapeHtml(rawMid)}')">📝 Tin Zalo</button>
+                ${cleanPhone ? `<a href="https://zalo.me/${cleanPhone}" target="_blank" class="btn-chip" style="text-decoration:none;">💬 Zalo</a>` : ""}
+                <button type="button" class="btn-chip" style="background:#0284c7; border-color:#38bdf8; color:#fff;" onclick="grantTrialFromMap('${escapeHtml(rawMid)}', 7, 'approved')">🎁 +7N Thử</button>
+                <button type="button" class="btn-chip" style="background:#dc2626; border-color:#ef4444; color:#fff;" onclick="revokeLicense('${escapeHtml(rawMid)}')">🚫 Thu Hồi</button>
+                <button type="button" class="btn-chip" style="background:#7f1d1d; border-color:#ef4444; color:#fff;" onclick="deleteApprovedRecord('${escapeHtml(rawMid)}')">🗑️ Xóa</button>
               </div>
             </div>
           `;
@@ -941,70 +1108,122 @@
       container.innerHTML = html;
     }
 
+    function approveFromPending(mid) {
+      const it = _pendingMap[mid] || {};
+      const sel = document.getElementById(`pendingTier_${mid}`);
+      const tier = normalizeTier(sel ? sel.value : it.tier);
+      approveRegistration(mid, tier, it.fullname || "Khách Hàng", it.phone || "");
+    }
+
+    function upgradeFromApproved(mid) {
+      const it = _approvedMap[mid] || {};
+      const sel = document.getElementById(`approvedTier_${mid}`);
+      const tier = normalizeTier(sel ? sel.value : it.tier);
+      approveRegistration(mid, tier, it.fullname || "Khách Hàng", it.phone || "");
+    }
+
+    function grantTrialFromMap(mid, days, source) {
+      const it = (source === "pending" ? _pendingMap[mid] : _approvedMap[mid]) || {};
+      grantTrialExtension(mid, it.fullname || "Khách Hàng", it.phone || "", days);
+    }
+
+    function copyApprovedKey(mid) {
+      const it = _approvedMap[mid];
+      if (it && it.license_key) copyText(it.license_key, "Đã sao chép License Key!");
+    }
+
+    function copyApprovedZalo(mid) {
+      const it = _approvedMap[mid];
+      if (!it || !it.license_key) return;
+      const msg = buildZaloActivationMessage(it.fullname, mid, it.tier, it.license_key);
+      copyText(msg, "Đã sao chép tin nhắn hướng dẫn Zalo!");
+    }
+
+    async function deletePendingRecord(machineId) {
+      const mid = String(machineId || "").trim().toUpperCase();
+      if (!confirm(`Xóa yêu cầu đăng ký đang chờ của máy ${mid}?`)) return;
+      showToast("Đang xóa yêu cầu...");
+      try {
+        const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
+        const list = (regRes.data || []).filter(r => String(r.machine_id || "").trim().toUpperCase() !== mid);
+        await putGitHubJson("public/kidodesk_registrations.json", list, `Delete pending: ${mid}`, regRes.sha);
+        showToast("Đã xóa đơn chờ!");
+        refreshRegistrations(false);
+      } catch (err) {
+        alert("Lỗi xóa đơn chờ: " + err.message);
+      }
+    }
+
     // ========================================================
-    // PHÊ DUYỆT & KÍCH HOẠT PRO TỨC THÌ
+    // PHÊ DUYỆT & KÍCH HOẠT PRO TỨC THÌ (1, 2, 3 NĂM / DÙNG THỬ / VĨNH VIỄN)
     // ========================================================
     async function approveRegistration(machineId, tier, name, phone) {
-      const tierMap = {
-        "YEAR1": "1 Năm (Duy Nhất)"
-      };
-      if (!confirm(`Xác nhận kích hoạt Gói ${tierMap[tier] || tier} cho máy:\n${name} (${machineId})?`)) {
+      const normTier = normalizeTier(tier);
+      const tInfo = TIER_INFO_MAP[normTier];
+      const mid = String(machineId || "").trim().toUpperCase();
+      if (!confirm(`Xác nhận kích hoạt Gói ${tInfo.label} cho máy:\n${name} (${mid})?`)) {
         return;
       }
 
-      showToast("Đang ký số Ed25519 và phê duyệt online...");
+      showToast(`Đang ký số Ed25519 gói ${tInfo.label}...`);
 
       try {
-        // 1. Sinh License Key ký số Ed25519
-        const lic = generateSignedLicenseKey(machineId, tier);
+        const lic = generateSignedLicenseKey(mid, normTier);
 
-        // 2. Tải file approved_licenses.json và cập nhật
         const appRes = await fetchGitHubJson("public/approved_licenses.json");
         const list = appRes.data || [];
-        
+
         const nowStr = new Date().toLocaleString("vi-VN");
         const newRecord = {
-          machine_id: machineId.toUpperCase(),
+          machine_id: mid,
           license_key: lic.key,
-          tier: tier,
-          tier_name: `Bản Quyền ${tierMap[tier] || tier} - DT KidoDesk Pro`,
-          fullname: name,
-          phone: phone,
+          tier: normTier,
+          tier_name: tInfo.full,
+          fullname: name || "Khách Hàng",
+          phone: phone || "",
+          status: "APPROVED",
+          revoked: false,
           approved_at: nowStr
         };
 
-        const idx = list.findIndex(x => x.machine_id === newRecord.machine_id);
+        const idx = list.findIndex(x => String(x.machine_id || "").trim().toUpperCase() === mid);
         if (idx >= 0) list[idx] = newRecord;
         else list.unshift(newRecord);
 
         await putGitHubJson(
           "public/approved_licenses.json",
           list,
-          `Approve Pro: ${name} (${machineId}) - ${tier}`,
+          `Approve Pro: ${name} (${mid}) - ${normTier}`,
           appRes.sha
         );
 
-        // 3. Đánh dấu trạng thái APPROVED trong kidodesk_registrations.json
-        const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
-        const rList = regRes.data || [];
-        rList.forEach(r => {
-          if (r.machine_id === machineId.toUpperCase()) {
-            r.status = "APPROVED";
-            r.approvedAt = nowStr;
-            r.license_key = lic.key;
+        try {
+          const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
+          const rList = regRes.data || [];
+          let rChanged = false;
+          rList.forEach(r => {
+            if (String(r.machine_id || "").trim().toUpperCase() === mid) {
+              r.status = "APPROVED";
+              r.tier = normTier;
+              r.tier_name = tInfo.full;
+              r.approvedAt = nowStr;
+              r.license_key = lic.key;
+              rChanged = true;
+            }
+          });
+          if (rChanged) {
+            await putGitHubJson(
+              "public/kidodesk_registrations.json",
+              rList,
+              `Mark APPROVED: ${name} (${mid}) - ${normTier}`,
+              regRes.sha
+            );
           }
-        });
-        await putGitHubJson(
-          "public/kidodesk_registrations.json",
-          rList,
-          `Mark APPROVED: ${name} (${machineId})`,
-          regRes.sha
-        );
+        } catch (_) {}
 
-        // 4. Sao chép key vào bộ nhớ tạm
         copyText(lic.key, "Đã sao chép License Key vào bộ nhớ tạm!");
 
-        alert(`🎉 KÍCH HOẠT THÀNH CÔNG!\n\n• Khách hàng: ${name}\n• ID Máy: ${machineId}\n• Gói: ${tierMap[tier]}\n• Mã Key: ${lic.key}\n\n✅ Máy tính của khách hàng sẽ tự động nhận bản quyền Pro tức thì mà không cần gõ key!`);
+        alert(`🎉 KÍCH HOẠT THÀNH CÔNG!\n\n• Khách hàng: ${name}\n• ID Máy: ${mid}\n• Gói: ${tInfo.label}\n• Mã Key: ${lic.key}\n\n✅ Máy tính khách hàng sẽ tự nhận bản quyền trong vài giây!`);
 
         refreshRegistrations(false);
 
@@ -1016,17 +1235,18 @@
     // ========================================================
     // THU HỒI / XÓA BẢN QUYỀN PRO (KHI CHƯA THANH TOÁN)
     // ========================================================
-    async function revokeLicense(machineId, name) {
-      if (!confirm(`CẢNH BÁO: Thầy có chắc chắn muốn THU HỒI / XÓA PRO của máy:\n${name || 'Khách Hàng'} (ID: ${machineId})?\n\nLý do: Chưa thanh toán phí bản quyền.\nMáy tính khách sẽ bị ngắt Pro ngay lập tức!`)) {
+    async function revokeLicense(machineId) {
+      const mid = String(machineId || "").trim().toUpperCase();
+      const name = (_approvedMap[mid]?.fullname) || "Khách Hàng";
+      if (!confirm(`CẢNH BÁO: Thầy có chắc chắn muốn THU HỒI PRO của máy:\n${name} (ID: ${mid})?\n\nLý do: Chưa thanh toán phí bản quyền.\nMáy tính khách sẽ bị ngắt Pro ngay!`)) {
         return;
       }
       showToast("Đang thu hồi bản quyền trên đám mây...");
       try {
         const nowStr = new Date().toLocaleString("vi-VN");
-        // 1. Cập nhật approved_licenses.json
         const appRes = await fetchGitHubJson("public/approved_licenses.json");
         const list = appRes.data || [];
-        const item = list.find(x => x.machine_id === machineId.toUpperCase());
+        const item = list.find(x => String(x.machine_id || "").trim().toUpperCase() === mid);
         if (item) {
           item.status = "REVOKED";
           item.revoked = true;
@@ -1034,30 +1254,29 @@
           item.revoked_at = nowStr;
         } else {
           list.unshift({
-            machine_id: machineId.toUpperCase(),
+            machine_id: mid,
             status: "REVOKED",
             revoked: true,
             revoke_reason: "Chưa thanh toán",
             revoked_at: nowStr,
-            fullname: name || "Khách Hàng"
+            fullname: name
           });
         }
-        await putGitHubJson("public/approved_licenses.json", list, `Revoke Pro: ${name} (${machineId}) - Chua thanh toan`, appRes.sha);
+        await putGitHubJson("public/approved_licenses.json", list, `Revoke Pro: ${name} (${mid}) - Chua thanh toan`, appRes.sha);
 
-        // 2. Cập nhật kidodesk_registrations.json
         try {
           const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
           const rList = regRes.data || [];
           rList.forEach(r => {
-            if (r.machine_id === machineId.toUpperCase()) {
+            if (String(r.machine_id || "").trim().toUpperCase() === mid) {
               r.status = "REVOKED";
               r.revoked_at = nowStr;
             }
           });
-          await putGitHubJson("public/kidodesk_registrations.json", rList, `Mark REVOKED: ${name} (${machineId})`, regRes.sha);
+          await putGitHubJson("public/kidodesk_registrations.json", rList, `Mark REVOKED: ${name} (${mid})`, regRes.sha);
         } catch (_) {}
 
-        alert(`🚫 ĐÃ THU HỒI BẢN QUYỀN THÀNH CÔNG!\n\n• Máy: ${machineId}\n• Trạng thái: Đã thu hồi (Chưa thanh toán)\n\nMáy tính của khách sẽ tự động ngắt Pro trong vòng vài giây!`);
+        alert(`🚫 ĐÃ THU HỒI BẢN QUYỀN THÀNH CÔNG!\n\n• Máy: ${mid}\n• Trạng thái: Đã thu hồi`);
         refreshRegistrations(false);
       } catch (err) {
         alert("Lỗi khi thu hồi: " + err.message);
@@ -1065,25 +1284,26 @@
     }
 
     // ========================================================
-    // MỞ THÊM NGÀY DÙNG THỬ (CHO KHÁCH TRẢI NGHIỆM)
+    // MỞ THÊM NGÀY DÙNG THỬ
     // ========================================================
     async function grantTrialExtension(machineId, name, phone, days = 7) {
-      if (!confirm(`Xác nhận MỞ THÊM ${days} NGÀY DÙNG THỬ cho máy:\n${name || 'Khách Hàng'} (ID: ${machineId})?`)) {
+      const mid = String(machineId || "").trim().toUpperCase();
+      if (!confirm(`Xác nhận MỞ THÊM ${days} NGÀY DÙNG THỬ cho máy:\n${name || "Khách Hàng"} (ID: ${mid})?`)) {
         return;
       }
       showToast(`Đang cấp thêm ${days} ngày dùng thử...`);
       try {
         const tier = days === 15 ? "TRIAL15" : "TRIAL7";
-        const lic = generateSignedLicenseKey(machineId, tier);
+        const lic = generateSignedLicenseKey(mid, tier);
         const nowStr = new Date().toLocaleString("vi-VN");
 
         const appRes = await fetchGitHubJson("public/approved_licenses.json");
         const list = appRes.data || [];
         const newRecord = {
-          machine_id: machineId.toUpperCase(),
+          machine_id: mid,
           license_key: lic.key,
           tier: tier,
-          tier_name: `Bản Quyền Dùng Thử ${days} Ngày - DT KidoDesk`,
+          tier_name: TIER_INFO_MAP[tier].full,
           fullname: name || "Khách Hàng",
           phone: phone || "",
           status: "APPROVED",
@@ -1091,29 +1311,29 @@
           approved_at: nowStr
         };
 
-        const idx = list.findIndex(x => x.machine_id === newRecord.machine_id);
+        const idx = list.findIndex(x => String(x.machine_id || "").trim().toUpperCase() === mid);
         if (idx >= 0) list[idx] = newRecord;
         else list.unshift(newRecord);
 
-        await putGitHubJson("public/approved_licenses.json", list, `Grant Trial +${days}D: ${name} (${machineId})`, appRes.sha);
+        await putGitHubJson("public/approved_licenses.json", list, `Grant Trial +${days}D: ${name} (${mid})`, appRes.sha);
 
         try {
           const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
           const rList = regRes.data || [];
           rList.forEach(r => {
-            if (r.machine_id === machineId.toUpperCase()) {
+            if (String(r.machine_id || "").trim().toUpperCase() === mid) {
               r.status = "APPROVED";
               r.tier = tier;
-              r.tier_name = `Dùng Thử ${days} Ngày`;
+              r.tier_name = TIER_INFO_MAP[tier].label;
               r.license_key = lic.key;
               r.approvedAt = nowStr;
             }
           });
-          await putGitHubJson("public/kidodesk_registrations.json", rList, `Mark TRIAL: ${name} (${machineId})`, regRes.sha);
+          await putGitHubJson("public/kidodesk_registrations.json", rList, `Mark TRIAL: ${name} (${mid})`, regRes.sha);
         } catch (_) {}
 
         copyText(lic.key, "Đã sao chép License Key dùng thử!");
-        alert(`🎁 ĐÃ MỞ THÊM ${days} NGÀY DÙNG THỬ!\n\n• Máy: ${machineId}\n• Key: ${lic.key}\n\nMáy tính của khách sẽ tự động nhận thêm ${days} ngày dùng thử!`);
+        alert(`🎁 ĐÃ MỞ THÊM ${days} NGÀY DÙNG THỬ!\n\n• Máy: ${mid}\n• Key: ${lic.key}`);
         refreshRegistrations(false);
       } catch (err) {
         alert("Lỗi cấp dùng thử: " + err.message);
@@ -1124,13 +1344,13 @@
     // XÓA BẢN GHI KHÁCH HÀNG KHỎI CLOUD
     // ========================================================
     async function deleteApprovedRecord(machineId) {
-      if (!confirm(`Xác nhận xóa hoàn toàn bản ghi máy ${machineId} khỏi danh sách?`)) return;
+      const mid = String(machineId || "").trim().toUpperCase();
+      if (!confirm(`Xác nhận xóa hoàn toàn bản ghi máy ${mid} khỏi danh sách?`)) return;
       showToast("Đang xóa bản ghi...");
       try {
         const appRes = await fetchGitHubJson("public/approved_licenses.json");
-        let list = appRes.data || [];
-        list = list.filter(x => x.machine_id !== machineId.toUpperCase());
-        await putGitHubJson("public/approved_licenses.json", list, `Delete record: ${machineId}`, appRes.sha);
+        const list = (appRes.data || []).filter(x => String(x.machine_id || "").trim().toUpperCase() !== mid);
+        await putGitHubJson("public/approved_licenses.json", list, `Delete record: ${mid}`, appRes.sha);
         showToast("Đã xóa bản ghi thành công!");
         refreshRegistrations(false);
       } catch (err) {
@@ -1145,19 +1365,19 @@
       const mid = document.getElementById("manualMidInput").value.trim().toUpperCase();
       const name = document.getElementById("manualNameInput").value.trim() || "Quý Khách";
       const phone = document.getElementById("manualPhoneInput").value.trim();
-      const tier = document.getElementById("manualTierSelect").value;
+      const tier = normalizeTier(document.getElementById("manualTierSelect").value);
+      const tInfo = TIER_INFO_MAP[tier];
 
       if (!mid || mid.length < 5) {
-        alert("Vui lòng nhập Mã ID Máy Tính hợp lệ (vd: DVT-0915213717)!");
+        alert("Vui lòng nhập Mã ID Máy Tính hợp lệ (vd: DVT-0EE2-9995)!");
         document.getElementById("manualMidInput").focus();
         return;
       }
 
-      showToast("Đang sinh khóa Ed25519...");
+      showToast(`Đang sinh khóa Ed25519 gói ${tInfo.label}...`);
       try {
         const lic = generateSignedLicenseKey(mid, tier);
 
-        // Tải và cập nhật GitHub
         const appRes = await fetchGitHubJson("public/approved_licenses.json");
         const list = appRes.data || [];
         const nowStr = new Date().toLocaleString("vi-VN");
@@ -1165,13 +1385,15 @@
           machine_id: mid,
           license_key: lic.key,
           tier: tier,
-          tier_name: `Bản Quyền DT KidoDesk Pro (${tier})`,
+          tier_name: tInfo.full,
           fullname: name,
           phone: phone,
+          status: "APPROVED",
+          revoked: false,
           approved_at: nowStr
         };
 
-        const idx = list.findIndex(x => x.machine_id === mid);
+        const idx = list.findIndex(x => String(x.machine_id || "").trim().toUpperCase() === mid);
         if (idx >= 0) list[idx] = newRecord;
         else list.unshift(newRecord);
 
@@ -1182,10 +1404,30 @@
           appRes.sha
         );
 
+        try {
+          const regRes = await fetchGitHubJson("public/kidodesk_registrations.json");
+          const rList = regRes.data || [];
+          let rChanged = false;
+          rList.forEach(r => {
+            if (String(r.machine_id || "").trim().toUpperCase() === mid) {
+              r.status = "APPROVED";
+              r.tier = tier;
+              r.tier_name = tInfo.full;
+              r.approvedAt = nowStr;
+              r.license_key = lic.key;
+              rChanged = true;
+            }
+          });
+          if (rChanged) {
+            await putGitHubJson("public/kidodesk_registrations.json", rList, `Mark APPROVED manual: ${mid}`, regRes.sha);
+          }
+        } catch (_) {}
+
+        _lastManualMsg = buildZaloActivationMessage(name, mid, tier, lic.key);
         document.getElementById("manualResultBox").style.display = "block";
         document.getElementById("manualKeyOutput").value = lic.key;
-        
-        const cleanPhone = phone.replace(/[^0-9]/g, '');
+
+        const cleanPhone = phone.replace(/[^0-9]/g, "");
         const zaloBtn = document.getElementById("manualZaloBtn");
         if (cleanPhone) {
           zaloBtn.style.display = "inline-flex";
@@ -1194,8 +1436,8 @@
           zaloBtn.style.display = "none";
         }
 
-        copyText(lic.key, "Đã sao chép License Key!");
-        showToast("Đã kích hoạt thành công!");
+        copyText(lic.key, `Đã tạo & sao chép Key ${tInfo.label}!`);
+        refreshRegistrations(false);
       } catch (err) {
         alert("Lỗi tạo key: " + err.message);
       }
@@ -1204,6 +1446,15 @@
     function copyManualKey() {
       const val = document.getElementById("manualKeyOutput").value;
       copyText(val, "Đã sao chép License Key vào bộ nhớ tạm!");
+    }
+
+    function copyManualZaloMsg() {
+      if (_lastManualMsg) copyText(_lastManualMsg, "Đã sao chép tin nhắn hướng dẫn gửi Zalo!");
+    }
+
+    function openManualZalo() {
+      const cleanPhone = (document.getElementById("manualPhoneInput")?.value || "").replace(/[^0-9]/g, "");
+      if (cleanPhone) window.open(`https://zalo.me/${cleanPhone}`, "_blank");
     }
 
     function copyText(text, successMsg) {
