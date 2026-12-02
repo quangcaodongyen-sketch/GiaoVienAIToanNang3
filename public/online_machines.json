@@ -1,13 +1,13 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://groups-protecting-hiking-statements.trycloudflare.com",
+    "url": "http://192.168.1.14:8888",
     "local_ip": "192.168.1.14",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796216984.992782,
-    "last_seen": "20:09:44 02/12/2026"
+    "timestamp": 1796217067.919572,
+    "last_seen": "20:11:07 02/12/2026"
   },
   "DVT-2028-C986": {
     "url": "https://subjective-supposed-directors-warranties.trycloudflare.com",
