@@ -1,30 +1,12 @@
 {
-  "DVT-0EE2-9995": {
-    "url": "https://argue-jeans-really-cuts.trycloudflare.com",
-    "local_ip": "192.168.1.14",
-    "port": 8888,
-    "computer_name": "Admin",
-    "app_version": "2027.1.0",
-    "status": "ONLINE",
-    "timestamp": 1796268885.5705483,
-    "last_seen": "10:34:45 03/12/2026"
-  },
-  "DVT-2028-C986": {
-    "url": "https://subjective-supposed-directors-warranties.trycloudflare.com",
-    "local_ip": "192.168.1.13",
-    "port": 8888,
-    "status": "ONLINE",
-    "timestamp": 1796201838.2707074,
-    "last_seen": "15:57:18 02/12/2026"
-  },
   "DVT-23A9-CB7E": {
-    "url": "https://pushed-table-jacob-radical.trycloudflare.com",
-    "local_ip": "172.20.10.9",
+    "url": "https://api.trycloudflare.com",
+    "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796266139.3945448,
-    "last_seen": "09:48:59 03/12/2026"
+    "timestamp": 1796268943.397731,
+    "last_seen": "10:35:43 03/12/2026"
   }
 }
