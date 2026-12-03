@@ -18,13 +18,13 @@
     "last_seen": "15:57:18 02/12/2026"
   },
   "DVT-23A9-CB7E": {
-    "url": "https://explosion-humor-gradually-americas.trycloudflare.com",
-    "local_ip": "192.168.100.27",
+    "url": "https://farm-fort-object-antivirus.trycloudflare.com",
+    "local_ip": "172.20.10.9",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796259514.6369221,
-    "last_seen": "07:58:34 03/12/2026"
+    "timestamp": 1796260554.2915103,
+    "last_seen": "08:15:54 03/12/2026"
   }
 }
