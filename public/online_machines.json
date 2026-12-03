@@ -18,13 +18,13 @@
     "last_seen": "15:57:18 02/12/2026"
   },
   "DVT-23A9-CB7E": {
-    "url": "https://farm-fort-object-antivirus.trycloudflare.com",
+    "url": "https://pushed-table-jacob-radical.trycloudflare.com",
     "local_ip": "172.20.10.9",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796262520.6305964,
-    "last_seen": "08:48:40 03/12/2026"
+    "timestamp": 1796264526.5371172,
+    "last_seen": "09:22:06 03/12/2026"
   }
 }
