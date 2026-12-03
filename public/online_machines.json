@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://api.trycloudflare.com",
+    "url": "https://bat-trade-location-diego.trycloudflare.com",
     "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796268943.397731,
-    "last_seen": "10:35:43 03/12/2026"
+    "timestamp": 1796270103.5557325,
+    "last_seen": "10:55:03 03/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://argue-jeans-really-cuts.trycloudflare.com",
