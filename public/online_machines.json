@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://ban-cloth-phoenix-edit.trycloudflare.com",
-    "local_ip": "192.168.1.3",
+    "url": "https://science-species-invalid-standard.trycloudflare.com",
+    "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796317475.1471653,
-    "last_seen": "00:04:35 04/12/2026"
+    "timestamp": 1796343610.5039613,
+    "last_seen": "07:20:10 04/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://partners-oem-dual-attending.trycloudflare.com",
