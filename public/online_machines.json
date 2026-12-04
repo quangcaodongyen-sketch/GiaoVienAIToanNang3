@@ -10,13 +10,13 @@
     "last_seen": "18:49:24 04/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://supported-reproduced-alerts-terminology.trycloudflare.com",
+    "url": "http://192.168.1.11:8888",
     "local_ip": "192.168.1.11",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796369258.0342865,
-    "last_seen": "14:27:38 04/12/2026"
+    "timestamp": 1796384983.7437694,
+    "last_seen": "18:49:43 04/12/2026"
   }
 }
