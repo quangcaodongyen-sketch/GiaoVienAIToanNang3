@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://api.trycloudflare.com",
+    "url": "http://127.0.0.1:8888",
     "local_ip": "127.0.0.1",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796346884.8474624,
-    "last_seen": "08:14:44 04/12/2026"
+    "timestamp": 1796346950.0696425,
+    "last_seen": "08:15:50 04/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://partners-oem-dual-attending.trycloudflare.com",
