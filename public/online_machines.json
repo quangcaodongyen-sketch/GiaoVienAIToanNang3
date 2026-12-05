@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://127.0.0.1:8888",
-    "local_ip": "127.0.0.1",
+    "url": "https://photography-move-detroit-res.trycloudflare.com",
+    "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796453566.7929301,
-    "last_seen": "13:52:46 05/12/2026"
+    "timestamp": 1796453580.7701921,
+    "last_seen": "13:53:00 05/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://swimming-seeking-comparison-walker.trycloudflare.com",
