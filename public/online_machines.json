@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://api.trycloudflare.com",
+    "url": "http://127.0.0.1:8888",
     "local_ip": "127.0.0.1",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796470292.456559,
-    "last_seen": "18:31:32 05/12/2026"
+    "timestamp": 1796470344.7559843,
+    "last_seen": "18:32:24 05/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://swimming-seeking-comparison-walker.trycloudflare.com",
