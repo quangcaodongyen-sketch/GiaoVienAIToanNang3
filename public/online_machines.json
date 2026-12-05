@@ -10,13 +10,13 @@
     "last_seen": "21:32:30 05/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://swimming-seeking-comparison-walker.trycloudflare.com",
-    "local_ip": "192.168.1.11",
+    "url": "https://api.trycloudflare.com",
+    "local_ip": "172.20.10.4",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796466073.3710542,
-    "last_seen": "17:21:13 05/12/2026"
+    "timestamp": 1796481259.6985962,
+    "last_seen": "21:34:19 05/12/2026"
   }
 }
