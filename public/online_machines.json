@@ -10,13 +10,13 @@
     "last_seen": "21:36:21 05/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://api.trycloudflare.com",
-    "local_ip": "172.20.10.4",
+    "url": "https://fingers-conditioning-musician-forms.trycloudflare.com",
+    "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796481283.995227,
-    "last_seen": "21:34:43 05/12/2026"
+    "timestamp": 1796481407.316942,
+    "last_seen": "21:36:47 05/12/2026"
   }
 }
