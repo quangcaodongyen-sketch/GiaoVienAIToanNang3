@@ -10,13 +10,13 @@
     "last_seen": "11:47:11 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://statistics-compact-enforcement-ending.trycloudflare.com",
+    "url": "https://acm-readers-showcase-rip.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796532448.2226033,
-    "last_seen": "11:47:28 06/12/2026"
+    "timestamp": 1796532481.7654364,
+    "last_seen": "11:48:01 06/12/2026"
   }
 }
