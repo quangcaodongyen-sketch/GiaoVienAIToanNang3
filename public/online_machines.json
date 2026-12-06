@@ -1,22 +1,12 @@
 {
-  "DVT-23A9-CB7E": {
-    "url": "https://edited-mortality-legislation-municipality.trycloudflare.com",
-    "local_ip": "172.20.10.9",
-    "port": 8888,
-    "computer_name": "Thanh",
-    "app_version": "2027.1.0",
-    "status": "ONLINE",
-    "timestamp": 1796482027.600334,
-    "last_seen": "21:47:07 05/12/2026"
-  },
   "DVT-0EE2-9995": {
-    "url": "https://seven-logical-puts-earrings.trycloudflare.com",
-    "local_ip": "192.168.1.12",
+    "url": "https://api.trycloudflare.com",
+    "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796519031.483554,
-    "last_seen": "08:03:51 06/12/2026"
+    "timestamp": 1796519310.118253,
+    "last_seen": "08:08:30 06/12/2026"
   }
 }
