@@ -10,13 +10,13 @@
     "last_seen": "22:53:43 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://cellular-keen-mae-madrid.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796572390.1269226,
-    "last_seen": "22:53:10 06/12/2026"
+    "timestamp": 1796572438.9891036,
+    "last_seen": "22:53:58 06/12/2026"
   }
 }
