@@ -10,13 +10,13 @@
     "last_seen": "22:36:51 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://raises-distance-drop-demonstrates.trycloudflare.com",
+    "url": "https://scotland-oak-owned-cloudy.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796571482.5721707,
-    "last_seen": "22:38:02 06/12/2026"
+    "timestamp": 1796571505.058302,
+    "last_seen": "22:38:25 06/12/2026"
   }
 }
