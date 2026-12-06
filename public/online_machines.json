@@ -8,5 +8,15 @@
     "status": "ONLINE",
     "timestamp": 1796547302.045405,
     "last_seen": "15:55:02 06/12/2026"
+  },
+  "DVT-0EE2-9995": {
+    "url": "http://192.168.1.7:8888",
+    "local_ip": "192.168.1.7",
+    "port": 8888,
+    "computer_name": "Admin",
+    "app_version": "2027.1.0",
+    "status": "ONLINE",
+    "timestamp": 1796547337.1163187,
+    "last_seen": "15:55:37 06/12/2026"
   }
 }
