@@ -10,13 +10,13 @@
     "last_seen": "16:34:10 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://diagnostic-banana-respond-curtis.trycloudflare.com",
+    "url": "https://slightly-interesting-pit-vegetarian.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796549696.951034,
-    "last_seen": "16:34:56 06/12/2026"
+    "timestamp": 1796549708.1444929,
+    "last_seen": "16:35:08 06/12/2026"
   }
 }
