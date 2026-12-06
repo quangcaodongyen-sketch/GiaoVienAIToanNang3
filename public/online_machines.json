@@ -8,5 +8,15 @@
     "status": "ONLINE",
     "timestamp": 1796526111.9148161,
     "last_seen": "10:01:51 06/12/2026"
+  },
+  "DVT-23A9-CB7E": {
+    "url": "https://allowing-indicating-canvas-jennifer.trycloudflare.com",
+    "local_ip": "192.168.1.16",
+    "port": 8888,
+    "computer_name": "Thanh",
+    "app_version": "2027.1.0",
+    "status": "ONLINE",
+    "timestamp": 1796526183.7952979,
+    "last_seen": "10:03:03 06/12/2026"
   }
 }
