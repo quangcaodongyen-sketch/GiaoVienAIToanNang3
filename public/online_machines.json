@@ -10,13 +10,13 @@
     "last_seen": "22:24:17 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://launches-uniform-goal-tray.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796570743.4221396,
-    "last_seen": "22:25:43 06/12/2026"
+    "timestamp": 1796570762.7532046,
+    "last_seen": "22:26:02 06/12/2026"
   }
 }
