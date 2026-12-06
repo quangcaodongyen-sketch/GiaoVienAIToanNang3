@@ -6,8 +6,8 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796572044.2117724,
-    "last_seen": "22:47:24 06/12/2026"
+    "timestamp": 1796572170.4728878,
+    "last_seen": "22:49:30 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://angle-moreover-monkey-scoring.trycloudflare.com",
@@ -16,7 +16,7 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796572169.5725377,
-    "last_seen": "22:49:29 06/12/2026"
+    "timestamp": 1796572158.6663346,
+    "last_seen": "22:49:18 06/12/2026"
   }
 }
