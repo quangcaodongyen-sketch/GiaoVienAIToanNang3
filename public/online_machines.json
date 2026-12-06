@@ -1,12 +1,12 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://api.trycloudflare.com",
-    "local_ip": "192.168.1.7",
+    "url": "https://adjusted-protest-museum-php.trycloudflare.com",
+    "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796519332.4752195,
-    "last_seen": "08:08:52 06/12/2026"
+    "timestamp": 1796519337.3185477,
+    "last_seen": "08:08:57 06/12/2026"
   }
 }
