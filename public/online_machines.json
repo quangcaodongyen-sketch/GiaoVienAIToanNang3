@@ -10,13 +10,13 @@
     "last_seen": "21:47:07 05/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://railway-duplicate-configured-amanda.trycloudflare.com",
+    "url": "http://192.168.1.12:8888",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796518849.972529,
-    "last_seen": "08:00:49 06/12/2026"
+    "timestamp": 1796518902.8689327,
+    "last_seen": "08:01:42 06/12/2026"
   }
 }
