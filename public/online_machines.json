@@ -10,13 +10,13 @@
     "last_seen": "16:37:32 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://hurricane-frontier-sized-apps.trycloudflare.com",
+    "url": "https://point-glow-restricted-weekly.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796550068.2580898,
-    "last_seen": "16:41:08 06/12/2026"
+    "timestamp": 1796550077.334154,
+    "last_seen": "16:41:17 06/12/2026"
   }
 }
