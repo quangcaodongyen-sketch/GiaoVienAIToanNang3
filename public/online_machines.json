@@ -10,13 +10,13 @@
     "last_seen": "12:16:29 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://elsewhere-signature-intelligence-trying.trycloudflare.com",
+    "url": "http://192.168.1.7:8888",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796539451.2568467,
-    "last_seen": "13:44:11 06/12/2026"
+    "timestamp": 1796539506.6442406,
+    "last_seen": "13:45:06 06/12/2026"
   }
 }
