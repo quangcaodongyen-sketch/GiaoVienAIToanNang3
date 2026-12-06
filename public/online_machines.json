@@ -10,13 +10,13 @@
     "last_seen": "15:33:35 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://note-completed-forge-sculpture.trycloudflare.com",
+    "url": "http://192.168.1.7:8888",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796546010.5802705,
-    "last_seen": "15:33:30 06/12/2026"
+    "timestamp": 1796546060.5709534,
+    "last_seen": "15:34:20 06/12/2026"
   }
 }
