@@ -10,13 +10,13 @@
     "last_seen": "15:59:29 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.7:8888",
+    "url": "https://cherry-incurred-option-coupons.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796547566.3614807,
-    "last_seen": "15:59:26 06/12/2026"
+    "timestamp": 1796547572.6713166,
+    "last_seen": "15:59:32 06/12/2026"
   }
 }
