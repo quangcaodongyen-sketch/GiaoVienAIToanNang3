@@ -1,12 +1,12 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://files-immune-twiki-where.trycloudflare.com",
+    "url": "https://enhancements-subjects-samba-expressions.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796525923.4798481,
-    "last_seen": "09:58:43 06/12/2026"
+    "timestamp": 1796525944.197314,
+    "last_seen": "09:59:04 06/12/2026"
   }
 }
