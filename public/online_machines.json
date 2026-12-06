@@ -10,13 +10,13 @@
     "last_seen": "12:16:29 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.7:8888",
+    "url": "https://four-theoretical-dist-shadows.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796539506.6442406,
-    "last_seen": "13:45:06 06/12/2026"
+    "timestamp": 1796539515.24496,
+    "last_seen": "13:45:15 06/12/2026"
   }
 }
