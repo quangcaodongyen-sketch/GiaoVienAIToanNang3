@@ -10,13 +10,13 @@
     "last_seen": "12:06:01 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://methods-cambridge-sheriff-diesel.trycloudflare.com",
+    "url": "https://application-old-concerts-wednesday.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796533658.7032447,
-    "last_seen": "12:07:38 06/12/2026"
+    "timestamp": 1796533668.9689674,
+    "last_seen": "12:07:48 06/12/2026"
   }
 }
