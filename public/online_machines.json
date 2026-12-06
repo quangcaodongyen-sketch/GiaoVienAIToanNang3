@@ -6,17 +6,17 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796572298.8822262,
-    "last_seen": "22:51:38 06/12/2026"
+    "timestamp": 1796572170.4728878,
+    "last_seen": "22:49:30 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://angle-moreover-monkey-scoring.trycloudflare.com",
+    "url": "https://cellular-keen-mae-madrid.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796572278.683982,
-    "last_seen": "22:51:18 06/12/2026"
+    "timestamp": 1796572299.5640113,
+    "last_seen": "22:51:39 06/12/2026"
   }
 }
