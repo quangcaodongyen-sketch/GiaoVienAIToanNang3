@@ -10,13 +10,13 @@
     "last_seen": "11:45:19 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.7:8888",
+    "url": "https://statistics-compact-enforcement-ending.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796532321.3855345,
-    "last_seen": "11:45:21 06/12/2026"
+    "timestamp": 1796532328.1582274,
+    "last_seen": "11:45:28 06/12/2026"
   }
 }
