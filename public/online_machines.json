@@ -10,13 +10,13 @@
     "last_seen": "21:47:07 05/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://net-vsnet-tmp-luck.trycloudflare.com",
+    "url": "https://paste-ada-crm-singh.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796518574.2465348,
-    "last_seen": "07:56:14 06/12/2026"
+    "timestamp": 1796518586.809455,
+    "last_seen": "07:56:26 06/12/2026"
   }
 }
