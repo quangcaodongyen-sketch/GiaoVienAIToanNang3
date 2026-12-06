@@ -1,13 +1,13 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://key-geography-sporting-checks.trycloudflare.com",
+    "url": "http://192.168.1.7:8888",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796528709.539324,
-    "last_seen": "10:45:09 06/12/2026"
+    "timestamp": 1796528757.5036242,
+    "last_seen": "10:45:57 06/12/2026"
   },
   "DVT-23A9-CB7E": {
     "url": "https://allowing-indicating-canvas-jennifer.trycloudflare.com",
