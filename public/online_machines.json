@@ -6,8 +6,8 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796560367.3934247,
-    "last_seen": "19:32:47 06/12/2026"
+    "timestamp": 1796560354.7121298,
+    "last_seen": "19:32:34 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://differential-solaris-conferencing-accompanied.trycloudflare.com",
@@ -16,7 +16,7 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796560358.5913715,
-    "last_seen": "19:32:38 06/12/2026"
+    "timestamp": 1796560369.0792863,
+    "last_seen": "19:32:49 06/12/2026"
   }
 }
