@@ -6,8 +6,8 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796534325.3252282,
-    "last_seen": "12:18:45 06/12/2026"
+    "timestamp": 1796534189.8231647,
+    "last_seen": "12:16:29 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://oils-ratio-releases-loading.trycloudflare.com",
@@ -16,7 +16,7 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796534317.1180542,
-    "last_seen": "12:18:37 06/12/2026"
+    "timestamp": 1796534325.0172288,
+    "last_seen": "12:18:45 06/12/2026"
   }
 }
