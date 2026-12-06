@@ -10,13 +10,13 @@
     "last_seen": "12:16:29 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://identifies-angle-twice-less.trycloudflare.com",
+    "url": "http://192.168.1.7:8888",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796535715.1352131,
-    "last_seen": "12:41:55 06/12/2026"
+    "timestamp": 1796535763.5776203,
+    "last_seen": "12:42:43 06/12/2026"
   }
 }
