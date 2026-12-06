@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://median-foreign-alike-connecting.trycloudflare.com",
+    "url": "http://192.168.1.15:8888",
     "local_ip": "192.168.1.15",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796561864.6585448,
-    "last_seen": "19:57:44 06/12/2026"
+    "timestamp": 1796561912.3231788,
+    "last_seen": "19:58:32 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "http://192.168.1.7:8888",
