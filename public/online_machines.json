@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://plasma-rubber-engineers-anderson.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796532319.215559,
-    "last_seen": "11:45:19 06/12/2026"
+    "timestamp": 1796532341.2579374,
+    "last_seen": "11:45:41 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://statistics-compact-enforcement-ending.trycloudflare.com",
