@@ -6,8 +6,8 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796526328.1050994,
-    "last_seen": "10:05:28 06/12/2026"
+    "timestamp": 1796526339.8411717,
+    "last_seen": "10:05:39 06/12/2026"
   },
   "DVT-23A9-CB7E": {
     "url": "https://allowing-indicating-canvas-jennifer.trycloudflare.com",
@@ -16,7 +16,7 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796526340.360747,
-    "last_seen": "10:05:40 06/12/2026"
+    "timestamp": 1796526213.7875013,
+    "last_seen": "10:03:33 06/12/2026"
   }
 }
