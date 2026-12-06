@@ -1,12 +1,12 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://pull-defend-gathering-fifteen.trycloudflare.com",
+    "url": "https://towns-tri-streets-finding.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796522155.1062026,
-    "last_seen": "08:55:55 06/12/2026"
+    "timestamp": 1796522163.653998,
+    "last_seen": "08:56:03 06/12/2026"
   }
 }
