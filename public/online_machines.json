@@ -10,13 +10,13 @@
     "last_seen": "16:56:28 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://rome-outputs-packing-sources.trycloudflare.com",
+    "url": "https://fellow-bibliography-bradford-rome.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796552143.2420616,
-    "last_seen": "17:15:43 06/12/2026"
+    "timestamp": 1796552164.805106,
+    "last_seen": "17:16:04 06/12/2026"
   }
 }
