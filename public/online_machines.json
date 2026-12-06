@@ -10,13 +10,13 @@
     "last_seen": "21:47:07 05/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://his-transcription-continuously-cut.trycloudflare.com",
+    "url": "https://flash-rest-cnet-glucose.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796518304.094698,
-    "last_seen": "07:51:44 06/12/2026"
+    "timestamp": 1796518315.5342479,
+    "last_seen": "07:51:55 06/12/2026"
   }
 }
