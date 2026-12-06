@@ -1,12 +1,12 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://solid-published-ships-more.trycloudflare.com",
+    "url": "https://header-observer-relaxation-ski.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796520603.2242527,
-    "last_seen": "08:30:03 06/12/2026"
+    "timestamp": 1796520637.7671726,
+    "last_seen": "08:30:37 06/12/2026"
   }
 }
