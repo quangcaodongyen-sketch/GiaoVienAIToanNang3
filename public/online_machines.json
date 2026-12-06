@@ -1,12 +1,12 @@
 {
   "DVT-0EE2-9995": {
-    "url": "https://interact-sparc-demo-soil.trycloudflare.com",
+    "url": "https://asthma-short-discipline-operated.trycloudflare.com",
     "local_ip": "192.168.1.12",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796521752.5495691,
-    "last_seen": "08:49:12 06/12/2026"
+    "timestamp": 1796521762.9390862,
+    "last_seen": "08:49:22 06/12/2026"
   }
 }
