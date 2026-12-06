@@ -10,13 +10,13 @@
     "last_seen": "21:25:15 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://configure-enable-bracelet-powerful.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796567125.7282395,
-    "last_seen": "21:25:25 06/12/2026"
+    "timestamp": 1796567176.5735471,
+    "last_seen": "21:26:16 06/12/2026"
   }
 }
