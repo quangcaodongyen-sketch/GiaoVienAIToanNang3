@@ -10,13 +10,13 @@
     "last_seen": "18:59:40 06/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://necessity-postings-org-implementation.trycloudflare.com",
+    "url": "https://objects-pointed-arc-html.trycloudflare.com",
     "local_ip": "192.168.1.7",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796558444.3938131,
-    "last_seen": "19:00:44 06/12/2026"
+    "timestamp": 1796558454.6744077,
+    "last_seen": "19:00:54 06/12/2026"
   }
 }
