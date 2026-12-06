@@ -10,13 +10,13 @@
     "last_seen": "00:34:56 07/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796598714.0931637,
-    "last_seen": "06:11:54 07/12/2026"
+    "timestamp": 1796598718.2426023,
+    "last_seen": "06:11:58 07/12/2026"
   }
 }
