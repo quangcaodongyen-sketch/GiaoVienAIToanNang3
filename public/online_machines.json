@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://allowing-indicating-canvas-jennifer.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796531036.6454706,
-    "last_seen": "11:23:56 06/12/2026"
+    "timestamp": 1796531092.0495372,
+    "last_seen": "11:24:52 06/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "http://192.168.1.7:8888",
