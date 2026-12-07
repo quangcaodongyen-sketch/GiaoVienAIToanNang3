@@ -6,27 +6,7 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796633487.8605688,
-    "last_seen": "15:51:27 07/12/2026"
-  },
-  "DVT-0EE2-9995": {
-    "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
-    "local_ip": "192.168.1.16",
-    "port": 8888,
-    "computer_name": "Admin",
-    "app_version": "2027.1.0",
-    "status": "ONLINE",
-    "timestamp": 1796633616.3180683,
-    "last_seen": "15:53:36 07/12/2026"
-  },
-  "DVT-FF77-84B0": {
-    "url": "https://california-cio-sept-horizontal.trycloudflare.com",
-    "local_ip": "192.168.100.27",
-    "port": 8888,
-    "computer_name": "Thanh",
-    "app_version": "2027.1.0",
-    "status": "ONLINE",
-    "timestamp": 1796615857.4787354,
-    "last_seen": "10:57:37 07/12/2026"
+    "timestamp": 1796633646.6238103,
+    "last_seen": "15:54:06 07/12/2026"
   }
 }
