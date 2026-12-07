@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://adelaide-strategy-teddy-singh.trycloudflare.com",
-    "local_ip": "127.0.0.1",
+    "url": "https://arrives-allocated-ciao-quick.trycloudflare.com",
+    "local_ip": "192.168.1.15",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796662343.0469341,
-    "last_seen": "23:52:23 07/12/2026"
+    "timestamp": 1796662599.680539,
+    "last_seen": "23:56:39 07/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
