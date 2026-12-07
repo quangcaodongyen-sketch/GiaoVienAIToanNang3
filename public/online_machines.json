@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://alfred-cad-biotechnology-luis.trycloudflare.com",
-    "local_ip": "172.20.10.9",
+    "url": "https://api.trycloudflare.com",
+    "local_ip": "192.168.88.54",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796634725.7431872,
-    "last_seen": "16:12:05 07/12/2026"
+    "timestamp": 1796635273.584494,
+    "last_seen": "16:21:13 07/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
