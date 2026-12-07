@@ -1,12 +1,12 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://even-filed-inside-expert.trycloudflare.com",
-    "local_ip": "192.168.100.27",
+    "url": "https://alfred-cad-biotechnology-luis.trycloudflare.com",
+    "local_ip": "172.20.10.9",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796633646.6238103,
-    "last_seen": "15:54:06 07/12/2026"
+    "timestamp": 1796633695.3604245,
+    "last_seen": "15:54:55 07/12/2026"
   }
 }
