@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://arrives-allocated-ciao-quick.trycloudflare.com",
-    "local_ip": "192.168.1.15",
+    "url": "https://things-interest-procedure-slim.trycloudflare.com",
+    "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796662714.2081614,
-    "last_seen": "23:58:34 07/12/2026"
+    "timestamp": 1796689464.0810008,
+    "last_seen": "07:24:24 08/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
