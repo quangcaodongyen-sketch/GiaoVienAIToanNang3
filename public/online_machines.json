@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://api.trycloudflare.com",
-    "local_ip": "127.0.0.1",
+    "url": "https://ampland-goal-sale-choose.trycloudflare.com",
+    "local_ip": "172.20.10.9",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796717639.6999598,
-    "last_seen": "15:13:59 08/12/2026"
+    "timestamp": 1796717669.5961232,
+    "last_seen": "15:14:29 08/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://delivering-ideas-basic-posing.trycloudflare.com",
