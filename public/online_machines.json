@@ -10,13 +10,13 @@
     "last_seen": "16:36:50 08/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://maintain-furnishings-floral-pro.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796726245.8292856,
-    "last_seen": "17:37:25 08/12/2026"
+    "timestamp": 1796726254.8806124,
+    "last_seen": "17:37:34 08/12/2026"
   }
 }
