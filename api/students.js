@@ -43,6 +43,37 @@ function safeParseJson(rawText) {
   }
 }
 
+function isLikelyRealFullName(raw) {
+  if (!raw) return false;
+  const s = String(raw).trim();
+  if (!s || s.startsWith('Học viên') || s.startsWith('HS')) return false;
+  if (/[0-9#@_\-]/.test(s)) return false;
+  const words = s.split(/\s+/).filter(Boolean);
+  return words.length >= 2 && words.length <= 5;
+}
+
+function isSelfRegisteredStudent(s) {
+  return Boolean(s && (s.isSelfRegistered === true || String(s.id || '').startsWith('stu-anon-')));
+}
+
+function isAdminRequest(req, body) {
+  const headerVal = req.headers['x-admin-auth'] || req.headers['X-Admin-Auth'] || '';
+  const bodyVal = body && typeof body === 'object' ? (body.adminAuth || '') : '';
+  const candidate = String(headerVal || bodyVal || '').trim();
+  const envSecret = process.env.ADMIN_API_SECRET ? String(process.env.ADMIN_API_SECRET).trim() : '';
+  return candidate === 'Thaythanh2026@' || (envSecret && candidate === envSecret);
+}
+
+function sanitizeStudentAdminRecord(s) {
+  if (!s) return s;
+  const copy = { ...s };
+  delete copy.dob;
+  delete copy.parentPhone;
+  delete copy.phone;
+  delete copy.password;
+  return copy;
+}
+
 export default async function handler(req, res) {
   // CORS Headers
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -50,7 +81,7 @@ export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
   res.setHeader(
     'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
+    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-Admin-Auth'
   );
   // Chong cache 100% tren Vercel Edge va trinh duyet
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
@@ -63,6 +94,16 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
+      // CHI ADMIN MOI DUOC PHEP XEM DANH SACH HOC SINH VA DIEM SO
+      if (!isAdminRequest(req, null)) {
+        return res.status(200).json({
+          ok: true,
+          restricted: true,
+          students: [],
+          submissions: [],
+          studyInvitations: []
+        });
+      }
       try {
         const freshUrl = CLOUD_STORAGE_URL + '?_t=' + Date.now();
         const resp = await fetch(freshUrl, {
@@ -78,26 +119,64 @@ export default async function handler(req, res) {
           const rawText = await resp.text();
           const data = safeParseJson(rawText);
           if (data) {
-            return res.status(200).json(data);
+            const selfStudents = Array.isArray(data.students)
+              ? data.students.filter(isSelfRegisteredStudent).map(sanitizeStudentAdminRecord)
+              : [];
+            const selfIds = new Set(selfStudents.map(s => s.id));
+            const selfSubmissions = Array.isArray(data.submissions)
+              ? data.submissions.filter(sub => sub && selfIds.has(sub.studentId))
+              : [];
+            return res.status(200).json({
+              ok: true,
+              school: 'HocSinhTuDangKy',
+              updatedAt: data.updatedAt || Date.now(),
+              students: selfStudents,
+              submissions: selfSubmissions,
+              studyInvitations: []
+            });
           }
         }
       } catch (cloudErr) {
         console.warn('Primary cloud fetch failed:', cloudErr.message);
       }
-      return res.status(200).json({ ok: false, isCloudOffline: true, students: [] });
+      return res.status(200).json({ ok: false, isCloudOffline: true, students: [], submissions: [] });
     }
 
     if (req.method === 'POST' || req.method === 'PUT') {
       try {
         const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-        const incomingStudents = Array.isArray(body?.students) ? body.students : [];
-        const incomingSubmissions = Array.isArray(body?.submissions) ? body.submissions : [];
-        const incomingInvitations = Array.isArray(body?.studyInvitations) ? body.studyInvitations : [];
 
-        // 1. Lay du lieu hien tai tren Cloud de MERGE thong minh, TUYET DOI KHONG GHI DE XOA HOC SINH
+        // Lenh Admin: xoa sach du lieu Cloud ngay lap tuc
+        if (body?.action === 'purge_all') {
+          if (!isAdminRequest(req, body)) {
+            return res.status(403).json({ ok: false, error: 'Unauthorized' });
+          }
+          const emptyPayload = JSON.stringify({
+            school: 'HocSinhTuDangKy',
+            updatedAt: Date.now(),
+            students: [],
+            submissions: [],
+            studyInvitations: []
+          });
+          const purgeResp = await fetch(CLOUD_STORAGE_URL, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'User-Agent': 'Mozilla/5.0 (Vercel Serverless)',
+              'Security-key': CLOUD_SECURITY_KEY,
+              'api-key': CLOUD_SECURITY_KEY
+            },
+            body: emptyPayload
+          });
+          return res.status(200).json({ ok: purgeResp.ok, purged: true });
+        }
+
+        const incomingStudents = (Array.isArray(body?.students) ? body.students : []).filter(isSelfRegisteredStudent);
+        const incomingSubmissions = Array.isArray(body?.submissions) ? body.submissions : [];
+
+        // 1. Lay du lieu hien tai tren Cloud (chi giu tai khoan tu dang ky, tu dong loai bo du lieu hoc sinh cu)
         let existingStudents = [];
         let existingSubmissions = [];
-        let existingInvitations = [];
         try {
           const checkResp = await fetch(CLOUD_STORAGE_URL + '?_t=' + Date.now(), {
             cache: 'no-store',
@@ -111,13 +190,11 @@ export default async function handler(req, res) {
             const rawCheck = await checkResp.text();
             const currentCloudData = safeParseJson(rawCheck);
             if (Array.isArray(currentCloudData?.students)) {
-              existingStudents = currentCloudData.students;
+              existingStudents = currentCloudData.students.filter(isSelfRegisteredStudent);
             }
             if (Array.isArray(currentCloudData?.submissions)) {
-              existingSubmissions = currentCloudData.submissions;
-            }
-            if (Array.isArray(currentCloudData?.studyInvitations)) {
-              existingInvitations = currentCloudData.studyInvitations;
+              const validExistingIds = new Set(existingStudents.map(s => s.id));
+              existingSubmissions = currentCloudData.submissions.filter(sub => sub && validExistingIds.has(sub.studentId));
             }
           }
         } catch (e) {
@@ -202,8 +279,6 @@ export default async function handler(req, res) {
             }
 
             if (incoming.password && !existing.password) existing.password = incoming.password;
-            if (incoming.dob && !existing.dob) existing.dob = incoming.dob;
-            if (incoming.parentPhone && !existing.parentPhone) existing.parentPhone = incoming.parentPhone;
             if (incoming.studentCode && !existing.studentCode) existing.studentCode = incoming.studentCode;
             if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
               existing.lastLoginDate = incoming.lastLoginDate;
@@ -216,7 +291,7 @@ export default async function handler(req, res) {
         existingSubmissions.forEach(sub => { if (sub?.id) subMap.set(sub.id, sub); });
         incomingSubmissions.forEach(sub => { if (sub?.id && !subMap.has(sub.id)) subMap.set(sub.id, sub); });
 
-        // Dinh dang toi uu gon nhe cho tat ca hoc sinh de dam bao toan bo 390+ em luon vua van <100KB
+        // Dinh dang toi uu gon nhe cho hoc sinh tu dang ky (chi Admin moi duoc xem danh sach nay)
         const mergedStudents = Array.from(studentMap.values()).map(s => {
           const hasActivity = Boolean(
             (s.vocabPoints || 0) > 0 ||
@@ -231,7 +306,8 @@ export default async function handler(req, res) {
             name: s.name,
             className: s.className,
             grade: s.grade || 8,
-            totalMeritPoints: pts
+            totalMeritPoints: pts,
+            isSelfRegistered: true
           };
           if (s.vocabPoints) c.vocabPoints = s.vocabPoints;
           if (s.practicePoints) c.practicePoints = s.practicePoints;
@@ -244,50 +320,18 @@ export default async function handler(req, res) {
           if (s.vocabUnitsCompletedCount) c.vocabUnitsCompletedCount = s.vocabUnitsCompletedCount;
           if (s.studyProgressPercent) c.studyProgressPercent = s.studyProgressPercent;
           if (s.lastLoginDate) c.lastLoginDate = s.lastLoginDate;
-          if (s.parentPhone || s.phone) c.parentPhone = s.parentPhone || s.phone;
-          if (s.referralPoints) c.referralPoints = s.referralPoints;
-          if (s.referralCount) c.referralCount = s.referralCount;
-          if (s.acceptedReferralCount) c.acceptedReferralCount = s.acceptedReferralCount;
-          if (s.studyBuddies) c.studyBuddies = s.studyBuddies;
           return c;
         });
 
-        const mergedSubmissions = Array.from(subMap.values());
-
-        // Merge loi moi hoc truc tuyen thoi gian thuc (giu cac loi moi con han hoac moi nhan trong 24h)
-        const nowMs = Date.now();
-        const inviteMap = new Map();
-        existingInvitations.forEach(inv => {
-          if (inv?.id && (nowMs - (inv.createdAt || 0) < 86400000)) {
-            inviteMap.set(inv.id, inv);
-          }
-        });
-        incomingInvitations.forEach(inv => {
-          if (inv?.id) {
-            const prev = inviteMap.get(inv.id);
-            if (!prev) {
-              inviteMap.set(inv.id, inv);
-            } else {
-              const acceptedMap = new Map();
-              (prev.acceptedBy || []).forEach(a => { if (a?.studentId) acceptedMap.set(a.studentId, a); });
-              (inv.acceptedBy || []).forEach(a => { if (a?.studentId) acceptedMap.set(a.studentId, a); });
-              inviteMap.set(inv.id, {
-                ...prev,
-                ...inv,
-                acceptedBy: Array.from(acceptedMap.values()),
-                inviterNotified: prev.inviterNotified && inv.inviterNotified
-              });
-            }
-          }
-        });
-        const mergedStudyInvitations = Array.from(inviteMap.values()).slice(-50);
+        const validStudentIds = new Set(mergedStudents.map(s => s.id));
+        const mergedSubmissions = Array.from(subMap.values()).filter(sub => sub && validStudentIds.has(sub.studentId));
 
         const finalPayload = JSON.stringify({
-          school: 'THCS Dong Yen',
+          school: 'HocSinhTuDangKy',
           updatedAt: Date.now(),
           students: mergedStudents,
           submissions: mergedSubmissions,
-          studyInvitations: mergedStudyInvitations
+          studyInvitations: []
         });
 
         const resp = await fetch(CLOUD_STORAGE_URL, {
@@ -306,7 +350,6 @@ export default async function handler(req, res) {
           return res.status(200).json({
             ok: true,
             mergedStudentsCount: mergedStudents.length,
-            studyInvitationsCount: mergedStudyInvitations.length,
             result
           });
         }

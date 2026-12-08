@@ -147,7 +147,7 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Học từ vựng siêu trí nhớ, làm đề kiểm tra 5 phút, cọ xát đề kiểm tra giữa kỳ minh họa và theo dõi bảng xếp hạng thi đua được bảo toàn điểm 100%.
+                Ôn thi Học sinh giỏi Tiếng Anh 6-9 (Lý thuyết chuyên đề, 2.000+ câu trắc nghiệm, Word Form, Đề thi online &amp; tải về), học từ vựng và tự đăng ký ẩn danh bảo mật An toàn mạng.
               </p>
             </div>
           </div>

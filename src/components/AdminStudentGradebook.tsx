@@ -170,7 +170,7 @@ export const AdminStudentGradebook: React.FC = () => {
 
     try {
 
-      await studentGradebookService.syncFromCloud();
+      await studentGradebookService.syncFromCloud(true);
 
     } catch (e) {
 
@@ -402,54 +402,17 @@ export const AdminStudentGradebook: React.FC = () => {
 
 
 
-  // Lọc sạch tài khoản demo, đối chiếu và đồng nhất theo Sổ điểm 743 học sinh toàn trường, cộng +15đ khuyến khích
-
-  const handlePurgeDemoAndSyncRoster = () => {
-
+  // Xóa sạch toàn bộ dữ liệu học sinh cũ trên Cloud (Chỉ Admin được phép thực hiện)
+  const handlePurgeDemoAndSyncRoster = async () => {
     if (!window.confirm(
-
-      'THẦY/CÔ XÁC NHẬN RÀ SOÁT, LỌC HỌC SINH DEMO & ĐỒNG NHẤT SỔ ĐIỂM?\n\n' +
-
-      '1. Lọc và xóa sạch tất cả tài khoản demo, nick ảo, bài kiểm tra thử.\n' +
-
-      '2. Đối chiếu toàn bộ tài khoản cũ/mới với Sổ điểm chính thức (743 học sinh Khối 6, 7, 8, 9 toàn trường).\n' +
-
-      '3. Đồng nhất mỗi học sinh chỉ có đúng 1 tài khoản chính thống, bảo toàn 100% điểm cao nhất và lịch sử học tập.\n' +
-
-      '4. Tự động cộng +15 điểm khuyến khích ôn tập Giữa kỳ 1 cho tất cả học sinh.\n\n' +
-
-      'Thầy/Cô có muốn tiến hành ngay bây giờ không?'
-
+      'XÁC NHẬN XÓA TOÀN BỘ DỮ LIỆU HỌC SINH TRÊN CLOUD VÀ MÁY CHỦ?\n\n' +
+      'Toàn bộ tài khoản học sinh tự đăng ký & lịch sử bài làm sẽ được đưa về 0.\n' +
+      'Thầy/Cô có chắc chắn muốn thực hiện không?'
     )) return;
 
-
-
-    const res = studentGradebookService.purgeDemoAndSyncOfficialRoster({ grantEncouragementBonus: true });
-
-    refreshData();
-
-
-
-    alert(
-
-      `🎉 HOÀN TẤT LỌC DEMO & ĐỒNG NHẤT SỔ ĐIỂM CHÍNH THỨC!\n\n` +
-
-      `• Tổng số học sinh theo Sổ điểm: ${res.totalOfficialStudents} học sinh (10 lớp Khối 6 & Khối 8).\n` +
-
-      `• Đã lọc và xóa tài khoản ảo/demo: ${res.purgedDemoCount} tài khoản.\n` +
-
-      `• Đã đồng nhất tài khoản trùng lặp: ${res.mergedDuplicateCount} tài khoản.\n` +
-
-      `• Điểm thưởng khuyến khích ôn tập GK1: +${res.encouragementBonusGranted} điểm/học sinh.\n` +
-
-      `• Tổng số bài làm được bảo toàn: ${res.totalSubmissionsPreserved} bài kiểm tra.\n\n` +
-
-      `Toàn bộ hệ thống đã được đồng bộ chuẩn xác và an toàn tuyệt đối!`
-
-    );
-
-    showToast(`Đã lọc ${res.purgedDemoCount} demo, đồng nhất ${res.totalOfficialStudents} học sinh (+15đ)!`);
-
+    const res = await studentGradebookService.purgeAllCloudStudentData();
+    await refreshData();
+    showToast(res.message);
   };
 
 
@@ -718,15 +681,29 @@ export const AdminStudentGradebook: React.FC = () => {
 
             <button
 
-              onClick={handlePurgeDemoAndSyncRoster}
+              onClick={() => { refreshData(); showToast('Đã đồng bộ dữ liệu học sinh tự đăng ký mới nhất!'); }}
 
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-2 border border-emerald-300 transition-all hover:scale-105 cursor-pointer"
 
-              title="Lọc sạch tài khoản demo, đồng nhất mỗi học sinh 1 tài khoản theo Sổ Điểm và tặng +15đ khuyến khích"
+              title="Tải danh sách học sinh tự đăng ký & điểm số mới nhất từ Cloud (Chỉ Admin xem được)"
 
             >
 
-              <Sparkles className="w-4 h-4 text-amber-300" /> 🧹 Lọc Demo & Đồng Nhất Sổ Điểm (+15đ)
+              <RefreshCw className="w-4 h-4 text-amber-300" /> 🔄 Đồng Bộ Cloud
+
+            </button>
+
+            <button
+
+              onClick={handlePurgeDemoAndSyncRoster}
+
+              className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-2 border border-rose-300 transition-all hover:scale-105 cursor-pointer"
+
+              title="Xóa sạch toàn bộ dữ liệu học sinh trên Cloud (chỉ giữ người đăng ký mới sau này)"
+
+            >
+
+              <Trash2 className="w-4 h-4 text-white" /> 🗑️ Xóa Dữ Liệu HS Cloud
 
             </button>
 

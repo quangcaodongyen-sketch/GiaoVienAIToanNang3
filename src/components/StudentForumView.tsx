@@ -34,6 +34,7 @@ import {
 } from '../services/studentForumService';
 import { studentGradebookService, StudentProfile } from '../services/studentGradebookService';
 import { systemMaintenanceService } from '../services/systemMaintenanceService';
+import { maskStudentPublicName } from '../utils/privacyUtils';
 
 interface StudentForumViewProps {
   currentStudent: StudentProfile | null;
@@ -244,7 +245,9 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
     }
 
     const authorId = isAdmin ? 'admin-dinh-thanh' : (currentStudent?.id || 'guest');
-    const authorName = isAdmin ? 'Thầy Đinh Văn Thành (Admin)' : (currentStudent?.name || 'Học sinh');
+    const authorName = isAdmin
+      ? 'Thầy Đinh Văn Thành (Admin)'
+      : maskStudentPublicName(currentStudent?.name, currentStudent?.studentCode, currentStudent?.grade);
     const authorClass = isAdmin ? 'Giáo Viên THCS Đồng Yên' : (currentStudent?.className || '8A1');
     const authorStudentCode = isAdmin ? 'GV-ADMIN' : (currentStudent?.studentCode || 'HS');
     const authorGender = currentStudent?.gender || 'Nam';
@@ -340,7 +343,9 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
     }
 
     const authorId = isAdmin ? 'admin-dinh-thanh' : (currentStudent?.id || 'guest');
-    const authorName = isAdmin ? 'Thầy Đinh Văn Thành (Admin)' : (currentStudent?.name || 'Học sinh');
+    const authorName = isAdmin
+      ? 'Thầy Đinh Văn Thành (Admin)'
+      : maskStudentPublicName(currentStudent?.name, currentStudent?.studentCode, currentStudent?.grade);
     const authorClass = isAdmin ? 'Giáo Viên' : (currentStudent?.className || '8A1');
     const authorGender = currentStudent?.gender || 'Nam';
 
@@ -644,7 +649,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <strong className="text-sm font-black text-slate-900 dark:text-white">
-                          {post.authorName}
+                          {post.authorId === 'admin-dinh-thanh' ? post.authorName : maskStudentPublicName(post.authorName, post.authorStudentCode)}
                         </strong>
                         <span className="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[10px] font-bold">
                           {post.authorClass}
@@ -873,7 +878,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   <strong className="text-slate-900 dark:text-white font-bold">
-                                    {cmt.authorName}
+                                    {cmt.authorId === 'admin-dinh-thanh' ? cmt.authorName : maskStudentPublicName(cmt.authorName, cmt.authorId)}
                                   </strong>
                                   <span className="text-[10px] text-slate-400">({cmt.authorClass})</span>
                                 </div>

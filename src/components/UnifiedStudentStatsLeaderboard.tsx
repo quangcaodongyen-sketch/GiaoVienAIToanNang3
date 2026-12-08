@@ -1133,6 +1133,8 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
             <div className="flex items-center gap-2 flex-wrap shrink-0">
+            {isAdminSession && (
+            <>
             <button
 
               type="button"
@@ -1170,6 +1172,8 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
               <span>Xuất Excel</span>
 
             </button>
+            </>
+            )}
 
 
 
@@ -1568,6 +1572,8 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
             </button>
 
+            {isAdminSession && (
+            <>
             <button
 
               type="button"
@@ -1615,6 +1621,8 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
               <span>📢 Chưa Đăng Nhập ({unloggedReport?.notEnteredCount || 0})</span>
 
             </button>
+            </>
+            )}
 
             <button
 

@@ -180,7 +180,7 @@ export const OnlineStudentsBar: React.FC<OnlineStudentsBarProps> = ({
             </span>
 
             <span className="text-slate-500 dark:text-slate-400 hidden md:inline text-[11px] font-medium">
-              • {filterMode === 'class' ? `Lớp ${selectedClass} (Chủ yếu Khối 6 & 8 đua điểm)` : 'Toàn trường THCS Đồng Yên (19 lớp)'}
+              • 🛡️ Chế độ An toàn mạng: Ẩn danh họ tên thật học sinh
             </span>
           </div>
         </div>

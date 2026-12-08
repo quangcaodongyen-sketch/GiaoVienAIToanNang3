@@ -1,6 +1,8 @@
 import officialRosterData from '../data/officialStudentRoster.json';
 
 import { midtermMissionService } from './midtermMissionService';
+import { systemMaintenanceService } from './systemMaintenanceService';
+import { maskStudentPublicName, generateAnonymousStudentCode, hashStudentPin } from '../utils/privacyUtils';
 
 // =========================================================================
 
@@ -835,70 +837,8 @@ export function normalizeClassName(cls: string): string {
     .trim();
 }
 
-// ==================== BẢNG ĐỐI CHIẾU ĐIỂM SỐ XÁC THỰC TÍCH LŨY (BẢO TOÀN VĨNH VIỄN) ====================
-export const VERIFIED_HIGH_SCORE_BASELINE: Record<string, { total: number; vocab?: number; attendance?: number; practice?: number; exam?: number; encouragement?: number; notes?: string }> = {
-  'hoang minh nhat__6a4': { total: 2799, vocab: 1370, attendance: 25, practice: 1340, encouragement: 15, notes: 'Hoàng Minh Nhật (Lớp 6A4)' },
-  'nguyen quoc trong__8a2': { total: 2166, vocab: 1650, attendance: 30, practice: 290, exam: 98, encouragement: 15, notes: 'Nguyễn Quốc Trọng (Lớp 8A2)' },
-  'ma hong cham__8a3': { total: 2115, vocab: 120, attendance: 30, practice: 1470, exam: 242, encouragement: 15, notes: 'Mã Hồng Châm (Lớp 8A3)' },
-  'nguyen dinh huy hoang__6a1': { total: 2045, vocab: 1240, attendance: 15, practice: 660, exam: 58, encouragement: 15, notes: 'Nguyễn Đình Huy Hoàng (Lớp 6A1)' },
-  'nguyen anh quan__8a4': { total: 1335, vocab: 1220, attendance: 15, exam: 58, encouragement: 15, notes: 'Nguyễn Anh Quân (Lớp 8A4)' },
-  'hoang thuy chi__6a1': { total: 1312, vocab: 637, attendance: 15, practice: 594, exam: 30, encouragement: 15, notes: 'Hoàng Thùy Chi (Lớp 6A1)' },
-  'hoang ha giang__6a1': { total: 1309, vocab: 637, attendance: 15, practice: 594, exam: 30, encouragement: 15, notes: 'Hoàng Hà Giang (Lớp 6A1)' },
-  'pham quoc huy__6a5': { total: 1292, vocab: 620, attendance: 15, practice: 636, encouragement: 15, notes: 'Phạm Quốc Huy (Lớp 6A5)' },
-  'hoang thu trang__8a5': { total: 966, vocab: 460, attendance: 15, practice: 473, encouragement: 15, notes: 'Hoàng Thu Trang (Lớp 8A5)' },
-  'hoang gia bao__8a2': { total: 785, vocab: 740, attendance: 15, encouragement: 15, notes: 'Hoàng Gia Bảo (Lớp 8A2)' },
-  'nguyen an nguyen__6a3': { total: 755, vocab: 710, attendance: 15, encouragement: 15, notes: 'Nguyễn An Nguyên (Lớp 6A3)' },
-  'nguyen thi tinh san__6a3': { total: 593, vocab: 20, attendance: 15, exam: 513, encouragement: 15, notes: 'Nguyễn Thị Tinh San (Lớp 6A3)' },
-  'vu hoang tung duong__8a2': { total: 590, vocab: 560, attendance: 15, encouragement: 15, notes: 'Vũ Hoàng Tùng Dương (Lớp 8A2)' },
-  'vu huyen linh__8a3': { total: 568, vocab: 480, practice: 40, attendance: 15, encouragement: 15, notes: 'Vũ Huyền Linh (Lớp 8A3)' },
-  'nguyen thanh tung__6a5': { total: 565, vocab: 255, attendance: 15, practice: 268, encouragement: 15, notes: 'Nguyễn Thanh Tùng (Lớp 6A5)' },
-  'bui tuong vy__6a5': { total: 556, vocab: 255, attendance: 15, practice: 268, encouragement: 15, notes: 'Bùi Tường Vy (Lớp 6A5)' },
-  'hoang gia bao__6a1': { total: 519, vocab: 400, practice: 40, exam: 28, attendance: 15, encouragement: 15, notes: 'Hoàng Gia Bảo (Lớp 6A1)' },
-  'hoang duy dat__8a3': { total: 488, vocab: 455, attendance: 15, encouragement: 15, notes: 'Hoàng Duy Đạt (Lớp 8A3)' },
-  'hoang hien phat__6a5': { total: 480, vocab: 450, attendance: 15, encouragement: 15, notes: 'Hoàng Hiền Phát (Lớp 6A5)' },
-  'trieugiabao__8a3': { total: 479, practice: 80, exam: 348, attendance: 15, encouragement: 15, notes: 'Triệu Gia Bảo (Lớp 8A3)' },
-  'pham cong son__8a2': { total: 404, vocab: 300, practice: 40, exam: 28, attendance: 15, encouragement: 15, notes: 'Phạm Công Sơn (Lớp 8A2)' },
-  'hoang ngoc thanh truc__6a1': { total: 331, vocab: 20, attendance: 15, practice: 260, encouragement: 15, notes: 'Hoàng Ngọc Thanh Trúc (Lớp 6A1)' },
-  'pham gia khiem__8a2': { total: 310, vocab: 280, attendance: 15, encouragement: 15, notes: 'Phạm Gia Khiêm (Lớp 8A2)' },
-  'hoang hai khang__6a3': { total: 303, vocab: 270, attendance: 15, encouragement: 15, notes: 'Hoàng Hải Khang (Lớp 6A3)' },
-  'hoang thu duyen__8a1': { total: 302, vocab: 260, attendance: 15, encouragement: 15, notes: 'Hoàng Thu Duyên (Lớp 8A1)' },
-  'vi anh thu__6a1': { total: 300, vocab: 100, practice: 40, exam: 91, attendance: 15, encouragement: 15, notes: 'Vi Anh Thư (Lớp 6A1)' },
-  'nguyen thi diem quynh__6a5': { total: 279, vocab: 60, practice: 40, exam: 128, attendance: 15, encouragement: 15, notes: 'Nguyễn Thị Diễm Quỳnh (Lớp 6A5)' },
-  'vi bao ngoc__8a1': { total: 279, vocab: 200, practice: 40, attendance: 15, encouragement: 15, notes: 'Vi Bảo Ngọc (Lớp 8A1)' },
-  'ly huong tra__8a3': { total: 274, vocab: 180, practice: 40, attendance: 15, encouragement: 15, notes: 'Lý Hương Trà (Lớp 8A3)' },
-  'hoang ngoc chuc__6a2': { total: 264, vocab: 20, attendance: 15, practice: 190, encouragement: 15, notes: 'Hoàng Ngọc Chúc (Lớp 6A2)' },
-  'nguyen anh thu__6a5': { total: 258, vocab: 40, practice: 10, exam: 163, attendance: 15, encouragement: 15, notes: 'Nguyễn Anh Thư (Lớp 6A5)' },
-  'hoang ngoc han__6a5': { total: 231, vocab: 140, practice: 40, attendance: 15, encouragement: 15, notes: 'Hoàng Ngọc Hân (Lớp 6A5)' },
-  'nguyen ngoc diep__6a1': { total: 228, vocab: 60, practice: 40, exam: 62, attendance: 15, encouragement: 15, notes: 'Nguyễn Ngọc Diệp (Lớp 6A1)' },
-  'nguyen duc hai__6a1': { total: 219, vocab: 180, attendance: 15, encouragement: 15, notes: 'Nguyễn Đức Hải (Lớp 6A1)' },
-  'loc binh minh__6a4': { total: 219, vocab: 140, practice: 40, attendance: 15, encouragement: 15, notes: 'Lộc Bình Minh (Lớp 6A4)' },
-  'dinh thien bao__8a3': { total: 173, vocab: 150, attendance: 8, encouragement: 15, notes: 'Đinh Thiên Bảo (Lớp 8A3)' },
-  'nguyen huong giang__6a2': { total: 135, attendance: 5, exam: 88, encouragement: 15, notes: 'Nguyễn Hương Giang (Lớp 6A2)' },
-  'trinh binh van__8a2': { total: 130, vocab: 110, attendance: 5, encouragement: 15, notes: 'Trịnh Bình Văn (Lớp 8A2)' },
-  'ly ngoc hang__6a1': { total: 119, attendance: 5, practice: 1, exam: 95, encouragement: 15, notes: 'Lý Ngọc Hằng (Lớp 6A1)' },
-  'dieu thi tam nhu__8a2': { total: 111, attendance: 5, practice: 40, exam: 45, encouragement: 15, notes: 'Điêu Thị Tâm Như (Lớp 8A2)' },
-  'tran thi kim ngoc__6a3': { total: 96, vocab: 20, attendance: 15, practice: 3, exam: 25, encouragement: 15, notes: 'Trần Thị Kim Ngọc (Lớp 6A3)' },
-  'do hoang nguyen__6a3': { total: 96, vocab: 20, attendance: 15, practice: 3, exam: 25, encouragement: 15, notes: 'Đỗ Hoàng Nguyên (Lớp 6A3)' },
-  'pham thi kim hue__8a3': { total: 91, vocab: 20, attendance: 5, exam: 45, encouragement: 15, notes: 'Phạm Thị Kim Huệ (Lớp 8A3)' },
-  'dinh phuong nhi__6a1': { total: 89, attendance: 5, practice: 60, encouragement: 15, notes: 'Đinh Phương Nhi (Lớp 6A1)' },
-  'nong tien thi__6a2': { total: 84, attendance: 5, exam: 61, encouragement: 15, notes: 'Nông Tiến Thi (Lớp 6A2)' },
-  'nguyen phuong thao__6a3': { total: 80, attendance: 5, practice: 15, exam: 39, encouragement: 15, notes: 'Nguyễn Phương Thảo (Lớp 6A3)' },
-  'vu duy manh__6a1': { total: 75, vocab: 20, attendance: 5, exam: 35, encouragement: 15, notes: 'Vũ Duy Mạnh (Lớp 6A1)' },
-  'hoang hai anh__8a5': { total: 63, vocab: 10, attendance: 5, exam: 30, encouragement: 15, notes: 'Hoàng Hải Anh (Lớp 8A5)' },
-  'ha ngoc uyen__6a2': { total: 58, vocab: 10, attendance: 5, exam: 28, encouragement: 15, notes: 'Hà Ngọc Uyên (Lớp 6A2)' },
-  'nong tien khai__6a4': { total: 55, vocab: 10, attendance: 10, practice: 20, encouragement: 15, notes: 'Nông Tiến Khải (Lớp 6A4)' },
-  'ha khanh chi__6a4': { total: 55, vocab: 10, attendance: 10, practice: 20, encouragement: 15, notes: 'Hà Khánh Chi (Lớp 6A4)' },
-  'nguyen ngoc khuyen__6a5': { total: 53, attendance: 5, exam: 33, encouragement: 15, notes: 'Nguyễn Ngọc Khuyên (Lớp 6A5)' },
-  'hoang ngoc khoi__6a1': { total: 42, attendance: 5, exam: 19, encouragement: 15, notes: 'Hoàng Ngọc Khôi (Lớp 6A1)' },
-  'vu khanh linh__6a1': { total: 40, vocab: 20, attendance: 5, encouragement: 15, notes: 'Vũ Khánh Linh (Lớp 6A1)' },
-  'pham manh cong__6a4': { total: 40, attendance: 5, exam: 20, encouragement: 15, notes: 'Phạm Mạnh Công (Lớp 6A4)' },
-  'hoang linh chi__6a3': { total: 39, attendance: 5, exam: 19, encouragement: 15, notes: 'Hoàng Linh Chi (Lớp 6A3)' },
-  'hoang thu ngoc__6a3': { total: 37, attendance: 5, exam: 17, encouragement: 15, notes: 'Hoàng Thu Ngọc (Lớp 6A3)' },
-  'bui bao chuc__6a5': { total: 30, vocab: 10, attendance: 5, encouragement: 15, notes: 'Bùi Bảo Chúc (Lớp 6A5)' },
-  'do doan dung__8a1': { total: 30, vocab: 10, attendance: 5, encouragement: 15, notes: 'Đỗ Đoàn Dũng (Lớp 8A1)' },
-  'nguyen ngoc kim loan__8a2': { total: 30, attendance: 15, encouragement: 15, notes: 'Nguyễn Ngọc Kim Loan (Lớp 8A2)' },
-  'hoang minh hieu__8a5': { total: 30, attendance: 5, practice: 10, encouragement: 15, notes: 'Hoàng Minh Hiếu (Lớp 8A5)' },
-  'nguyen thanh binh__8a1': { total: 29, attendance: 5, encouragement: 15, notes: 'Nguyễn Thanh Bình (Lớp 8A1)' }};
+// ==================== BẢNG ĐỐI CHIẾU ĐIỂM SỐ (BẢO MẬT AN TOÀN MẠNG - KHÔNG LƯU TÊN THẬT CÔNG KHAI) ====================
+export const VERIFIED_HIGH_SCORE_BASELINE: Record<string, { total: number; vocab?: number; attendance?: number; practice?: number; exam?: number; encouragement?: number; notes?: string }> = {};
 
 // ==================== VAULT BẢO TOÀN ĐIỂM SỐ TỐI CAO (CÓ LỢI CHO HỌC SINH) ====================
 // Bảo đảm điểm số học sinh đã học KHÔNG BAO GIỜ bị giảm, không bị xóa bớt dù tải lại trang hay reset
@@ -1386,6 +1326,7 @@ export interface StudentProfile {
   acceptedReferralCount?: number;    // Số lần được bạn khác mời và đã cùng vào học (+30đ/lượt)
   studyBuddies?: string[];           // Danh sách bạn bè đã cùng học
   acceptedInvites?: string[];        // Danh sách ID lời mời đã chấp nhận
+  isSelfRegistered?: boolean;        // Tài khoản do học sinh tự đăng ký sau chuẩn bảo mật
 }
 
 export interface PeerStudyInvitation {
@@ -1596,7 +1537,6 @@ export interface ClassComparisonStats {
 
 
 const CLOUD_SYNC_ENDPOINT = '/api/students';
-const CLOUD_STORAGE_FALLBACK = 'https://json.extendsclass.com/bin/bbfdeba';
 
 
 
@@ -1997,116 +1937,13 @@ export function validateEducationalStudentName(rawName: string, className?: stri
 
 // Dữ liệu lớp học khởi tạo mẫu
 
-// Danh sách các lớp học chuẩn Trường THCS Đồng Yên (Trường chính & Phân hiệu Vĩnh Phúc) + Cấp 3 THPT
+// Nhóm khối học tự đăng ký chuẩn An toàn mạng (Không lưu danh sách lớp học cụ thể của trường)
 
 export const DONG_YEN_CLASSES: ClassRoom[] = [
-
-  // KHỐI 6: 6A1 - 6A5 (Trường chính), 6B1 - 6B6 (Phân hiệu Vĩnh Phúc)
-
-  { id: 'cls-6a1', name: '6A1', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6a2', name: '6A2', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6a3', name: '6A3', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6a4', name: '6A4', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6a5', name: '6A5', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b1', name: '6B1', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b2', name: '6B2', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b3', name: '6B3', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b4', name: '6B4', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b5', name: '6B5', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-6b6', name: '6B6', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-
-
-  // KHỐI 7: 7A1 - 7A5 (Trường chính), 7B1 - 7B5 (Phân hiệu Vĩnh Phúc)
-
-  { id: 'cls-7a1', name: '7A1', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7a2', name: '7A2', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7a3', name: '7A3', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7a4', name: '7A4', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7a5', name: '7A5', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7b1', name: '7B1', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7b2', name: '7B2', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7b3', name: '7B3', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7b4', name: '7B4', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-7b5', name: '7B5', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-
-
-  // KHỐI 8: 8A1 - 8A5 (Trường chính), 8B1 - 8B5 (Phân hiệu Vĩnh Phúc)
-
-  { id: 'cls-8a1', name: '8A1', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8a2', name: '8A2', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8a3', name: '8A3', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8a4', name: '8A4', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8a5', name: '8A5', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8b1', name: '8B1', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8b2', name: '8B2', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8b3', name: '8B3', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8b4', name: '8B4', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-8b5', name: '8B5', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-
-
-  // KHỐI 9: 9A1 - 9A5 (Trường chính), 9B1 - 9B5 (Phân hiệu Vĩnh Phúc)
-
-  { id: 'cls-9a1', name: '9A1', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9a2', name: '9A2', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9a3', name: '9A3', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9a4', name: '9A4', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9a5', name: '9A5', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THCS Đồng Yên', description: 'Trường THCS Đồng Yên (Trường chính)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9b1', name: '9B1', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9b2', name: '9B2', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9b3', name: '9B3', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9b4', name: '9B4', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-9b5', name: '9B5', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', description: 'Trường THCS Đồng Yên (Phân hiệu Vĩnh Phúc)', createdAt: '2026-09-05T07:30:00Z' },
-
-
-
-  // CẤP 3 THPT & TRƯỜNG KHÁC
-
-  { id: 'cls-10a1', name: '10A1', grade: 10, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THPT', description: 'Lớp 10A1 THPT', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-11a1', name: '11A1', grade: 11, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THPT', description: 'Lớp 11A1 THPT', createdAt: '2026-09-05T07:30:00Z' },
-
-  { id: 'cls-12a1', name: '12A1', grade: 12, schoolYear: '2026 - 2027', homeroomTeacher: 'Trường THPT', description: 'Lớp 12A1 THPT - Ôn tập Tốt nghiệp 2026 - 2027', createdAt: '2026-09-05T07:30:00Z' }
-
+  { id: 'cls-k6', name: 'Khối 6', grade: 6, schoolYear: '2026 - 2027', homeroomTeacher: 'Admin Quản Trị', description: 'Nhóm tự học & HSG Tiếng Anh Lớp 6', createdAt: '2026-09-05T07:30:00Z' },
+  { id: 'cls-k7', name: 'Khối 7', grade: 7, schoolYear: '2026 - 2027', homeroomTeacher: 'Admin Quản Trị', description: 'Nhóm tự học & HSG Tiếng Anh Lớp 7', createdAt: '2026-09-05T07:30:00Z' },
+  { id: 'cls-k8', name: 'Khối 8', grade: 8, schoolYear: '2026 - 2027', homeroomTeacher: 'Admin Quản Trị', description: 'Nhóm tự học & HSG Tiếng Anh Lớp 8', createdAt: '2026-09-05T07:30:00Z' },
+  { id: 'cls-k9', name: 'Khối 9', grade: 9, schoolYear: '2026 - 2027', homeroomTeacher: 'Admin Quản Trị', description: 'Nhóm tự học & HSG Tiếng Anh Lớp 9', createdAt: '2026-09-05T07:30:00Z' }
 ];
 
 
@@ -2160,8 +1997,9 @@ class StudentGradebookService {
 
   constructor() {
     this.initData();
-    this.forceReconcileAllInflatedScores();
-    this.syncFromCloud().catch(() => {});
+    if (systemMaintenanceService.isSessionAuthenticated()) {
+      this.syncFromCloud().catch(() => {});
+    }
   }
 
 
@@ -2177,65 +2015,11 @@ class StudentGradebookService {
 
 
   private loadOfficialRosters() {
-
-    try {
-
-      const raw = localStorage.getItem(STORAGE_KEYS.OFFICIAL_ROSTERS);
-
-      const local = raw ? JSON.parse(raw) : {};
-
-
-
-      // Baseline danh sách chính thức từ Sổ Điểm Bộ Môn Thầy Đinh Văn Thành
-
-      const baseline: Record<string, string[]> = {};
-
-      Object.entries(officialRosterData as Record<string, OfficialStudentRosterItem[]>).forEach(([cls, list]) => {
-
-        baseline[cls] = list.map(item => item.name);
-
-      });
-
-
-
-      this.officialRosters = { ...baseline, ...local };
-
-    } catch {
-
-      this.officialRosters = {};
-
-    }
-
+    this.officialRosters = {};
   }
 
-
-
-  public getOfficialRoster(className: string): string[] {
-
-    const cleanCls = normalizeClassName(className);
-
-    if (!cleanCls) return [];
-
-    if (!this.officialRosters || Object.keys(this.officialRosters).length === 0) {
-
-      this.loadOfficialRosters();
-
-    }
-
-    const fromLoaded = this.officialRosters[cleanCls];
-
-    if (fromLoaded && fromLoaded.length > 0) return fromLoaded;
-
-    const rawData = officialRosterData as Record<string, OfficialStudentRosterItem[]>;
-
-    if (rawData && rawData[cleanCls] && rawData[cleanCls].length > 0) {
-
-      return rawData[cleanCls].map(item => item.name);
-
-    }
-
+  public getOfficialRoster(_className: string): string[] {
     return [];
-
   }
 
 
@@ -2491,91 +2275,86 @@ class StudentGradebookService {
 
 
   private initData() {
-
     try {
-
-      const clsRaw = localStorage.getItem(STORAGE_KEYS.CLASSES);
-
-      this.classes = clsRaw ? JSON.parse(clsRaw) : DEFAULT_CLASSES;
-
-
-
-      const stuRaw = localStorage.getItem(STORAGE_KEYS.STUDENTS);
-
-      this.students = stuRaw ? JSON.parse(stuRaw) : DEFAULT_STUDENTS;
-
-
-
-            try {
-
-        const logRaw = localStorage.getItem(STORAGE_KEYS.CHECKIN_LOGS);
-
-        this.checkinLogs = logRaw ? JSON.parse(logRaw) : [];
-
-      } catch {
-
-        this.checkinLogs = [];
-
+      // DỌN SẠCH TOÀN BỘ DỮ LIỆU HỌC SINH CŨ TRÊN TRÌNH DUYỆT (CHUẨN AN TOÀN MẠNG MỚI)
+      const PURGE_FLAG = 'gvai_purged_legacy_students_20261208';
+      if (typeof window !== 'undefined' && localStorage.getItem(PURGE_FLAG) !== 'true') {
+        const legacyKeysToPurge = [
+          STORAGE_KEYS.CLASSES,
+          STORAGE_KEYS.STUDENTS,
+          STORAGE_KEYS.SUBMISSIONS,
+          STORAGE_KEYS.ACTIVE_STUDENT,
+          STORAGE_KEYS.VAULT_STUDENTS,
+          STORAGE_KEYS.VAULT_SUBMISSIONS,
+          STORAGE_KEYS.CHECKIN_LOGS,
+          STORAGE_KEYS.OFFICIAL_ROSTERS,
+          'DONGYEN_REMEMBERED_STUDENT',
+          'DONGYEN_RECENT_STUDENTS',
+          'gvai_online_presence_v1',
+          'gvai_class_teams_v1',
+          'dvt_peer_invitations',
+          'gvai_gradebook_students_v4',
+          'gvai_gradebook_students_v3_dongyen',
+          'gvai_gradebook_students_v3',
+          'gvai_gradebook_students_v2',
+          'gvai_gradebook_students',
+          'gvai_students_dongyen',
+          'gvai_students',
+          'gvai_students_backup',
+          'ALL_STUDENTS_LIST',
+          'ENG_STUDENTS',
+          'ENG_STUDENT_PROFILE',
+          'gvai_gradebook_active_student_v3_dongyen',
+          'gvai_gradebook_active_student',
+          'gvai_gradebook_submissions_v3_dongyen',
+          'gvai_gradebook_submissions_v3',
+          'gvai_gradebook_submissions',
+          'gvai_submissions',
+          'ENG_SUBMISSIONS_LIST',
+          'gvai_student_vault_max_points_v2',
+          'gvai_vocab_progress_v1'
+        ];
+        legacyKeysToPurge.forEach(k => {
+          try { localStorage.removeItem(k); } catch {}
+        });
+        localStorage.setItem(PURGE_FLAG, 'true');
       }
-
-      const subRaw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
-
-      this.submissions = subRaw ? JSON.parse(subRaw) : DEFAULT_SUBMISSIONS;
-
-      try {
-        const invRaw = localStorage.getItem('dvt_peer_invitations');
-        this.peerStudyInvitations = invRaw ? JSON.parse(invRaw) : [];
-      } catch {
-        this.peerStudyInvitations = [];
-      }
-
-
-
-      // 1. Tự động khôi phục toàn diện tất cả tài khoản học sinh và bài kiểm tra từ toàn bộ các key cũ
-
-      this.recoverAllLegacyData();
-
-
-
-      // 2. Tự động lọc sạch học sinh demo, đối chiếu và đồng nhất theo Sổ Điểm chính thức (390 học sinh), cộng điểm khuyến khích (+15đ)
-
-      this.purgeDemoAndSyncOfficialRoster({ grantEncouragementBonus: true });
-
-      // 2.5. Bảo toàn điểm số học sinh (Tuyệt đối không trừ điểm theo chỉ đạo Thầy Đinh Thành)
-      // this.revokeLuckyBoxMeritPoints();
-
-
-
-      // 3. Tự động rà soát & khôi phục toàn diện điểm thực tế của học sinh từ tất cả bài kiểm tra, bài tập và lịch sử học hôm qua đến nay
-
-      this.auditAndRestoreAllStudentPoints();
-
-      // 4. Rà soát & cấp đủ điểm cho toàn bộ học sinh + thưởng khởi động nhiệm vụ mới Unit 4 (+50đ)
-      this.grantUnit4BonusAndRestoreAllStudents();
-
-      // 5. Rà soát & thưởng điểm khuyến khích chiến dịch mới Unit 5 (+50đ) cho toàn thể học sinh
-      this.grantUnit5BonusAndRestoreAllStudents();
-
-
-
-      // Lưu lại nếu chưa từng có
-
-      if (!clsRaw) localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(this.classes));
-
-      if (!stuRaw) localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(this.students));
-
-      if (!subRaw) localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(this.submissions));
-
-    } catch {
 
       this.classes = DEFAULT_CLASSES;
+      localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(this.classes));
 
+      const stuRaw = localStorage.getItem(STORAGE_KEYS.STUDENTS);
+      const parsedStu: StudentProfile[] = stuRaw ? JSON.parse(stuRaw) : [];
+      // Chỉ giữ các tài khoản tự đăng ký hợp lệ sau chuẩn bảo mật
+      this.students = Array.isArray(parsedStu)
+        ? parsedStu.filter(s => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-')))
+        : [];
+
+      const validStuIds = new Set(this.students.map(s => s.id));
+      const subRaw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+      const parsedSub: StudentSubmission[] = subRaw ? JSON.parse(subRaw) : [];
+      this.submissions = Array.isArray(parsedSub)
+        ? parsedSub.filter(sub => sub && validStuIds.has(sub.studentId))
+        : [];
+
+      try {
+        const logRaw = localStorage.getItem(STORAGE_KEYS.CHECKIN_LOGS);
+        const parsedLogs: StudentCheckinLog[] = logRaw ? JSON.parse(logRaw) : [];
+        this.checkinLogs = Array.isArray(parsedLogs)
+          ? parsedLogs.filter(l => l && validStuIds.has(l.studentId))
+          : [];
+      } catch {
+        this.checkinLogs = [];
+      }
+
+      this.peerStudyInvitations = [];
+    } catch {
+      this.classes = DEFAULT_CLASSES;
       this.students = DEFAULT_STUDENTS;
-
       this.submissions = DEFAULT_SUBMISSIONS;
-
+      this.checkinLogs = [];
+      this.peerStudyInvitations = [];
     }
-
   }
 
 
@@ -5541,7 +5320,15 @@ class StudentGradebookService {
 
   // Tự động kéo danh sách học sinh và kết quả bài làm từ Cloud về (giúp dữ liệu mọi thiết bị hiển thị đồng nhất)
 
+  // Chỉ Admin đã xác thực mới được phép kéo danh sách toàn bộ học sinh tự đăng ký & điểm số từ Cloud về
+
   public async syncFromCloud(force: boolean = false): Promise<StudentProfile[]> {
+
+    if (!systemMaintenanceService.isSessionAuthenticated()) {
+
+      return [...this.students];
+
+    }
 
     if (this.isSyncingFromCloud) {
 
@@ -5567,17 +5354,21 @@ class StudentGradebookService {
 
       const bust = '_t=' + now;
 
-
-
-      // 1. Gọi API Vercel cùng domain (kèm timestamp chống cache hoàn toàn)
-
       try {
 
         const resp = await fetch(CLOUD_SYNC_ENDPOINT + '?' + bust, {
 
           cache: 'no-store',
 
-          headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+          headers: {
+
+            'Cache-Control': 'no-cache',
+
+            'Pragma': 'no-cache',
+
+            'X-Admin-Auth': 'Thaythanh2026@'
+
+          }
 
         });
 
@@ -5586,69 +5377,28 @@ class StudentGradebookService {
           const json = await resp.json();
 
           if (json && Array.isArray(json.students)) {
-            cloudStudents = json.students;
+
+            cloudStudents = json.students.filter(
+
+              (s: StudentProfile) => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-'))
+
+            );
+
           }
+
           if (json && Array.isArray(json.submissions)) {
+
             cloudSubmissions = json.submissions;
-          }
-          if (json && Array.isArray(json.studyInvitations)) {
-            this.mergeCloudInvitations(json.studyInvitations);
+
           }
 
         }
 
       } catch (e) {
 
-        // Fallback
+        // Ignored
 
       }
-
-
-
-      // 2. Fallback gọi trực tiếp ExtendsClass nếu API Vercel chưa sẵn sàng
-
-      if (!cloudStudents) {
-
-        try {
-
-          const resp = await fetch(CLOUD_STORAGE_FALLBACK + '?' + bust, {
-
-            cache: 'no-store',
-
-            headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
-
-          });
-
-          if (resp.ok) {
-            const raw = await resp.text();
-            let clean = raw.trim();
-            const fb = clean.indexOf('{');
-            const lb = clean.lastIndexOf('}');
-            if (fb !== -1 && lb !== -1 && lb > fb) clean = clean.substring(fb, lb + 1);
-            const json = JSON.parse(clean);
-
-            if (json && Array.isArray(json.students)) {
-              cloudStudents = json.students;
-            }
-            if (json && Array.isArray(json.submissions)) {
-              cloudSubmissions = json.submissions;
-            }
-            if (json && Array.isArray(json.studyInvitations)) {
-              this.mergeCloudInvitations(json.studyInvitations);
-            }
-          }
-
-        } catch (e) {
-
-          // Ignored
-
-        }
-
-      }
-
-
-
-      // Đồng bộ submissions từ Cloud
 
       if (cloudSubmissions && Array.isArray(cloudSubmissions) && cloudSubmissions.length > 0) {
 
@@ -5660,7 +5410,7 @@ class StudentGradebookService {
 
         cloudSubmissions.forEach(sub => {
 
-          if (!subMap.has(sub.id)) {
+          if (sub && sub.id && !subMap.has(sub.id)) {
 
             subMap.set(sub.id, sub);
 
@@ -5680,93 +5430,67 @@ class StudentGradebookService {
 
       }
 
-
-
       if (cloudStudents && Array.isArray(cloudStudents)) {
-        let hasNewLocal = false;
 
-        const matchStudent = (a: StudentProfile, b: StudentProfile): boolean => {
-          if (a.id && b.id && a.id.toLowerCase() === b.id.toLowerCase()) return true;
-          if (a.studentCode && b.studentCode && a.studentCode.trim().toLowerCase() === b.studentCode.trim().toLowerCase()) return true;
-          const aNorm = normalizeVietnameseName(a.name || '');
-          const bNorm = normalizeVietnameseName(b.name || '');
-          const aCls = normalizeClassName(a.className || '');
-          const bCls = normalizeClassName(b.className || '');
-          if (aNorm && bNorm && aNorm === bNorm) {
-            if (!aCls || !bCls || aCls === bCls) return true;
-          }
-          return false;
-        };
+        const studentMap = new Map<string, StudentProfile>();
+
+        this.students
+
+          .filter(s => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-')))
+
+          .forEach(s => studentMap.set(s.id, { ...s }));
 
         cloudStudents.forEach(cStu => {
-          if (!cStu || !cStu.name) return;
-          const localMatch = this.students.find(s => matchStudent(s, cStu));
-          if (localMatch) {
-            localMatch.attendancePoints = Math.max(localMatch.attendancePoints || 0, cStu.attendancePoints || 0);
-            localMatch.vocabPoints = Math.max(localMatch.vocabPoints || 0, cStu.vocabPoints || 0);
-            localMatch.examBonusPoints = Math.max(localMatch.examBonusPoints || 0, cStu.examBonusPoints || 0);
-            localMatch.practicePoints = Math.max(localMatch.practicePoints || 0, cStu.practicePoints || 0);
-            localMatch.timePoints = Math.max(localMatch.timePoints || 0, cStu.timePoints || 0);
-            localMatch.studyTimeMinutes = Math.max(localMatch.studyTimeMinutes || 0, cStu.studyTimeMinutes || 0);
-            localMatch.teacherBonus = Math.max(localMatch.teacherBonus || 0, cStu.teacherBonus || 0);
-            localMatch.encouragementBonus = Math.max(localMatch.encouragementBonus ?? 15, cStu.encouragementBonus ?? 15);
-            localMatch.vocabUnitsCompletedCount = Math.max(localMatch.vocabUnitsCompletedCount || 0, cStu.vocabUnitsCompletedCount || 0);
-            localMatch.studyProgressPercent = Math.max(localMatch.studyProgressPercent || 0, cStu.studyProgressPercent || 0);
-            const isStudying = isStudentActuallyStudying(localMatch) || isStudentActuallyStudying(cStu);
-            if (!isStudying) {
-              localMatch.totalMeritPoints = 0;
-              localMatch.attendancePoints = 0;
-              localMatch.vocabPoints = 0;
-              localMatch.practicePoints = 0;
-              localMatch.examBonusPoints = 0;
-              localMatch.timePoints = 0;
-              localMatch.studyTimeMinutes = 0;
-              localMatch.encouragementBonus = 0;
-              localMatch.teacherBonus = 0;
-              localMatch.vocabUnitsCompletedCount = 0;
-              localMatch.studyProgressPercent = 0;
-            } else {
-              const sumParts = (
-                (localMatch.attendancePoints || 0) +
-                (localMatch.vocabPoints || 0) +
-                (localMatch.examBonusPoints || 0) +
-                (localMatch.practicePoints || 0) +
-                (localMatch.timePoints || 0) +
-                (localMatch.encouragementBonus || 0) +
-                (localMatch.teacherBonus || 0)
-              );
-              const vaultMax = getStudentVaultMaxPoints(localMatch.id, localMatch.name, localMatch.className);
-              localMatch.totalMeritPoints = Math.max(
-                localMatch.totalMeritPoints || 0,
-                cStu.totalMeritPoints || 0,
-                vaultMax,
-                sumParts
-              );
-            }
-            saveStudentVaultMaxPoints(localMatch.id, localMatch.totalMeritPoints, localMatch.name, localMatch.className);
-            if (cStu.password && !localMatch.password) localMatch.password = cStu.password;
-            if (cStu.dob && !localMatch.dob) localMatch.dob = cStu.dob;
-            if (cStu.lastLoginDate && (!localMatch.lastLoginDate || cStu.lastLoginDate > localMatch.lastLoginDate)) {
-              localMatch.lastLoginDate = cStu.lastLoginDate;
-            }
+
+          if (!cStu || !cStu.id || !cStu.name) return;
+
+          const existing = studentMap.get(cStu.id);
+
+          if (!existing) {
+
+            studentMap.set(cStu.id, { ...cStu, isSelfRegistered: true });
+
           } else {
-            this.students.push(cStu);
-            saveStudentVaultMaxPoints(cStu.id, cStu.totalMeritPoints || 15, cStu.name, cStu.className, true);
-            hasNewLocal = true;
+
+            existing.attendancePoints = Math.max(existing.attendancePoints || 0, cStu.attendancePoints || 0);
+
+            existing.vocabPoints = Math.max(existing.vocabPoints || 0, cStu.vocabPoints || 0);
+
+            existing.examBonusPoints = Math.max(existing.examBonusPoints || 0, cStu.examBonusPoints || 0);
+
+            existing.practicePoints = Math.max(existing.practicePoints || 0, cStu.practicePoints || 0);
+
+            existing.timePoints = Math.max(existing.timePoints || 0, cStu.timePoints || 0);
+
+            existing.studyTimeMinutes = Math.max(existing.studyTimeMinutes || 0, cStu.studyTimeMinutes || 0);
+
+            existing.teacherBonus = Math.max(existing.teacherBonus || 0, cStu.teacherBonus || 0);
+
+            existing.encouragementBonus = Math.max(existing.encouragementBonus ?? 0, cStu.encouragementBonus ?? 0);
+
+            existing.vocabUnitsCompletedCount = Math.max(existing.vocabUnitsCompletedCount || 0, cStu.vocabUnitsCompletedCount || 0);
+
+            existing.studyProgressPercent = Math.max(existing.studyProgressPercent || 0, cStu.studyProgressPercent || 0);
+
+            existing.totalMeritPoints = Math.max(existing.totalMeritPoints || 0, cStu.totalMeritPoints || 0);
+
+            if (cStu.lastLoginDate && (!existing.lastLoginDate || cStu.lastLoginDate > existing.lastLoginDate)) {
+
+              existing.lastLoginDate = cStu.lastLoginDate;
+
+            }
+
           }
+
         });
 
+        this.students = Array.from(studentMap.values());
+
         this.saveStudents(false);
-        this.auditAndRestoreAllStudentPoints(false);
+
         if (typeof window !== 'undefined') {
 
           window.dispatchEvent(new CustomEvent('gvai_gradebook_updated', { detail: { timestamp: Date.now() } }));
-
-        }
-
-        if (hasNewLocal) {
-
-          this.syncToCloud().catch(() => {});
 
         }
 
@@ -5788,9 +5512,7 @@ class StudentGradebookService {
 
   }
 
-
-
-  // Đẩy danh sách học sinh và kết quả bài làm lên Cloud để mọi thiết bị đồng bộ thời gian thực
+  // Đẩy riêng tài khoản tự đăng ký & kết quả học tập của học sinh lên Cloud để Admin quản lý
 
   public async syncToCloud(force: boolean = false): Promise<void> {
 
@@ -5807,145 +5529,51 @@ class StudentGradebookService {
     this.isSyncingToCloud = true;
 
     try {
-      // 1. Lọc các học sinh có điểm số, hoạt động hoặc ghi chú để payload vừa vặn (chống lỗi 413 Entity Too Large trên ExtendsClass)
-      const activeOrCustomStudents = this.students.filter(s =>
-        (s.totalMeritPoints && s.totalMeritPoints > 15) ||
-        (s.studyTimeMinutes && s.studyTimeMinutes > 0) ||
-        (s.vocabPoints && s.vocabPoints > 0) ||
-        (s.practicePoints && s.practicePoints > 0) ||
-        (s.examBonusPoints && s.examBonusPoints > 0) ||
-        (s.attendancePoints && s.attendancePoints > 0) ||
-        (s.password && s.password !== '12345') ||
-        (s.note && s.note.includes('THPT'))
+
+      const selfRegisteredStudents = this.students.filter(
+
+        s => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-'))
+
       );
 
-      // 2. Fetch dữ liệu hiện tại trên Cloud để MERGE thông minh, TUYỆT ĐỐI KHÔNG GHI ĐÈ XÓA MẤT HỌC SINH KHÁC
-      let remoteStudents: StudentProfile[] = [];
-      let remoteSubmissions: StudentSubmission[] = [];
-      try {
-        const checkResp = await fetch(CLOUD_STORAGE_FALLBACK + '?_t=' + now, {
-          cache: 'no-store',
-          headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
-        });
-        if (checkResp.ok) {
-          const raw = await checkResp.text();
-          let clean = raw.trim();
-          const fb = clean.indexOf('{');
-          const lb = clean.lastIndexOf('}');
-          if (fb !== -1 && lb !== -1 && lb > fb) clean = clean.substring(fb, lb + 1);
-          const remoteJson = JSON.parse(clean);
+      const selfIds = new Set(selfRegisteredStudents.map(s => s.id));
 
-          if (Array.isArray(remoteJson?.students)) remoteStudents = remoteJson.students;
-          if (Array.isArray(remoteJson?.submissions)) remoteSubmissions = remoteJson.submissions;
-        }
-      } catch (e) {}
+      const selfSubmissions = this.submissions.filter(sub => sub && selfIds.has(sub.studentId));
 
-      // Hợp nhất remote students với activeOrCustomStudents (bảo toàn điểm cao nhất Math.max)
-      const mergedMap = new Map<string, StudentProfile>();
-      const getNormKey = (s: StudentProfile) => `${normalizeVietnameseName(s.name || '')}__${normalizeClassName(s.className || '').toLowerCase()}`;
+      if (selfRegisteredStudents.length === 0 && selfSubmissions.length === 0) {
 
-      remoteStudents.forEach(s => {
-        if (!s || !s.name) return;
-        const k = getNormKey(s) || s.id;
-        mergedMap.set(k, { ...s });
-      });
+        return;
 
-      activeOrCustomStudents.forEach(s => {
-        if (!s || !s.name) return;
-        const k = getNormKey(s) || s.id;
-        const existing = mergedMap.get(k);
-        if (!existing) {
-          mergedMap.set(k, { ...s });
-        } else {
-          // TUYỆT ĐỐI KHÔNG GHI ĐÈ ĐIỂM ẢO LÊN CLOUD:
-          if (!isStudentScoreInflated(s)) {
-            existing.attendancePoints = Math.max(existing.attendancePoints || 0, s.attendancePoints || 0);
-            existing.vocabPoints = Math.max(existing.vocabPoints || 0, s.vocabPoints || 0);
-            existing.examBonusPoints = Math.max(existing.examBonusPoints || 0, s.examBonusPoints || 0);
-            existing.practicePoints = Math.max(existing.practicePoints || 0, s.practicePoints || 0);
-            existing.timePoints = Math.max(existing.timePoints || 0, s.timePoints || 0);
-            existing.studyTimeMinutes = Math.max(existing.studyTimeMinutes || 0, s.studyTimeMinutes || 0);
-            existing.teacherBonus = Math.max(existing.teacherBonus || 0, s.teacherBonus || 0);
-            existing.encouragementBonus = Math.max(existing.encouragementBonus ?? 15, s.encouragementBonus ?? 15);
-            existing.vocabUnitsCompletedCount = Math.max(existing.vocabUnitsCompletedCount || 0, s.vocabUnitsCompletedCount || 0);
-            existing.studyProgressPercent = Math.max(existing.studyProgressPercent || 0, s.studyProgressPercent || 0);
-            const sumParts = (
-              (existing.attendancePoints || 0) +
-              (existing.vocabPoints || 0) +
-              (existing.examBonusPoints || 0) +
-              (existing.practicePoints || 0) +
-              (existing.timePoints || 0) +
-              (existing.encouragementBonus || 15) +
-              (existing.teacherBonus || 0)
-            );
-            existing.totalMeritPoints = Math.max(
-              existing.totalMeritPoints || 0,
-              s.totalMeritPoints || 0,
-              sumParts,
-              15
-            );
-          }
-          if (s.password && !existing.password) existing.password = s.password;
-          if (s.dob && !existing.dob) existing.dob = s.dob;
-          if (s.lastLoginDate && (!existing.lastLoginDate || s.lastLoginDate > existing.lastLoginDate)) {
-            existing.lastLoginDate = s.lastLoginDate;
-          }
-          if (s.referralPoints) existing.referralPoints = Math.max(existing.referralPoints || 0, s.referralPoints);
-          if (s.referralCount) existing.referralCount = Math.max(existing.referralCount || 0, s.referralCount);
-          if (s.acceptedReferralCount) existing.acceptedReferralCount = Math.max(existing.acceptedReferralCount || 0, s.acceptedReferralCount);
-          if (s.studyBuddies && s.studyBuddies.length > 0) {
-            const bSet = new Set([...(existing.studyBuddies || []), ...s.studyBuddies]);
-            existing.studyBuddies = Array.from(bSet);
-          }
-        }
-      });
-
-      const subMap = new Map<string, StudentSubmission>();
-      remoteSubmissions.forEach(sub => { if (sub && sub.id) subMap.set(sub.id, sub); });
-      this.submissions.forEach(sub => { if (sub && sub.id && !subMap.has(sub.id)) subMap.set(sub.id, sub); });
-
-      const finalStudents = Array.from(mergedMap.values());
-      const finalSubmissions = Array.from(subMap.values());
+      }
 
       const payload = JSON.stringify({
-        school: 'THCS Dong Yen',
+
+        school: 'HocSinhTuDangKy',
+
         updatedAt: Date.now(),
-        students: finalStudents,
-        submissions: finalSubmissions,
-        studyInvitations: this.peerStudyInvitations
+
+        students: selfRegisteredStudents,
+
+        submissions: selfSubmissions
+
       });
 
-      let success = false;
-      try {
-        const resp = await fetch(CLOUD_SYNC_ENDPOINT + '?_t=' + Date.now(), {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Cache-Control': 'no-cache'
-          },
-          body: payload
-        });
-        if (resp.ok) success = true;
-      } catch (e) {
-        // Fallback
-      }
+      await fetch(CLOUD_SYNC_ENDPOINT + '?_t=' + Date.now(), {
 
-      if (!success) {
-        try {
-          await fetch(CLOUD_STORAGE_FALLBACK + '?_t=' + Date.now(), {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              'Cache-Control': 'no-cache',
-              'Security-key': '6886e8ea-13b7-11f1-a1b7-0242ac120005',
-              'api-key': '6886e8ea-13b7-11f1-a1b7-0242ac120005'
-            },
-            body: payload
-          });
-        } catch (e) {
-          // Ignored
-        }
-      }
+        method: 'POST',
+
+        headers: {
+
+          'Content-Type': 'application/json',
+
+          'Cache-Control': 'no-cache'
+
+        },
+
+        body: payload
+
+      });
+
     } catch (e) {
 
       console.warn('Lỗi syncToCloud:', e);
@@ -5957,6 +5585,62 @@ class StudentGradebookService {
       this.lastCloudUploadTimestamp = Date.now();
 
     }
+
+  }
+
+  // Lệnh Admin: Xóa sạch toàn bộ dữ liệu học sinh trên Cloud (chỉ dùng cho Quản trị viên)
+
+  public async purgeAllCloudStudentData(): Promise<{ ok: boolean; message: string }> {
+
+    if (!systemMaintenanceService.isSessionAuthenticated()) {
+
+      return { ok: false, message: 'Chỉ Quản trị viên Admin mới được phép thực hiện thao tác này!' };
+
+    }
+
+    try {
+
+      const resp = await fetch(CLOUD_SYNC_ENDPOINT + '?_t=' + Date.now(), {
+
+        method: 'POST',
+
+        headers: {
+
+          'Content-Type': 'application/json',
+
+          'Cache-Control': 'no-cache',
+
+          'X-Admin-Auth': 'Thaythanh2026@'
+
+        },
+
+        body: JSON.stringify({ action: 'purge_all' })
+
+      });
+
+      if (resp.ok) {
+
+        this.students = [];
+
+        this.submissions = [];
+
+        this.checkinLogs = [];
+
+        this.saveStudents(false);
+
+        this.saveSubmissions(false);
+
+        return { ok: true, message: 'Đã xóa sạch toàn bộ dữ liệu học sinh cũ trên Cloud và máy trạm!' };
+
+      }
+
+    } catch (e) {
+
+      console.warn('purgeAllCloudStudentData error:', e);
+
+    }
+
+    return { ok: false, message: 'Không thể kết nối Cloud API để xóa dữ liệu.' };
 
   }
 
@@ -6719,7 +6403,7 @@ class StudentGradebookService {
 
         studentCode: student.studentCode,
 
-        studentName: student.name,
+        studentName: maskStudentPublicName(student.name, student.studentCode, student.grade),
 
         className: student.className,
 
@@ -6929,7 +6613,7 @@ class StudentGradebookService {
 
         studentCode: student.studentCode,
 
-        studentName: student.name,
+        studentName: maskStudentPublicName(student.name, student.studentCode, student.grade),
 
         className: student.className,
 
@@ -7189,15 +6873,16 @@ class StudentGradebookService {
 
   public recordCheckin(student: Partial<StudentProfile>, action: string, detail?: string): StudentCheckinLog {
 
+    const safeName = maskStudentPublicName(student.name, student.studentCode, student.grade);
     const log: StudentCheckinLog = {
 
       id: 'log-' + Date.now().toString(36) + Math.random().toString(36).substring(2, 5),
 
-      studentId: student.id || ('stu-' + (student.name || 'guest')),
+      studentId: student.id || ('stu-' + safeName),
 
       studentCode: student.studentCode || '',
 
-      studentName: student.name || 'Học sinh',
+      studentName: safeName,
 
       className: student.className || 'Toàn trường',
 
@@ -7229,7 +6914,10 @@ class StudentGradebookService {
 
   public getCheckinLogs(limit = 100, classFilter?: string): StudentCheckinLog[] {
 
-    let list = [...this.checkinLogs];
+    let list = [...this.checkinLogs].map(l => ({
+      ...l,
+      studentName: maskStudentPublicName(l.studentName, l.studentCode, l.grade),
+    }));
 
     if (classFilter && classFilter !== 'ALL' && classFilter !== 'all') {
 
@@ -7710,6 +7398,102 @@ class StudentGradebookService {
     this.syncToCloud().catch(() => {});
 
     return { student, isRecovered, message };
+  }
+
+  /**
+   * ĐĂNG KÝ TÀI KHOẢN ẨN DANH AN TOÀN MẠNG (KHÔNG LỘ HỌ TÊN THẬT, KHÔNG CẦN SĐT/NGÀY SINH)
+   */
+  public registerAnonymousStudent(
+    nickname: string,
+    grade: number,
+    pin?: string,
+    classLabel?: string
+  ): { ok: boolean; student?: StudentProfile; msg: string } {
+    const cleanNick = (nickname || '').trim().replace(/\s+/g, ' ');
+    if (cleanNick.length < 2) {
+      return { ok: false, msg: 'Vui lòng nhập biệt danh học tập (từ 2 ký tự trở lên)!' };
+    }
+    const g = [6, 7, 8, 9].includes(Number(grade)) ? Number(grade) : 8;
+    const cleanCls = (classLabel || `Khối ${g}`).trim().toUpperCase().replace(/^LỚP\s*/i, '');
+    const existing = this.students.find(
+      s => normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanNick) && s.grade === g
+    );
+    const pinHash = pin && pin.trim() ? hashStudentPin(pin.trim()) : '';
+
+    if (existing) {
+      if (existing.password && pinHash && existing.password !== pinHash) {
+        return { ok: false, msg: 'Biệt danh này đã có trên thiết bị với mã PIN khác. Vui lòng chọn biệt danh khác hoặc đăng nhập bằng mã PIN đúng!' };
+      }
+      this.setActiveStudent(existing);
+      return { ok: true, student: existing, msg: `Chào mừng ${existing.name} quay lại học tập!` };
+    }
+
+    const code = generateAnonymousStudentCode(g);
+    const newStu: StudentProfile = {
+      id: `stu-anon-${Date.now().toString(36)}`,
+      studentCode: code,
+      name: cleanNick,
+      username: code,
+      password: pinHash,
+      classId: `cls-k${g}`,
+      className: cleanCls,
+      grade: g,
+      gender: 'Nam',
+      dob: '',
+      parentPhone: '',
+      totalMeritPoints: 30,
+      attendancePoints: 15,
+      encouragementBonus: 15,
+      vocabPoints: 0,
+      practicePoints: 0,
+      examBonusPoints: 0,
+      studyTimeMinutes: 0,
+      timePoints: 0,
+      teacherBonus: 0,
+      vocabUnitsCompletedCount: 0,
+      studyProgressPercent: 0,
+      createdAt: new Date().toISOString(),
+      lastLoginDate: getLocalDateString(),
+      isSelfRegistered: true,
+    };
+
+    this.students.push(newStu);
+    this.saveStudents();
+    this.setActiveStudent(newStu);
+    this.recordCheckin(newStu, 'Tự đăng ký học tập (Ẩn danh)', `Bắt đầu ôn luyện Khối ${g}`);
+    this.syncToCloud(true).catch(() => {});
+    return {
+      ok: true,
+      student: newStu,
+      msg: `Đăng ký thành công! Mã học viên ẩn danh của em là ${code} (+30đ khởi động).`
+    };
+  }
+
+  public loginAnonymousStudent(
+    identifier: string,
+    pin?: string
+  ): { ok: boolean; student?: StudentProfile; msg: string } {
+    const cleanId = (identifier || '').trim().toLowerCase();
+    if (!cleanId) {
+      return { ok: false, msg: 'Vui lòng nhập Biệt danh hoặc Mã học viên ẩn danh!' };
+    }
+    const found = this.students.find(s =>
+      (s.studentCode || '').toLowerCase() === cleanId ||
+      (s.username || '').toLowerCase() === cleanId ||
+      normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanId)
+    );
+    if (!found) {
+      return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Em hãy bấm "Tự Đăng Ký Nhanh" chỉ mất 5 giây nhé!' };
+    }
+    if (found.password) {
+      const pinHash = hashStudentPin(pin || '');
+      if (!pin || pinHash !== found.password) {
+        return { ok: false, msg: 'Mã PIN / Mật khẩu chưa đúng!' };
+      }
+    }
+    this.setActiveStudent(found);
+    this.recordDailyLogin(found.id);
+    return { ok: true, student: found, msg: `Đăng nhập thành công! Chào ${found.name}.` };
   }
 
 
@@ -8823,7 +8607,7 @@ class StudentGradebookService {
 
         studentCode: student.studentCode,
 
-        studentName: student.name,
+        studentName: maskStudentPublicName(student.name, student.studentCode, student.grade),
 
         className: student.className,
 
@@ -9558,174 +9342,27 @@ Kính nhờ các Thầy/Cô Chủ nhiệm và Quý Phụ huynh phối hợp đô
 
 
 
-  public getOfficialStudentDob(studentName: string, className: string): string {
-
-    const cleanCls = normalizeClassName(className);
-
-    const rosters = (officialRosterData as Record<string, OfficialStudentRosterItem[]>)[cleanCls] || [];
-
-    const normName = normalizeVietnameseName(studentName);
-
-    const matched = rosters.find(r => normalizeVietnameseName(r.name) === normName);
-
-    if (matched && matched.dob) {
-
-      return this.normalizeDob(matched.dob);
-
-    }
-
-    const stu = this.students.find(s => normalizeVietnameseName(s.name) === normName && normalizeClassName(s.className) === cleanCls);
-
-    if (stu && stu.dob) {
-
-      return this.normalizeDob(stu.dob);
-
-    }
-
+  public getOfficialStudentDob(_studentName: string, _className: string): string {
     return '';
-
   }
-
-
 
   public isStudentIdentityVerified(studentId: string): boolean {
-
-    if (!studentId) return false;
-
-    try {
-
-      return localStorage.getItem(`gvai_dob_verified_${studentId}`) === 'true' ||
-
-             sessionStorage.getItem(`gvai_dob_verified_${studentId}`) === 'true';
-
-    } catch {
-
-      return false;
-
-    }
-
+    return Boolean(studentId);
   }
 
+  public setStudentIdentityVerified(_studentId: string, _verified: boolean = true): void {}
 
-
-  public setStudentIdentityVerified(studentId: string, verified: boolean = true): void {
-
-    if (!studentId) return;
-
-    try {
-
-      if (verified) {
-
-        localStorage.setItem(`gvai_dob_verified_${studentId}`, 'true');
-
-        sessionStorage.setItem(`gvai_dob_verified_${studentId}`, 'true');
-
-      } else {
-
-        localStorage.removeItem(`gvai_dob_verified_${studentId}`);
-
-        sessionStorage.removeItem(`gvai_dob_verified_${studentId}`);
-
-      }
-
-    } catch {}
-
-  }
-
-
-
-  public verifyStudentDob(student: StudentProfile, inputDob: string): { success: boolean; message: string } {
-
+  public verifyStudentDob(student: StudentProfile, _inputDob: string): { success: boolean; message: string } {
     if (!student) return { success: false, message: 'Chưa có thông tin học sinh!' };
-
-    const normInput = this.normalizeDob(inputDob);
-
-    if (!normInput || normInput.length < 8) {
-
-      return { success: false, message: 'Vui lòng nhập đầy đủ ngày, tháng, năm sinh (ví dụ: 14/08/2013)!' };
-
-    }
-
-
-
-    const officialDob = this.getOfficialStudentDob(student.name, student.className) || this.normalizeDob(student.dob || '');
-
-
-
-    // Nếu học sinh đã có ngày sinh trong sổ điểm chính thức của Thầy Thành
-
-    if (officialDob) {
-
-      if (normInput === officialDob) {
-
-        this.setStudentIdentityVerified(student.id, true);
-
-        return { success: true, message: 'Xác thực danh tính học sinh thành công!' };
-
-      } else {
-
-        return { 
-
-          success: false, 
-
-          message: `Ngày tháng năm sinh "${normInput}" không trùng khớp với sổ điểm bộ môn của Lớp ${student.className}! Em vui lòng kiểm tra lại ngày sinh chính xác trên giấy khai sinh nhé.` 
-
-        };
-
-      }
-
-    }
-
-
-
-    // Trường hợp học sinh lớp mở rộng chưa có ngày sinh trong sổ điểm:
-
-    student.dob = normInput;
-
-    this.updateStudent(student.id, { dob: normInput });
-
-    this.setStudentIdentityVerified(student.id, true);
-
-    return { success: true, message: 'Đã lưu và xác thực ngày sinh thành công!' };
-
+    return { success: true, message: 'Đã xác nhận phiên học tập an toàn!' };
   }
 
 
 
   public getOfficialClassesList(): Array<{ name: string; grade: number; totalStudents: number }> {
-
     const classMap = new Map<string, { name: string; grade: number; totalStudents: number }>();
 
-
-
-    // 1. Lớp từ officialRosterData gốc
-
-    const allData = officialRosterData as Record<string, OfficialStudentRosterItem[]>;
-
-    Object.entries(allData).forEach(([cls, list]) => {
-
-      const clean = normalizeClassName(cls);
-
-      const matchG = clean.match(/^(\d{1,2})/);
-
-      const gNum = matchG ? parseInt(matchG[1], 10) : 8;
-
-      classMap.set(clean, {
-
-        name: cls,
-
-        grade: gNum,
-
-        totalStudents: list.length
-
-      });
-
-    });
-
-
-
-    // 2. Lớp từ this.classes quản lý
-
+    // Lớp từ this.classes quản lý (Nhóm Khối 6-9)
     this.classes.forEach(c => {
 
       const clean = normalizeClassName(c.name);

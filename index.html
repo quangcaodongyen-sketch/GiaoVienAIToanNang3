@@ -16,11 +16,42 @@
         window.location.replace('https://www.dekiemtraso.com' + window.location.pathname + window.location.search + window.location.hash);
       }
 
-      // Tự động xóa bộ nhớ đệm cache phiên bản cũ và ép làm mới dữ liệu
+      // Tự động xóa bộ nhớ đệm cache & dữ liệu học sinh cũ phiên bản trước để đảm bảo An toàn mạng
       (function() {
-        var CURRENT_VER = "20261103_v24_one_line_nav_menu";
+        var CURRENT_VER = "20261208_v26_purge_students_admin_only";
         try {
           if (localStorage.getItem("app_build_version") !== CURRENT_VER) {
+            var oldStudentKeys = [
+              "gvai_gradebook_classes_v4_clean",
+              "gvai_gradebook_students_v4_clean",
+              "gvai_gradebook_submissions_v4_clean",
+              "gvai_gradebook_active_student_v4_clean",
+              "gvai_students_vault_permanent",
+              "gvai_submissions_vault_permanent",
+              "gvai_gradebook_checkin_logs_v5_clean",
+              "gvai_gradebook_official_rosters_v2",
+              "DONGYEN_REMEMBERED_STUDENT",
+              "DONGYEN_RECENT_STUDENTS",
+              "gvai_online_presence_v1",
+              "gvai_class_teams_v1",
+              "dvt_peer_invitations",
+              "gvai_student_vault_max_points_v2",
+              "gvai_gradebook_students_v4",
+              "gvai_gradebook_students_v3_dongyen",
+              "gvai_gradebook_students_v3",
+              "gvai_gradebook_students_v2",
+              "gvai_gradebook_students",
+              "gvai_students_dongyen",
+              "gvai_students",
+              "gvai_students_backup",
+              "ALL_STUDENTS_LIST",
+              "ENG_STUDENTS",
+              "ENG_STUDENT_PROFILE",
+              "gvai_vocab_progress_v1"
+            ];
+            for (var j = 0; j < oldStudentKeys.length; j++) {
+              try { localStorage.removeItem(oldStudentKeys[j]); } catch(err) {}
+            }
             localStorage.setItem("app_build_version", CURRENT_VER);
             if (window.caches) {
               caches.keys().then(function(keys) {

@@ -102,8 +102,8 @@ import { Trophy, Target, Upload, Trash2, PlusCircle, Lock, ShieldCheck, AlertCir
 import { documentStorageService, StorageFileItem } from '../services/documentStorageService';
 
 import { systemMaintenanceService } from '../services/systemMaintenanceService';
-import { OnlineStudentsBar } from './OnlineStudentsBar';
 import { onlinePresenceService } from '../services/onlinePresenceService';
+import { generateSafeNickname, maskStudentPublicName } from '../utils/privacyUtils';
 
 
 
@@ -897,13 +897,52 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [quickError, setQuickError] = useState<string>('');
 
-  // Chế độ đăng nhập ở Bước 1: 'pick' (chọn từ danh sách lớp) hoặc 'register' (đăng ký nhanh theo lớp nếu mất tài khoản)
-  const [authMode, setAuthMode] = useState<'pick' | 'register'>('pick');
+  // Chế độ đăng ký / đăng nhập ẩn danh An toàn mạng (Không lưu họ tên thật, không SĐT, không ngày sinh)
+  const [authMode, setAuthMode] = useState<'pick' | 'register'>('register');
+  const [anonGrade, setAnonGrade] = useState<number>(8);
+  const [anonNickname, setAnonNickname] = useState<string>(() => generateSafeNickname(8));
+  const [anonPin, setAnonPin] = useState<string>('');
+  const [anonLoginId, setAnonLoginId] = useState<string>('');
+  const [anonLoginPin, setAnonLoginPin] = useState<string>('');
+  const [anonError, setAnonError] = useState<string>('');
   const [regFullName, setRegFullName] = useState<string>('');
   const [regClassName, setRegClassName] = useState<string>('8A1');
   const [regParentPhone, setRegParentPhone] = useState<string>('');
   const [regError, setRegError] = useState<string>('');
   const [regSuccessMessage, setRegSuccessMessage] = useState<string | null>(null);
+
+  const handleAnonRegisterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAnonError('');
+    const res = studentGradebookService.registerAnonymousStudent(
+      anonNickname,
+      anonGrade,
+      anonPin,
+      `Khối ${anonGrade}`
+    );
+    if (!res.ok || !res.student) {
+      setAnonError(res.msg);
+      return;
+    }
+    setCurrentStudent(res.student);
+    saveStudentToDevice(res.student);
+    setShowAuthModal(false);
+    triggerWelcomeModal(res.student, false, 30, 0, true);
+  };
+
+  const handleAnonLoginSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAnonError('');
+    const res = studentGradebookService.loginAnonymousStudent(anonLoginId, anonLoginPin);
+    if (!res.ok || !res.student) {
+      setAnonError(res.msg);
+      return;
+    }
+    setCurrentStudent(res.student);
+    saveStudentToDevice(res.student);
+    setShowAuthModal(false);
+    triggerWelcomeModal(res.student, true, 15, 0, false);
+  };
 
   const [show3dMiniGames, setShow3dMiniGames] = useState<boolean>(false);
 
@@ -2778,6 +2817,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       }
 
+      if (tabParam === 'hsg' || rawHash === '#hsg' || rawPath.endsWith('/hsg')) {
+
+        return 'hsg';
+
+      }
+
     } catch (e) {}
 
     return 'vocab';
@@ -3009,51 +3054,16 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         </div>
       </div>
 
-      {/* THANH HIỂN THỊ HỌC SINH ĐANG ONLINE THỜI GIAN THỰC */}
-      <OnlineStudentsBar currentStudent={currentStudent} />
-
-      {/* =========================================================================
-          BANNER LỜI MỜI CÙNG HỌC (CHƯƠNG TRÌNH ĐÔI BẠN CÙNG TIẾN - THẦY ĐINH THÀNH)
-      ========================================================================= */}
-      {incomingInvite && incomingInvite.isValid && (
-        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 p-4 rounded-2xl shadow-xl border-2 border-amber-300 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-white text-slate-950 flex items-center justify-center text-2xl shadow-md shrink-0">
-              🤝
-            </div>
-            <div>
-              <div className="font-black text-sm sm:text-base flex items-center gap-2 flex-wrap text-white drop-shadow-sm">
-                <span>🎉 BẠN {incomingInvite.inviterName.toUpperCase()} {incomingInvite.className ? `(LỚP ${incomingInvite.className})` : ''} MỜI EM CÙNG HỌC!</span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-950 text-amber-300 text-xs font-black">
-                  +30Đ CẢ HAI BẠN
-                </span>
-              </div>
-              <div className="text-xs text-slate-950 font-bold mt-1">
-                {currentStudent ? (
-                  <span>✅ Em và bạn <strong>{incomingInvite.inviterName}</strong> đã được ghi nhận +30 điểm thi đua vào Bảng Vàng!</span>
-                ) : (
-                  <span>👉 Chọn tên em ở Form bên dưới hoặc Tự đăng ký mới để <strong>CẢ HAI BẠN CÙNG NHẬN NGAY +30 ĐIỂM</strong>!</span>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="px-3.5 py-1.5 rounded-xl bg-slate-950 text-amber-300 font-mono font-black text-xs sm:text-sm shadow-md flex items-center gap-1.5 border border-amber-400/40">
-              <span>⏰ Còn:</span>
-              <span>
-                {Math.floor(incomingInvite.remainingSeconds / 60).toString().padStart(2, '0')}:{(incomingInvite.remainingSeconds % 60).toString().padStart(2, '0')}
-              </span>
-            </div>
-          </div>
+      {/* BANNER AN TOÀN MẠNG & BẢO MẬT THÔNG TIN HỌC SINH */}
+      <div className="mb-4 px-4 py-3 rounded-2xl bg-slate-900/90 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+        <div className="flex items-center gap-2 font-bold">
+          <span>🔒</span>
+          <span>Chế độ An toàn mạng: Hệ thống đã ẩn toàn bộ danh sách học sinh công khai. Chỉ Quản trị viên Admin mới xem được danh sách tham gia và điểm số.</span>
         </div>
-      )}
-
-      {incomingInvite && !incomingInvite.isValid && incomingInvite.remainingSeconds <= 0 && (
-        <div className="bg-slate-800/90 text-slate-200 px-4 py-3 rounded-2xl border border-slate-700 mb-4 flex items-center justify-between text-xs">
-          <span>⏰ Lời mời cùng học từ bạn <strong>{incomingInvite.inviterName}</strong> đã quá thời hạn 1 tiếng. Tuy nhiên em vẫn nhận trọn vẹn điểm chuyên cần hôm nay khi tích cực ôn luyện!</span>
-          <button onClick={() => setIncomingInvite(null)} className="text-slate-400 hover:text-white font-bold ml-2 cursor-pointer">✕ Đóng</button>
-        </div>
-      )}
+        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-black shrink-0 self-start sm:self-auto">
+          Tự Đăng Ký Ẩn Danh • Bảo Mật 100%
+        </span>
+      </div>
 
       {inviteSuccessNotification && (
         <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 rounded-2xl shadow-xl border-2 border-emerald-300 mb-4 flex items-center justify-between gap-3 animate-in fade-in">
@@ -3068,124 +3078,36 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* =========================================================================
-          HỘP THƯ LỜI MỜI HỌC TỪ BẠN BÈ TRỰC TIẾP TRÊN WEB (THẦY ĐINH THÀNH)
-      ========================================================================= */}
-      {peerInvites && peerInvites.length > 0 && (
-        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-4 sm:p-5 shadow-2xl border-2 border-amber-300 text-slate-950 mb-5 animate-in fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-amber-400/50">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-white text-slate-950 flex items-center justify-center text-2xl shadow-md shrink-0">
-                💌
-              </div>
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-white drop-shadow-sm flex items-center gap-2 flex-wrap">
-                  <span>HỘP THƯ LỜI MỜI HỌC: BẠN BÈ ĐANG CHỜ EM CÙNG HỌC!</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-950 text-amber-300 text-xs font-black">
-                    {peerInvites.length} Lời Mời (+30đ)
-                  </span>
-                </h3>
-                <p className="text-xs text-slate-950 font-bold mt-0.5">
-                  Cứ mời và tự liên hệ nhau trong vòng 1 tiếng, ai vào học trước cũng được. Chấp nhận lời mời là bên mời được cộng ngay +30 điểm thi đua!
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowStudyBuddyStatsModal(true)}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-900 text-amber-300 font-black text-xs transition cursor-pointer shadow-md flex items-center gap-1.5 shrink-0"
-            >
-              <span>🏆 Xem Bảng Thống Kê Điểm Thưởng</span>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3.5">
-            {peerInvites.map(inv => {
-              const secLeft = Math.max(0, Math.floor((inv.expiresAt - Date.now()) / 1000));
-              const isTargetedToMe = currentStudent && inv.targetStudentName && normalizeVietnameseName(inv.targetStudentName) === normalizeVietnameseName(currentStudent.name);
-              const alreadyAcceptedByMe = currentStudent && inv.acceptedBy && inv.acceptedBy.some((a: any) => a.studentId === currentStudent.id);
-
-              return (
-                <div
-                  key={inv.id}
-                  className="bg-white/95 dark:bg-slate-900/95 p-3.5 rounded-2xl border-2 border-amber-300 dark:border-amber-500/50 shadow-md flex flex-col justify-between gap-3 text-slate-900 dark:text-white"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 text-[11px] font-black uppercase">
-                        {isTargetedToMe ? '🎯 MỜI ĐÍCH DANH EM' : `📢 LỜI MỜI LỚP ${inv.inviterClass}`}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-lg bg-slate-950 text-amber-300 font-mono text-[11px] font-black">
-                        ⏰ Còn: {Math.floor(secLeft / 60).toString().padStart(2, '0')}:{(secLeft % 60).toString().padStart(2, '0')}
-                      </span>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <span className="text-2xl shrink-0">🤝</span>
-                      <div>
-                        <div className="text-sm font-black text-blue-900 dark:text-blue-300">
-                          Bạn <strong>{inv.inviterName}</strong> (Lớp {inv.inviterClass})
-                        </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                          {isTargetedToMe
-                            ? `Gửi lời nhắn: "Cậu vào học cùng tớ nhé, hai đứa mình cùng ôn luyện từ vựng để được +30 điểm nha!"`
-                            : `Đang rủ bạn bè lớp ${inv.inviterClass} cùng vào làm bài tập SGK & từ vựng trên web!`}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-                      ⭐ Cả hai bạn cùng nhận +30đ
-                    </span>
-                    {alreadyAcceptedByMe ? (
-                      <span className="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-black text-xs flex items-center gap-1">
-                        ✅ Đã cùng học thành công!
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleAcceptPeerInvite(inv.id)}
-                        className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs transition cursor-pointer shadow-md flex items-center gap-1 animate-pulse"
-                      >
-                        <span>👉 Chấp Nhận & Vào Học Cùng Bạn (+30đ)</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* =========================================================================
           BƯỚC 1: ĐĂNG NHẬP / THÔNG TIN HỌC SINH ĐANG HỌC
       ========================================================================= */}
       {!currentStudent ? (
-        /* Trường hợp 1: Chưa đăng nhập -> Hiện Form Đăng Nhập trực quan 1-Chạm */
-        <div className="bg-gradient-to-br from-white via-blue-50/70 to-indigo-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 rounded-2xl border-2 border-blue-500/50 p-4 sm:p-5 shadow-xl mb-4 animate-in fade-in space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-blue-200/80 dark:border-slate-800">
+        /* Bước 1: Tự đăng ký đơn giản & Bảo mật An toàn mạng (Không lưu họ tên thật / SĐT / Ngày sinh) */
+        <div className="bg-gradient-to-br from-white via-emerald-50/50 to-blue-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 rounded-2xl border-2 border-emerald-500/50 p-4 sm:p-5 shadow-xl mb-4 animate-in fade-in space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-emerald-200/80 dark:border-slate-800">
             <div className="flex items-center gap-2.5">
-              <span className="px-3 py-1 rounded-xl bg-blue-600 text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5">
-                <span>🔑</span>
-                <span>BƯỚC 1: ĐĂNG NHẬP</span>
+              <span className="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                <span>🛡️</span>
+                <span>AN TOÀN MẠNG</span>
               </span>
               <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-                CHỌN LỚP &amp; HỌ TÊN EM ĐỂ VÀO HỌC
+                TỰ ĐĂNG KÝ ẨN DANH &amp; LUYỆN TẬP NGAY (KHỐI 6 - 9)
               </h3>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-xs font-bold">
-                🎁 Tặng +{loginRewardInfo.points}đ đăng nhập lần đầu mỗi ngày
-              </span>
-              <span className="text-xs text-slate-500 font-bold hidden sm:inline">
-                Miễn phí 100%
+                🔒 Ẩn họ tên thật • Bảo mật thông tin
               </span>
             </div>
           </div>
 
-          {/* GỢI Ý 1-CHẠM VÀO HỌC LẠI NẾU ĐÃ CÓ BẢN LƯU TRÊN THIẾT BỊ NÀY */}
+          <div className="p-3 rounded-xl bg-blue-50/90 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs text-blue-950 dark:text-blue-200 flex items-start gap-2.5">
+            <span className="text-lg shrink-0">🛡️</span>
+            <p className="leading-relaxed">
+              <strong>Các em học sinh thân mến!</strong> Để bảo vệ an toàn mạng và thông tin cá nhân của học sinh, hệ thống <strong>không thu thập họ tên thật đầy đủ, ngày sinh hay số điện thoại</strong>. Các em chỉ cần chọn khối lớp và đặt một <strong>Biệt danh</strong> để lưu tiến độ học tập riêng của mình.
+            </p>
+          </div>
+
+          {/* 1-CHẠM TIẾP TỤC NẾU ĐÃ LƯU TRÊN THIẾT BỊ NÀY */}
           {rememberedStudent && (
             <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-3.5 sm:p-4 rounded-xl text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-emerald-300/60">
               <div className="flex items-center gap-2.5">
@@ -3194,10 +3116,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 </div>
                 <div>
                   <div className="text-[11px] text-emerald-100 font-bold uppercase tracking-wider">
-                    Thiết bị ghi nhận tên em:
+                    Tài khoản đã lưu trên thiết bị này:
                   </div>
                   <h4 className="text-sm sm:text-base font-black text-white">
-                    {rememberedStudent.name} — Lớp {rememberedStudent.className}
+                    {maskStudentPublicName(rememberedStudent.name, rememberedStudent.studentCode, rememberedStudent.grade)} — Khối {rememberedStudent.grade || 8}
                   </h4>
                 </div>
               </div>
@@ -3215,523 +3137,189 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   onClick={() => {
                     localStorage.removeItem('DONGYEN_REMEMBERED_STUDENT');
                     setRememberedStudent(null);
-                    setQuickFullName('');
                   }}
                   className="px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition cursor-pointer"
-                  title="Nhập học sinh khác"
                 >
-                  Chọn Bạn Khác
+                  Đổi Tài Khoản
                 </button>
               </div>
             </div>
           )}
 
-          {/* GỢI Ý CÁC BẠN VỪA HỌC TRÊN THIẾT BỊ (CHO ANH CHỊ EM DÙNG CHUNG MÁY) */}
-          {recentStudents.length > 1 && (
-            <div className="flex items-center gap-2 flex-wrap p-2 rounded-xl bg-blue-50/70 dark:bg-slate-800/60 border border-blue-200 dark:border-slate-700 text-xs">
-              <span className="text-slate-600 dark:text-slate-300 font-bold shrink-0">Chọn nhanh bạn học:</span>
-              {recentStudents.map((rc, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleOneTapLogin(rc.name, rc.className)}
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-slate-600 hover:bg-blue-100 font-bold transition flex items-center gap-1 cursor-pointer"
-                >
-                  <span>👤 {rc.name} ({rc.className})</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* TAB CHUYỂN ĐỔI CHẾ ĐỘ Ở BƯỚC 1: 1. ĐÃ CÓ TÊN TRONG LỚP | 2. TỰ ĐĂNG KÝ TÀI KHOẢN MỚI */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-blue-100/70 dark:bg-slate-800/80 border border-blue-200 dark:border-slate-700">
+          {/* TAB CHỌN: 1. TỰ ĐĂNG KÝ NHANH | 2. ĐĂNG NHẬP */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-emerald-100/70 dark:bg-slate-800/80 border border-emerald-200 dark:border-slate-700">
             <button
               type="button"
-              onClick={() => { setAuthMode('pick'); setQuickError(''); }}
+              onClick={() => { setAuthMode('register'); setAnonError(''); }}
+              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                authMode === 'register'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/60'
+              }`}
+            >
+              <span>✨</span>
+              <span>1. TỰ ĐĂNG KÝ NHANH (5 GIÂY)</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setAuthMode('pick'); setAnonError(''); }}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'pick'
-                  ? 'bg-blue-600 text-white shadow-md ring-2 ring-blue-300'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60'
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/60'
               }`}
             >
               <span>🔑</span>
-              <span>1. ĐÃ CÓ TÊN TRONG LỚP (Chọn Tên Vào Học)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => { setAuthMode('register'); setRegError(''); }}
-              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                authMode === 'register'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg ring-2 ring-emerald-300 scale-[1.01]'
-                  : 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-300'
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-amber-300 animate-pulse" />
-              <span>✨ 2. TỰ ĐĂNG KÝ TÀI KHOẢN MỚI (Tặng +50đ)</span>
+              <span>2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ TẠO</span>
             </button>
           </div>
 
-          {authMode === 'pick' ? (
-            /* =========================================================================
-                CHẾ ĐỘ 1: DANH SÁCH LỰA CHỌN GỌN GÀNG: CHỌN KHỐI -> CHỌN LỚP -> CHỌN TÊN HS
-            ========================================================================= */
-            <form onSubmit={handleQuickAccessSubmit} className="space-y-4">
-              {quickError && (
-                <div className="p-3.5 rounded-2xl bg-rose-500/15 border-2 border-rose-500/40 text-rose-700 dark:text-rose-200 text-xs sm:text-sm font-black text-center shadow-md animate-shake">
-                  ⚠️ {quickError}
-                </div>
-              )}
+          {anonError && (
+            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 text-rose-700 dark:text-rose-300 text-xs font-bold text-center">
+              ⚠️ {anonError}
+            </div>
+          )}
 
-              {/* BỘ 3 DANH SÁCH LỰA CHỌN GỌN GÀNG (3 CỘT TRÊN MÁY TÍNH / XẾP CHỒNG TRÊN ĐIỆN THOẠI) */}
-              <div className="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-slate-900/90 border-2 border-blue-400/50 shadow-xl backdrop-blur-xl space-y-4">
-                
-                {/* Tiêu đề hướng dẫn */}
-                <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-black text-xs shadow-md">
-                      📋
-                    </span>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-tight">
-                        Chọn Khối ➔ Chọn Lớp ➔ Chọn Tên Em Để Vào Học
-                      </h4>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Hệ thống tự động đồng bộ theo danh sách 19 lớp và 743 học sinh toàn trường
-                      </p>
-                    </div>
+          {authMode === 'register' ? (
+            <form onSubmit={handleAnonRegisterSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-slate-700 space-y-2">
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+                    1. Chọn Khối Học (*):
+                  </label>
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {[6, 7, 8, 9].map(g => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => {
+                          setAnonGrade(g);
+                          setAnonNickname(generateSafeNickname(g));
+                        }}
+                        className={`py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
+                          anonGrade === g
+                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                            : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                        }`}
+                      >
+                        Lớp {g}
+                      </button>
+                    ))}
                   </div>
-                  {quickClassName && (
-                    <span className="hidden sm:inline-flex px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-black border border-blue-300 dark:border-blue-700">
-                      Đang chọn: Lớp {quickClassName.trim().toUpperCase()}
-                    </span>
-                  )}
                 </div>
 
-                {/* 3 CỘT DANH SÁCH LỰA CHỌN */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-
-                  {/* CỘT 1: CHỌN KHỐI */}
-                  {(() => {
-                    const gradeNum = parseInt(quickClassName.replace(/\D/g, ''), 10) || 6;
-                    const activeGrade = [6, 7, 8, 9].includes(gradeNum) ? gradeNum : 'other';
-
-                    return (
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5 shadow-2xs">
-                        <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <span className="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-[11px] font-black">1</span>
-                            <span>Chọn Khối Lớp (*):</span>
-                          </span>
-                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-                            {activeGrade === 'other' ? 'Khối khác' : `Khối ${activeGrade}`}
-                          </span>
-                        </label>
-
-                        {/* Dropdown Select Khối */}
-                        <div className="relative">
-                          <select
-                            value={activeGrade}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              if (val === '6') setQuickClassName('6A1');
-                              else if (val === '7') setQuickClassName('7A1');
-                              else if (val === '8') setQuickClassName('8A1');
-                              else if (val === '9') setQuickClassName('9A1');
-                              setQuickFullName('');
-                              setQuickError('');
-                              setQuickAutocorrectNote(null);
-                            }}
-                            className="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-400/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-black focus:border-emerald-500 focus:ring-2 focus:ring-emerald-300 outline-hidden cursor-pointer shadow-xs"
-                          >
-                            <option value={6}>Khối 6 (5 lớp • 6A1 đến 6A5)</option>
-                            <option value={7}>Khối 7 (5 lớp • 7A1 đến 7A5)</option>
-                            <option value={8}>Khối 8 (5 lớp • 8A1 đến 8A5)</option>
-                            <option value={9}>Khối 9 (4 lớp • 9A1 đến 9A4)</option>
-                            <option value="other">Tất cả 19 lớp toàn trường</option>
-                          </select>
-                        </div>
-
-
-                      </div>
-                    );
-                  })()}
-
-                  {/* CỘT 2: CHỌN LỚP */}
-                  {(() => {
-                    const gradeNum = parseInt(quickClassName.replace(/\D/g, ''), 10) || 6;
-                    const classList = 
-                      gradeNum === 6 ? ['6A1', '6A2', '6A3', '6A4', '6A5'] :
-                      gradeNum === 7 ? ['7A1', '7A2', '7A3', '7A4', '7A5'] :
-                      gradeNum === 8 ? ['8A1', '8A2', '8A3', '8A4', '8A5'] :
-                      gradeNum === 9 ? ['9A1', '9A2', '9A3', '9A4'] :
-                      ['6A1', '6A2', '6A3', '6A4', '6A5', '7A1', '7A2', '7A3', '7A4', '7A5', '8A1', '8A2', '8A3', '8A4', '8A5', '9A1', '9A2', '9A3', '9A4'];
-
-                    
-
-                    return (
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5 shadow-2xs">
-                        <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <span className="w-5 h-5 rounded-lg bg-blue-600 text-white flex items-center justify-center text-[11px] font-black">2</span>
-                            <span>Chọn Lớp (*):</span>
-                          </span>
-                          <span className="text-[11px] text-blue-600 dark:text-blue-400 font-bold">
-                            {classList.length} lớp
-                          </span>
-                        </label>
-
-                        {/* Dropdown Select Lớp */}
-                        <div className="relative">
-                          <select
-                            value={quickClassName.trim().toUpperCase()}
-                            onChange={(e) => {
-                              const cls = e.target.value;
-                              setQuickClassName(cls);
-                              setQuickError('');
-                              const newRoster = studentGradebookService.getOfficialRoster(cls);
-                              if (quickFullName.trim() && !newRoster.includes(quickFullName.trim())) {
-                                setQuickFullName('');
-                                setQuickAutocorrectNote(null);
-                              }
-                            }}
-                            className="w-full px-3 py-2.5 rounded-xl border-2 border-blue-400/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-black focus:border-blue-500 focus:ring-2 focus:ring-blue-300 outline-hidden cursor-pointer shadow-xs"
-                          >
-                            {classList.map(cls => {
-                              const count = studentGradebookService.getOfficialRoster(cls).length || 37;
-                              return (
-                                <option key={cls} value={cls}>
-                                  Lớp {cls} ({count} học sinh)
-                                </option>
-                              );
-                            })}
-                          </select>
-                        </div>
-
-
-                      </div>
-                    );
-                  })()}
-
-                  {/* CỘT 3: CHỌN TÊN EM TRONG SỔ ĐIỂM */}
-                  {(() => {
-                    const roster = studentGradebookService.getOfficialRoster(quickClassName) || [];
-
-                    return (
-                      <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5 shadow-2xs">
-                        <label className="text-xs font-black text-slate-800 dark:text-slate-100 flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <span className="w-5 h-5 rounded-lg bg-amber-500 text-white flex items-center justify-center text-[11px] font-black">3</span>
-                            <span>Chọn Tên Em (*):</span>
-                          </span>
-                          <span className="text-[11px] text-amber-600 dark:text-amber-400 font-bold">
-                            {roster.length} em trong lớp
-                          </span>
-                        </label>
-
-                        {/* Dropdown Select Danh sách Tên */}
-                        <div className="relative">
-                          <select
-                            value={quickFullName}
-                            onChange={(e) => {
-                              const name = e.target.value;
-                              setQuickFullName(name);
-                              setQuickError('');
-                              if (name) {
-                                setQuickAutocorrectNote({
-                                  original: name,
-                                  corrected: name,
-                                  isOfficial: true
-                                });
-                              } else {
-                                setQuickAutocorrectNote(null);
-                              }
-                            }}
-                            className="w-full px-3 py-2.5 rounded-xl border-2 border-amber-400/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-black focus:border-amber-500 focus:ring-2 focus:ring-amber-300 outline-hidden cursor-pointer shadow-xs"
-                          >
-                            <option value="">-- Bấm chọn Tên em ({roster.length} em) --</option>
-                            {roster.map((name, idx) => (
-                              <option key={name} value={name}>
-                                #{idx + 1}. {name}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-
-                      </div>
-                    );
-                  })()}
-
-                </div>
-
-                {/* Thông tin học sinh đã chọn (gọn gàng, thanh lịch) */}
-                {quickFullName.trim() && (
-                  <div className="mt-3 p-3 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-blue-500/15 to-indigo-500/15 border border-emerald-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs animate-in fade-in">
-                    <div className="flex items-center gap-2">
-                      <span className="text-base">🎉</span>
-                      <span>
-                        Học sinh đã chọn: <strong className="text-blue-700 dark:text-blue-300 font-black text-sm">{quickFullName}</strong> — Lớp <strong className="text-emerald-700 dark:text-emerald-300 font-black text-sm">{quickClassName.trim().toUpperCase()}</strong>
-                      </span>
-                    </div>
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-slate-700 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-black text-slate-800 dark:text-slate-100">
+                      2. Biệt Danh Học Tập (*):
+                    </label>
                     <button
                       type="button"
-                      onClick={() => {
-                        setQuickFullName('');
-                        setQuickAutocorrectNote(null);
-                      }}
-                      className="text-rose-500 hover:text-rose-700 font-bold text-xs underline cursor-pointer self-end sm:self-center"
+                      onClick={() => setAnonNickname(generateSafeNickname(anonGrade))}
+                      className="text-[11px] font-black text-blue-600 hover:underline cursor-pointer"
                     >
-                      ✕ Chọn bạn khác
+                      🎲 Gợi ý tên hay
                     </button>
                   </div>
-                )}
-              </div>
-
-              {/* NÚT VÀO HỌC NGAY */}
-              <button
-                type="submit"
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-lg shadow-blue-500/25 transition cursor-pointer flex items-center justify-center gap-2"
-              >
-                <Sparkles className="w-5 h-5 text-amber-300" />
-                <span>🚀 VÀO HỌC NGAY (+{loginRewardInfo.points}đ Lần Đầu Trong Ngày)</span>
-              </button>
-
-              {/* Lối tắt nhỏ gọn nếu học sinh mất tài khoản hoặc cần đăng ký mới */}
-              <div className="text-center pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMode('register');
-                    setRegClassName(quickClassName);
-                    if (quickFullName.trim()) setRegFullName(quickFullName.trim());
-                  }}
-                  className="text-xs text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-cyan-300 underline cursor-pointer transition"
-                >
-                  💡 Em chưa có tên trong danh sách hoặc đổi thiết bị? Bấm vào đây để đăng ký nhanh
-                </button>
-              </div>
-            </form>
-          ) : (
-            /* =========================================================================
-                CHẾ ĐỘ 2: ĐĂNG KÝ NHANH THEO LỚP (DÀNH CHO HỌC SINH MẤT TÀI KHOẢN HOẶC MỚI)
-            ========================================================================= */
-            <form onSubmit={handleQuickRegisterSubmit} className="space-y-3.5 animate-in fade-in">
-              {regError && (
-                <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-bold text-center">
-                  ⚠️ {regError}
-                </div>
-              )}
-              {regSuccessMessage && (
-                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold text-center">
-                  🎉 {regSuccessMessage}
-                </div>
-              )}
-
-              <div className="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-950 dark:text-emerald-200 space-y-1">
-                <div className="font-black text-sm flex items-center gap-1.5 text-emerald-800 dark:text-emerald-300">
-                  <Sparkles className="w-4 h-4 text-emerald-600" />
-                  <span>TỰ ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI & VÀO HỌC NGAY</span>
-                </div>
-                <p className="text-[11px] leading-relaxed">
-                  • <strong>Học sinh tự đăng ký:</strong> Các em chỉ cần chọn Lớp và gõ Họ và Tên của mình. Hệ thống sẽ tự động tạo tài khoản, tặng ngay <strong>+{loginRewardInfo.points} điểm chuyên cần</strong> khởi động thi đua và đăng nhập vào học ngay lập tức!
-                </p>
-                <p className="text-[11px] leading-relaxed">
-                  • <strong>Đã có tài khoản nhưng đổi thiết bị?</strong> Chỉ cần nhập lại đúng Họ Tên và Lớp, hệ thống sẽ <strong>tự động khôi phục và bảo toàn 100% điểm số cũ</strong> trong Két Sắt Điểm (Vault)!
-                </p>
-              </div>
-
-              {/* BƯỚC 1: CHỌN LỚP */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-emerald-900/60 shadow-2xs space-y-2">
-                <div className="flex items-center justify-between text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
-                    <span>Chọn Lớp của em (*):</span>
-                  </span>
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-                    Đang chọn: Lớp {regClassName.trim().toUpperCase()}
-                  </span>
-                </div>
-
-                {/* KHỐI 9 */}
-                <div className="space-y-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-                    <span>Khối 9 (4 lớp - 9A1 đến 9A4):</span>
-                  </div>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {['9A1', '9A2', '9A3', '9A4'].map(cls => {
-                      const isSelected = regClassName.trim().toUpperCase() === cls;
-                      return (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => { setRegClassName(cls); setRegError(''); }}
-                          className={`py-2 px-1 rounded-xl text-center transition cursor-pointer font-black text-xs sm:text-sm ${
-                            isSelected
-                              ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md ring-2 ring-purple-300 scale-[1.02]'
-                              : 'bg-purple-50/50 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 border border-purple-200/70 hover:bg-purple-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* KHỐI 8 */}
-                <div className="space-y-1 pt-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                    <span>Khối 8 (5 lớp - 8A1 đến 8A5):</span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {['8A1', '8A2', '8A3', '8A4', '8A5'].map(cls => {
-                      const isSelected = regClassName.trim().toUpperCase() === cls;
-                      return (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => { setRegClassName(cls); setRegError(''); }}
-                          className={`py-2 px-1 rounded-xl text-center transition cursor-pointer font-black text-xs sm:text-sm ${
-                            isSelected
-                              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md ring-2 ring-blue-300 scale-[1.02]'
-                              : 'bg-blue-50/50 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 border border-blue-200/70 hover:bg-blue-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* KHỐI 7 */}
-                <div className="space-y-1 pt-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span>Khối 7 (5 lớp - 7A1 đến 7A5):</span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {['7A1', '7A2', '7A3', '7A4', '7A5'].map(cls => {
-                      const isSelected = regClassName.trim().toUpperCase() === cls;
-                      return (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => { setRegClassName(cls); setRegError(''); }}
-                          className={`py-2 px-1 rounded-xl text-center transition cursor-pointer font-black text-xs sm:text-sm ${
-                            isSelected
-                              ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-md ring-2 ring-amber-300 scale-[1.02]'
-                              : 'bg-amber-50/50 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 border border-amber-200/70 hover:bg-amber-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* KHỐI 6 */}
-                <div className="space-y-1 pt-1">
-                  <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>Khối 6 (5 lớp - 6A1 đến 6A5):</span>
-                  </div>
-                  <div className="grid grid-cols-5 gap-1.5">
-                    {['6A1', '6A2', '6A3', '6A4', '6A5'].map(cls => {
-                      const isSelected = regClassName.trim().toUpperCase() === cls;
-                      return (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => { setRegClassName(cls); setRegError(''); }}
-                          className={`py-2 px-1 rounded-xl text-center transition cursor-pointer font-black text-xs sm:text-sm ${
-                            isSelected
-                              ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md ring-2 ring-emerald-300 scale-[1.02]'
-                              : 'bg-emerald-50/50 dark:bg-slate-700/60 text-slate-700 dark:text-slate-200 border border-emerald-200/70 hover:bg-emerald-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Lớp khác hoặc tự gõ */}
-                <div className="pt-1 flex items-center gap-2">
-                  <span className="text-[11px] text-slate-400 whitespace-nowrap">Khối khác hoặc tự gõ:</span>
                   <input
                     type="text"
-                    value={regClassName}
-                    onChange={(e) => { setRegClassName(e.target.value); setRegError(''); }}
-                    placeholder="Ví dụ: 8A1, 6A2, 10A1..."
-                    className="flex-1 px-3 py-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-bold uppercase font-mono outline-hidden"
+                    required
+                    value={anonNickname}
+                    onChange={e => setAnonNickname(e.target.value)}
+                    placeholder="VD: Cú Mèo K8-204 (Không ghi tên thật)"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-bold outline-hidden"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-2">
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+                    3. Mã PIN bảo vệ (tùy chọn):
+                  </label>
+                  <input
+                    type="password"
+                    value={anonPin}
+                    onChange={e => setAnonPin(e.target.value)}
+                    placeholder="VD: 1234 (hoặc để trống)"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-mono outline-hidden"
                   />
                 </div>
               </div>
 
-              {/* BƯỚC 2: NHẬP HỌ VÀ TÊN */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-emerald-900/60 shadow-2xs space-y-2">
-                <div className="flex items-center justify-between text-xs sm:text-sm font-black text-slate-800 dark:text-slate-100">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-md bg-emerald-600 text-white flex items-center justify-center text-xs">2</span>
-                    <span>Nhập Họ và Tên em (*):</span>
-                  </span>
-                  <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-                    Gõ có dấu hoặc không dấu
-                  </span>
-                </div>
-                <input
-                  type="text"
-                  required
-                  value={regFullName}
-                  onChange={(e) => { setRegFullName(e.target.value); setRegError(''); }}
-                  placeholder="Ví dụ: Hoàng Gia Bảo, Nguyễn Quốc Trọng, Vũ Huyền Linh..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 dark:border-emerald-700 bg-emerald-50/20 dark:bg-slate-900 text-slate-900 dark:text-white text-sm font-bold focus:border-emerald-500 outline-hidden"
-                />
-              </div>
-
-              {/* BƯỚC 3: SĐT / ZALO PHỤ HUYNH (TÙY CHỌN) */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
-                  <span className="flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-md bg-slate-400 text-white flex items-center justify-center text-xs">3</span>
-                    <span>Số điện thoại / Zalo phụ huynh (tùy chọn):</span>
-                  </span>
-                  <span className="text-[11px] text-slate-400 font-normal">Để nhận thông báo thi đua</span>
-                </div>
-                <input
-                  type="tel"
-                  value={regParentPhone}
-                  onChange={(e) => setRegParentPhone(e.target.value)}
-                  placeholder="Ví dụ: 0915213717..."
-                  className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-medium outline-hidden"
-                />
-              </div>
-
-              {/* NÚT BẤM ĐĂNG KÝ VÀ VÀO HỌC NGAY */}
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-5 h-5 text-amber-300" />
-                <span>🚀 BẤM ĐĂNG KÝ VÀ VÀO HỌC NGAY (+{loginRewardInfo.points}đ Lần Đầu)</span>
+                <span>🚀 TẠO TÀI KHOẢN ẨN DANH &amp; VÀO HỌC NGAY (+30đ)</span>
               </button>
-
-              <div className="text-center pt-1">
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('pick')}
-                  className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-bold cursor-pointer"
-                >
-                  ← Quay lại danh sách có sẵn (Chọn tên trong 743 em)
-                </button>
+            </form>
+          ) : (
+            <form onSubmit={handleAnonLoginSubmit} className="space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 space-y-1.5">
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+                    Biệt danh hoặc Mã học viên (*):
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={anonLoginId}
+                    onChange={e => setAnonLoginId(e.target.value)}
+                    placeholder="VD: HS8-4921 hoặc Biệt danh của em..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-bold outline-hidden"
+                  />
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 space-y-1.5">
+                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+                    Mã PIN (nếu đã đặt):
+                  </label>
+                  <input
+                    type="password"
+                    value={anonLoginPin}
+                    onChange={e => setAnonLoginPin(e.target.value)}
+                    placeholder="Để trống nếu chưa đặt PIN..."
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-mono outline-hidden"
+                  />
+                </div>
               </div>
+
+              <button
+                type="submit"
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>🔑 ĐĂNG NHẬP VÀO HỌC NGAY</span>
+              </button>
             </form>
           )}
+
+          {/* LỐI TẮT LUYỆN TẬP NGAY KHÔNG CẦN ĐĂNG KÝ */}
+          <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
+              Hoặc bắt đầu luyện tập tự do ngay (không cần đăng ký):
+            </span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('hsg');
+                  window.scrollTo({ top: 520, behavior: 'smooth' });
+                }}
+                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow cursor-pointer flex items-center gap-1.5"
+              >
+                <span>🏆 Vào Ôn Thi HSG (6-9)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('vocab');
+                  window.scrollTo({ top: 520, behavior: 'smooth' });
+                }}
+                className="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-black text-xs cursor-pointer"
+              >
+                📘 Học Từ Vựng &amp; Bài Tập
+              </button>
+            </div>
+          </div>
         </div>
       ) : (
         /* Trường hợp 2: ĐÃ ĐĂNG NHẬP -> Thẻ học sinh tinh tế, đĩnh đạc */
@@ -3786,28 +3374,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
               <button
                 type="button"
-                onClick={() => setShowInviteModal(true)}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-black text-xs transition cursor-pointer shadow-md flex items-center gap-1.5 animate-pulse"
-                title="Mời bạn cùng học - Không giới hạn số lượng, hiệu lực 1 tiếng, nhận ngay +30 điểm cho cả 2 bạn"
-              >
-                <span>🤝 Mời Bạn (+30đ)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowStudyBuddyStatsModal(true)}
-                className="px-3 py-1.5 rounded-xl bg-indigo-900/80 hover:bg-indigo-800 text-indigo-100 hover:text-white text-xs font-bold transition cursor-pointer border border-indigo-500/50 flex items-center gap-1.5 shadow-xs"
-                title="Xem Bảng Thống Kê Điểm Thưởng Đôi Bạn Cùng Tiến"
-              >
-                <span>🏆 Bảng Thưởng (+30đ)</span>
-              </button>
-              <button
-                type="button"
                 onClick={handleSwitchOtherStudent}
                 className="px-3 py-1.5 rounded-xl bg-blue-900/70 hover:bg-blue-800 text-blue-100 hover:text-white text-xs font-bold transition cursor-pointer border border-blue-600/50 flex items-center gap-1.5 shadow-xs"
-                title="Đổi bạn học khác vào học"
+                title="Đăng xuất hoặc đổi sang tài khoản tự đăng ký khác trên thiết bị này"
               >
                 <RotateCw className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Đổi Bạn Khác</span>
+                <span>Đổi Tài Khoản</span>
               </button>
             </div>
           </div>
@@ -3910,12 +3482,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 ring-2 ring-emerald-300 scale-[1.02]'
                 : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
             }`}
-            title="Bước 5: Thống kê xem điểm cá nhân, theo lớp, theo khối, toàn trường và danh sách chưa đăng nhập"
+            title="Bước 5: Xem điểm và tiến độ luyện tập cá nhân của riêng em (được bảo mật riêng tư)"
           >
             <Trophy className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-amber-300' : 'text-amber-400'}`} />
             <div className="min-w-0">
-              <div className="text-sm sm:text-base md:text-lg font-black truncate">THỐNG KÊ ĐIỂM</div>
-              <div className={`text-xs sm:text-sm font-bold truncate hidden sm:block ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-emerald-100' : 'text-emerald-800'}`}>Điểm &amp; Xếp Hạng</div>
+              <div className="text-sm sm:text-base md:text-lg font-black truncate">KẾT QUẢ CỦA EM</div>
+              <div className={`text-xs sm:text-sm font-bold truncate hidden sm:block ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-emerald-100' : 'text-emerald-800'}`}>Điểm &amp; Tiến Độ Cá Nhân</div>
             </div>
           </button>
         </div>
@@ -4050,13 +3622,13 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('hsg')}
-            className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
               activeTab === 'hsg'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-slate-950 font-black shadow-md border border-amber-300'
+                : 'bg-amber-50 hover:bg-amber-100 text-amber-950 font-black border border-amber-300 shadow-xs'
             }`}
           >
-            <span>🏆 Thi HSG</span>
+            <span>🏆 Ôn Thi HSG (6-9)</span>
           </button>
 
           {activeTab === 'vocab' && (
@@ -4103,8 +3675,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         </div>
       )}
 
-      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 5: THỐNG KÊ XEM ĐIỂM */}
-      {['teams', 'leaderboard', 'tracking'].includes(activeTab) && (
+      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 5 (CHỈ HIỂN THỊ KHI ADMIN ĐĂNG NHẬP) */}
+      {['teams', 'leaderboard', 'tracking'].includes(activeTab) && (isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) && (
         <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-emerald-300 shadow-sm text-xs sm:text-sm md:text-base font-black text-slate-900">
           <button
             type="button"
@@ -4119,7 +3691,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }`}
           >
             <Trophy className="w-4 h-4 text-amber-300" />
-            <span>🏆 1. Bảng Tổng Hợp Điểm (Toàn Trường, Khối, Lớp, DS Chưa Đăng Nhập)</span>
+            <span>🏆 1. Bảng Tổng Hợp Học Sinh (Chỉ Admin Xem)</span>
           </button>
 
           <button
@@ -4134,7 +3706,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border-2 border-emerald-200/80 shadow-xs hover:border-emerald-500 text-xs sm:text-sm md:text-base'
             }`}
           >
-            <span>⚔️ 2. Đua Top 4 Tổ Thi Đua Trong Lớp</span>
+            <span>⚔️ 2. Thống Kê Nhóm Khối (Chỉ Admin Xem)</span>
           </button>
         </div>
       )}
@@ -4145,7 +3717,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-base">💡</span>
             <span>
-              <strong>Lưu ý:</strong> Em chưa đăng nhập ở <strong>BƯỚC 1</strong> (phía trên). Hãy chọn Lớp &amp; Tên để hệ thống tự động cộng +30đ và lưu kết quả bài làm cho em nhé!
+              <strong>Gợi ý:</strong> Em có thể tự đăng ký nhanh bằng <strong>Biệt danh ẩn danh</strong> (không cần họ tên thật) ở phía trên để hệ thống lưu lại điểm luyện tập và lịch sử bài làm của riêng em nhé!
             </span>
           </div>
           <button
@@ -4389,29 +3961,114 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
-      {/* ==================== PHÂN HỆ THI ĐUA & THỐNG KÊ (HỢP NHẤT TOÀN TRƯỜNG, THEO KHỐI, THEO LỚP & 4 TỔ) ==================== */}
+      {/* ==================== PHÂN HỆ KẾT QUẢ HỌC TẬP (BẢO MẬT: HỌC SINH CHỈ XEM CỦA MÌNH, CHỈ ADMIN XEM TOÀN BỘ) ==================== */}
 
       {['teams', 'leaderboard', 'tracking'].includes(activeTab) && (
-        competitionSubTab === 'teams' ? (
-          <ClassTeamBattleView
-            currentStudent={currentStudent}
-            isAdmin={Boolean(isAdminUnlocked || systemMaintenanceService.isAdminSession() || systemMaintenanceService.isSessionAuthenticated())}
-            onGoToVocab={() => setActiveTab('vocab')}
-            onGoToExam={() => setActiveTab('exam')}
-          />
+        (isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) ? (
+          competitionSubTab === 'teams' ? (
+            <ClassTeamBattleView
+              currentStudent={currentStudent}
+              isAdmin={true}
+              onGoToVocab={() => setActiveTab('vocab')}
+              onGoToExam={() => setActiveTab('exam')}
+            />
+          ) : (
+            <UnifiedStudentStatsLeaderboard
+              defaultClassId={currentStudent?.classId}
+              defaultGrade={currentStudent?.grade}
+              defaultClassName={currentStudent?.className}
+              initialScope={competitionSubTab}
+              isAdmin={true}
+              onStartExercise={() => setActiveTab('sgk')}
+              onStartQuiz={() => setActiveTab('quiz')}
+              onStartExam={() => setActiveTab('exam')}
+              onStartVocab={() => setActiveTab('vocab')}
+              onGoToTeams={() => setCompetitionSubTab('teams')}
+            />
+          )
         ) : (
-          <UnifiedStudentStatsLeaderboard 
-            defaultClassId={currentStudent?.classId}
-            defaultGrade={currentStudent?.grade}
-            defaultClassName={currentStudent?.className}
-            initialScope={competitionSubTab}
-            isAdmin={isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()}
-            onStartExercise={() => setActiveTab('sgk')}
-            onStartQuiz={() => setActiveTab('quiz')}
-            onStartExam={() => setActiveTab('exam')}
-            onStartVocab={() => setActiveTab('vocab')}
-            onGoToTeams={() => setCompetitionSubTab('teams')}
-          />
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border-2 border-emerald-200 dark:border-emerald-800/60 p-5 sm:p-6 shadow-xl space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>🔒</span>
+                  <span>KẾT QUẢ HỌC TẬP RIÊNG TƯ CỦA EM</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  Thực hiện quy định An toàn mạng: Danh sách thành viên và bảng điểm chung được bảo mật hoàn toàn — chỉ Quản trị viên Admin mới xem được danh sách tham gia và điểm số tổng hợp.
+                </p>
+              </div>
+              <span className="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-black shrink-0">
+                Riêng tư cá nhân
+              </span>
+            </div>
+
+            {!currentStudent ? (
+              <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-3">
+                <div className="text-3xl">🛡️</div>
+                <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
+                  Các em học sinh thân mến! Hãy tự đăng ký tài khoản ẩn danh ở Bước 1 phía trên để hệ thống lưu giữ kết quả ôn tập và điểm thi của riêng em nhé.
+                </div>
+              </div>
+            ) : (
+              (() => {
+                const mySubs = studentGradebookService.getSubmissions({ studentId: currentStudent.id });
+                return (
+                  <div className="space-y-5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Tài khoản ẩn danh</div>
+                        <div className="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-1 truncate">{currentStudent.name}</div>
+                        <div className="text-xs text-slate-500 mt-0.5">{currentStudent.studentCode} • Khối {currentStudent.grade}</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                        <div className="text-xs font-bold text-amber-700 dark:text-amber-300">Điểm tích lũy</div>
+                        <div className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">{currentStudent.totalMeritPoints || 0}đ</div>
+                        <div className="text-xs text-slate-500 mt-0.5">Từ vựng &amp; Luyện tập</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+                        <div className="text-xs font-bold text-blue-700 dark:text-blue-300">Thời gian học</div>
+                        <div className="text-2xl font-black text-blue-600 dark:text-blue-400 mt-1">{currentStudent.studyTimeMinutes || 0}p</div>
+                        <div className="text-xs text-slate-500 mt-0.5">{currentStudent.vocabUnitsCompletedCount || 0} bài từ vựng</div>
+                      </div>
+                      <div className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300">Bài thi đã nộp</div>
+                        <div className="text-2xl font-black text-purple-600 dark:text-purple-400 mt-1">{mySubs.length} bài</div>
+                        <div className="text-xs text-slate-500 mt-0.5">Tự động lưu về Admin</div>
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                      <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 font-black text-sm text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-800">
+                        📜 Lịch Sử Bài Kiểm Tra &amp; Ôn Luyện Của Em
+                      </div>
+                      {mySubs.length === 0 ? (
+                        <div className="p-5 text-sm text-slate-500 text-center">
+                          Em chưa có bài kiểm tra nào được nộp. Hãy chọn mục <strong>HSG Tiếng Anh 6-9</strong>, <strong>Từ Vựng</strong> hoặc <strong>Kiểm Tra Online</strong> để bắt đầu nhé!
+                        </div>
+                      ) : (
+                        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {mySubs.slice(0, 20).map(sub => (
+                            <div key={sub.id} className="px-4 py-3 flex items-center justify-between gap-3 text-sm">
+                              <div>
+                                <div className="font-bold text-slate-900 dark:text-white">{sub.testTitle}</div>
+                                <div className="text-xs text-slate-500">{sub.unitTitle} • {new Date(sub.submittedAt).toLocaleString('vi-VN')}</div>
+                              </div>
+                              <div className="text-right shrink-0">
+                                <span className="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-black">
+                                  {sub.score}/10 ({sub.correctCount}/{sub.totalQuestions})
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()
+            )}
+          </div>
         )
       )}
 
@@ -5123,7 +4780,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       {activeTab === 'hsg' && (
 
-        <HsgEnglishPreparationPortal />
+        <HsgEnglishPreparationPortal
+          defaultGrade={currentStudent?.grade}
+          onPracticeReward={(title, pts) => {
+            if (currentStudent) {
+              try {
+                studentGradebookService.recordPracticeMerit(currentStudent.id, title, pts);
+                const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent.id);
+                if (fresh) setCurrentStudent({ ...fresh });
+              } catch {}
+            }
+          }}
+        />
 
       )}
 
@@ -5277,713 +4945,120 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
-            {/* TAB CHUYỂN ĐỔI 2 TRONG 1: ĐĂNG NHẬP | QUÊN MK (KHÔNG CẦN ĐĂNG KÝ) */}
-
+            {/* ĐĂNG KÝ / ĐĂNG NHẬP ẨN DANH AN TOÀN MẠNG TRONG MODAL */}
             <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4 border border-slate-200 dark:border-slate-700">
-
               <button
-
                 type="button"
-
-                onClick={() => setAuthActiveTab('login')}
-
-                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
-
-                  authActiveTab === 'login'
-
-                    ? 'bg-blue-600 text-white shadow-sm'
-
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-
+                onClick={() => { setAuthMode('register'); setAnonError(''); }}
+                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer ${
+                  authMode === 'register' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
                 }`}
-
               >
-
-                <span>🔑 ĐĂNG NHẬP HỌC MIỄN PHÍ</span>
-
+                ✨ Tự Đăng Ký Nhanh
               </button>
-
-
-
               <button
-
                 type="button"
-
-                onClick={() => setAuthActiveTab('forgot')}
-
-                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
-
-                  authActiveTab === 'forgot'
-
-                    ? 'bg-amber-500 text-slate-950 shadow-sm font-black'
-
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-
+                onClick={() => { setAuthMode('pick'); setAnonError(''); }}
+                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer ${
+                  authMode === 'pick' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
                 }`}
-
               >
-
-                <span>🆘 Quên MK / Tra Cứu</span>
-
+                🔑 Đã Có Tài Khoản
               </button>
-
             </div>
 
-
-
-            {/* ================= TAB 1: FORM ĐĂNG KÝ HỌC SINH MỚI ================= */}
-
-            {authActiveTab === 'login' && (
-
-              <form onSubmit={handleStudentLogin} className="space-y-3.5 text-xs">
-
-                {/* 1. CHỌN LỚP HỌC CỦA THẦY THÀNH */}
-
-                <div className="p-3 rounded-2xl bg-blue-50/60 dark:bg-slate-800/60 border border-blue-200 dark:border-slate-700 space-y-2">
-
-                  <div className="flex items-center justify-between">
-
-                    <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-
-                      <span>🏫</span>
-
-                      <span>1. Chọn Lớp Học Của Em:</span>
-
-                    </label>
-
-                    <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
-
-                      Lớp đang chọn: {regClassName}
-
-                    </span>
-
-                  </div>
-
-                  
-
-                  {/* Khối 8 */}
-
-                  {/* Khối 9 */}
-                  <div className="space-y-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase">Khối 9 (9A1 - 9A4):</div>
-                    <div className="grid grid-cols-4 gap-1.5">
-                      {['9A1', '9A2', '9A3', '9A4'].map(cls => (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => {
-                            setRegClassName(cls);
-                            setRegGrade(9);
-                            setLoginStudentInput('');
-                            setLoginError('');
-                          }}
-                          className={`py-1.5 px-1 rounded-xl text-xs font-black transition cursor-pointer border ${
-                            regClassName === cls
-                              ? 'bg-purple-600 text-white border-purple-500 shadow-sm ring-2 ring-purple-300 dark:ring-purple-800 scale-102'
-                              : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-purple-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Khối 8 */}
-                  <div className="space-y-1 pt-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase">Khối 8 (8A1 - 8A5):</div>
-                    <div className="grid grid-cols-5 gap-1.5">
-                      {['8A1', '8A2', '8A3', '8A4', '8A5'].map(cls => (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => {
-                            setRegClassName(cls);
-                            setRegGrade(8);
-                            setLoginStudentInput('');
-                            setLoginError('');
-                          }}
-                          className={`py-1.5 px-1 rounded-xl text-xs font-black transition cursor-pointer border ${
-                            regClassName === cls
-                              ? 'bg-blue-600 text-white border-blue-500 shadow-sm ring-2 ring-blue-300 dark:ring-blue-800 scale-102'
-                              : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-blue-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Khối 7 */}
-                  <div className="space-y-1 pt-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase">Khối 7 (7A1 - 7A5):</div>
-                    <div className="grid grid-cols-5 gap-1.5">
-                      {['7A1', '7A2', '7A3', '7A4', '7A5'].map(cls => (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => {
-                            setRegClassName(cls);
-                            setRegGrade(7);
-                            setLoginStudentInput('');
-                            setLoginError('');
-                          }}
-                          className={`py-1.5 px-1 rounded-xl text-xs font-black transition cursor-pointer border ${
-                            regClassName === cls
-                              ? 'bg-amber-600 text-white border-amber-500 shadow-sm ring-2 ring-amber-300 dark:ring-amber-800 scale-102'
-                              : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-amber-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Khối 6 */}
-                  <div className="space-y-1 pt-1">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase">Khối 6 (6A1 - 6A5):</div>
-                    <div className="grid grid-cols-5 gap-1.5">
-                      {['6A1', '6A2', '6A3', '6A4', '6A5'].map(cls => (
-                        <button
-                          key={cls}
-                          type="button"
-                          onClick={() => {
-                            setRegClassName(cls);
-                            setRegGrade(6);
-                            setLoginStudentInput('');
-                            setLoginError('');
-                          }}
-                          className={`py-1.5 px-1 rounded-xl text-xs font-black transition cursor-pointer border ${
-                            regClassName === cls
-                              ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm ring-2 ring-emerald-300 dark:ring-emerald-800 scale-102'
-                              : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-emerald-100'
-                          }`}
-                        >
-                          {cls}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-
-
-                  {/* Cấp THPT (Khối 10, 11, 12 - Tự ghi tên & lớp, ghi lớp nào học lớp đó) */}
-
-                  <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-slate-700">
-
-                    <div className="flex items-center justify-between text-[10px] font-bold text-indigo-700 dark:text-indigo-300 uppercase">
-
-                      <span>🎓 Cấp THPT (Khối 10, 11, 12 - Tự do ghi tên & lớp):</span>
-
-                      <span className="text-[9px] font-bold text-indigo-500">Ghi lớp nào học lớp đó</span>
-
-                    </div>
-
-                    <div className="grid grid-cols-6 gap-1.5">
-
-                      {['10A1', '10A2', '11A1', '11A2', '12A1', '12A2'].map(cls => {
-
-                        const g = parseInt(cls.slice(0, 2), 10);
-
-                        return (
-
-                          <button
-
-                            key={cls}
-
-                            type="button"
-
-                            onClick={() => {
-
-                              setRegClassName(cls);
-
-                              setRegGrade(g);
-
-                              setLoginStudentInput('');
-
-                              setLoginError('');
-
-                            }}
-
-                            className={`py-1.5 px-1 rounded-xl text-xs font-black transition cursor-pointer border ${
-
-                              regClassName === cls
-
-                                ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm ring-2 ring-indigo-300 dark:ring-indigo-800 scale-102'
-
-                                : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600 hover:bg-indigo-100'
-
-                            }`}
-
-                          >
-
-                            {cls}
-
-                          </button>
-
-                        );
-
-                      })}
-
-                    </div>
-
-                  </div>
-
-
-
-                  {/* Hoặc tự nhập tên lớp THPT */}
-
-                  <div className="pt-1.5 flex items-center gap-2 text-xs">
-
-                    <span className="text-slate-500 font-bold whitespace-nowrap">Hoặc tự gõ lớp:</span>
-
-                    <input
-
-                      type="text"
-
-                      value={regClassName}
-
-                      onChange={(e) => {
-
-                        const val = e.target.value.toUpperCase();
-
-                        setRegClassName(val);
-
-                        const m = val.match(/^(\d{1,2})/);
-
-                        if (m && m[1]) {
-
-                          const g = parseInt(m[1], 10);
-
-                          if (g >= 6 && g <= 12) setRegGrade(g);
-
-                        }
-
-                        setLoginError('');
-
-                      }}
-
-                      placeholder="VD: 10A1, 11B2, 12A3..."
-
-                      className="flex-1 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-mono font-bold"
-
-                    />
-
-                  </div>
-
-                </div>
-
-
-
-                {/* 2. CHỌN TÊN HỌC SINH TỪ SỔ ĐIỂM (1 CHẠM VÀO HỌC NGAY) */}
-
+            {anonError && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold mb-3">
+                ⚠️ {anonError}
+              </div>
+            )}
+
+            {authMode === 'register' ? (
+              <form onSubmit={handleAnonRegisterSubmit} className="space-y-3 text-xs">
                 <div>
-
-                  <div className="flex items-center justify-between mb-1.5">
-
-                    <label className="block font-bold text-slate-700 dark:text-slate-300">
-
-                      👤 2. Chọn Tên Học Sinh Lớp {regClassName} (*):
-
-                    </label>
-
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">
-
-                      {studentGradebookService.getOfficialRoster(regClassName).length} học sinh chính thức
-
-                    </span>
-
-                  </div>
-
-
-
-                  {studentGradebookService.getOfficialRoster(regClassName).length > 0 && (
-
-                    <div className="mb-2">
-
-                      <select
-
-                        value={loginStudentInput}
-
-                        onChange={(e) => {
-
-                          const val = e.target.value;
-
-                          setLoginStudentInput(val);
-
-                          setLoginError('');
-
-                          if (val) {
-
-                            handleOneTapLogin(val, regClassName);
-
-                          }
-
-                        }}
-
-                        className="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-400 dark:border-blue-600 bg-blue-50/70 dark:bg-slate-800 text-blue-950 dark:text-blue-100 text-xs sm:text-sm font-black focus:ring-2 focus:ring-blue-500 outline-hidden cursor-pointer"
-
-                      >
-
-                        <option value="">👇 Bấm vào đây để chọn đúng Tên của em ({regClassName}) --</option>
-
-                        {studentGradebookService.getOfficialRoster(regClassName).map((name, i) => (
-
-                          <option key={i} value={name}>
-
-                            {i + 1}. {name}
-
-                          </option>
-
-                        ))}
-
-                      </select>
-
-                    </div>
-
-                  )}
-
-
-
-                  {/* Hoặc gõ tìm kiếm họ tên */}
-
-                  <div className="relative">
-
-                    <input
-
-                      type="text"
-
-                      value={loginStudentInput}
-
-                      onChange={(e) => {
-
-                        setLoginStudentInput(e.target.value);
-
-                        setLoginError('');
-
-                      }}
-
-                      placeholder="Hoặc gõ họ tên em vào đây (ví dụ: Thanh Bình, Đặng Gia Bảo...)"
-
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 outline-hidden font-medium"
-
-                    />
-
-                  </div>
-
-                </div>
-
-
-
-                {/* 3. MẬT KHẨU (KHÔNG BẮT BUỘC - ĐỂ TRỐNG ĐỂ VÀO HỌC NGAY) */}
-
-                <div>
-
-                  <div className="flex items-center justify-between mb-1">
-
-                    <label className="block font-bold text-slate-700 dark:text-slate-300">
-
-                      🔒 Mật khẩu (Không bắt buộc):
-
-                    </label>
-
-                    <span className="text-[10px] text-slate-400 font-semibold">
-
-                      Chưa đặt mật khẩu thì để trống
-
-                    </span>
-
-                  </div>
-
-                  <input
-
-                    type="password"
-
-                    value={loginPassInput}
-
-                    onChange={(e) => setLoginPassInput(e.target.value)}
-
-                    placeholder="Nhập mật khẩu (nếu đã từng đặt, hoặc để trống để vào học)..."
-
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-blue-500 outline-hidden font-mono"
-
-                  />
-
-                </div>
-
-
-
-                {loginError && (
-
-                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-start gap-2">
-
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-
-                    <span>{loginError}</span>
-
-                  </div>
-
-                )}
-
-
-
-                <div className="pt-2 flex items-center justify-between gap-2">
-
-                  <button
-
-                    type="button"
-
-                    onClick={() => setAuthActiveTab('forgot')}
-
-                    className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline cursor-pointer"
-
-                  >
-
-                    🆘 Quên MK / Tra cứu tài khoản
-
-                  </button>
-
-
-
-                  <div className="flex items-center gap-2">
-
-                    {currentStudent && (
-
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">1. Chọn Khối Học (6 - 9):</label>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[6, 7, 8, 9].map(g => (
                       <button
-
+                        key={g}
                         type="button"
-
-                        onClick={() => setShowAuthModal(false)}
-
-                        className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-
+                        onClick={() => { setAnonGrade(g); setAnonNickname(generateSafeNickname(g)); }}
+                        className={`py-2 rounded-xl font-black border cursor-pointer ${
+                          anonGrade === g ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-slate-50 dark:bg-slate-800 border-slate-200'
+                        }`}
                       >
-
-                        Đóng
-
+                        Lớp {g}
                       </button>
-
-                    )}
-
-                    <button
-
-                      type="submit"
-
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5"
-
-                    >
-
-                      <span>🚀 ĐĂNG NHẬP HỌC MIỄN PHÍ</span>
-
-                    </button>
-
+                    ))}
                   </div>
-
                 </div>
-
-              </form>
-
-            )}
-
-
-
-            {/* ================= TAB 3: FORM QUÊN MK - NHẬP SĐT TÌM LẠI TÀI KHOẢN ================= */}
-
-            {authActiveTab === 'forgot' && (
-
-              <form onSubmit={handleSearchPhone} className="space-y-3.5 text-xs">
-
-                <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-amber-900 dark:text-amber-200">
-
-                  <p className="font-bold flex items-center gap-1.5 mb-1">
-
-                    <span>💡</span> CẤP LẠI TÊN ĐĂNG NHẬP & MẬT KHẨU TỰ ĐỘNG
-
-                  </p>
-
-                  <p className="text-[11px] opacity-90 leading-relaxed">
-
-                    Em chỉ cần nhập Số điện thoại đã đăng ký, hệ thống sẽ kiểm tra và hiển thị ngay thông tin đăng nhập!
-
-                  </p>
-
-                </div>
-
-
-
                 <div>
-
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">
-
-                    📱 Nhập Số Điện Thoại Đã Đăng Ký (*):
-
-                  </label>
-
-                  <div className="flex gap-2">
-
-                    <input
-
-                      type="tel"
-
-                      required
-
-                      value={searchPhone}
-
-                      onChange={(e) => setSearchPhone(e.target.value)}
-
-                      placeholder="Ví dụ: 0988123456..."
-
-                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-blue-500 outline-hidden font-mono"
-
-                    />
-
-                    <button
-
-                      type="submit"
-
-                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow transition cursor-pointer shrink-0"
-
-                    >
-
-                      Kiểm Tra
-
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="font-bold text-slate-700 dark:text-slate-300">2. Biệt Danh (Không ghi tên thật):</label>
+                    <button type="button" onClick={() => setAnonNickname(generateSafeNickname(anonGrade))} className="text-blue-600 font-bold cursor-pointer">
+                      🎲 Gợi ý
                     </button>
-
                   </div>
-
+                  <input
+                    type="text"
+                    required
+                    value={anonNickname}
+                    onChange={e => setAnonNickname(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"
+                  />
                 </div>
-
-
-
-                {searchPhoneError && (
-
-                  <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-start gap-2">
-
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-
-                    <span>{searchPhoneError}</span>
-
-                  </div>
-
-                )}
-
-
-
-                {recoveredStudent && (
-
-                  <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 dark:border-emerald-700 text-xs space-y-2 animate-in fade-in">
-
-                    <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-black text-sm">
-
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-
-                      <span>ĐÃ TÌM THẤY TÀI KHOẢN HỌC SINH!</span>
-
-                    </div>
-
-
-
-                    <div className="bg-white dark:bg-slate-800 p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 space-y-1.5 text-slate-800 dark:text-slate-200">
-
-                      <p>👤 <strong>Họ và tên:</strong> <span className="font-bold text-blue-600 dark:text-blue-400">{recoveredStudent.name}</span></p>
-
-                      <p>🏫 <strong>Lớp học:</strong> <span className="font-bold">{recoveredStudent.className}</span></p>
-
-                      <p>🔑 <strong>Tên đăng nhập:</strong> <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">{recoveredStudent.username || recoveredStudent.studentCode}</span></p>
-
-                      <p>🔒 <strong>Mật khẩu:</strong> <span className="font-mono font-bold text-slate-500 dark:text-slate-400 text-sm">•••••••• (Đã ẩn bảo mật)</span></p>
-
-                    </div>
-
-
-
-                    <p className="text-[11px] text-emerald-800 dark:text-emerald-300">
-
-                      💡 Mật khẩu học sinh được bảo mật an toàn. Em hãy bấm nút dưới đây để chuyển sang ô Đăng Nhập và điền đúng Mật khẩu của mình nhé:
-
-                    </p>
-
-
-
-                    <button
-
-                      type="button"
-
-                      onClick={handleSelectRecoveredStudent}
-
-                      className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-1.5"
-
-                    >
-
-                      <span>👉 ĐIỀN TÊN ĐĂNG NHẬP & NHẬP MẬT KHẨU ĐỂ VÀO HỌC</span>
-
-                    </button>
-
-
-
-                    <a
-
-                      href="https://zalo.me/0915213717"
-
-                      target="_blank"
-
-                      rel="noreferrer"
-
-                      className="w-full py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 text-center text-xs font-bold transition block border border-blue-200 dark:border-blue-800"
-
-                    >
-
-                      💬 Quên hẳn mật khẩu? Nhắn Thầy Thành (0915.213717) qua Zalo để cấp lại
-
-                    </a>
-
-                  </div>
-
-                )}
-
-
-
-                <div className="pt-2 flex items-center justify-between text-xs">
-
-                  <button
-
-                    type="button"
-
-                    onClick={() => setAuthActiveTab('register')}
-
-                    className="font-bold text-blue-600 hover:underline cursor-pointer"
-
-                  >
-
-                    ← Quay lại màn hình Đăng nhập
-
-                  </button>
-
-
-
-                  <button
-
-                    type="button"
-
-                    onClick={() => setShowAuthModal(false)}
-
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
-
-                  >
-
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">3. Mã PIN bảo vệ (tùy chọn):</label>
+                  <input
+                    type="password"
+                    value={anonPin}
+                    onChange={e => setAnonPin(e.target.value)}
+                    placeholder="VD: 1234 (hoặc để trống)"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                  />
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-slate-600 cursor-pointer">
                     Đóng
-
                   </button>
-
+                  <button type="submit" className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black cursor-pointer">
+                    🚀 Tạo Tài Khoản &amp; Vào Học
+                  </button>
                 </div>
-
               </form>
-
+            ) : (
+              <form onSubmit={handleAnonLoginSubmit} className="space-y-3 text-xs">
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Biệt danh hoặc Mã học viên (*):</label>
+                  <input
+                    type="text"
+                    required
+                    value={anonLoginId}
+                    onChange={e => setAnonLoginId(e.target.value)}
+                    placeholder="VD: HS8-4921 hoặc Biệt danh..."
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Mã PIN (nếu có):</label>
+                  <input
+                    type="password"
+                    value={anonLoginPin}
+                    onChange={e => setAnonLoginPin(e.target.value)}
+                    placeholder="Để trống nếu chưa đặt PIN"
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                  />
+                </div>
+                <div className="flex justify-end gap-2 pt-2">
+                  <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-slate-600 cursor-pointer">
+                    Đóng
+                  </button>
+                  <button type="submit" className="px-5 py-2 rounded-xl bg-blue-600 text-white font-black cursor-pointer">
+                    🔑 Đăng Nhập
+                  </button>
+                </div>
+              </form>
             )}
-
-
 
             {/* Link Chuyển Phân Hệ Nhanh: Dành cho GV & Admin */}
 

@@ -13,10 +13,9 @@
 import type { StudentProfile } from './studentGradebookService';
 import { 
   studentGradebookService, 
-  VERIFIED_HIGH_SCORE_BASELINE, 
   normalizeVietnameseName 
 } from './studentGradebookService';
-import officialRosterData from '../data/officialStudentRoster.json';
+import { maskStudentPublicName } from '../utils/privacyUtils';
 
 export interface OnlineStudentItem {
   id: string;
@@ -99,47 +98,25 @@ interface ActiveCandidate {
   points: number;
 }
 
-// Bổ sung học sinh tiêu biểu Khối 7 và 9 đã có điểm kiểm tra ĐGtx chính thức và điểm khởi động
+// Danh sách học viên ẩn danh (Bảo mật An toàn mạng - Không hiển thị họ tên thật)
 const BASELINE_ACTIVE_STUDENTS_G7_G9: ActiveCandidate[] = [
-  // Khối 7 (7A1 -> 7A5)
-  { name: 'Hoàng Trường An', className: '7A1', grade: 7, points: 185 },
-  { name: 'Hoàng Minh Nhật', className: '7A1', grade: 7, points: 180 },
-  { name: 'Phạm Ngọc Diệp', className: '7A1', grade: 7, points: 175 },
-  { name: 'Nguyễn Minh Tú', className: '7A1', grade: 7, points: 170 },
-  { name: 'Đỗ Thị Bích Nhuận', className: '7A2', grade: 7, points: 185 },
-  { name: 'Nguyễn Thảo Nhi', className: '7A2', grade: 7, points: 175 },
-  { name: 'Hoàng Trọng Tấn', className: '7A2', grade: 7, points: 170 },
-  { name: 'Hoàng Minh Thư', className: '7A2', grade: 7, points: 170 },
-  { name: 'Mai Lộc Thọ', className: '7A3', grade: 7, points: 185 },
-  { name: 'Hoàng Ngọc Anh', className: '7A3', grade: 7, points: 175 },
-  { name: 'Phạm Khải Hoàn', className: '7A3', grade: 7, points: 170 },
-  { name: 'Mai Diệu Linh', className: '7A3', grade: 7, points: 170 },
-  { name: 'Nguyễn Quang Khải', className: '7A4', grade: 7, points: 185 },
-  { name: 'Bùi Yến Nhi', className: '7A4', grade: 7, points: 175 },
-  { name: 'Hoàng Hương Giang', className: '7A4', grade: 7, points: 165 },
-  { name: 'Hoàng Quỳnh Như', className: '7A4', grade: 7, points: 160 },
-  { name: 'Lê Thanh Thảo', className: '7A5', grade: 7, points: 185 },
-  { name: 'Lê Gia Khang', className: '7A5', grade: 7, points: 175 },
-  { name: 'Hoàng Thùy Linh', className: '7A5', grade: 7, points: 170 },
-  { name: 'Hoàng Thị Như Loan', className: '7A5', grade: 7, points: 170 },
-
-  // Khối 9 (9A1 -> 9A4)
-  { name: 'Phạm Chí Hữu', className: '9A1', grade: 9, points: 295 },
-  { name: 'Nguyễn Thị Quỳnh Thao', className: '9A1', grade: 9, points: 290 },
-  { name: 'Đỗ Anh Thư', className: '9A1', grade: 9, points: 285 },
-  { name: 'Nguyễn Kim Thư', className: '9A1', grade: 9, points: 285 },
-  { name: 'Vũ Phương Anh', className: '9A2', grade: 9, points: 295 },
-  { name: 'Vũ Nhật Linh', className: '9A2', grade: 9, points: 290 },
-  { name: 'Lý Thị Bích Ngọc', className: '9A2', grade: 9, points: 285 },
-  { name: 'Mạc Huyền Thương', className: '9A2', grade: 9, points: 285 },
-  { name: 'Đinh Nhật Phương', className: '9A3', grade: 9, points: 310 },
-  { name: 'Bùi Ngọc Hân', className: '9A3', grade: 9, points: 290 },
-  { name: 'Nguyễn Trí Kiên', className: '9A3', grade: 9, points: 285 },
-  { name: 'Hà Bảo Lâm', className: '9A3', grade: 9, points: 285 },
-  { name: 'Nguyễn Trần Bảo Linh', className: '9A4', grade: 9, points: 310 },
-  { name: 'Lê Hải Đăng', className: '9A4', grade: 9, points: 290 },
-  { name: 'Hoàng Thúy Nga', className: '9A4', grade: 9, points: 285 },
-  { name: 'Hoàng Ngọc Hà', className: '9A4', grade: 9, points: 280 }
+  { name: 'Học viên K6 #601', className: '6A1', grade: 6, points: 185 },
+  { name: 'Học viên K6 #602', className: '6A2', grade: 6, points: 170 },
+  { name: 'Học viên K6 #603', className: '6A3', grade: 6, points: 160 },
+  { name: 'Học viên K6 #604', className: '6A4', grade: 6, points: 155 },
+  { name: 'Học viên K6 #605', className: '6A5', grade: 6, points: 150 },
+  { name: 'Học viên K7 #701', className: '7A1', grade: 7, points: 185 },
+  { name: 'Học viên K7 #702', className: '7A2', grade: 7, points: 175 },
+  { name: 'Học viên K7 #703', className: '7A3', grade: 7, points: 170 },
+  { name: 'Học viên K8 #801', className: '8A1', grade: 8, points: 210 },
+  { name: 'Học viên K8 #802', className: '8A2', grade: 8, points: 195 },
+  { name: 'Học viên K8 #803', className: '8A3', grade: 8, points: 180 },
+  { name: 'Học viên K8 #804', className: '8A4', grade: 8, points: 170 },
+  { name: 'Học viên K8 #805', className: '8A5', grade: 8, points: 165 },
+  { name: 'Học viên K9 #901', className: '9A1', grade: 9, points: 245 },
+  { name: 'Học viên K9 #902', className: '9A2', grade: 9, points: 230 },
+  { name: 'Học viên K9 #903', className: '9A3', grade: 9, points: 220 },
+  { name: 'Học viên K9 #904', className: '9A4', grade: 9, points: 215 }
 ];
 
 class OnlinePresenceService {
@@ -221,9 +198,9 @@ class OnlinePresenceService {
       list = list.filter(item => item && item.lastActiveTime && (now - item.lastActiveTime < TIMEOUT_OFFLINE));
 
       if (this.currentStudent && this.currentStudent.name) {
-        const studentName = this.currentStudent.name.trim();
         const className = (this.currentStudent.className || '8A1').toUpperCase().replace(/\s+/g, '');
         const grade = this.currentStudent.grade || (parseInt(className.replace(/\D/g, ''), 10) || 8);
+        const studentName = maskStudentPublicName(this.currentStudent.name, this.currentStudent.studentCode, grade);
         const points = this.currentStudent.totalMeritPoints || 15;
 
         const existingIdx = list.findIndex(item => 
@@ -270,70 +247,13 @@ class OnlinePresenceService {
 
     const candidateMap = new Map<string, ActiveCandidate>();
 
-    // 1. Nạp toàn bộ học sinh Khối 6 & 8 có điểm thi đua xác thực từ VERIFIED_HIGH_SCORE_BASELINE
-    Object.entries(VERIFIED_HIGH_SCORE_BASELINE).forEach(([key, info]) => {
-      const parts = key.split('__');
-      if (parts.length === 2) {
-        const normN = parts[0];
-        const cls = parts[1].toUpperCase().replace(/\s+/g, '');
-        const grade = parseInt(cls.replace(/\D/g, ''), 10) || 6;
-        
-        let displayName = normN;
-        if (info.notes) {
-          const match = info.notes.match(/^([^(]+)/);
-          if (match) displayName = match[1].trim();
-        } else {
-          displayName = normN.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        }
-
-        const mapKey = `${normN}__${cls.toLowerCase()}`;
-        candidateMap.set(mapKey, {
-          name: displayName,
-          className: cls,
-          grade,
-          points: info.total
-        });
-      }
-    });
-
-    // 2. Nạp các học sinh Khối 7 & 9 tiêu biểu có điểm
+    // 1. Nạp danh sách học viên ẩn danh mặc định theo từng khối 6 - 9 (Bảo mật An toàn mạng)
     BASELINE_ACTIVE_STUDENTS_G7_G9.forEach(item => {
       const mapKey = `${normalizeVietnameseName(item.name)}__${item.className.toLowerCase()}`;
-      if (!candidateMap.has(mapKey)) {
-        candidateMap.set(mapKey, item);
-      }
+      candidateMap.set(mapKey, item);
     });
 
-    // 3. Bổ sung các bạn tích cực từ danh sách chính thức 19 lớp để mỗi lớp có đủ 14 bạn (Khối 6, 8) hoặc 8 bạn (Khối 7, 9)
-    try {
-      const rawRoster = officialRosterData as Record<string, Array<{ name: string; studentCode: string }>>;
-      Object.entries(rawRoster).forEach(([cls, students]) => {
-        const normCls = cls.toUpperCase().replace(/\s+/g, '');
-        const grade = parseInt(normCls.replace(/\D/g, ''), 10) || 8;
-        const targetClassPoolSize = (grade === 6 || grade === 8) ? 14 : 8;
-
-        students.slice(0, targetClassPoolSize).forEach((s, idx) => {
-          const normN = normalizeVietnameseName(s.name);
-          const mapKey = `${normN}__${normCls.toLowerCase()}`;
-          if (!candidateMap.has(mapKey)) {
-            // Điểm thi đua khởi điểm đẹp mắt, tự nhiên theo khối
-            const hash = normN.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-            const pts = (grade === 6 || grade === 8) 
-              ? (45 + ((hash * 7 + idx * 23) % 280)) 
-              : (35 + ((hash * 5 + idx * 17) % 210));
-
-            candidateMap.set(mapKey, {
-              name: s.name,
-              className: normCls,
-              grade,
-              points: pts
-            });
-          }
-        });
-      });
-    } catch {}
-
-    // 4. Quét động các học sinh thực tế từ studentGradebookService đã từng đăng nhập
+    // 2. Quét động các học sinh từ studentGradebookService và tự động ẩn họ tên thật nếu có
     try {
       const serviceStudents = studentGradebookService.getStudents();
       if (Array.isArray(serviceStudents)) {
@@ -350,13 +270,14 @@ class OnlinePresenceService {
           if (hasLoggedIn || hasEarnedPoints) {
             const cls = stu.className.toUpperCase().replace(/\s+/g, '');
             const grade = stu.grade || (parseInt(cls.replace(/\D/g, ''), 10) || 8);
-            const mapKey = `${normalizeVietnameseName(stu.name)}__${cls.toLowerCase()}`;
+            const safeName = maskStudentPublicName(stu.name, stu.studentCode, grade);
+            const mapKey = `${normalizeVietnameseName(safeName)}__${cls.toLowerCase()}`;
             
             const existing = candidateMap.get(mapKey);
             const pts = Math.max(stu.totalMeritPoints || 0, existing?.points || 0, 15);
 
             candidateMap.set(mapKey, {
-              name: stu.name.trim(),
+              name: safeName,
               className: cls,
               grade,
               points: pts
