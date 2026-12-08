@@ -104,6 +104,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const [theoryCategoryFilter, setTheoryCategoryFilter] = useState<string>('ALL');
   const [theorySearch, setTheorySearch] = useState<string>('');
   const [selectedTopic, setSelectedTopic] = useState<HsgTheoryTopic | null>(null);
+  const [sampleQuizChoices, setSampleQuizChoices] = useState<Record<string, string>>({});
 
   // State Tab 2: Luyện Bài Tập Trắc Nghiệm & Word Form
   const [practiceMode, setPracticeMode] = useState<'mcq' | 'wordform'>('mcq');
@@ -990,31 +991,67 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                     </div>
                   </div>
 
-                  {/* Câu hỏi minh họa */}
+                  {/* Câu hỏi vận dụng nhanh tương tác trực tiếp */}
                   {selectedTopic.sampleQuestions && selectedTopic.sampleQuestions.length > 0 && (
                     <div className="space-y-2.5">
-                      <h4 className="text-sm font-black text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Ví Dụ Vận Dụng Nhanh</span>
-                      </h4>
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-black text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>Bài Tập Vận Dụng Tương Tác ({selectedTopic.sampleQuestions.length} câu — Bấm chọn đáp án)</span>
+                        </h4>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const prefix = `${selectedTopic.id}_`;
+                            setSampleQuizChoices(prev => {
+                              const next = { ...prev };
+                              Object.keys(next).forEach(k => { if (k.startsWith(prefix)) delete next[k]; });
+                              return next;
+                            });
+                          }}
+                          className="text-[11px] font-bold text-slate-500 hover:text-blue-600 cursor-pointer"
+                        >
+                          Làm lại
+                        </button>
+                      </div>
                       <div className="space-y-2.5">
-                        {selectedTopic.sampleQuestions.map((q, idx) => (
-                          <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
-                            <p className="font-bold text-slate-900 dark:text-white text-sm">Câu {idx + 1}: {q.q}</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {q.options.map((opt, oi) => (
-                                <div key={oi} className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
-                                  {opt}
-                                </div>
-                              ))}
-                            </div>
-                            {q.answer && (
-                              <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 text-emerald-800 dark:text-emerald-300 font-semibold">
-                                Đáp án: {q.answer} — {q.explanation}
+                        {selectedTopic.sampleQuestions.map((q, idx) => {
+                          const keyId = `${selectedTopic.id}_${idx}`;
+                          const chosen = sampleQuizChoices[keyId] || '';
+                          const normAns = (q.answer || '').trim().toUpperCase().slice(0, 1);
+                          return (
+                            <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 text-xs space-y-2">
+                              <p className="font-bold text-slate-900 dark:text-white text-sm">Câu {idx + 1}: {q.q}</p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                {q.options.map((opt, oi) => {
+                                  const letter = String.fromCharCode(65 + oi);
+                                  const isPicked = chosen === letter;
+                                  const isRight = letter === normAns;
+                                  let btnCls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-blue-400';
+                                  if (chosen) {
+                                    if (isRight) btnCls = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-800 dark:text-emerald-200 font-bold';
+                                    else if (isPicked) btnCls = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-700 dark:text-rose-200 font-bold';
+                                  }
+                                  return (
+                                    <button
+                                      key={oi}
+                                      type="button"
+                                      onClick={() => setSampleQuizChoices(prev => ({ ...prev, [keyId]: letter }))}
+                                      className={`p-2 rounded-lg border text-left transition cursor-pointer ${btnCls}`}
+                                    >
+                                      {opt}
+                                    </button>
+                                  );
+                                })}
                               </div>
-                            )}
-                          </div>
-                        ))}
+                              {chosen && (
+                                <div className={`p-2 rounded-lg border font-semibold ${chosen === normAns ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 text-amber-800 dark:text-amber-300'}`}>
+                                  {chosen === normAns ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${normAns}).`} {q.explanation}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
