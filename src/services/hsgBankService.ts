@@ -70,12 +70,28 @@ export interface HsgExamPaper {
   id: string;
   grade: number;
   title: string;
+  sourcePath?: string;
   timeMinutes: number;
   totalInteractive: number;
+  hasAnswerKey?: boolean;
   description: string;
   questions: HsgExamQuestion[];
   examFullText?: string;
   answerKeyText?: string;
+}
+
+export interface HsgWordPack {
+  id: string;
+  category: string;
+  sourceFolder: string;
+  grades: number[];
+  gradeLabel: string;
+  title: string;
+  summary: string;
+  contentText: string;
+  answerText?: string;
+  hasAnswer?: boolean;
+  charCount?: number;
 }
 
 const cache: {
@@ -83,6 +99,7 @@ const cache: {
   mcq?: HsgMcqQuestion[];
   wordform?: HsgWordFormQuestion[];
   writing?: HsgWritingTopic[];
+  wordPacks?: HsgWordPack[];
   exams: Record<number, HsgExamPaper[]>;
 } = {
   exams: {},
@@ -135,6 +152,13 @@ export const hsgBankService = {
     return cache.exams[validGrade];
   },
 
+  async loadWordPacks(): Promise<HsgWordPack[]> {
+    if (cache.wordPacks) return cache.wordPacks;
+    const data = await fetchJsonSafe<HsgWordPack[]>('/hsg-data/hsg_word_packs.json', []);
+    cache.wordPacks = Array.isArray(data) ? data : [];
+    return cache.wordPacks;
+  },
+
   async loadAllExams(): Promise<HsgExamPaper[]> {
     const [g6, g7, g8, g9] = await Promise.all([
       this.loadExamsByGrade(6),
@@ -156,9 +180,12 @@ export const hsgBankService = {
       .map(line => {
         const trimmed = line.trim();
         if (!trimmed) return '';
+        if (trimmed === '---PAGEBREAK---') {
+          return '<br clear="all" style="page-break-before:always" />';
+        }
         const isHeading =
-          /^(?:PART|SECTION|CHUYÊN ĐỀ|TOPIC|I+\.|[A-E]\.|ĐÁP ÁN|HƯỚNG DẪN|QUY TẮC)/i.test(trimmed) &&
-          trimmed.length < 140;
+          /^(?:PART|SECTION|CHUYÊN ĐỀ|TOPIC|MÃ ĐỀ|ĐỀ SỐ|I+\.|[A-E]\.|ĐÁP ÁN|HƯỚNG DẪN|QUY TẮC|ANSWER KEY)/i.test(trimmed) &&
+          trimmed.length < 150;
         if (isHeading) {
           return `<p style="margin:10pt 0 4pt 0;font-weight:bold;color:#123A63;font-size:13pt;">${esc(trimmed)}</p>`;
         }
@@ -185,7 +212,7 @@ export const hsgBankService = {
   <div class="header-title">${esc(title)}</div>
   <div class="header-sub">${esc(subtitle)}</div>
   ${paragraphsHtml}
-  <div class="footer-note">Tài liệu hỗ trợ ôn thi HSG Tiếng Anh THCS (mang tính chất tham khảo) • dekiemtraso.com</div>
+  <div class="footer-note">Công cụ hỗ trợ, tham khảo dành cho giáo viên &amp; học sinh • Hệ sinh thái dekiemtraso.com</div>
 </body>
 </html>`;
 
@@ -198,5 +225,149 @@ export const hsgBankService = {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  },
+
+  composeAndExportUnlimitedHsgExams(params: {
+    grade: number; // 0 = THCS Tổng hợp, hoặc 6/7/8/9
+    variantCount: number; // 1, 3, 5, 10...
+    mcqPerExam: number;
+    wfPerExam: number;
+    includeWriting: boolean;
+    exportMode: 'combined' | 'exam_only' | 'key_only';
+    mcqPool: HsgMcqQuestion[];
+    wfPool: HsgWordFormQuestion[];
+    writingPool: HsgWritingTopic[];
+  }) {
+    const {
+      grade,
+      variantCount,
+      mcqPerExam,
+      wfPerExam,
+      includeWriting,
+      exportMode,
+      mcqPool,
+      wfPool,
+      writingPool,
+    } = params;
+
+    const pickShuffled = <T,>(arr: T[], n: number): T[] => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(n, copy.length));
+    };
+
+    const gradeMcq = grade === 0 ? mcqPool : mcqPool.filter(q => !q.grades || q.grades.includes(grade));
+    const usableMcq = gradeMcq.length >= mcqPerExam ? gradeMcq : mcqPool;
+
+    const gradeWf = grade === 0 ? wfPool : wfPool.filter(w => !w.grades || w.grades.includes(grade));
+    const usableWf = gradeWf.length >= wfPerExam ? gradeWf : wfPool;
+
+    const gradeWr = grade === 0 ? writingPool : writingPool.filter(t => !t.grades || t.grades.includes(grade));
+    const usableWr = gradeWr.length > 0 ? gradeWr : writingPool;
+
+    const gradeLabel = grade === 0 ? 'THCS (Lớp 6 - 9)' : `Lớp ${grade}`;
+    const totalPerExam = mcqPerExam + wfPerExam;
+    const examTime = totalPerExam >= 70 ? 150 : totalPerExam >= 50 ? 120 : 90;
+    const baseCode = Math.floor(100 + Math.random() * 800);
+
+    const allLines: string[] = [];
+    const allAnswerLines: string[] = [];
+
+    for (let v = 0; v < variantCount; v++) {
+      const code = baseCode + v;
+      const pickedMcq = pickShuffled(usableMcq, mcqPerExam);
+      const pickedWf = pickShuffled(usableWf, wfPerExam);
+      const pickedWr = includeWriting && usableWr.length > 0 ? pickShuffled(usableWr, 1)[0] : null;
+
+      if (v > 0) {
+        allLines.push('---PAGEBREAK---');
+        allAnswerLines.push('---PAGEBREAK---');
+      }
+
+      const headerBlock = [
+        `ĐỀ ÔN THI HỌC SINH GIỎI TIẾNG ANH ${gradeLabel.toUpperCase()} — MÃ ĐỀ ${code}`,
+        `Thời gian làm bài: ${examTime} phút (không kể thời gian giao đề) • Tổng số câu tương tác: ${pickedMcq.length + pickedWf.length}${pickedWr ? ' + Bài viết luận' : ''}`,
+        `Họ và tên thí sinh / Bí danh: ......................................................   Khối/Lớp: ..................`,
+        '',
+        `PART I. PHONETICS, GRAMMAR & VOCABULARY (${pickedMcq.length} câu — Chọn đáp án đúng A, B, C hoặc D)`,
+      ];
+      allLines.push(...headerBlock);
+
+      const ansBlock: string[] = [
+        `HƯỚNG DẪN CHẤM & ĐÁP ÁN CHI TIẾT — MÃ ĐỀ ${code} (${gradeLabel.toUpperCase()})`,
+        `PART I. ĐÁP ÁN & GIẢI THÍCH TRẮC NGHIỆM (${pickedMcq.length} câu)`,
+      ];
+
+      pickedMcq.forEach((q, idx) => {
+        const num = idx + 1;
+        allLines.push(`Câu ${num}. ${q.q}`);
+        if (q.options && q.options.length > 0) {
+          allLines.push(`   ${q.options.join('     ')}`);
+        }
+        ansBlock.push(`Câu ${num}: ${q.answer}${q.explanation ? ` — (${q.explanation})` : ''}`);
+      });
+
+      if (pickedWf.length > 0) {
+        allLines.push('');
+        allLines.push(`PART II. WORD FORMATION (${pickedWf.length} câu — Cho dạng đúng của từ trong ngoặc)`);
+        ansBlock.push('');
+        ansBlock.push(`PART II. ĐÁP ÁN WORD FORMATION (${pickedWf.length} câu)`);
+        pickedWf.forEach((w, idx) => {
+          const num = idx + 1;
+          allLines.push(`${num}. ${w.q}${w.q.includes(w.root) ? '' : ` (${w.root})`}`);
+          ansBlock.push(`${num}. ${w.answer.toUpperCase()}  (Từ gốc: ${w.root})`);
+        });
+      }
+
+      if (pickedWr) {
+        allLines.push('');
+        allLines.push(`PART III. WRITING (Viết đoạn văn / bài luận khoảng 150 - 180 từ)`);
+        allLines.push(`Topic: ${pickedWr.title}`);
+        allLines.push(pickedWr.prompt);
+
+        ansBlock.push('');
+        ansBlock.push(`PART III. BÀI LUẬN MẪU THAM KHẢO (${pickedWr.title})`);
+        ansBlock.push(pickedWr.sampleEssay);
+      }
+
+      allLines.push('');
+      allLines.push('--- HẾT ĐỀ THI ---');
+      allAnswerLines.push(...ansBlock);
+    }
+
+    const stamp = new Date().toISOString().slice(0, 10);
+    if (exportMode === 'exam_only') {
+      this.exportWordDocument(
+        `Bo_${variantCount}_De_HSG_Anh_${grade === 0 ? 'THCS' : grade}_${stamp}.doc`,
+        `BỘ ${variantCount} ĐỀ ÔN THI HSG TIẾNG ANH ${gradeLabel.toUpperCase()}`,
+        `Biên soạn từ Ngân hàng ${mcqPool.length}+ câu hỏi HSG • Dành cho Giáo viên & Học sinh tự luyện`,
+        allLines
+      );
+    } else if (exportMode === 'key_only') {
+      this.exportWordDocument(
+        `Bo_${variantCount}_Dap_An_HSG_Anh_${grade === 0 ? 'THCS' : grade}_${stamp}.doc`,
+        `BỘ ĐÁP ÁN & GIẢI THÍCH CHI TIẾT (${variantCount} MÃ ĐỀ HSG ${gradeLabel.toUpperCase()})`,
+        `Hướng dẫn chấm & lời giải chi tiết • Tài liệu tham khảo ôn thi HSG`,
+        allAnswerLines
+      );
+    } else {
+      const combined = [
+        ...allLines,
+        '---PAGEBREAK---',
+        '========================================================================',
+        'PHẦN II: ĐÁP ÁN & HƯỚNG DẪN CHẤM CHI TIẾT CHO TẤT CẢ CÁC MÃ ĐỀ',
+        '========================================================================',
+        ...allAnswerLines,
+      ];
+      this.exportWordDocument(
+        `Tron_Bo_${variantCount}_De_Va_Dap_An_HSG_Anh_${grade === 0 ? 'THCS' : grade}_${stamp}.doc`,
+        `TRỌN BỘ ${variantCount} ĐỀ THI & ĐÁP ÁN HSG TIẾNG ANH ${gradeLabel.toUpperCase()}`,
+        `Gồm Đề thi chuẩn cấu trúc + Đáp án giải thích chi tiết (Khổ A4 • Times New Roman)`,
+        combined
+      );
+    }
   },
 };

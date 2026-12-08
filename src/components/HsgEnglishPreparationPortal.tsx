@@ -33,7 +33,8 @@ import {
   HsgMcqQuestion,
   HsgWordFormQuestion,
   HsgWritingTopic,
-  HsgExamPaper
+  HsgExamPaper,
+  HsgWordPack
 } from '../services/hsgBankService';
 
 export interface HsgEnglishPreparationPortalProps {
@@ -134,9 +135,17 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const [studentEssayText, setStudentEssayText] = useState<string>('');
   const [showSampleEssay, setShowSampleEssay] = useState<boolean>(false);
 
-  // State Tab 5: Kho Tài Liệu Tải Về
+  // State Tab 5: Kho Tài Liệu Word Tải Về & Xưởng Biên Soạn Đề Tự Động
   const [docsSearch, setDocsSearch] = useState<string>('');
-  const [docsTypeFilter, setDocsTypeFilter] = useState<'all' | 'exams' | 'theory' | 'uploaded'>('all');
+  const [docsTypeFilter, setDocsTypeFilter] = useState<'all' | 'exams' | 'packs' | 'theory' | 'uploaded'>('all');
+  const [docsVisibleLimit, setDocsVisibleLimit] = useState<number>(24);
+  const [wordPacks, setWordPacks] = useState<HsgWordPack[]>([]);
+  const [isLoadingPacks, setIsLoadingPacks] = useState<boolean>(false);
+  const [genGrade, setGenGrade] = useState<number>(defaultGrade && [6, 7, 8, 9].includes(defaultGrade) ? defaultGrade : 0);
+  const [genMcqCount, setGenMcqCount] = useState<number>(40);
+  const [genWfCount, setGenWfCount] = useState<number>(10);
+  const [genIncludeWriting, setGenIncludeWriting] = useState<boolean>(true);
+  const [genVariantCount, setGenVariantCount] = useState<number>(3);
   const [hsgDocList, setHsgDocList] = useState<StorageFileItem[]>([]);
 
   // Quyền Admin
@@ -154,18 +163,41 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const reloadHsgDocs = () => {
     try {
       const allFiles = documentStorageService.getFiles();
-      const filtered = allFiles.filter(
-        f =>
-          f.name.toLowerCase().includes('hsg') ||
-          f.name.toLowerCase().includes('học sinh giỏi') ||
-          (f.description && f.description.toLowerCase().includes('hsg')) ||
-          f.folderId === 'folder-de-kiem-tra-ma-tran'
-      );
+      const filtered = allFiles.filter(f => {
+        const nm = (f.name || '').toLowerCase();
+        const desc = (f.description || '').toLowerCase();
+        const ext = (f.fileType || '').toLowerCase();
+        // Tuyệt đối loại bỏ phần mềm .exe/.zip/.dotm và các môn khác (Tin học, GDCD, Toán...)
+        if (
+          f.id.startsWith('app-') ||
+          f.id.startsWith('tool-') ||
+          /\.(exe|zip|rar|7z|msi|dotm)$/i.test(nm) ||
+          ['exe', 'zip', 'rar', 'dotm'].includes(ext) ||
+          /(tin học|tin_hoc|gdcd|toán|toan_thcs|vật lí|hóa học|sinh học|lịch sử|địa lí|khtn|công nghệ|pass_123|cai_dat)/i.test(nm + ' ' + desc)
+        ) {
+          return false;
+        }
+        return (
+          (nm.includes('hsg') || nm.includes('học sinh giỏi') || desc.includes('hsg')) &&
+          (nm.includes('tiếng anh') || nm.includes('english') || nm.includes('anh') || /\.(doc|docx|pdf)$/i.test(nm))
+        );
+      });
       setHsgDocList(filtered);
     } catch (e) {
       console.warn('Lỗi tải tài liệu HSG:', e);
     }
   };
+
+  // Nạp lazy 212+ bộ chuyên đề Ngữ pháp & Word Form khi mở Tab Kho tải Word
+  useEffect(() => {
+    if (subTab === 'docs' && wordPacks.length === 0 && !isLoadingPacks) {
+      setIsLoadingPacks(true);
+      hsgBankService.loadWordPacks().then(packs => {
+        setWordPacks(packs);
+        setIsLoadingPacks(false);
+      });
+    }
+  }, [subTab, wordPacks.length, isLoadingPacks]);
 
   // Nạp dữ liệu HSG từ JSON tĩnh
   useEffect(() => {
@@ -508,23 +540,35 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
     [examsByGrade]
   );
 
-  // Danh sách kho tải về hợp nhất (Đề thi 6-9 + Lý thuyết chuyên đề)
+  // Danh sách kho tải Word hợp nhất (258+ Đề thi HSG Lớp 6-9 + 212 Bộ Chuyên đề có Key + 30 Lý thuyết)
   const downloadableCatalog = useMemo(() => {
     const items: Array<{
       id: string;
-      kind: 'exam' | 'theory';
+      kind: 'exam' | 'pack' | 'theory';
       gradeLabel: string;
       gradeNum: number;
       title: string;
       desc: string;
+      hasKey?: boolean;
       onDownloadExam?: () => void;
       onDownloadKey?: () => void;
+      onDownloadCombined?: () => void;
       onDownloadTheory?: () => void;
     }> = [];
 
     [6, 7, 8, 9].forEach(g => {
       if (gradeFilter !== 0 && gradeFilter !== g) return;
       (examsByGrade[g] || []).forEach(ex => {
+        const examLines = (
+          ex.examFullText ||
+          ex.questions.map((q, i) => `${i + 1}. ${q.q}\n${q.options.join('  ')}`).join('\n')
+        ).split('\n');
+        const keyLines = (
+          ex.answerKeyText ||
+          ex.questions.map((q, i) => `Câu ${i + 1}: ${q.answer}${q.explanation ? ` (${q.explanation})` : ''}`).join('\n')
+        ).split('\n');
+        const hasKey = Boolean((ex.answerKeyText && ex.answerKeyText.trim().length > 10) || ex.questions.length > 0);
+
         items.push({
           id: ex.id,
           kind: 'exam',
@@ -532,21 +576,80 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
           gradeNum: g,
           title: ex.title,
           desc: ex.description,
+          hasKey,
           onDownloadExam: () =>
             hsgBankService.exportWordDocument(
-              `De_HSG_Tieng_Anh_${g}_${ex.id}.doc`,
+              `De_HSG_Anh_${g}_${ex.id}.doc`,
               ex.title,
               `Môn: Tiếng Anh (Lớp ${g}) • Thời gian: ${ex.timeMinutes} phút`,
-              (ex.examFullText || ex.questions.map((q, i) => `${i + 1}. ${q.q}\n${q.options.join('  ')}`).join('\n')).split('\n')
+              examLines
             ),
-          onDownloadKey: () =>
-            hsgBankService.exportWordDocument(
-              `Dap_An_HSG_Tieng_Anh_${g}_${ex.id}.doc`,
-              `HƯỚNG DẪN CHẤM & ĐÁP ÁN: ${ex.title}`,
-              `Môn: Tiếng Anh (Lớp ${g})`,
-              (ex.answerKeyText || ex.questions.map((q, i) => `${i + 1}. ${q.answer}`).join('\n')).split('\n')
-            ),
+          onDownloadKey: hasKey
+            ? () =>
+                hsgBankService.exportWordDocument(
+                  `Dap_An_HSG_Anh_${g}_${ex.id}.doc`,
+                  `HƯỚNG DẪN CHẤM & ĐÁP ÁN: ${ex.title}`,
+                  `Môn: Tiếng Anh (Lớp ${g})`,
+                  keyLines
+                )
+            : undefined,
+          onDownloadCombined: hasKey
+            ? () =>
+                hsgBankService.exportWordDocument(
+                  `Tron_Bo_De_Va_Dap_An_HSG_Anh_${g}_${ex.id}.doc`,
+                  ex.title,
+                  `Trọn bộ Đề thi + Đáp án (Lớp ${g}) • Thời gian: ${ex.timeMinutes} phút`,
+                  [
+                    ...examLines,
+                    '---PAGEBREAK---',
+                    'PHẦN ĐÁP ÁN & HƯỚNG DẪN CHẤM',
+                    ...keyLines,
+                  ]
+                )
+            : undefined,
         });
+      });
+    });
+
+    wordPacks.forEach(pk => {
+      const matchesGrade = gradeFilter === 0 || !pk.grades || pk.grades.includes(gradeFilter);
+      if (!matchesGrade) return;
+      const contentLines = (pk.contentText || '').split('\n');
+      const answerLines = (pk.answerText || '').split('\n');
+      const hasAns = Boolean(pk.answerText && pk.answerText.trim().length > 10);
+      items.push({
+        id: pk.id,
+        kind: 'pack',
+        gradeLabel: pk.gradeLabel || 'Lớp 6-9',
+        gradeNum: pk.grades?.[0] || 9,
+        title: pk.title,
+        desc: pk.summary,
+        hasKey: hasAns || pk.hasAnswer,
+        onDownloadExam: () =>
+          hsgBankService.exportWordDocument(
+            `Chuyen_De_HSG_${pk.id}.doc`,
+            pk.title,
+            `${pk.category} • ${pk.gradeLabel}`,
+            contentLines
+          ),
+        onDownloadKey: hasAns
+          ? () =>
+              hsgBankService.exportWordDocument(
+                `Dap_An_Chuyen_De_${pk.id}.doc`,
+                `ĐÁP ÁN & GIẢI CHI TIẾT: ${pk.title}`,
+                `${pk.category} • ${pk.gradeLabel}`,
+                answerLines
+              )
+          : undefined,
+        onDownloadCombined: hasAns
+          ? () =>
+              hsgBankService.exportWordDocument(
+                `Tron_Bo_${pk.id}.doc`,
+                pk.title,
+                `Chuyên đề kèm Đáp án giải chi tiết • ${pk.gradeLabel}`,
+                [...contentLines, '---PAGEBREAK---', 'ĐÁP ÁN & GIẢI CHI TIẾT', ...answerLines]
+              )
+          : undefined,
       });
     });
 
@@ -580,12 +683,13 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
     const q = docsSearch.trim().toLowerCase();
     return items.filter(it => {
       if (docsTypeFilter === 'exams' && it.kind !== 'exam') return false;
+      if (docsTypeFilter === 'packs' && it.kind !== 'pack') return false;
       if (docsTypeFilter === 'theory' && it.kind !== 'theory') return false;
       if (docsTypeFilter === 'uploaded') return false;
       if (q && !it.title.toLowerCase().includes(q) && !it.desc.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [examsByGrade, topics, gradeFilter, docsSearch, docsTypeFilter]);
+  }, [examsByGrade, wordPacks, topics, gradeFilter, docsSearch, docsTypeFilter]);
 
   return (
     <div className="space-y-4">
@@ -679,7 +783,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
             { id: 'practice', icon: <Zap className="w-4 h-4" />, label: `2. Trắc Nghiệm & Word Form (${mcqBank.length + wordFormBank.length}+)` },
             { id: 'online_exam', icon: <Award className="w-4 h-4" />, label: `3. Thi Online Đề HSG (${totalExamsCount})` },
             { id: 'writing', icon: <PenTool className="w-4 h-4" />, label: `4. Viết Luận HSG (${writingTopics.length})` },
-            { id: 'docs', icon: <Download className="w-4 h-4" />, label: `5. Tải Đề & Lý Thuyết (.doc)` },
+            { id: 'docs', icon: <Download className="w-4 h-4" />, label: `5. Kho Đề & Tạo File Word (${totalExamsCount + wordPacks.length + topics.length}+)` },
           ].map(tab => (
             <button
               key={tab.id}
@@ -1692,21 +1796,180 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
         </div>
       )}
 
-      {/* ==================== TAB 5: KHO TẢI ĐỀ & LÝ THUYẾT (.DOC) ==================== */}
+      {/* ==================== TAB 5: KHO TẢI ĐỀ & XƯỞNG BIÊN SOẠN ĐỀ HSG WORD (.DOC) KHÔNG GIỚI HẠN ==================== */}
       {subTab === 'docs' && (
-        <div className="space-y-4">
-          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="space-y-5">
+          {/* XƯỞNG BIÊN SOẠN ĐỀ THI HSG & ĐÁP ÁN FILE WORD TỰ ĐỘNG (VÔ SỐ ĐỀ) */}
+          <div className="bg-gradient-to-br from-emerald-950 via-teal-900 to-blue-950 text-white p-5 sm:p-6 rounded-3xl border border-emerald-500/40 shadow-xl space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>BIÊN SOẠN VÔ SỐ ĐỀ HSG + ĐÁP ÁN CHUẨN FILE WORD (.DOC)</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-black">
+                  Xưởng Tự Động Sinh Đề &amp; Đáp Án HSG Tiếng Anh (Từ {mcqBank.length.toLocaleString()}+ Câu Hỏi Gốc)
+                </h3>
+                <p className="text-xs sm:text-sm text-emerald-100 mt-1">
+                  Giáo viên và học sinh chọn khối lớp, cấu trúc câu hỏi và số lượng mã đề (1 đến 10 mã đề trộn ngẫu nhiên khác nhau mỗi lần bấm) để tải ngay file Word A4 chuẩn Times New Roman 13pt kèm Đáp án giải thích chi tiết.
+                </p>
+              </div>
+              <div className="shrink-0 text-right hidden lg:block">
+                <div className="text-2xl font-black text-amber-300">{totalExamsCount} Đề Gốc + {wordPacks.length || 212} Chuyên Đề</div>
+                <div className="text-xs text-emerald-200">Tải miễn phí • Chỉnh sửa trực tiếp trên Microsoft Word</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-white/10 backdrop-blur-xs p-3.5 rounded-2xl border border-white/15 text-xs">
+              <div>
+                <label className="block font-bold text-emerald-200 mb-1">1. Đối tượng Khối lớp:</label>
+                <select
+                  value={genGrade}
+                  onChange={e => setGenGrade(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white font-bold outline-hidden"
+                >
+                  <option value={0}>Tổng hợp THCS (Lớp 6 - 9)</option>
+                  <option value={6}>HSG Tiếng Anh Lớp 6</option>
+                  <option value={7}>HSG Tiếng Anh Lớp 7</option>
+                  <option value={8}>HSG Tiếng Anh Lớp 8</option>
+                  <option value={9}>HSG Tiếng Anh Lớp 9 (Vào 10 / Tỉnh)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-bold text-emerald-200 mb-1">2. Quy mô câu hỏi mỗi đề:</label>
+                <select
+                  value={`${genMcqCount}_${genWfCount}`}
+                  onChange={e => {
+                    const [m, w] = e.target.value.split('_').map(Number);
+                    setGenMcqCount(m);
+                    setGenWfCount(w);
+                  }}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white font-bold outline-hidden"
+                >
+                  <option value="30_10">Đề Nhanh 40 câu (30 TN + 10 WF • 90p)</option>
+                  <option value="40_10">Đề Chuẩn Trường 50 câu (40 TN + 10 WF • 90p)</option>
+                  <option value="60_15">Đề Chuẩn Huyện 75 câu (60 TN + 15 WF • 120p)</option>
+                  <option value="80_20">Đề Chuẩn Tỉnh 100 câu (80 TN + 20 WF • 150p)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-bold text-emerald-200 mb-1">3. Số lượng mã đề biên soạn:</label>
+                <select
+                  value={genVariantCount}
+                  onChange={e => setGenVariantCount(Number(e.target.value))}
+                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/20 text-white font-bold outline-hidden"
+                >
+                  <option value={1}>Biên soạn 1 Đề mới hoàn toàn</option>
+                  <option value={3}>Biên soạn Trọn bộ 3 Mã đề khác nhau</option>
+                  <option value={5}>Biên soạn Trọn bộ 5 Mã đề khác nhau</option>
+                  <option value={10}>Biên soạn Đại tiệc 10 Mã đề HSG</option>
+                </select>
+              </div>
+
+              <div className="flex flex-col justify-between">
+                <label className="block font-bold text-emerald-200 mb-1">4. Kèm bài Viết Luận HSG:</label>
+                <button
+                  type="button"
+                  onClick={() => setGenIncludeWriting(!genIncludeWriting)}
+                  className={`w-full px-3 py-2 rounded-xl font-black border text-left transition cursor-pointer flex items-center justify-between ${
+                    genIncludeWriting
+                      ? 'bg-emerald-500/30 border-emerald-300 text-white'
+                      : 'bg-slate-900/80 border-white/20 text-slate-300'
+                  }`}
+                >
+                  <span>{genIncludeWriting ? '✅ Có Đề & Bài Mẫu Luận' : '⬜ Không kèm Viết luận'}</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() =>
+                  hsgBankService.composeAndExportUnlimitedHsgExams({
+                    grade: genGrade,
+                    variantCount: genVariantCount,
+                    mcqPerExam: genMcqCount,
+                    wfPerExam: genWfCount,
+                    includeWriting: genIncludeWriting,
+                    exportMode: 'combined',
+                    mcqPool: mcqBank,
+                    wfPool: wordFormBank,
+                    writingPool: writingTopics,
+                  })
+                }
+                disabled={mcqBank.length === 0}
+                className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg flex items-center gap-2 disabled:opacity-50"
+              >
+                <Download className="w-4 h-4" />
+                <span>⚡ Tạo &amp; Tải Trọn Bộ {genVariantCount} Đề + Đáp Án Word (.doc)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  hsgBankService.composeAndExportUnlimitedHsgExams({
+                    grade: genGrade,
+                    variantCount: genVariantCount,
+                    mcqPerExam: genMcqCount,
+                    wfPerExam: genWfCount,
+                    includeWriting: genIncludeWriting,
+                    exportMode: 'exam_only',
+                    mcqPool: mcqBank,
+                    wfPool: wordFormBank,
+                    writingPool: writingTopics,
+                  })
+                }
+                disabled={mcqBank.length === 0}
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm cursor-pointer shadow-md flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <FileText className="w-4 h-4" />
+                <span>Chỉ Tải {genVariantCount} Đề Thi (.doc)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  hsgBankService.composeAndExportUnlimitedHsgExams({
+                    grade: genGrade,
+                    variantCount: genVariantCount,
+                    mcqPerExam: genMcqCount,
+                    wfPerExam: genWfCount,
+                    includeWriting: genIncludeWriting,
+                    exportMode: 'key_only',
+                    mcqPool: mcqBank,
+                    wfPool: wordFormBank,
+                    writingPool: writingTopics,
+                  })
+                }
+                disabled={mcqBank.length === 0}
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm cursor-pointer shadow-md flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Chỉ Tải File Đáp Án (.doc)</span>
+              </button>
+            </div>
+          </div>
+
+          {/* BỘ LỌC & TÌM KIẾM KHO TÀI LIỆU WORD GỐC (258 ĐỀ + 212 CHUYÊN ĐỀ + 30 LÝ THUYẾT) */}
+          <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex items-center gap-1.5 flex-wrap">
               {[
-                { id: 'all', label: 'Tất cả kho tải' },
-                { id: 'exams', label: '📝 Đề thi & Đáp án (Lớp 6-9)' },
-                { id: 'theory', label: '📚 Chuyên đề Lý thuyết' },
+                { id: 'all', label: `Tất cả kho Word (${totalExamsCount + wordPacks.length + topics.length})` },
+                { id: 'exams', label: `📝 Đề thi & Đáp án HSG (${totalExamsCount})` },
+                { id: 'packs', label: `📘 Chuyên đề & Bài tập có Key (${wordPacks.length || 212})` },
+                { id: 'theory', label: `📚 Lý thuyết trọng tâm (${topics.length})` },
                 { id: 'uploaded', label: `📂 Tệp Giáo viên tải lên (${hsgDocList.length})` },
               ].map(f => (
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setDocsTypeFilter(f.id as any)}
+                  onClick={() => {
+                    setDocsTypeFilter(f.id as any);
+                    setDocsVisibleLimit(24);
+                  }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                     docsTypeFilter === f.id
                       ? 'bg-blue-600 text-white font-black'
@@ -1719,14 +1982,17 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="relative">
+              <div className="relative flex-1 sm:w-64">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={docsSearch}
-                  onChange={e => setDocsSearch(e.target.value)}
-                  placeholder="Tìm tài liệu tải về..."
-                  className="pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-hidden"
+                  onChange={e => {
+                    setDocsSearch(e.target.value);
+                    setDocsVisibleLimit(24);
+                  }}
+                  placeholder="Tìm đề tỉnh, Global Success, Word Form..."
+                  className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white outline-hidden"
                 />
               </div>
 
@@ -1734,102 +2000,153 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                 <label className="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black flex items-center gap-1.5 shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Tải lên</span>
-                  <input type="file" multiple className="hidden" onChange={handleUploadHsgDoc} />
+                  <input type="file" multiple accept=".doc,.docx,.pdf" className="hidden" onChange={handleUploadHsgDoc} />
                 </label>
               )}
             </div>
           </div>
 
-          {docsTypeFilter !== 'uploaded' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {downloadableCatalog.map(item => (
-                <div
-                  key={item.id}
-                  className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-[11px] mb-1.5">
-                      <span className={`px-2 py-0.5 rounded-full font-black ${item.kind === 'exam' ? 'bg-indigo-100 text-indigo-700' : 'bg-amber-100 text-amber-800'}`}>
-                        {item.kind === 'exam' ? 'ĐỀ THI HSG' : 'CHUYÊN ĐỀ LÝ THUYẾT'}
-                      </span>
-                      <span className="font-bold text-slate-500">{item.gradeLabel}</span>
-                    </div>
-                    <h4 className="text-sm font-black text-slate-900 dark:text-white line-clamp-2 mb-1">{item.title}</h4>
-                    <p className="text-xs text-slate-500 line-clamp-2">{item.desc}</p>
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                    {item.kind === 'exam' ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={item.onDownloadExam}
-                          className="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Tải Đề (.doc)</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={item.onDownloadKey}
-                          className="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>Đáp Án</span>
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={item.onDownloadTheory}
-                        className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer flex items-center justify-center gap-1.5"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Tải Lý Thuyết (.doc)</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
+          {isLoadingPacks && (
+            <div className="p-4 rounded-2xl bg-blue-50 dark:bg-slate-900 border border-blue-200 dark:border-slate-800 text-xs font-bold text-blue-700 dark:text-blue-300 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 animate-spin" />
+              <span>Đang nạp thêm 212 bộ chuyên đề ngữ pháp, trắc nghiệm &amp; Word Form có lời giải chi tiết...</span>
             </div>
           )}
 
-          {/* Tài liệu Admin tải lên */}
-          {(docsTypeFilter === 'uploaded' || docsTypeFilter === 'all') && hsgDocList.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {hsgDocList.map(item => (
-                <div key={item.id} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs mb-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-bold uppercase">{item.fileType || 'DOCX'}</span>
-                      <span className="text-slate-500 font-mono text-[11px]">
-                        {item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'Tài liệu'}
-                      </span>
+          {docsTypeFilter !== 'uploaded' && (
+            <>
+              <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+                <span>
+                  Đang hiển thị <strong>{Math.min(docsVisibleLimit, downloadableCatalog.length)}</strong> / <strong>{downloadableCatalog.length}</strong> tài liệu Word (Lọc theo khối: {gradeFilter === 0 ? 'Tất cả Khối 6–9' : `Lớp ${gradeFilter}`})
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {downloadableCatalog.slice(0, docsVisibleLimit).map(item => (
+                  <div
+                    key={item.id}
+                    className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] mb-1.5 gap-2">
+                        <span
+                          className={`px-2 py-0.5 rounded-full font-black ${
+                            item.kind === 'exam'
+                              ? 'bg-indigo-100 text-indigo-700'
+                              : item.kind === 'pack'
+                              ? 'bg-teal-100 text-teal-800'
+                              : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          {item.kind === 'exam' ? 'ĐỀ THI HSG' : item.kind === 'pack' ? 'CHUYÊN ĐỀ WORD' : 'LÝ THUYẾT'}
+                        </span>
+                        <span className="font-bold text-slate-500">{item.gradeLabel}</span>
+                      </div>
+                      <h4 className="text-sm font-black text-slate-900 dark:text-white line-clamp-2 mb-1">{item.title}</h4>
+                      <p className="text-xs text-slate-500 line-clamp-2">{item.desc}</p>
                     </div>
-                    <h4 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2 mb-1">{item.name}</h4>
-                    <p className="text-xs text-slate-500 line-clamp-2 mb-3">{item.description || 'Tài liệu ôn thi HSG Tiếng Anh THCS.'}</p>
+
+                    <div className="flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap">
+                      {item.kind !== 'theory' ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={item.onDownloadExam}
+                            className="flex-1 py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>{item.kind === 'exam' ? 'Tải Đề (.doc)' : 'Tải Chuyên Đề (.doc)'}</span>
+                          </button>
+                          {item.onDownloadKey && (
+                            <button
+                              type="button"
+                              onClick={item.onDownloadKey}
+                              className="py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              <span>Đáp Án</span>
+                            </button>
+                          )}
+                          {item.onDownloadCombined && (
+                            <button
+                              type="button"
+                              onClick={item.onDownloadCombined}
+                              className="py-2 px-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1"
+                              title="Tải 1 file Word chứa cả Đề và Đáp án"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              <span>Gộp</span>
+                            </button>
+                          )}
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={item.onDownloadTheory}
+                          className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Tải Lý Thuyết (.doc)</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => documentStorageService.downloadFile(item)}
-                      className="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1.5"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Tải về</span>
-                    </button>
-                    {isAdmin && !item.id.startsWith('app-') && !item.id.startsWith('tool-') && (
+                ))}
+              </div>
+
+              {docsVisibleLimit < downloadableCatalog.length && (
+                <div className="text-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setDocsVisibleLimit(prev => prev + 36)}
+                    className="px-6 py-2.5 rounded-2xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 text-white font-black text-xs sm:text-sm cursor-pointer shadow-md"
+                  >
+                    Xem thêm tài liệu Word ({downloadableCatalog.length - docsVisibleLimit} tài liệu còn lại) →
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Tài liệu Word/PDF tiếng Anh HSG do Admin tải lên thêm */}
+          {(docsTypeFilter === 'uploaded' || docsTypeFilter === 'all') && hsgDocList.length > 0 && (
+            <div className="space-y-2 pt-2">
+              <div className="text-xs font-black text-slate-600 dark:text-slate-300">📂 Tài liệu Word bổ sung từ Admin ({hsgDocList.length})</div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {hsgDocList.map(item => (
+                  <div key={item.id} className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="px-2 py-0.5 rounded-full bg-blue-50 text-blue-600 font-bold uppercase">{item.fileType || 'DOCX'}</span>
+                        <span className="text-slate-500 font-mono text-[11px]">
+                          {item.size ? `${Math.max(1, Math.round(item.size / 1024))} KB` : 'Tài liệu'}
+                        </span>
+                      </div>
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2 mb-1">{item.name}</h4>
+                      <p className="text-xs text-slate-500 line-clamp-2 mb-3">{item.description || 'Tài liệu ôn thi HSG Tiếng Anh THCS.'}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => handleDeleteHsgDoc(item)}
-                        className="p-2 rounded-xl bg-rose-50 text-rose-600 cursor-pointer"
+                        onClick={() => documentStorageService.downloadFile(item)}
+                        className="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer flex items-center justify-center gap-1.5"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Tải về</span>
                       </button>
-                    )}
+                      {isAdmin && !item.id.startsWith('app-') && !item.id.startsWith('tool-') && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteHsgDoc(item)}
+                          className="p-2 rounded-xl bg-rose-50 text-rose-600 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
         </div>
