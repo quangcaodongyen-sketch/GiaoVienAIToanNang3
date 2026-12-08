@@ -10,13 +10,13 @@
     "last_seen": "16:13:11 08/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://governments-audience-bristol-rating.trycloudflare.com",
+    "url": "https://monitor-checkout-ind-renew.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796721210.9076178,
-    "last_seen": "16:13:30 08/12/2026"
+    "timestamp": 1796721220.7633162,
+    "last_seen": "16:13:40 08/12/2026"
   }
 }
