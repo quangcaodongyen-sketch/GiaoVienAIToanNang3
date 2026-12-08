@@ -10,13 +10,13 @@
     "last_seen": "16:36:50 08/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://hours-holland-pac-scout.trycloudflare.com",
+    "url": "https://observe-signals-development-rack.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796726614.8169446,
-    "last_seen": "17:43:34 08/12/2026"
+    "timestamp": 1796726635.2743406,
+    "last_seen": "17:43:55 08/12/2026"
   }
 }
