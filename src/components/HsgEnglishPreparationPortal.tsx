@@ -1045,8 +1045,9 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                                 })}
                               </div>
                               {chosen && (
-                                <div className={`p-2 rounded-lg border font-semibold ${chosen === normAns ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 text-amber-800 dark:text-amber-300'}`}>
-                                  {chosen === normAns ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${normAns}).`} {q.explanation}
+                                <div className={`p-2 rounded-lg border font-semibold ${chosen === normAns ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 text-emerald-800 dark:text-emerald-300' : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 text-amber-900 dark:text-amber-200'}`}>
+                                  {chosen === normAns ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${normAns}).`}{' '}
+                                  {hsgBankService.getConciseExplanation(q)}
                                 </div>
                               )}
                             </div>
@@ -1268,9 +1269,17 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                       </div>
 
                       {isPracticeSubmitted && (
-                        <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-200">
-                          <strong className="text-blue-700 dark:text-blue-300">Giải thích: </strong>
-                          {q.explanation}
+                        <div
+                          className={`mt-3 p-3 rounded-xl border text-xs leading-relaxed ${
+                            isCorrect
+                              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                              : 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-slate-900 dark:text-amber-100'
+                          }`}
+                        >
+                          <strong className={isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}>
+                            💡 Lý thuyết &amp; Giải thích ngắn gọn:{' '}
+                          </strong>
+                          <span>{hsgBankService.getConciseExplanation(q)}</span>
                         </div>
                       )}
                     </div>
@@ -1678,6 +1687,20 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                                 );
                               })}
                             </div>
+                            {isExamSubmitted && (
+                              <div
+                                className={`mt-3 p-3 rounded-xl border text-xs leading-relaxed ${
+                                  isOk
+                                    ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+                                    : 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-slate-900 dark:text-amber-100'
+                                }`}
+                              >
+                                <strong className={isOk ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}>
+                                  💡 Lý thuyết &amp; Giải thích ngắn gọn:{' '}
+                                </strong>
+                                <span>{hsgBankService.getConciseExplanation(q)}</span>
+                              </div>
+                            )}
                           </div>
                         );
                       })}

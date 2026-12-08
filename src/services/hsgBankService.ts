@@ -169,6 +169,62 @@ export const hsgBankService = {
     return [...g6, ...g7, ...g8, ...g9];
   },
 
+  getConciseExplanation(q: {
+    q?: string;
+    options?: string[];
+    answer?: string;
+    explanation?: string;
+    part?: string;
+    topic?: string;
+  }): string {
+    const raw = (q.explanation || '').trim();
+    const clean = raw
+      .replace(/<[^>]+>|br>/gi, ' • ')
+      .replace(/^(?:Giải thích|Lời giải)\s*[:.]\s*/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (clean.length >= 12 && !clean.toLowerCase().includes('theo tài liệu gốc')) {
+      if (clean.length <= 220) return clean;
+      const cut = clean.slice(0, 220);
+      const sep = Math.max(cut.lastIndexOf('•'), cut.lastIndexOf('. '), cut.lastIndexOf(';'));
+      return sep > 80 ? cut.slice(0, sep).trim() + '.' : cut + '...';
+    }
+
+    const ansLetter = (q.answer || '').trim().toUpperCase().slice(0, 1);
+    const matchedOpt = (q.options || []).find(o =>
+      o.trim().toUpperCase().startsWith(ansLetter + '.') || o.trim().toUpperCase().startsWith(ansLetter + ')')
+    );
+    const ansWord = matchedOpt ? matchedOpt.replace(/^[A-D][.)]\s*/i, '').trim() : '';
+    const combined = `${q.q || ''} ${ansWord}`.toLowerCase();
+
+    if (/\beven though\b|\balthough\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). "Even though / Although + S + V": mặc dù (chỉ sự tương phản). "Despite / In spite of" đi với Cụm N/V-ing.`;
+    }
+    if (/\bin case\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). "in case + S + V": phòng khi, đề phòng.`;
+    }
+    if (/\bunless\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). "Unless + S + V" = "If ... not" (trừ khi / nếu không).`;
+    }
+    if (/\bthe first\b|\bthe second\b|\bthe last\b|\bthe only\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). Rút gọn MĐQH sau số thứ tự (the first/second/last/only + N) dùng "to-V" (chủ động) hoặc "to be PII" (bị động).`;
+    }
+    if (/\bunique\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). "unique" (/juːˈniːk/) bắt đầu bằng âm /j/ nên dùng mạo từ "a".`;
+    }
+    if (/\bwould rather\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). Cấu trúc "would rather + V-inf + than + V-inf": thích làm gì hơn.`;
+    }
+    if (/\bon earth\b/.test(combined)) {
+      return `Chọn ${ansLetter} (${ansWord}). Cụm cố định "on earth" (trên thế gian / nhấn mạnh không dùng "the").`;
+    }
+    const tp = q.topic || q.part || '';
+    return ansWord
+      ? `Đáp án đúng là ${ansLetter} ("${ansWord}") — đúng cấu trúc ngữ pháp và ngữ nghĩa câu${tp ? ` (${tp})` : ''}.`
+      : `Đáp án đúng là ${ansLetter} theo quy tắc ngữ pháp chuẩn${tp ? ` (${tp})` : ''}.`;
+  },
+
   exportWordDocument(filename: string, title: string, subtitle: string, bodyLines: string[]) {
     const esc = (s: string) =>
       s
