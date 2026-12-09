@@ -1393,8 +1393,8 @@ export default function App() {
             <span className="hidden md:inline font-semibold text-white/95 truncate">
               Hệ Sinh Thái Đề Kiểm Tra Chuẩn BGD&amp;ĐT (CV 7991 • QĐ 764 • CV 5512 • TT 27)
             </span>
-            <span className="md:hidden text-white/95 font-semibold truncate">
-              Đề Kiểm Tra Số 2026
+            <span className="sm:hidden inline-flex items-center px-2 py-0.5 rounded-full bg-white/20 text-white font-bold text-[10px] shrink-0">
+              🤖 {deviceLayoutMode === 'mobile' ? 'ĐT' : 'PC'}
             </span>
           </div>
 
@@ -1656,7 +1656,7 @@ export default function App() {
                   type="button"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                   aria-label="Toggle Navigation Menu"
-                  className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors border border-slate-200 cursor-pointer"
+                  className="p-2 rounded-xl bg-[#54aa00] hover:bg-[#459000] text-white transition-colors border border-[#459000] cursor-pointer shadow-xs"
                 >
                   {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -2588,7 +2588,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-lime-50">
+          <div className="pt-4 sm:pr-14 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-lime-50">
             <div>
               © 2026 Bản quyền thuộc về <strong>Giáo Viên AI Toàn Năng (dekiemtraso.com)</strong> • Tác giả: <strong>Đinh Thành ({BRAND.phone})</strong>
             </div>
