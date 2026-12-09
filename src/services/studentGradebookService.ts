@@ -2015,6 +2015,100 @@ class StudentGradebookService {
   // ==================== QUẢN LÝ SỔ ĐIỂM & DANH SÁCH HỌC SINH CHÍNH THỨC ====================
 
   private officialRosters: Record<string, string[]> = {};
+  private schoolRosterCache: Record<string, OfficialStudentRosterItem[]> | null = null;
+
+  public async loadSchoolClassRoster(): Promise<Record<string, OfficialStudentRosterItem[]>> {
+    if (this.schoolRosterCache && Object.keys(this.schoolRosterCache).length > 0) {
+      return this.schoolRosterCache;
+    }
+    const merged: Record<string, OfficialStudentRosterItem[]> = {};
+    try {
+      const resp = await fetch('/data/officialStudentRoster.json', { cache: 'no-store' });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (json && typeof json === 'object') {
+          Object.keys(json).forEach(clsKey => {
+            if (Array.isArray(json[clsKey])) {
+              merged[normalizeClassName(clsKey)] = json[clsKey];
+            }
+          });
+        }
+      }
+    } catch {}
+
+    // Kết hợp thêm danh sách lớp do Admin bổ sung (nếu có trong localStorage)
+    try {
+      const rawLocal = localStorage.getItem(STORAGE_KEYS.OFFICIAL_ROSTERS);
+      if (rawLocal) {
+        const parsed = JSON.parse(rawLocal);
+        if (parsed && typeof parsed === 'object') {
+          Object.keys(parsed).forEach(clsKey => {
+            const normCls = normalizeClassName(clsKey);
+            if (Array.isArray(parsed[clsKey]) && parsed[clsKey].length > 0) {
+              const existing = merged[normCls] || [];
+              const seen = new Set(existing.map(x => normalizeVietnameseName(x.name)));
+              const extras: OfficialStudentRosterItem[] = parsed[clsKey]
+                .filter((nm: string) => nm && !seen.has(normalizeVietnameseName(nm)))
+                .map((nm: string, idx: number) => ({
+                  stt: existing.length + idx + 1,
+                  studentCode: '',
+                  name: nm,
+                  className: normCls,
+                  grade: Number(normCls.charAt(0)) || 8,
+                  dob: '',
+                  regularScore: null,
+                  midtermScore: null,
+                  finalScore: null,
+                  termAvg: null,
+                }));
+              merged[normCls] = [...existing, ...extras];
+            }
+          });
+        }
+      }
+    } catch {}
+
+    if (Object.keys(merged).length > 0) {
+      this.schoolRosterCache = merged;
+    }
+    return merged;
+  }
+
+  public async getOfficialClassNames(grade?: number): Promise<string[]> {
+    const roster = await this.loadSchoolClassRoster();
+    const keys = Object.keys(roster).sort((a, b) => a.localeCompare(b, 'vi'));
+    if (grade && [6, 7, 8, 9].includes(Number(grade))) {
+      return keys.filter(k => k.startsWith(String(grade)));
+    }
+    return keys;
+  }
+
+  public async verifyStudentInClassRoster(
+    fullName: string,
+    className: string
+  ): Promise<{ ok: boolean; officialStudent?: OfficialStudentRosterItem; msg: string }> {
+    const cleanCls = normalizeClassName(className || '');
+    const normInput = normalizeVietnameseName(fullName || '');
+    if (!cleanCls || !normInput) {
+      return { ok: false, msg: 'Không có họ và tên học sinh trong lớp đó.' };
+    }
+
+    const roster = await this.loadSchoolClassRoster();
+    const classList =
+      roster[cleanCls] ||
+      Object.entries(roster).find(([k]) => normalizeClassName(k) === cleanCls)?.[1];
+
+    if (!classList || classList.length === 0) {
+      return { ok: false, msg: 'Không có họ và tên học sinh trong lớp đó.' };
+    }
+
+    const matched = classList.find(item => normalizeVietnameseName(item.name) === normInput);
+    if (!matched) {
+      return { ok: false, msg: 'Không có họ và tên học sinh trong lớp đó.' };
+    }
+
+    return { ok: true, officialStudent: matched, msg: 'Xác thực đúng danh sách lớp của trường.' };
+  }
 
 
 
@@ -7425,7 +7519,150 @@ class StudentGradebookService {
   }
 
   /**
-   * ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI (Họ tên, Lớp, Tên đăng nhập, Mật khẩu đơn giản, Số điện thoại)
+   * ĐĂNG KÝ TÀI KHOẢN HỌC SINH CHÍNH THỨC (BẮT BUỘC KHỚP HỌ TÊN + LỚP TRONG DANH SÁCH LỚP CỦA TRƯỜNG)
+   * Nếu sai Họ và tên hoặc sai Lớp -> trả về: "Không có họ và tên học sinh trong lớp đó."
+   */
+  public async registerVerifiedStudent(
+    fullName: string,
+    grade: number,
+    pin?: string,
+    classLabel?: string,
+    studyTrack: 'standard' | 'hsg' = 'standard',
+    parentPhone?: string,
+    username?: string
+  ): Promise<{ ok: boolean; student?: StudentProfile; msg: string }> {
+    const cleanNick = (fullName || '').trim().replace(/\s+/g, ' ');
+    if (cleanNick.length < 2) {
+      return { ok: false, msg: 'Vui lòng nhập đầy đủ Họ và tên học sinh!' };
+    }
+    const cleanCls = (classLabel || '').trim().toUpperCase().replace(/^LỚP\s*/i, '');
+    if (!cleanCls) {
+      return { ok: false, msg: 'Vui lòng chọn hoặc nhập đúng tên Lớp học!' };
+    }
+
+    // Kiểm tra bắt buộc đối chiếu danh sách lớp của trường
+    const rosterCheck = await this.verifyStudentInClassRoster(cleanNick, cleanCls);
+    if (!rosterCheck.ok || !rosterCheck.officialStudent) {
+      return {
+        ok: false,
+        msg: 'Không có họ và tên học sinh trong lớp đó.'
+      };
+    }
+
+    const official = rosterCheck.officialStudent;
+    const officialGrade = [6, 7, 8, 9].includes(Number(official.grade))
+      ? Number(official.grade)
+      : ([6, 7, 8, 9].includes(Number(grade)) ? Number(grade) : 8);
+    const officialClass = normalizeClassName(official.className) || cleanCls;
+    const officialName = official.name.trim();
+
+    const cleanUsername = (username || '').trim().replace(/\s+/g, '');
+    const cleanPass = (pin || '').trim();
+    const rawPhone = (parentPhone || '').trim();
+    const phoneDigits = this.normalizePhoneDigits(rawPhone);
+
+    if (cleanPass && cleanPass.length < 4) {
+      return { ok: false, msg: 'Mật khẩu cần tối thiểu 4 ký tự (không bắt buộc ký tự đặc biệt)!' };
+    }
+    if (rawPhone && phoneDigits.length < 8) {
+      return { ok: false, msg: 'Số điện thoại không hợp lệ (cần tối thiểu 8 chữ số) để khôi phục khi quên mật khẩu!' };
+    }
+
+    if (cleanUsername) {
+      const dupUser = this.students.find(
+        s =>
+          (s.username || '').toLowerCase() === cleanUsername.toLowerCase() &&
+          normalizeVietnameseName(s.name) !== normalizeVietnameseName(officialName)
+      );
+      if (dupUser) {
+        return {
+          ok: false,
+          msg: `Tên đăng nhập "${cleanUsername}" đã có bạn khác sử dụng. Em hãy chọn tên đăng nhập khác!`
+        };
+      }
+    }
+
+    const existing = this.students.find(
+      s =>
+        normalizeVietnameseName(s.name) === normalizeVietnameseName(officialName) &&
+        normalizeClassName(s.className) === officialClass
+    );
+    const pinHash = cleanPass ? hashStudentPin(cleanPass) : '';
+
+    if (existing) {
+      if (existing.password && pinHash && existing.password !== pinHash && existing.recoverablePassword !== cleanPass) {
+        return {
+          ok: false,
+          msg: `Học sinh "${officialName}" lớp ${officialClass} đã có tài khoản với mật khẩu khác. Em hãy sang tab Đăng Nhập hoặc dùng Quên Mật Khẩu!`
+        };
+      }
+      if (studyTrack && existing.studyTrack !== studyTrack) existing.studyTrack = studyTrack;
+      if (cleanUsername && !existing.username) existing.username = cleanUsername;
+      if (cleanPass && !existing.recoverablePassword) {
+        existing.password = pinHash;
+        existing.recoverablePassword = cleanPass;
+      }
+      if (phoneDigits && !existing.parentPhone) existing.parentPhone = phoneDigits;
+      if (official.dob && !existing.dob) existing.dob = official.dob;
+      if (official.studentCode && !existing.studentCode) existing.studentCode = official.studentCode;
+      this.saveStudents();
+      this.setActiveStudent(existing);
+      this.syncToCloud(true).catch(() => {});
+      return { ok: true, student: existing, msg: `Chào mừng ${existing.name} (Lớp ${officialClass}) quay lại học tập!` };
+    }
+
+    const code = official.studentCode || generateAnonymousStudentCode(officialGrade);
+    const finalUsername = cleanUsername || code;
+    const newStu: StudentProfile = {
+      id: `stu-anon-${Date.now().toString(36)}`,
+      studentCode: code,
+      name: officialName,
+      username: finalUsername,
+      password: pinHash,
+      recoverablePassword: cleanPass,
+      classId: `cls-${officialClass.toLowerCase()}`,
+      className: officialClass,
+      grade: officialGrade,
+      gender: 'Nam',
+      dob: official.dob || '',
+      avatar: '🧑‍🎓',
+      parentPhone: phoneDigits || rawPhone,
+      totalMeritPoints: 0,
+      attendancePoints: 0,
+      encouragementBonus: 0,
+      vocabPoints: 0,
+      practicePoints: 0,
+      examBonusPoints: 0,
+      studyTimeMinutes: 0,
+      timePoints: 0,
+      teacherBonus: 0,
+      vocabUnitsCompletedCount: 0,
+      studyProgressPercent: 0,
+      createdAt: new Date().toISOString(),
+      lastLoginDate: getLocalDateString(),
+      isSelfRegistered: true,
+      studyTrack,
+      profileUpdatedAt: Date.now(),
+    };
+
+    this.students.push(newStu);
+    this.saveStudents();
+    this.setActiveStudent(newStu);
+    this.recordCheckin(
+      newStu,
+      'Đăng ký học tập chính thức',
+      `Tài khoản: ${finalUsername} • Lớp ${officialClass} • Lộ trình: ${studyTrack === 'hsg' ? 'Bồi dưỡng HSG' : 'Chương trình Phổ thông'} (Điểm khởi đầu: 0đ)`
+    );
+    this.syncToCloud(true).catch(() => {});
+    return {
+      ok: true,
+      student: newStu,
+      msg: `Đăng ký thành công! Chào ${officialName} (${officialClass}). Tên đăng nhập của em là "${finalUsername}".`
+    };
+  }
+
+  /**
+   * ĐĂNG KÝ ĐỒNG BỘ (chỉ chấp nhận nếu đúng danh sách lớp đã nạp)
    */
   public registerAnonymousStudent(
     nickname: string,
@@ -7442,6 +7679,13 @@ class StudentGradebookService {
     }
     const g = [6, 7, 8, 9].includes(Number(grade)) ? Number(grade) : 8;
     const cleanCls = (classLabel || `Khối ${g}`).trim().toUpperCase().replace(/^LỚP\s*/i, '');
+    if (this.schoolRosterCache) {
+      const list = this.schoolRosterCache[normalizeClassName(cleanCls)];
+      const normIn = normalizeVietnameseName(cleanNick);
+      if (!list || !list.some(item => normalizeVietnameseName(item.name) === normIn)) {
+        return { ok: false, msg: 'Không có họ và tên học sinh trong lớp đó.' };
+      }
+    }
     const cleanUsername = (username || '').trim().replace(/\s+/g, '');
     const cleanPass = (pin || '').trim();
     const rawPhone = (parentPhone || '').trim();

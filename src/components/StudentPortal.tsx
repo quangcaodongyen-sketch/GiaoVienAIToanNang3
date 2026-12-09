@@ -113,7 +113,7 @@ import { documentStorageService, StorageFileItem } from '../services/documentSto
 
 import { systemMaintenanceService } from '../services/systemMaintenanceService';
 import { onlinePresenceService } from '../services/onlinePresenceService';
-import { generateSafeNickname, maskStudentPublicName } from '../utils/privacyUtils';
+import { maskStudentPublicName } from '../utils/privacyUtils';
 
 
 
@@ -986,6 +986,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     return (clean ? `${clean.slice(0, 10)}${cls}` : `hocsinh${cls}${suffix}`);
   };
 
+  const [officialClasses, setOfficialClasses] = useState<string[]>([
+    '6A1', '6A2', '6A3', '6A4', '6A5',
+    '7A1', '7A2', '7A3', '7A4', '7A5',
+    '8A1', '8A2', '8A3', '8A4', '8A5',
+    '9A1', '9A2', '9A3', '9A4',
+  ]);
+
+  useEffect(() => {
+    studentGradebookService.getOfficialClassNames().then(list => {
+      if (list && list.length > 0) setOfficialClasses(list);
+    }).catch(() => {});
+  }, []);
+
   useEffect(() => {
     if (requestedTab === 'hsg') {
       setAnonTrack('hsg');
@@ -1007,7 +1020,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       return;
     }
     if (!cleanUser || cleanUser.length < 3) {
-      setAnonError('Vui lòng nhập Tên đăng nhập (tối thiểu 3 ký tự, viết liền không dấu càng dễ nhớ)!');
+      setAnonError('Vui lòng nhập Tên đăng nhập (tối thiểu 3 ký tự)!');
       return;
     }
     if (!cleanPass || cleanPass.length < 4) {
@@ -1021,7 +1034,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
     setIsAuthBusy(true);
     try {
-      const res = studentGradebookService.registerAnonymousStudent(
+      const res = await studentGradebookService.registerVerifiedStudent(
         cleanName,
         anonGrade,
         cleanPass,
@@ -1031,7 +1044,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         cleanUser
       );
       if (!res.ok || !res.student) {
-        setAnonError(res.msg);
+        setAnonError(res.msg || 'Không có họ và tên học sinh trong lớp đó.');
         return;
       }
 
@@ -1311,20 +1324,22 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
-  const handleOneTapLogin = (name: string, cls: string) => {
+  const handleOneTapLogin = async (name: string, cls: string) => {
+    const check = await studentGradebookService.verifyStudentInClassRoster(name, cls);
+    if (!check.ok || !check.officialStudent) {
+      localStorage.removeItem('DONGYEN_REMEMBERED_STUDENT');
+      setRememberedStudent(null);
+      setAnonError('Không có họ và tên học sinh trong lớp đó.');
+      return;
+    }
 
-    setQuickFullName(name);
+    setQuickFullName(check.officialStudent.name);
+    setQuickClassName(check.officialStudent.className);
 
-    setQuickClassName(cls);
-
-    const student = studentGradebookService.quickAccessStudent(name, cls);
-
+    const student = studentGradebookService.quickAccessStudent(check.officialStudent.name, check.officialStudent.className);
     setCurrentStudent(student);
-
     saveStudentToDevice(student);
-
     triggerWelcomeModal(student, true, (student as any)._awardedLoginPoints, (student as any)._awardedStreakPoints, (student as any)._isFirstToday);
-
   };
 
   const handleQuickRegisterSubmit = (e?: React.FormEvent) => {
@@ -3423,7 +3438,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       onChange={e => {
                         const g = Number(e.target.value);
                         setAnonGrade(g);
-                        setAnonClassName(`${g}A1`);
+                        const firstCls = officialClasses.find(c => c.startsWith(String(g))) || `${g}A1`;
+                        setAnonClassName(firstCls);
                       }}
                       className="px-2.5 py-2.5 rounded-xl border border-blue-400/35 bg-[#091A38] text-white text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                     >
@@ -3431,14 +3447,17 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         <option key={g} value={g}>Khối {g}</option>
                       ))}
                     </select>
-                    <input
-                      type="text"
-                      required
+                    <select
                       value={anonClassName}
                       onChange={e => setAnonClassName(e.target.value)}
-                      placeholder="8A1"
-                      className="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-blue-400/35 bg-[#091A38] text-white placeholder:text-blue-200/50 text-sm font-semibold outline-hidden focus:ring-2 focus:ring-sky-400"
-                    />
+                      className="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-blue-400/35 bg-[#091A38] text-white text-sm font-semibold outline-hidden focus:ring-2 focus:ring-sky-400"
+                    >
+                      {officialClasses
+                        .filter(c => c.startsWith(String(anonGrade)))
+                        .map(cls => (
+                          <option key={cls} value={cls}>Lớp {cls}</option>
+                        ))}
+                    </select>
                   </div>
                 </div>
               </div>
@@ -4027,7 +4046,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <div className="flex items-center gap-2">
             <span className="text-base">💡</span>
             <span>
-              <strong>Gợi ý:</strong> Em có thể tự đăng ký nhanh bằng <strong>Biệt danh ẩn danh</strong> (không cần họ tên thật) ở phía trên để hệ thống lưu lại điểm luyện tập và lịch sử bài làm của riêng em nhé!
+              <strong>Gợi ý:</strong> Em hãy đăng ký tài khoản bằng <strong>Họ và tên đúng theo danh sách lớp của trường</strong> ở phía trên để hệ thống lưu lại điểm luyện tập và lịch sử bài làm của riêng em nhé!
             </span>
           </div>
           <button
@@ -4317,7 +4336,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center space-y-3">
                 <div className="text-3xl">🛡️</div>
                 <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
-                  Các em học sinh thân mến! Hãy tự đăng ký tài khoản ẩn danh ở Bước 1 phía trên để hệ thống lưu giữ kết quả ôn tập và điểm thi của riêng em nhé.
+                  Các em học sinh thân mến! Hãy đăng ký tài khoản đúng Họ và tên theo danh sách lớp ở Bước 1 phía trên để hệ thống lưu giữ kết quả ôn tập và điểm thi của riêng em nhé.
                 </div>
               </div>
             ) : (
@@ -4327,7 +4346,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <div className="space-y-5">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Tài khoản ẩn danh</div>
+                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Tài khoản học sinh</div>
                         <div className="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-1 truncate">{currentStudent.name}</div>
                         <div className="text-xs text-slate-500 mt-0.5">{currentStudent.studentCode} • Khối {currentStudent.grade}</div>
                       </div>
@@ -5347,20 +5366,24 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         onChange={e => {
                           const g = Number(e.target.value);
                           setAnonGrade(g);
-                          setAnonClassName(`${g}A1`);
+                          const firstCls = officialClasses.find(c => c.startsWith(String(g))) || `${g}A1`;
+                          setAnonClassName(firstCls);
                         }}
                         className="px-2 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
                       >
                         {[6, 7, 8, 9].map(g => <option key={g} value={g}>K{g}</option>)}
                       </select>
-                      <input
-                        type="text"
-                        required
+                      <select
                         value={anonClassName}
                         onChange={e => setAnonClassName(e.target.value)}
-                        placeholder="8A1"
                         className="w-full px-2.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
-                      />
+                      >
+                        {officialClasses
+                          .filter(c => c.startsWith(String(anonGrade)))
+                          .map(cls => (
+                            <option key={cls} value={cls}>Lớp {cls}</option>
+                          ))}
+                      </select>
                     </div>
                   </div>
                 </div>

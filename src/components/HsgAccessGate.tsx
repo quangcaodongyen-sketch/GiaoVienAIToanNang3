@@ -115,7 +115,7 @@ export const HsgAccessGate: React.FC<HsgAccessGateProps> = ({
 
     const cleanName = fullName.trim().replace(/\s+/g, ' ');
     if (cleanName.length < 2) {
-      setFormError('Vui lòng nhập Họ và tên (hoặc Biệt danh học tập) từ 2 ký tự trở lên!');
+      setFormError('Vui lòng nhập đầy đủ Họ và tên học sinh từ 2 ký tự trở lên!');
       return;
     }
     if (FORBIDDEN_PATTERN.test(cleanName) || FORBIDDEN_PATTERN.test(goalNote)) {
@@ -123,24 +123,37 @@ export const HsgAccessGate: React.FC<HsgAccessGateProps> = ({
       return;
     }
 
-    const cleanCls = className.trim() || `Khối ${grade}`;
+    const cleanCls = className.trim();
+    if (!cleanCls) {
+      setFormError('Vui lòng nhập đúng tên Lớp học (VD: 8A1)!');
+      return;
+    }
     setIsSubmitting(true);
     try {
-      // Nếu học sinh chưa đăng nhập tài khoản học tập, tự tạo/liên kết tài khoản học sinh để lưu tiến độ & điểm HSG
+      // Nếu học sinh chưa đăng nhập tài khoản học tập, bắt buộc kiểm tra đúng Họ và tên + Lớp trong danh sách trường
       let activeStu = currentStudent;
       if (!activeStu) {
-        const regRes = studentGradebookService.registerAnonymousStudent(cleanName, grade, '', cleanCls);
-        if (regRes.ok && regRes.student) {
-          activeStu = regRes.student;
-          onStudentAuthenticated?.(regRes.student);
+        const regRes = await studentGradebookService.registerVerifiedStudent(
+          cleanName,
+          grade,
+          '',
+          cleanCls,
+          'hsg',
+          phone
+        );
+        if (!regRes.ok || !regRes.student) {
+          setFormError(regRes.msg || 'Không có họ và tên học sinh trong lớp đó.');
+          return;
         }
+        activeStu = regRes.student;
+        onStudentAuthenticated?.(regRes.student);
       }
 
       const res = await hsgRegistrationService.submitRegistration({
         student: activeStu,
-        fullName: cleanName,
-        className: cleanCls,
-        grade,
+        fullName: activeStu.name || cleanName,
+        className: activeStu.className || cleanCls,
+        grade: activeStu.grade || grade,
         schoolName,
         phone,
         goalNote
@@ -488,14 +501,14 @@ export const HsgAccessGate: React.FC<HsgAccessGateProps> = ({
 
             <div>
               <label className="block text-xs font-black text-white mb-1.5">
-                2. Họ và Tên / Biệt Danh Học Sinh (*):
+                2. Họ và Tên Học Sinh (Đúng theo danh sách lớp) (*):
               </label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
-                placeholder="VD: Nguyễn Minh Anh (hoặc Biệt danh của em)"
+                placeholder="VD: Nguyễn Minh Anh"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
               />
             </div>
