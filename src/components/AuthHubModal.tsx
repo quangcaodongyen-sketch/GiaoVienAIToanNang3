@@ -55,7 +55,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
   const [schoolUnit, setSchoolUnit] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [selectedAppId, setSelectedAppId] = useState(REGISTERABLE_APPS[0].id);
-  const [selectedPackage, setSelectedPackage] = useState<'1YEAR' | '2YEAR' | '3YEAR'>('2YEAR');
+  const [selectedPackage, setSelectedPackage] = useState<'1YEAR' | '2YEAR'>('2YEAR');
   const [isCopied, setIsCopied] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [teacherError, setTeacherError] = useState('');
@@ -94,9 +94,8 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
   const selectedAppName =
     REGISTERABLE_APPS.find((a) => a.id === selectedAppId)?.name || REGISTERABLE_APPS[0].name;
 
-  const getPackageLabel = (pkg: '1YEAR' | '2YEAR' | '3YEAR' | string) => {
-    if (pkg === '3YEAR') return 'Gói VIP Trọn Đời / 3 Năm (Khuyên Dùng)';
-    if (pkg === '2YEAR') return 'Gói Bản Quyền 2 Năm';
+  const getPackageLabel = (pkg: '1YEAR' | '2YEAR' | string) => {
+    if (pkg === '2YEAR') return 'Gói Bản Quyền 2 Năm (Khuyên Dùng)';
     if (pkg === '1YEAR') return 'Gói Bản Quyền 1 Năm';
     return 'Dùng Thử (5 Lượt)';
   };
@@ -458,11 +457,10 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
                       Chọn Gói Bản Quyền (Báo giá ưu đãi sư phạm qua Zalo)
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {[
                         { id: '1YEAR' as const, label: 'Gói Bản Quyền 1 Năm', sub: '12 tháng sử dụng' },
-                        { id: '2YEAR' as const, label: 'Gói Bản Quyền 2 Năm', sub: '24 tháng đồng hành' },
-                        { id: '3YEAR' as const, label: 'Gói VIP Trọn Đời', sub: 'Khuyên dùng • Cập nhật mới' }
+                        { id: '2YEAR' as const, label: 'Gói Bản Quyền 2 Năm', sub: '24 tháng đồng hành • Ưu đãi' }
                       ].map((pkg) => (
                         <button
                           key={pkg.id}
