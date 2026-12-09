@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.1.15:8888",
+    "url": "https://presented-apr-grad-dom.trycloudflare.com",
     "local_ip": "192.168.1.15",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796839546.2139678,
-    "last_seen": "01:05:46 10/12/2026"
+    "timestamp": 1796839579.6466355,
+    "last_seen": "01:06:19 10/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://removing-understand-how-stadium.trycloudflare.com",
