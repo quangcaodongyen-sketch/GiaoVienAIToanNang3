@@ -86,6 +86,8 @@ import { ClassTeamBattleView } from './ClassTeamBattleView';
 import { classTeamService } from '../services/classTeamService';
 
 import { HsgEnglishPreparationPortal } from './HsgEnglishPreparationPortal';
+import { HsgAccessGate } from './HsgAccessGate';
+import { hsgRegistrationService, HsgRegistrationRecord } from '../services/hsgRegistrationService';
 
 import { StudentForumView } from './StudentForumView';
 
@@ -314,6 +316,10 @@ export interface StudentPortalProps {
 
   onOpenAdminPortal?: () => void;
 
+  requestedTab?: string;
+
+  requestedTabSeq?: number;
+
 }
 
 
@@ -322,13 +328,20 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   onSwitchToTeachers,
 
-  onOpenAdminPortal
+  onOpenAdminPortal,
+
+  requestedTab,
+
+  requestedTabSeq
 
 }) => {
 
   // ==================== QUẢN LÝ TÀI KHOẢN HỌC SINH & ĐĂNG XUẤT / ĐĂNG KÝ ====================
 
   const [currentStudent, setCurrentStudent] = useState<StudentProfile | null>(() => studentGradebookService.getActiveStudent());
+  const [hsgRegistration, setHsgRegistration] = useState<HsgRegistrationRecord | null>(() =>
+    hsgRegistrationService.getMyRegistration(studentGradebookService.getActiveStudent())
+  );
 
 
 
@@ -345,7 +358,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       const vPts = studentGradebookService.getVaultMaxPoints ? studentGradebookService.getVaultMaxPoints(stu.id, stu.name, stu.className) : 0;
       setCurrentStudent(prev => {
         const prevPts = (prev && prev.name.trim().toLowerCase() === stu.name.trim().toLowerCase()) ? (prev.totalMeritPoints || 0) : 0;
-        const maxPts = Math.max(stu.totalMeritPoints || 0, prevPts, vPts, 15);
+        const maxPts = Math.max(stu.totalMeritPoints || 0, prevPts, vPts, 0);
         return { ...stu, totalMeritPoints: maxPts };
       });
     };
@@ -897,51 +910,95 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [quickError, setQuickError] = useState<string>('');
 
-  // Chế độ đăng ký / đăng nhập ẩn danh An toàn mạng (Không lưu họ tên thật, không SĐT, không ngày sinh)
+  // Chế độ đăng ký / đăng nhập học sinh bắt buộc (Chọn lộ trình: Phổ thông hoặc Bồi dưỡng HSG, tính điểm từ 0)
   const [authMode, setAuthMode] = useState<'pick' | 'register'>('register');
+  const [anonTrack, setAnonTrack] = useState<'standard' | 'hsg'>(() =>
+    requestedTab === 'hsg' ? 'hsg' : 'standard'
+  );
   const [anonGrade, setAnonGrade] = useState<number>(8);
+  const [anonClassName, setAnonClassName] = useState<string>('8A1');
   const [anonNickname, setAnonNickname] = useState<string>(() => generateSafeNickname(8));
   const [anonPin, setAnonPin] = useState<string>('');
+  const [anonPhone, setAnonPhone] = useState<string>('');
   const [anonLoginId, setAnonLoginId] = useState<string>('');
   const [anonLoginPin, setAnonLoginPin] = useState<string>('');
   const [anonError, setAnonError] = useState<string>('');
+  const [isAuthBusy, setIsAuthBusy] = useState<boolean>(false);
   const [regFullName, setRegFullName] = useState<string>('');
   const [regClassName, setRegClassName] = useState<string>('8A1');
   const [regParentPhone, setRegParentPhone] = useState<string>('');
   const [regError, setRegError] = useState<string>('');
   const [regSuccessMessage, setRegSuccessMessage] = useState<string | null>(null);
 
-  const handleAnonRegisterSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (requestedTab === 'hsg') {
+      setAnonTrack('hsg');
+    }
+  }, [requestedTab, requestedTabSeq]);
+
+  const handleAnonRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAnonError('');
-    const res = studentGradebookService.registerAnonymousStudent(
-      anonNickname,
-      anonGrade,
-      anonPin,
-      `Khối ${anonGrade}`
-    );
-    if (!res.ok || !res.student) {
-      setAnonError(res.msg);
-      return;
+    setIsAuthBusy(true);
+    try {
+      const cleanCls = anonClassName.trim() || `${anonGrade}A1`;
+      const res = studentGradebookService.registerAnonymousStudent(
+        anonNickname,
+        anonGrade,
+        anonPin,
+        cleanCls,
+        anonTrack,
+        anonPhone
+      );
+      if (!res.ok || !res.student) {
+        setAnonError(res.msg);
+        return;
+      }
+
+      if (anonTrack === 'hsg') {
+        await hsgRegistrationService.submitRegistration({
+          student: res.student,
+          fullName: res.student.name,
+          className: res.student.className,
+          grade: res.student.grade,
+          schoolName: 'THCS Đồng Yên',
+          phone: anonPhone,
+          goalNote: 'Đăng ký lộ trình Bồi dưỡng HSG (6-9)'
+        });
+        setActiveTab('hsg');
+      } else {
+        setActiveTab('vocab');
+      }
+
+      setCurrentStudent(res.student);
+      saveStudentToDevice(res.student);
+      setShowAuthModal(false);
+      triggerWelcomeModal(res.student, false, 0, 0, true);
+    } finally {
+      setIsAuthBusy(false);
     }
-    setCurrentStudent(res.student);
-    saveStudentToDevice(res.student);
-    setShowAuthModal(false);
-    triggerWelcomeModal(res.student, false, 30, 0, true);
   };
 
-  const handleAnonLoginSubmit = (e: React.FormEvent) => {
+  const handleAnonLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAnonError('');
-    const res = studentGradebookService.loginAnonymousStudent(anonLoginId, anonLoginPin);
-    if (!res.ok || !res.student) {
-      setAnonError(res.msg);
-      return;
+    setIsAuthBusy(true);
+    try {
+      const res = await studentGradebookService.loginStudentWithCloudFallback(anonLoginId, anonLoginPin);
+      if (!res.ok || !res.student) {
+        setAnonError(res.msg);
+        return;
+      }
+      setCurrentStudent(res.student);
+      saveStudentToDevice(res.student);
+      setShowAuthModal(false);
+      if (res.student.studyTrack === 'hsg') {
+        setActiveTab('hsg');
+      }
+      triggerWelcomeModal(res.student, true, 0, 0, false);
+    } finally {
+      setIsAuthBusy(false);
     }
-    setCurrentStudent(res.student);
-    saveStudentToDevice(res.student);
-    setShowAuthModal(false);
-    triggerWelcomeModal(res.student, true, 15, 0, false);
   };
 
   const [show3dMiniGames, setShow3dMiniGames] = useState<boolean>(false);
@@ -2103,17 +2160,17 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
         note: stdNameResult.isOfficialMatched ? 'Học sinh chính thức theo Sổ điểm bộ môn' : 'Học sinh tự đăng ký trực tuyến',
 
-        attendancePoints: loginRewardInfo.points,
+        attendancePoints: 0,
 
-        encouragementBonus: 15,
+        encouragementBonus: 0,
 
-        totalMeritPoints: 15 + loginRewardInfo.points,
+        totalMeritPoints: 0,
 
         lastLoginDate: loginRewardInfo.todayStr
 
       });
 
-      studentGradebookService.recordCheckin(savedProfile, 'Đăng ký tài khoản', `Đăng ký & đăng nhập ngày ${loginRewardInfo.todayStr} (+${loginRewardInfo.points}đ: ${loginRewardInfo.title})`);
+      studentGradebookService.recordCheckin(savedProfile, 'Đăng ký tài khoản', `Đăng ký ngày ${loginRewardInfo.todayStr} (Điểm khởi đầu: 0đ)`);
 
 
 
@@ -2817,7 +2874,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       }
 
-      if (tabParam === 'hsg' || rawHash === '#hsg' || rawPath.endsWith('/hsg')) {
+      if (tabParam === 'hsg' || rawHash === '#hsg' || rawHash === '#on-thi-hsg' || rawPath.endsWith('/hsg') || rawPath.endsWith('/on-thi-hsg')) {
 
         return 'hsg';
 
@@ -2825,9 +2882,29 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
     } catch (e) {}
 
-    return 'vocab';
+    return (requestedTab === 'hsg' ? 'hsg' : 'vocab');
 
   });
+
+  useEffect(() => {
+    if (requestedTab === 'hsg') {
+      setActiveTab('hsg');
+    } else if (requestedTab === 'vocab' && requestedTabSeq) {
+      setActiveTab('vocab');
+    }
+  }, [requestedTab, requestedTabSeq]);
+
+  useEffect(() => {
+    const syncHsg = () => {
+      setHsgRegistration(hsgRegistrationService.getMyRegistration(currentStudent));
+    };
+    syncHsg();
+    hsgRegistrationService.refreshMyStatusFromCloud(currentStudent).then(reg => {
+      if (reg) setHsgRegistration(reg);
+    }).catch(() => {});
+    window.addEventListener('gvai_hsg_registrations_updated', syncHsg);
+    return () => window.removeEventListener('gvai_hsg_registrations_updated', syncHsg);
+  }, [currentStudent?.id, currentStudent?.studentCode]);
 
 
   // Đồng bộ trạng thái học sinh đang online và hoạt động học tập hiện tại (đặt sau khi activeTab đã khởi tạo)
@@ -2837,6 +2914,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
     if (activeTab === 'vocab') {
       onlinePresenceService.updateAction('Đang luyện Từ Vựng Tiếng Anh');
+    } else if (activeTab === 'hsg') {
+      onlinePresenceService.updateAction('Đang vào mục Ôn thi HSG (6-9)');
     } else if (activeTab === 'exam') {
       onlinePresenceService.updateAction('Đang làm Đề Kiểm Tra GK1');
     } else if (activeTab === 'quiz') {
@@ -3022,10 +3101,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           5. Bước 5: Thống kê xem điểm (Cá nhân, Lớp, Khối, Toàn trường, DS Chưa Đăng Nhập)
       ========================================================================= */}
 
-      {/* HEADER TỔNG QUAN: CỔNG HỌC TẬP THCS ĐỒNG YÊN */}
-      <div className="bg-gradient-to-r from-[#07172C] via-[#0B2548] to-[#0A1F3B] border border-blue-500/30 rounded-2xl p-3.5 sm:p-4 text-white shadow-md mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      {/* HEADER TỔNG QUAN: CỔNG HỌC TẬP THCS ĐỒNG YÊN (XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG TƯƠNG PHẢN) */}
+      <div className="bg-gradient-to-r from-[#0E284F] via-[#13366B] to-[#174385] border border-sky-400/35 rounded-2xl p-3.5 sm:p-4 text-white shadow-md mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-lg sm:text-xl shrink-0 shadow-inner">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-500/30 border border-sky-400/40 flex items-center justify-center text-lg sm:text-xl shrink-0 shadow-inner">
             🎓
           </div>
           <div>
@@ -3033,40 +3112,40 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               <h2 className="text-base sm:text-lg font-black tracking-tight text-white">
                 Cổng Học Tập &amp; Thi Thử Trực Tuyến
               </h2>
-              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/25 text-cyan-200 border border-blue-400/30 font-bold">
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-400/35 font-bold">
                 THCS Đồng Yên
               </span>
             </div>
-            <p className="text-xs text-blue-200/90 mt-0.5">
+            <p className="text-xs text-blue-100 mt-0.5">
               Hệ thống ôn tập chuẩn ma trận GDPT 2018 do Thầy giáo Đinh Văn Thành xây dựng • ĐT/Zalo: 0915.213717
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap text-xs font-bold shrink-0">
-          <span className="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span className="px-2.5 py-1 rounded-xl bg-blue-500/25 text-white border border-sky-400/35 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-sky-300 animate-ping"></span>
             <span>Tự cập nhật 2 phút • {lastAutoSyncTime}</span>
           </span>
-          <span className="px-2.5 py-1 rounded-xl bg-blue-500/20 text-blue-200 border border-blue-400/30">
-            🔒 Bảo toàn 100% điểm số
+          <span className="px-2.5 py-1 rounded-xl bg-blue-500/25 text-sky-100 border border-sky-400/35">
+            🔒 Lưu trữ &amp; Bảo toàn điểm số
           </span>
         </div>
       </div>
 
-      {/* BANNER AN TOÀN MẠNG & BẢO MẬT THÔNG TIN HỌC SINH */}
-      <div className="mb-4 px-4 py-3 rounded-2xl bg-slate-900/90 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
-        <div className="flex items-center gap-2 font-bold">
+      {/* BANNER AN TOÀN MẠNG & QUY ĐỊNH ĐĂNG KÝ HỌC TẬP */}
+      <div className="mb-4 px-4 py-3 rounded-2xl bg-[#102B54] border border-blue-400/35 text-white text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+        <div className="flex items-center gap-2 font-bold text-blue-50">
           <span>🔒</span>
-          <span>Chế độ An toàn mạng: Hệ thống đã ẩn toàn bộ danh sách học sinh công khai. Chỉ Quản trị viên Admin mới xem được danh sách tham gia và điểm số.</span>
+          <span>Hệ thống học tập có quản lý: Học sinh đăng ký tài khoản để vào học, tính điểm thực tế từ 0đ và lưu trữ để Admin theo dõi, kiểm tra.</span>
         </div>
-        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-black shrink-0 self-start sm:self-auto">
-          Tự Đăng Ký Ẩn Danh • Bảo Mật 100%
+        <span className="px-2.5 py-1 rounded-lg bg-blue-500/30 border border-sky-400/40 text-sky-100 text-xs font-black shrink-0 self-start sm:self-auto">
+          Bắt Buộc Đăng Ký • Bảo Mật 100%
         </span>
       </div>
 
       {inviteSuccessNotification && (
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 rounded-2xl shadow-xl border-2 border-emerald-300 mb-4 flex items-center justify-between gap-3 animate-in fade-in">
+        <div className="bg-gradient-to-r from-blue-600 to-sky-600 text-white p-4 rounded-2xl shadow-xl border-2 border-sky-300 mb-4 flex items-center justify-between gap-3 animate-in fade-in">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🎉</span>
             <span className="text-sm font-black">{inviteSuccessNotification}</span>
@@ -3078,48 +3157,47 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* =========================================================================
-          BƯỚC 1: ĐĂNG NHẬP / THÔNG TIN HỌC SINH ĐANG HỌC
+          BƯỚC 1: BẮT BUỘC ĐĂNG KÝ / ĐĂNG NHẬP ĐỂ VÀO HỌC (CHỌN LỘ TRÌNH HỌC TẬP)
       ========================================================================= */}
       {!currentStudent ? (
-        /* Bước 1: Tự đăng ký đơn giản & Bảo mật An toàn mạng (Không lưu họ tên thật / SĐT / Ngày sinh) */
-        <div className="bg-gradient-to-br from-white via-emerald-50/50 to-blue-50/60 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 rounded-2xl border-2 border-emerald-500/50 p-4 sm:p-5 shadow-xl mb-4 animate-in fade-in space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-emerald-200/80 dark:border-slate-800">
+        <div className="bg-gradient-to-br from-[#0F2A54] via-[#133468] to-[#173E7A] rounded-3xl border border-sky-400/40 p-4 sm:p-6 shadow-2xl mb-4 animate-in fade-in space-y-4 text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-blue-400/30">
             <div className="flex items-center gap-2.5">
-              <span className="px-3 py-1 rounded-xl bg-emerald-600 text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-xl bg-blue-500 text-white font-black text-xs uppercase tracking-wider shadow-sm flex items-center gap-1.5 border border-sky-300/40">
                 <span>🛡️</span>
-                <span>AN TOÀN MẠNG</span>
+                <span>CỔNG HỌC SINH</span>
               </span>
-              <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-                TỰ ĐĂNG KÝ ẨN DANH &amp; LUYỆN TẬP NGAY (KHỐI 6 - 9)
+              <h3 className="text-base sm:text-lg font-black text-white">
+                ĐĂNG KÝ / ĐĂNG NHẬP TÀI KHOẢN ĐỂ VÀO HỌC (KHỐI 6 - 9)
               </h3>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-xs font-bold">
-                🔒 Ẩn họ tên thật • Bảo mật thông tin
+              <span className="px-2.5 py-0.5 rounded-lg bg-blue-500/25 text-sky-100 border border-sky-400/40 text-xs font-bold">
+                🔒 Phải đăng ký mới được vào học • Tính điểm từ 0đ
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-blue-50/90 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs text-blue-950 dark:text-blue-200 flex items-start gap-2.5">
-            <span className="text-lg shrink-0">🛡️</span>
+          <div className="p-3.5 rounded-xl bg-[#0B1F40] border border-blue-400/35 text-xs text-blue-50 flex items-start gap-2.5">
+            <span className="text-lg shrink-0">📘</span>
             <p className="leading-relaxed">
-              <strong>Các em học sinh thân mến!</strong> Để bảo vệ an toàn mạng và thông tin cá nhân của học sinh, hệ thống <strong>không thu thập họ tên thật đầy đủ, ngày sinh hay số điện thoại</strong>. Các em chỉ cần chọn khối lớp và đặt một <strong>Biệt danh</strong> để lưu tiến độ học tập riêng của mình.
+              <strong>Các em học sinh thân mến!</strong> Vui lòng đăng ký tài khoản (chọn <strong>Chương trình Phổ thông</strong> hoặc <strong>Bồi dưỡng Học sinh giỏi</strong>) để hệ thống ghi nhận quá trình học tập, tính điểm từ <strong>0 điểm</strong> và lưu trữ kết quả giúp Admin theo dõi, kiểm tra tiến độ của em.
             </p>
           </div>
 
           {/* 1-CHẠM TIẾP TỤC NẾU ĐÃ LƯU TRÊN THIẾT BỊ NÀY */}
           {rememberedStudent && (
-            <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-3.5 sm:p-4 rounded-xl text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-emerald-300/60">
+            <div className="bg-gradient-to-r from-[#164182] via-[#1B4E99] to-[#1D56A8] p-3.5 sm:p-4 rounded-2xl text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-sky-300/50">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-full bg-white text-emerald-700 flex items-center justify-center font-black text-lg shadow-xs shrink-0">
+                <div className="w-10 h-10 rounded-full bg-white text-blue-800 flex items-center justify-center font-black text-lg shadow-xs shrink-0">
                   👋
                 </div>
                 <div>
-                  <div className="text-[11px] text-emerald-100 font-bold uppercase tracking-wider">
-                    Tài khoản đã lưu trên thiết bị này:
+                  <div className="text-[11px] text-sky-200 font-bold uppercase tracking-wider">
+                    Tài khoản đã đăng ký trên thiết bị này:
                   </div>
                   <h4 className="text-sm sm:text-base font-black text-white">
-                    {maskStudentPublicName(rememberedStudent.name, rememberedStudent.studentCode, rememberedStudent.grade)} — Khối {rememberedStudent.grade || 8}
+                    {maskStudentPublicName(rememberedStudent.name, rememberedStudent.studentCode, rememberedStudent.grade)} — Lớp {rememberedStudent.className || `Khối ${rememberedStudent.grade || 8}`}
                   </h4>
                 </div>
               </div>
@@ -3127,9 +3205,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleOneTapLogin(rememberedStudent.name, rememberedStudent.className)}
-                  className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-slate-900" />
+                  <Sparkles className="w-4 h-4 text-slate-950" />
                   <span>🚀 1-Chạm Vào Học Ngay</span>
                 </button>
                 <button
@@ -3138,7 +3216,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     localStorage.removeItem('DONGYEN_REMEMBERED_STUDENT');
                     setRememberedStudent(null);
                   }}
-                  className="px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition cursor-pointer"
                 >
                   Đổi Tài Khoản
                 </button>
@@ -3146,46 +3224,94 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             </div>
           )}
 
-          {/* TAB CHỌN: 1. TỰ ĐĂNG KÝ NHANH | 2. ĐĂNG NHẬP */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-emerald-100/70 dark:bg-slate-800/80 border border-emerald-200 dark:border-slate-700">
+          {/* TAB CHỌN: 1. ĐĂNG KÝ TÀI KHOẢN MỚI | 2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ TẠO */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35">
             <button
               type="button"
               onClick={() => { setAuthMode('register'); setAnonError(''); }}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'register'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/60'
+                  ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white shadow-md border border-sky-300/40'
+                  : 'text-blue-100 hover:bg-[#143568]'
               }`}
             >
               <span>✨</span>
-              <span>1. TỰ ĐĂNG KÝ NHANH (5 GIÂY)</span>
+              <span>1. ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI</span>
             </button>
             <button
               type="button"
               onClick={() => { setAuthMode('pick'); setAnonError(''); }}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'pick'
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-white/60'
+                  ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white shadow-md border border-sky-300/40'
+                  : 'text-blue-100 hover:bg-[#143568]'
               }`}
             >
               <span>🔑</span>
-              <span>2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ TẠO</span>
+              <span>2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ ĐĂNG KÝ</span>
             </button>
           </div>
 
           {anonError && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 text-rose-700 dark:text-rose-300 text-xs font-bold text-center">
+            <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs font-bold text-center">
               ⚠️ {anonError}
             </div>
           )}
 
           {authMode === 'register' ? (
             <form onSubmit={handleAnonRegisterSubmit} className="space-y-3.5">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-slate-700 space-y-2">
-                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
-                    1. Chọn Khối Học (*):
+              {/* CHỌN LỘ TRÌNH HỌC TẬP: PHỔ THÔNG vs BỒI DƯỠNG HSG */}
+              <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2.5">
+                <label className="block text-xs font-black text-white">
+                  1. Chọn Lộ Trình Học Tập (*):
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setAnonTrack('standard')}
+                    className={`p-3.5 rounded-2xl text-left border-2 transition cursor-pointer flex items-start gap-3 ${
+                      anonTrack === 'standard'
+                        ? 'bg-gradient-to-r from-blue-600 to-sky-600 border-sky-300 text-white shadow-lg'
+                        : 'bg-[#12305D] hover:bg-[#173D76] border-blue-400/30 text-blue-100'
+                    }`}
+                  >
+                    <span className="text-2xl shrink-0">📘</span>
+                    <div>
+                      <div className="text-xs sm:text-sm font-black text-white">
+                        Chương trình Phổ thông (Chuẩn GDPT)
+                      </div>
+                      <div className="text-[11px] text-blue-100/90 mt-0.5">
+                        Từ vựng SGK Global Success, Bài tập SGK, Đề cương &amp; Kiểm tra định kỳ (Vào học ngay sau khi đăng ký)
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAnonTrack('hsg')}
+                    className={`p-3.5 rounded-2xl text-left border-2 transition cursor-pointer flex items-start gap-3 ${
+                      anonTrack === 'hsg'
+                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 border-sky-300 text-white shadow-lg'
+                        : 'bg-[#12305D] hover:bg-[#173D76] border-blue-400/30 text-blue-100'
+                    }`}
+                  >
+                    <span className="text-2xl shrink-0">🏆</span>
+                    <div>
+                      <div className="text-xs sm:text-sm font-black text-white">
+                        Bồi dưỡng Học sinh giỏi (HSG 6 - 9)
+                      </div>
+                      <div className="text-[11px] text-blue-100/90 mt-0.5">
+                        Chuyên đề nâng cao, Trắc nghiệm &amp; Word Form, Đề thi HSG (Cần Admin xác nhận &amp; duyệt)
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
+                  <label className="block text-xs font-black text-white">
+                    2. Chọn Khối &amp; Lớp (*):
                   </label>
                   <div className="grid grid-cols-4 gap-1.5">
                     {[6, 7, 8, 9].map(g => (
@@ -3194,31 +3320,40 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         type="button"
                         onClick={() => {
                           setAnonGrade(g);
+                          setAnonClassName(`${g}A1`);
                           setAnonNickname(generateSafeNickname(g));
                         }}
                         className={`py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
                           anonGrade === g
-                            ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
-                            : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                            ? 'bg-blue-500 text-white border-sky-300 shadow-sm'
+                            : 'bg-[#133364] text-blue-100 border-blue-400/30 hover:bg-[#1A427E]'
                         }`}
                       >
-                        Lớp {g}
+                        K{g}
                       </button>
                     ))}
                   </div>
+                  <input
+                    type="text"
+                    required
+                    value={anonClassName}
+                    onChange={e => setAnonClassName(e.target.value)}
+                    placeholder="Tên lớp (VD: 8A1)"
+                    className="w-full px-3 py-1.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-emerald-200 dark:border-slate-700 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-black text-slate-800 dark:text-slate-100">
-                      2. Biệt Danh Học Tập (*):
+                    <label className="text-xs font-black text-white">
+                      3. Họ Tên / Biệt Danh (*):
                     </label>
                     <button
                       type="button"
                       onClick={() => setAnonNickname(generateSafeNickname(anonGrade))}
-                      className="text-[11px] font-black text-blue-600 hover:underline cursor-pointer"
+                      className="text-[11px] font-black text-sky-300 hover:underline cursor-pointer"
                     >
-                      🎲 Gợi ý tên hay
+                      🎲 Gợi ý
                     </button>
                   </div>
                   <input
@@ -3226,51 +3361,71 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     required
                     value={anonNickname}
                     onChange={e => setAnonNickname(e.target.value)}
-                    placeholder="VD: Cú Mèo K8-204 (Không ghi tên thật)"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-bold outline-hidden"
+                    placeholder="VD: Nguyễn Minh Anh..."
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 space-y-2">
-                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
-                    3. Mã PIN bảo vệ (tùy chọn):
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
+                  <label className="block text-xs font-black text-white">
+                    4. Mã PIN bảo vệ (tùy chọn):
                   </label>
                   <input
                     type="password"
                     value={anonPin}
                     onChange={e => setAnonPin(e.target.value)}
                     placeholder="VD: 1234 (hoặc để trống)"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-mono outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
+                  <label className="block text-xs font-black text-white">
+                    5. SĐT/Zalo phụ huynh (nếu có):
+                  </label>
+                  <input
+                    type="text"
+                    value={anonPhone}
+                    onChange={e => setAnonPhone(e.target.value)}
+                    placeholder="Để Admin xác nhận nhanh..."
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+                disabled={isAuthBusy}
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 hover:from-blue-400 hover:to-sky-400 text-white font-black text-sm sm:text-base shadow-lg border border-sky-300/40 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                <Sparkles className="w-5 h-5 text-amber-300" />
-                <span>🚀 TẠO TÀI KHOẢN ẨN DANH &amp; VÀO HỌC NGAY (+30đ)</span>
+                <Sparkles className="w-5 h-5 text-sky-200" />
+                <span>
+                  {isAuthBusy
+                    ? 'Đang tạo tài khoản...'
+                    : anonTrack === 'hsg'
+                    ? '🏆 ĐĂNG KÝ TÀI KHOẢN & GỬI ĐƠN BỒI DƯỠNG HSG (CHỜ ADMIN DUYỆT)'
+                    : '🚀 ĐĂNG KÝ TÀI KHOẢN & VÀO HỌC NGAY (TÍNH ĐIỂM TỪ 0Đ)'}
+                </span>
               </button>
             </form>
           ) : (
             <form onSubmit={handleAnonLoginSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 space-y-1.5">
-                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
-                    Biệt danh hoặc Mã học viên (*):
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <label className="block text-xs font-black text-white">
+                    Họ tên, Biệt danh hoặc Mã học sinh (*):
                   </label>
                   <input
                     type="text"
                     required
                     value={anonLoginId}
                     onChange={e => setAnonLoginId(e.target.value)}
-                    placeholder="VD: HS8-4921 hoặc Biệt danh của em..."
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-bold outline-hidden"
+                    placeholder="VD: HS8-4921 hoặc Tên đã đăng ký..."
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-800/90 border border-blue-200 dark:border-slate-700 space-y-1.5">
-                  <label className="block text-xs font-black text-slate-800 dark:text-slate-100">
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <label className="block text-xs font-black text-white">
                     Mã PIN (nếu đã đặt):
                   </label>
                   <input
@@ -3278,70 +3433,45 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     value={anonLoginPin}
                     onChange={e => setAnonLoginPin(e.target.value)}
                     placeholder="Để trống nếu chưa đặt PIN..."
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs sm:text-sm font-mono outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+                disabled={isAuthBusy}
+                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-400 hover:to-sky-400 text-white font-black text-sm sm:text-base shadow-lg border border-sky-300/40 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
               >
-                <span>🔑 ĐĂNG NHẬP VÀO HỌC NGAY</span>
+                <span>{isAuthBusy ? 'Đang kiểm tra Cloud...' : '🔑 ĐĂNG NHẬP VÀO HỌC NGAY'}</span>
               </button>
             </form>
           )}
-
-          {/* LỐI TẮT LUYỆN TẬP NGAY KHÔNG CẦN ĐĂNG KÝ */}
-          <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
-              Hoặc bắt đầu luyện tập tự do ngay (không cần đăng ký):
-            </span>
-            <div className="flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('hsg');
-                  window.scrollTo({ top: 520, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs shadow cursor-pointer flex items-center gap-1.5"
-              >
-                <span>🏆 Vào Ôn Thi HSG (6-9)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('vocab');
-                  window.scrollTo({ top: 520, behavior: 'smooth' });
-                }}
-                className="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-black text-xs cursor-pointer"
-              >
-                📘 Học Từ Vựng &amp; Bài Tập
-              </button>
-            </div>
-          </div>
         </div>
       ) : (
-        /* Trường hợp 2: ĐÃ ĐĂNG NHẬP -> Thẻ học sinh tinh tế, đĩnh đạc */
-        <div className="bg-gradient-to-r from-[#0C2444] via-[#0E2C52] to-[#0A1F3B] border-2 border-emerald-400/50 rounded-2xl p-3.5 sm:p-4 text-white shadow-lg mb-3">
+        /* Trường hợp 2: ĐÃ ĐĂNG NHẬP -> Thẻ học sinh xanh dương dịu mắt, chữ trắng tương phản */
+        <div className="bg-gradient-to-r from-[#0E284F] via-[#14376D] to-[#184487] border border-sky-400/45 rounded-2xl p-3.5 sm:p-4 text-white shadow-lg mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0 border border-white/25">
                 {currentStudent.gender === 'Nữ' ? '👧' : '👦'}
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black text-[10px] uppercase tracking-wider">
-                    ✅ BƯỚC 1: ĐÃ ĐĂNG NHẬP
+                  <span className="px-2 py-0.5 rounded-md bg-sky-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">
+                    ✅ ĐÃ ĐĂNG KÝ &amp; ĐĂNG NHẬP
                   </span>
                   <span className="text-base sm:text-lg font-black text-white">
                     {currentStudent.name}
                   </span>
-                  <span className="px-2 py-0.5 rounded-lg bg-blue-600 text-white font-black text-xs">
+                  <span className="px-2 py-0.5 rounded-lg bg-blue-600 border border-sky-300/40 text-white font-black text-xs">
                     Lớp {currentStudent.className}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-black text-xs shadow-xs">
-                    ⭐ {currentStudent.totalMeritPoints || 15}đ thi đua
+                  <span className="px-2 py-0.5 rounded-lg bg-[#0B1F40] border border-sky-400/40 text-sky-200 font-bold text-[11px]">
+                    {currentStudent.studyTrack === 'hsg' ? '🏆 Bồi dưỡng HSG' : '📘 Chương trình Phổ thông'}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-sky-400 text-slate-950 font-black text-xs shadow-xs">
+                    ⭐ {currentStudent.totalMeritPoints || 0}đ tích lũy
                   </span>
                   {myTeamInfo && (
                     <button
@@ -3350,23 +3480,23 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                         setActiveTab('teams');
                         setCompetitionSubTab('teams');
                       }}
-                      className="px-2 py-0.5 rounded-lg bg-indigo-500/40 text-indigo-200 border border-indigo-400/40 font-bold text-xs hover:bg-indigo-500/60 transition cursor-pointer flex items-center gap-1"
+                      className="px-2 py-0.5 rounded-lg bg-blue-500/30 text-sky-100 border border-sky-400/40 font-bold text-xs hover:bg-blue-500/50 transition cursor-pointer flex items-center gap-1"
                       title="Xem chi tiết 4 Tổ Thi Đua của lớp em"
                     >
                       <span>🛡️ {myTeamInfo.team.name.split('(')[0]}</span>
-                      <span className="px-1 rounded bg-amber-400 text-slate-950 font-black text-[9px]">
+                      <span className="px-1 rounded bg-sky-300 text-slate-950 font-black text-[9px]">
                         {myTeamInfo.member.roleBadge}
                       </span>
                     </button>
                   )}
                 </div>
-                <div className="flex items-center gap-2 mt-1 text-xs text-blue-200/90 flex-wrap">
+                <div className="flex items-center gap-2 mt-1 text-xs text-blue-100 flex-wrap">
                   <span className="flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>Học thực tế: <strong className="text-cyan-300 font-bold">{currentStudent.studyTimeMinutes || 0} phút</strong> (+3đ/10p)</span>
+                    <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+                    <span>Học thực tế: <strong className="text-sky-200 font-bold">{currentStudent.studyTimeMinutes || 0} phút</strong> (+3đ/10p)</span>
                   </span>
                   <span>•</span>
-                  <span className="text-emerald-300 font-bold">🔒 Tự động cập nhật 2 phút ({lastAutoSyncTime})</span>
+                  <span className="text-sky-200 font-bold">💾 Đã lưu trữ điểm số ({lastAutoSyncTime})</span>
                 </div>
               </div>
             </div>
@@ -3375,10 +3505,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               <button
                 type="button"
                 onClick={handleSwitchOtherStudent}
-                className="px-3 py-1.5 rounded-xl bg-blue-900/70 hover:bg-blue-800 text-blue-100 hover:text-white text-xs font-bold transition cursor-pointer border border-blue-600/50 flex items-center gap-1.5 shadow-xs"
-                title="Đăng xuất hoặc đổi sang tài khoản tự đăng ký khác trên thiết bị này"
+                className="px-3 py-1.5 rounded-xl bg-[#0B1F40] hover:bg-[#173E78] text-white text-xs font-bold transition cursor-pointer border border-sky-400/40 flex items-center gap-1.5 shadow-xs"
+                title="Đăng xuất hoặc đổi sang tài khoản khác"
               >
-                <RotateCw className="w-3.5 h-3.5 text-cyan-300" />
+                <RotateCw className="w-3.5 h-3.5 text-sky-300" />
                 <span>Đổi Tài Khoản</span>
               </button>
             </div>
@@ -3421,34 +3551,142 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
       {/* =========================================================================
-          THANH 3 BƯỚC HỌC TẬP CHÍNH: BƯỚC 3 (VÀO HỌC) • BƯỚC 4 (KIỂM TRA) • BƯỚC 5 (THỐNG KÊ)
+          KHU VỰC HỌC TẬP (BẮT BUỘC ĐÃ ĐĂNG KÝ HOẶC LÀ ADMIN MỚI ĐƯỢC VÀO HỌC)
       ========================================================================= */}
-      <div className="p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-xl border-2 border-emerald-400 shadow-lg flex flex-col md:flex-row items-center justify-between gap-2.5 mb-3 text-slate-900">
-        {/* Bộ 3 nút điều hướng học tập lớn */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-2.5 w-full md:w-auto flex-1">
-          {/* BƯỚC 3: VÀO HỌC */}
+      {(currentStudent || isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) && (
+        <>
+          {/* BỘ CHỌN LỘ TRÌNH HỌC TẬP: CHƯƠNG TRÌNH PHỔ THÔNG (CHUẨN GDPT) vs BỒI DƯỠNG HSG */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (activeTab === 'hsg') setActiveTab('vocab');
+                if (currentStudent && currentStudent.studyTrack !== 'standard') {
+                  studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'standard' });
+                  setCurrentStudent({ ...currentStudent, studyTrack: 'standard' });
+                }
+              }}
+              className={`p-3.5 rounded-2xl border-2 text-left transition cursor-pointer flex items-center justify-between gap-3 ${
+                activeTab !== 'hsg'
+                  ? 'bg-gradient-to-r from-[#153F7D] via-[#1B4E99] to-[#1D5BB3] border-sky-300 text-white shadow-lg'
+                  : 'bg-[#102B54] hover:bg-[#15376B] border-blue-400/35 text-blue-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/30 border border-sky-300/40 flex items-center justify-center text-xl shrink-0">
+                  📘
+                </div>
+                <div>
+                  <div className="text-sm font-black text-white">
+                    Lộ trình 1: Chương trình Phổ thông (Chuẩn GDPT 2018)
+                  </div>
+                  <div className="text-xs text-blue-100">
+                    Từ vựng SGK, Bài tập SGK, Đề cương &amp; Kiểm tra định kỳ
+                  </div>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-black shrink-0">
+                {activeTab !== 'hsg' ? 'ĐANG HỌC' : 'Chuyển sang'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('hsg');
+                if (currentStudent && currentStudent.studyTrack !== 'hsg') {
+                  studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'hsg' });
+                  setCurrentStudent({ ...currentStudent, studyTrack: 'hsg' });
+                }
+              }}
+              className={`p-3.5 rounded-2xl border-2 text-left transition cursor-pointer flex items-center justify-between gap-3 ${
+                activeTab === 'hsg'
+                  ? 'bg-gradient-to-r from-[#153F7D] via-[#1B4E99] to-[#235CB0] border-sky-300 text-white shadow-lg'
+                  : 'bg-[#102B54] hover:bg-[#15376B] border-blue-400/35 text-blue-100'
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-sky-400/25 border border-sky-300/40 flex items-center justify-center text-xl shrink-0">
+                  🏆
+                </div>
+                <div>
+                  <div className="text-sm font-black text-white">
+                    Lộ trình 2: Bồi dưỡng Học sinh giỏi (HSG 6 - 9)
+                  </div>
+                  <div className="text-xs text-blue-100">
+                    Chuyên đề nâng cao, Word Form, Đề thi HSG (Admin duyệt)
+                  </div>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-sky-400 text-slate-950 text-[11px] font-black shrink-0">
+                {(isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated())
+                  ? 'Admin Mở'
+                  : hsgRegistration?.status === 'APPROVED'
+                  ? '✅ Đã duyệt'
+                  : hsgRegistration?.status === 'PENDING'
+                  ? '⏳ Chờ duyệt'
+                  : '🔒 Đăng ký'}
+              </span>
+            </button>
+          </div>
+
+      {/* =========================================================================
+          THANH ĐIỀU HƯỚNG 4 TAB CHÍNH (XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG TƯƠNG PHẢN)
+      ========================================================================= */}
+      <div className="p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl bg-[#102B54] backdrop-blur-xl border border-blue-400/40 shadow-lg flex flex-col xl:flex-row items-center justify-between gap-2.5 mb-3 text-white">
+        {/* Bộ 4 nút điều hướng học tập lớn */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5 w-full xl:w-auto flex-1">
+          {/* VÀO HỌC */}
           <button
             type="button"
             onClick={() => {
-              if (!['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'hsg'].includes(activeTab)) {
+              if (!['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)) {
                 setActiveTab('vocab');
               }
             }}
             className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-              ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'hsg', 'missions'].includes(activeTab)
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 ring-2 ring-emerald-300 scale-[1.02]'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+              ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab)
+                ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 scale-[1.02]'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
             }`}
-            title="Bước 3: Luyện từ vựng SGK 3D và Ôn đề cương trọng tâm Giữa Kỳ 1"
+            title="Chương trình Phổ thông: Luyện từ vựng SGK và Ôn đề cương"
           >
-            <BookOpen className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'hsg', 'missions'].includes(activeTab) ? 'text-amber-300' : 'text-emerald-300'}`} />
+            <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-sky-200" />
             <div className="min-w-0">
-              <div className="text-sm sm:text-base md:text-lg font-black truncate">VÀO HỌC</div>
-              <div className={`text-xs sm:text-sm font-bold truncate hidden sm:block ${['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'hsg', 'missions'].includes(activeTab) ? 'text-emerald-100' : 'text-emerald-800'}`}>Từ Vựng &amp; Đề Cương</div>
+              <div className="text-sm sm:text-base font-black truncate text-white">VÀO HỌC</div>
+              <div className="text-[11px] sm:text-xs font-bold truncate hidden sm:block text-blue-100">Phổ thông &amp; Đề Cương</div>
             </div>
           </button>
 
-          {/* BƯỚC 4: KIỂM TRA THỬ */}
+          {/* BỒI DƯỠNG HSG (6-9) */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('hsg')}
+            className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left transition-all cursor-pointer flex items-center gap-2.5 relative ${
+              activeTab === 'hsg'
+                ? 'bg-gradient-to-r from-blue-500 via-indigo-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 scale-[1.02]'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-sky-400/45 shadow-xs'
+            }`}
+            title="Bồi dưỡng Học sinh giỏi Tiếng Anh (Lớp 6-9) - Phải đăng ký và chờ Admin xác nhận duyệt"
+          >
+            <span className="text-xl sm:text-2xl shrink-0">🏆</span>
+            <div className="min-w-0 flex-1">
+              <div className="text-sm sm:text-base font-black truncate text-white">
+                <span>BỒI DƯỠNG HSG</span>
+              </div>
+              <div className="text-[11px] sm:text-xs font-bold truncate text-sky-200">
+                {(isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated())
+                  ? '👑 Admin Toàn Quyền'
+                  : hsgRegistration?.status === 'APPROVED'
+                  ? '✅ Đã duyệt (6-9)'
+                  : hsgRegistration?.status === 'PENDING'
+                  ? '⏳ Chờ Admin duyệt'
+                  : '🔒 Đăng ký & Duyệt'}
+              </div>
+            </div>
+          </button>
+
+          {/* KIỂM TRA THỬ */}
           <button
             type="button"
             onClick={() => {
@@ -3458,19 +3696,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }}
             className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
               ['exam', 'quiz'].includes(activeTab)
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 ring-2 ring-emerald-300 scale-[1.02]'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 scale-[1.02]'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
             }`}
-            title="Bước 4: Kiểm tra nhanh 5 phút & Đề thi thử Giữa kỳ 1 chuẩn ma trận Bộ GD&ĐT"
+            title="Kiểm tra nhanh 5 phút & Đề thi thử chuẩn ma trận Bộ GD&ĐT"
           >
-            <Award className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${['exam', 'quiz'].includes(activeTab) ? 'text-amber-300' : 'text-emerald-300'}`} />
+            <Award className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-sky-200" />
             <div className="min-w-0">
-              <div className="text-sm sm:text-base md:text-lg font-black truncate">KIỂM TRA THỬ</div>
-              <div className={`text-xs sm:text-sm font-bold truncate hidden sm:block ${['exam', 'quiz'].includes(activeTab) ? 'text-emerald-100' : 'text-emerald-800'}`}>5 Phút &amp; Đề GK1</div>
+              <div className="text-sm sm:text-base font-black truncate text-white">KIỂM TRA THỬ</div>
+              <div className="text-[11px] sm:text-xs font-bold truncate hidden sm:block text-blue-100">5 Phút &amp; Đề GK1</div>
             </div>
           </button>
 
-          {/* BƯỚC 5: THỐNG KÊ XEM ĐIỂM */}
+          {/* KẾT QUẢ CỦA EM */}
           <button
             type="button"
             onClick={() => {
@@ -3479,31 +3717,31 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }}
             className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
               ['teams', 'leaderboard', 'tracking'].includes(activeTab)
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 ring-2 ring-emerald-300 scale-[1.02]'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 scale-[1.02]'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
             }`}
-            title="Bước 5: Xem điểm và tiến độ luyện tập cá nhân của riêng em (được bảo mật riêng tư)"
+            title="Xem điểm tích lũy & tiến độ luyện tập cá nhân được lưu trữ"
           >
-            <Trophy className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-amber-300' : 'text-amber-400'}`} />
+            <Trophy className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-sky-200" />
             <div className="min-w-0">
-              <div className="text-sm sm:text-base md:text-lg font-black truncate">KẾT QUẢ CỦA EM</div>
-              <div className={`text-xs sm:text-sm font-bold truncate hidden sm:block ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-emerald-100' : 'text-emerald-800'}`}>Điểm &amp; Tiến Độ Cá Nhân</div>
+              <div className="text-sm sm:text-base font-black truncate text-white">KẾT QUẢ CỦA EM</div>
+              <div className="text-[11px] sm:text-xs font-bold truncate hidden sm:block text-blue-100">Điểm &amp; Tiến Độ</div>
             </div>
           </button>
         </div>
 
         {/* Nút tiện ích phụ: Tài Liệu Tải Về & Hỏi Thầy */}
-        <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
+        <div className="flex items-center gap-2 shrink-0 self-end xl:self-center">
           <button
             type="button"
             onClick={() => setActiveTab('downloads')}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
               activeTab === 'downloads'
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black shadow-md border border-emerald-200'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white font-black shadow-md border border-sky-300'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
             }`}
           >
-            <Download className="w-4 h-4 text-emerald-300" />
+            <Download className="w-4 h-4 text-sky-200" />
             <span>Tài Liệu</span>
           </button>
 
@@ -3512,20 +3750,20 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             onClick={() => setActiveTab('forum')}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
               ['forum', 'messages'].includes(activeTab)
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-black shadow-md border border-emerald-200'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white font-black shadow-md border border-sky-300'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
             }`}
           >
-            <MessageSquare className="w-4 h-4 text-emerald-300" />
+            <MessageSquare className="w-4 h-4 text-sky-200" />
             <span>Hỏi Thầy</span>
           </button>
         </div>
       </div>
 
-      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 3: VÀO HỌC (THU GỌN TRÊN 1 DÒNG DUY NHẤT) */}
-      {['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'hsg', 'missions'].includes(activeTab) && (
-        <div className="flex items-center gap-1.5 p-1.5 sm:p-2 mb-3 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-emerald-300 shadow-xs text-xs font-black text-slate-900 overflow-x-auto flex-nowrap scrollbar-none">
-          <span className="text-emerald-950 font-black px-1 text-xs shrink-0 whitespace-nowrap">Nội dung học:</span>
+      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 3: VÀO HỌC (XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG) */}
+      {['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab) && (
+        <div className="flex items-center gap-1.5 p-1.5 sm:p-2 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-xs text-xs font-black text-white overflow-x-auto flex-nowrap scrollbar-none">
+          <span className="text-sky-200 font-black px-1 text-xs shrink-0 whitespace-nowrap">Nội dung học:</span>
           
           <button
             type="button"
@@ -3533,7 +3771,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               setActiveTab('vocab');
               setVocabTargetUnit(5);
             }}
-            className="px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 bg-gradient-to-r from-rose-600 via-amber-500 to-rose-600 text-white font-black shadow-xs border border-amber-300 text-xs shrink-0 whitespace-nowrap animate-pulse"
+            className="px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 bg-gradient-to-r from-blue-500 to-sky-500 text-white font-black shadow-xs border border-sky-300 text-xs shrink-0 whitespace-nowrap"
             title="Thầy giáo Đinh Văn Thành giao nhiệm vụ mới: Chinh phục Từ Vựng & Bài Tập SGK Unit 5"
           >
             <span>🔥 Unit 5 Mới</span>
@@ -3541,11 +3779,20 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
           <button
             type="button"
+            onClick={() => setActiveTab('hsg')}
+            className="px-3 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap bg-[#18417E] hover:bg-[#1F519A] text-white font-black border border-sky-400/50 shadow-xs"
+            title="Chuyển sang Lộ trình Bồi dưỡng HSG 6-9 (Đăng ký & Admin duyệt)"
+          >
+            <span>🏆 Bồi dưỡng HSG (6-9)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab('vocab')}
             className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
               activeTab === 'vocab'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
             }`}
           >
             <span>📘 Từ Vựng SGK</span>
@@ -3557,8 +3804,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               onClick={() => setActiveTab('decuong_e6')}
               className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
                 activeTab === 'decuong_e6'
-                  ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                  : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                  ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                  : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
               <span>📖 Đề Cương GK1</span>
@@ -3571,8 +3818,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               onClick={() => setActiveTab('decuong_e7')}
               className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
                 activeTab === 'decuong_e7'
-                  ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                  : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                  ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                  : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
               <span>📖 Đề Cương GK1</span>
@@ -3585,8 +3832,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               onClick={() => setActiveTab('decuong_e8')}
               className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
                 activeTab === 'decuong_e8'
-                  ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                  : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                  ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                  : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
               <span>📖 Đề Cương GK1</span>
@@ -3599,8 +3846,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               onClick={() => setActiveTab('decuong_e9')}
               className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
                 activeTab === 'decuong_e9'
-                  ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                  : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                  ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                  : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
               <span>📖 Đề Cương GK1</span>
@@ -3612,30 +3859,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             onClick={() => setActiveTab('sgk')}
             className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
               activeTab === 'sgk'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-xs border border-emerald-200'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-200/80 shadow-xs'
+                ? 'bg-blue-500 text-white font-black shadow-xs border border-sky-300'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
             }`}
           >
             <span>📘 Bài Tập SGK</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('hsg')}
-            className={`px-3 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
-              activeTab === 'hsg'
-                ? 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-slate-950 font-black shadow-md border border-amber-300'
-                : 'bg-amber-50 hover:bg-amber-100 text-amber-950 font-black border border-amber-300 shadow-xs'
-            }`}
-          >
-            <span>🏆 Ôn Thi HSG (6-9)</span>
           </button>
 
           {activeTab === 'vocab' && (
             <button
               type="button"
               onClick={() => setIsIpaModalOpen(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition flex items-center gap-1 cursor-pointer shadow-xs shrink-0 whitespace-nowrap border border-amber-300"
+              className="px-2.5 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs transition flex items-center gap-1 cursor-pointer shadow-xs shrink-0 whitespace-nowrap border border-sky-200"
             >
               <span>🗣️ Bảng IPA</span>
             </button>
@@ -3643,20 +3878,20 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         </div>
       )}
 
-      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 4: KIỂM TRA THỬ */}
+      {/* THANH ĐIỀU HƯỚNG CON CHO KIỂM TRA THỬ */}
       {['exam', 'quiz'].includes(activeTab) && (
-        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-emerald-300 shadow-sm text-xs sm:text-sm md:text-base font-black text-slate-900">
-          <span className="text-emerald-950 font-black px-1.5 hidden sm:inline text-sm">Chế độ kiểm tra:</span>
+        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-sm text-xs sm:text-sm md:text-base font-black text-white">
+          <span className="text-sky-200 font-black px-1.5 hidden sm:inline text-sm">Chế độ kiểm tra:</span>
           <button
             type="button"
             onClick={() => setActiveTab('quiz')}
             className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'quiz'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-md border-2 border-emerald-200 text-xs sm:text-sm md:text-base'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border-2 border-emerald-200/80 shadow-xs hover:border-emerald-500 text-xs sm:text-sm md:text-base'
+                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
             }`}
           >
-            <Clock className="w-4 h-4 text-amber-300" />
+            <Clock className="w-4 h-4 text-sky-200" />
             <span>⏱️ 1. Kiểm Tra Nhanh 5 Phút (Khởi Động)</span>
           </button>
 
@@ -3665,19 +3900,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             onClick={() => setActiveTab('exam')}
             className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'exam'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-md border-2 border-emerald-200 text-xs sm:text-sm md:text-base'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border-2 border-emerald-200/80 shadow-xs hover:border-emerald-500 text-xs sm:text-sm md:text-base'
+                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
             }`}
           >
-            <Award className="w-4 h-4 text-amber-300" />
+            <Award className="w-4 h-4 text-sky-200" />
             <span>📝 2. Đề Thi Thử Giữa Kỳ 1 (Bấm Giờ &amp; Tự Chấm Điểm Chuẩn)</span>
           </button>
         </div>
       )}
 
-      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 5 (CHỈ HIỂN THỊ KHI ADMIN ĐĂNG NHẬP) */}
+      {/* THANH ĐIỀU HƯỚNG CON CHO KẾT QUẢ (CHỈ HIỂN THỊ KHI ADMIN ĐĂNG NHẬP) */}
       {['teams', 'leaderboard', 'tracking'].includes(activeTab) && (isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) && (
-        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-emerald-300 shadow-sm text-xs sm:text-sm md:text-base font-black text-slate-900">
+        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-sm text-xs sm:text-sm md:text-base font-black text-white">
           <button
             type="button"
             onClick={() => {
@@ -3686,11 +3921,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }}
             className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'leaderboard'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-md border-2 border-emerald-200 text-xs sm:text-sm md:text-base'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border-2 border-emerald-200/80 shadow-xs hover:border-emerald-500 text-xs sm:text-sm md:text-base'
+                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
             }`}
           >
-            <Trophy className="w-4 h-4 text-amber-300" />
+            <Trophy className="w-4 h-4 text-sky-200" />
             <span>🏆 1. Bảng Tổng Hợp Học Sinh (Chỉ Admin Xem)</span>
           </button>
 
@@ -3702,8 +3937,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }}
             className={`px-4 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'teams'
-                ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-md border-2 border-emerald-200 text-xs sm:text-sm md:text-base'
-                : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-bold border-2 border-emerald-200/80 shadow-xs hover:border-emerald-500 text-xs sm:text-sm md:text-base'
+                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
             }`}
           >
             <span>⚔️ 2. Thống Kê Nhóm Khối (Chỉ Admin Xem)</span>
@@ -3712,7 +3947,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* NHẮC NHỞ NHẸ NẾU HỌC SINH ĐANG Ở BƯỚC 3 HOẶC BƯỚC 4 MÀ CHƯA ĐĂNG NHẬP */}
-      {!currentStudent && ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'exam', 'quiz', 'hsg'].includes(activeTab) && (
+      {!currentStudent && ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'exam', 'quiz'].includes(activeTab) && (
         <div className="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200 mb-3">
           <div className="flex items-center gap-2">
             <span className="text-base">💡</span>
@@ -4776,22 +5011,57 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       
 
-      {/* ==================== PHÂN HỆ MỚI: ÔN THI HỌC SINH GIỎI THCS ==================== */}
+      {/* ==================== PHÂN HỆ MỚI: ÔN THI HỌC SINH GIỎI THCS (PHẢI ĐĂNG KÝ & ADMIN DUYỆT) ==================== */}
 
       {activeTab === 'hsg' && (
 
-        <HsgEnglishPreparationPortal
-          defaultGrade={currentStudent?.grade}
-          onPracticeReward={(title, pts) => {
-            if (currentStudent) {
-              try {
-                studentGradebookService.recordPracticeMerit(currentStudent.id, title, pts);
-                const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent.id);
-                if (fresh) setCurrentStudent({ ...fresh });
-              } catch {}
-            }
+        <HsgAccessGate
+          currentStudent={currentStudent}
+          onStudentAuthenticated={(stu) => {
+            setCurrentStudent(stu);
+            saveStudentToDevice(stu);
           }}
-        />
+          isAdminUnlocked={isAdminUnlocked}
+          onAdminUnlocked={() => setIsAdminUnlocked(true)}
+          onOpenAdminPortal={onOpenAdminPortal}
+        >
+          <HsgEnglishPreparationPortal
+            defaultGrade={hsgRegistration?.grade || currentStudent?.grade}
+            onRecordHsgSubmission={(subData) => {
+              if (currentStudent) {
+                try {
+                  studentGradebookService.submitTestResult({
+                    studentId: currentStudent.id,
+                    studentCode: currentStudent.studentCode,
+                    studentName: currentStudent.name,
+                    classId: currentStudent.classId,
+                    className: currentStudent.className,
+                    grade: subData.grade || currentStudent.grade || 8,
+                    testType: subData.testType,
+                    unitNumber: 0,
+                    unitTitle: 'Bồi dưỡng HSG',
+                    testTitle: subData.testTitle,
+                    score: subData.score,
+                    correctCount: subData.correctCount,
+                    totalQuestions: subData.totalQuestions,
+                    timeSpentSeconds: subData.timeSpentSeconds
+                  });
+                  const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent.id);
+                  if (fresh) setCurrentStudent({ ...fresh });
+                } catch {}
+              }
+            }}
+            onPracticeReward={(title, pts) => {
+              if (currentStudent) {
+                try {
+                  studentGradebookService.recordPracticeMerit(currentStudent.id, title, pts);
+                  const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent.id);
+                  if (fresh) setCurrentStudent({ ...fresh });
+                } catch {}
+              }
+            }}
+          />
+        </HsgAccessGate>
 
       )}
 
@@ -4855,6 +5125,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       )}
 
+        </>
+      )}
+
 
 
       
@@ -4867,7 +5140,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
         <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
 
-          <div className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 relative animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] overflow-y-auto">
+          <div className="bg-[#102B54] text-white w-full max-w-lg rounded-3xl border border-sky-400/40 shadow-2xl p-6 relative animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] overflow-y-auto">
 
             {currentStudent && (
 
@@ -4976,15 +5249,38 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             {authMode === 'register' ? (
               <form onSubmit={handleAnonRegisterSubmit} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1.5">1. Chọn Khối Học (6 - 9):</label>
+                  <label className="block font-bold text-white mb-1.5">0. Lộ Trình Học Tập:</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAnonTrack('standard')}
+                      className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
+                        anonTrack === 'standard' ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
+                      }`}
+                    >
+                      📘 Chương trình Phổ thông
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAnonTrack('hsg')}
+                      className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
+                        anonTrack === 'hsg' ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
+                      }`}
+                    >
+                      🏆 Bồi dưỡng HSG
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label className="block font-bold text-white mb-1.5">1. Chọn Khối Học (6 - 9):</label>
                   <div className="grid grid-cols-4 gap-2">
                     {[6, 7, 8, 9].map(g => (
                       <button
                         key={g}
                         type="button"
-                        onClick={() => { setAnonGrade(g); setAnonNickname(generateSafeNickname(g)); }}
+                        onClick={() => { setAnonGrade(g); setAnonClassName(`${g}A1`); setAnonNickname(generateSafeNickname(g)); }}
                         className={`py-2 rounded-xl font-black border cursor-pointer ${
-                          anonGrade === g ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-slate-50 dark:bg-slate-800 border-slate-200'
+                          anonGrade === g ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
                         }`}
                       >
                         Lớp {g}
@@ -4994,8 +5290,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="font-bold text-slate-700 dark:text-slate-300">2. Biệt Danh (Không ghi tên thật):</label>
-                    <button type="button" onClick={() => setAnonNickname(generateSafeNickname(anonGrade))} className="text-blue-600 font-bold cursor-pointer">
+                    <label className="font-bold text-white">2. Họ Tên / Biệt Danh:</label>
+                    <button type="button" onClick={() => setAnonNickname(generateSafeNickname(anonGrade))} className="text-sky-300 font-bold cursor-pointer">
                       🎲 Gợi ý
                     </button>
                   </div>
@@ -5004,17 +5300,17 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     required
                     value={anonNickname}
                     onChange={e => setAnonNickname(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">3. Mã PIN bảo vệ (tùy chọn):</label>
+                  <label className="block font-bold text-white mb-1">3. Mã PIN bảo vệ (tùy chọn):</label>
                   <input
                     type="password"
                     value={anonPin}
                     onChange={e => setAnonPin(e.target.value)}
                     placeholder="VD: 1234 (hoặc để trống)"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">

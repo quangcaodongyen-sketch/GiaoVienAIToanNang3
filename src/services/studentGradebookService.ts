@@ -874,8 +874,8 @@ export function getAuthenticStudentScore(student: StudentProfile): { total: numb
   const exm = student.examBonusPoints || 0;
   const voc = student.vocabPoints || 0;
   const prc = student.practicePoints || 0;
-  const att = Math.max(student.attendancePoints || 0, isToday ? loginPts : 5);
-  const enc = student.encouragementBonus ?? 15;
+  const att = student.attendancePoints || 0;
+  const enc = student.encouragementBonus || 0;
   const tch = student.teacherBonus || 0;
   const tme = student.timePoints || 0;
 
@@ -1327,6 +1327,7 @@ export interface StudentProfile {
   studyBuddies?: string[];           // Danh sách bạn bè đã cùng học
   acceptedInvites?: string[];        // Danh sách ID lời mời đã chấp nhận
   isSelfRegistered?: boolean;        // Tài khoản do học sinh tự đăng ký sau chuẩn bảo mật
+  studyTrack?: 'standard' | 'hsg';   // Lộ trình học tập: Chương trình Phổ thông (standard) hoặc Bồi dưỡng HSG (hsg)
 }
 
 export interface PeerStudyInvitation {
@@ -1378,7 +1379,7 @@ export interface StudentSubmission {
 
   grade: number;
 
-  testType: 'sgk_exercise' | 'online_quiz' | 'gk_ck_exam';
+  testType: 'sgk_exercise' | 'online_quiz' | 'gk_ck_exam' | 'hsg_practice' | 'hsg_exam';
 
   unitNumber: number;
 
@@ -3654,7 +3655,7 @@ class StudentGradebookService {
       canonical.practicePoints = Math.max(...group.map(s => s.practicePoints || 0));
       canonical.timePoints = Math.max(...group.map(s => s.timePoints || 0));
       canonical.teacherBonus = Math.max(...group.map(s => s.teacherBonus || 0));
-      canonical.encouragementBonus = Math.max(...group.map(s => s.encouragementBonus ?? 15), 15);
+      canonical.encouragementBonus = Math.max(...group.map(s => s.encouragementBonus ?? 0), 0);
       canonical.studyTimeMinutes = Math.max(...group.map(s => s.studyTimeMinutes || 0));
       canonical.vocabUnitsCompletedCount = Math.max(...group.map(s => s.vocabUnitsCompletedCount || 0));
       canonical.studyProgressPercent = Math.max(...group.map(s => s.studyProgressPercent || 0));
@@ -4276,7 +4277,7 @@ class StudentGradebookService {
 
         : (student.studyTimeMinutes ? Math.floor(student.studyTimeMinutes / 10) * 3 : 0);
 
-      const recBonus = student.encouragementBonus ?? 15;
+      const recBonus = student.encouragementBonus ?? 0;
 
       let recTeacher = Math.max(student.teacherBonus || 0, teacherBonusFromLogs);
 
@@ -5731,7 +5732,7 @@ class StudentGradebookService {
 
   public addStudent(data: Omit<StudentProfile, 'id' | 'createdAt'>): StudentProfile {
     const vaultMax = getStudentVaultMaxPoints(undefined, data.name, data.className);
-    const guaranteedMerit = Math.max(data.totalMeritPoints || 0, vaultMax, 15);
+    const guaranteedMerit = Math.max(data.totalMeritPoints || 0, vaultMax, 0);
     const newStudent: StudentProfile = {
       ...data,
       id: 'stu-' + Date.now().toString(36) + Math.random().toString(36).substring(2, 5),
@@ -6022,7 +6023,7 @@ class StudentGradebookService {
           } else {
             const vaultMax = getStudentVaultMaxPoints(stu.id, stu.name, stu.className);
             const currentTotal = stu.totalMeritPoints || 0;
-            const guaranteedTotal = Math.max(currentTotal, vaultMax, 15);
+            const guaranteedTotal = Math.max(currentTotal, vaultMax, 0);
             stu.totalMeritPoints = guaranteedTotal;
             saveStudentVaultMaxPoints(stu.id, guaranteedTotal, stu.name, stu.className);
           }
@@ -6117,7 +6118,7 @@ class StudentGradebookService {
 
       let meritBonus = 0;
 
-      if (newSub.testType === 'gk_ck_exam') {
+      if (newSub.testType === 'gk_ck_exam' || newSub.testType === 'hsg_exam') {
 
         meritBonus = Math.round(newSub.score * 10); // VD: 8.5đ -> +85 điểm chuyên cần
 
@@ -6131,7 +6132,7 @@ class StudentGradebookService {
 
       } else {
 
-        meritBonus = Math.max(5, Math.round(newSub.score * 5)); // Bài tập SGK/ôn tập: +5 -> +50 điểm
+        meritBonus = Math.max(5, Math.round(newSub.score * 5)); // Bài tập SGK/ôn tập/HSG: +5 -> +50 điểm
 
         this.addStudentMeritPoints(newSub.studentId, {
 
@@ -6149,13 +6150,21 @@ class StudentGradebookService {
 
         { id: newSub.studentId, studentCode: newSub.studentCode, name: newSub.studentName, className: newSub.className, grade: newSub.grade },
 
-        newSub.testType === 'online_quiz' ? 'Hoàn thành bài kiểm tra trắc nghiệm' : (newSub.testType === 'gk_ck_exam' ? 'Nộp bài kiểm tra GK-CK' : 'Hoàn thành bài tập SGK'),
+        newSub.testType === 'online_quiz'
+          ? 'Hoàn thành bài kiểm tra trắc nghiệm'
+          : newSub.testType === 'gk_ck_exam'
+          ? 'Nộp bài kiểm tra GK-CK'
+          : newSub.testType === 'hsg_exam'
+          ? 'Nộp bài thi Bồi dưỡng HSG'
+          : newSub.testType === 'hsg_practice'
+          ? 'Luyện tập Bồi dưỡng HSG'
+          : 'Hoàn thành bài tập SGK',
 
         `${newSub.testTitle} - Đạt ${newSub.score}/10 điểm (+${meritBonus} điểm thi đua)`
 
       );
 
-      this.syncToCloud().catch(() => {});
+      this.syncToCloud(true).catch(() => {});
 
     } catch {}
 
@@ -6171,7 +6180,7 @@ class StudentGradebookService {
 
     grade?: number;
 
-    testType?: 'sgk_exercise' | 'online_quiz';
+    testType?: 'sgk_exercise' | 'online_quiz' | 'gk_ck_exam' | 'hsg_practice' | 'hsg_exam';
 
     unitNumber?: number;
 
@@ -6373,7 +6382,7 @@ class StudentGradebookService {
 
       const tme = isStudying ? (student.timePoints || 0) : 0;
 
-      const enc = isStudying ? (student.encouragementBonus ?? 15) : 0;
+      const enc = isStudying ? (student.encouragementBonus ?? 0) : 0;
 
       const tch = isStudying ? (student.teacherBonus || 0) : 0;
 
@@ -6583,7 +6592,7 @@ class StudentGradebookService {
 
       const tme = isStudying ? (student.timePoints || 0) : 0;
 
-      const enc = isStudying ? (student.encouragementBonus ?? 15) : 0;
+      const enc = isStudying ? (student.encouragementBonus ?? 0) : 0;
 
       const tch = isStudying ? (student.teacherBonus || 0) : 0;
 
@@ -7198,11 +7207,11 @@ class StudentGradebookService {
         (existing.examBonusPoints || 0) + 
         (existing.practicePoints || 0) + 
         (existing.timePoints || 0) + 
-        (existing.encouragementBonus || 15) +
+        (existing.encouragementBonus || 0) +
         (existing.teacherBonus || 0)
       );
       const vaultMax = getStudentVaultMaxPoints(existing.id, existing.name, existing.className);
-      existing.totalMeritPoints = Math.max(vaultMax, sumParts, 15);
+      existing.totalMeritPoints = Math.max(vaultMax, sumParts, 0);
       saveStudentVaultMaxPoints(existing.id, existing.totalMeritPoints, existing.name, existing.className);
 
       // Gắn cờ trạng thái nhận thưởng để WelcomeModal hiển thị chuẩn xác không bị điểm ảo
@@ -7401,17 +7410,19 @@ class StudentGradebookService {
   }
 
   /**
-   * ĐĂNG KÝ TÀI KHOẢN ẨN DANH AN TOÀN MẠNG (KHÔNG LỘ HỌ TÊN THẬT, KHÔNG CẦN SĐT/NGÀY SINH)
+   * ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI (TÍNH ĐIỂM TỪ 0, LƯU TRỮ TRÊN MÁY VÀ CLOUD)
    */
   public registerAnonymousStudent(
     nickname: string,
     grade: number,
     pin?: string,
-    classLabel?: string
+    classLabel?: string,
+    studyTrack: 'standard' | 'hsg' = 'standard',
+    parentPhone?: string
   ): { ok: boolean; student?: StudentProfile; msg: string } {
     const cleanNick = (nickname || '').trim().replace(/\s+/g, ' ');
     if (cleanNick.length < 2) {
-      return { ok: false, msg: 'Vui lòng nhập biệt danh học tập (từ 2 ký tự trở lên)!' };
+      return { ok: false, msg: 'Vui lòng nhập Họ tên hoặc Biệt danh học tập (từ 2 ký tự trở lên)!' };
     }
     const g = [6, 7, 8, 9].includes(Number(grade)) ? Number(grade) : 8;
     const cleanCls = (classLabel || `Khối ${g}`).trim().toUpperCase().replace(/^LỚP\s*/i, '');
@@ -7422,7 +7433,11 @@ class StudentGradebookService {
 
     if (existing) {
       if (existing.password && pinHash && existing.password !== pinHash) {
-        return { ok: false, msg: 'Biệt danh này đã có trên thiết bị với mã PIN khác. Vui lòng chọn biệt danh khác hoặc đăng nhập bằng mã PIN đúng!' };
+        return { ok: false, msg: 'Tên/Biệt danh này đã tồn tại trên thiết bị với mã PIN khác. Vui lòng nhập đúng mã PIN hoặc đổi tên khác!' };
+      }
+      if (studyTrack && existing.studyTrack !== studyTrack) {
+        existing.studyTrack = studyTrack;
+        this.saveStudents();
       }
       this.setActiveStudent(existing);
       return { ok: true, student: existing, msg: `Chào mừng ${existing.name} quay lại học tập!` };
@@ -7440,10 +7455,10 @@ class StudentGradebookService {
       grade: g,
       gender: 'Nam',
       dob: '',
-      parentPhone: '',
-      totalMeritPoints: 30,
-      attendancePoints: 15,
-      encouragementBonus: 15,
+      parentPhone: (parentPhone || '').trim(),
+      totalMeritPoints: 0,
+      attendancePoints: 0,
+      encouragementBonus: 0,
       vocabPoints: 0,
       practicePoints: 0,
       examBonusPoints: 0,
@@ -7455,18 +7470,77 @@ class StudentGradebookService {
       createdAt: new Date().toISOString(),
       lastLoginDate: getLocalDateString(),
       isSelfRegistered: true,
+      studyTrack,
     };
 
     this.students.push(newStu);
     this.saveStudents();
     this.setActiveStudent(newStu);
-    this.recordCheckin(newStu, 'Tự đăng ký học tập (Ẩn danh)', `Bắt đầu ôn luyện Khối ${g}`);
+    this.recordCheckin(
+      newStu,
+      'Đăng ký học tập mới',
+      `Lộ trình: ${studyTrack === 'hsg' ? 'Bồi dưỡng HSG' : 'Chương trình Phổ thông'} • Khối ${g} (Điểm khởi đầu: 0đ)`
+    );
     this.syncToCloud(true).catch(() => {});
     return {
       ok: true,
       student: newStu,
-      msg: `Đăng ký thành công! Mã học viên ẩn danh của em là ${code} (+30đ khởi động).`
+      msg: `Đăng ký thành công! Mã học sinh của em là ${code}. Điểm tích lũy bắt đầu từ 0 điểm và tự động lưu trữ khi em học bài.`
     };
+  }
+
+  public async loginStudentWithCloudFallback(
+    identifier: string,
+    pin?: string
+  ): Promise<{ ok: boolean; student?: StudentProfile; msg: string }> {
+    const localRes = this.loginAnonymousStudent(identifier, pin);
+    if (localRes.ok) return localRes;
+
+    const cleanId = (identifier || '').trim();
+    if (!cleanId) return localRes;
+
+    try {
+      const pinHash = pin && pin.trim() ? hashStudentPin(pin.trim()) : '';
+      const qs = new URLSearchParams({
+        action: 'student_lookup',
+        identifier: cleanId,
+        pinHash,
+        _t: String(Date.now())
+      });
+      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (json?.wrongPin) {
+          return { ok: false, msg: 'Mã PIN / Mật khẩu chưa đúng!' };
+        }
+        if (json?.ok && json.student) {
+          const cloudStu: StudentProfile = { ...json.student, isSelfRegistered: true };
+          const idx = this.students.findIndex(s => s.id === cloudStu.id);
+          if (idx !== -1) this.students[idx] = cloudStu;
+          else this.students.push(cloudStu);
+
+          if (Array.isArray(json.submissions) && json.submissions.length > 0) {
+            const subIds = new Set(this.submissions.map(s => s.id));
+            for (const sub of json.submissions) {
+              if (sub?.id && !subIds.has(sub.id)) {
+                this.submissions.push(sub);
+              }
+            }
+            this.saveSubmissions(false);
+          }
+
+          this.saveStudents();
+          this.setActiveStudent(cloudStu);
+          return {
+            ok: true,
+            student: cloudStu,
+            msg: `Đã khôi phục tài khoản & điểm số từ Cloud! Chào mừng ${cloudStu.name}.`
+          };
+        }
+      }
+    } catch {}
+
+    return localRes;
   }
 
   public loginAnonymousStudent(
@@ -7475,7 +7549,7 @@ class StudentGradebookService {
   ): { ok: boolean; student?: StudentProfile; msg: string } {
     const cleanId = (identifier || '').trim().toLowerCase();
     if (!cleanId) {
-      return { ok: false, msg: 'Vui lòng nhập Biệt danh hoặc Mã học viên ẩn danh!' };
+      return { ok: false, msg: 'Vui lòng nhập Họ tên, Biệt danh hoặc Mã học sinh!' };
     }
     const found = this.students.find(s =>
       (s.studentCode || '').toLowerCase() === cleanId ||
@@ -7483,7 +7557,7 @@ class StudentGradebookService {
       normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanId)
     );
     if (!found) {
-      return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Em hãy bấm "Tự Đăng Ký Nhanh" chỉ mất 5 giây nhé!' };
+      return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Em hãy chuyển sang tab "Đăng Ký Mới" nhé!' };
     }
     if (found.password) {
       const pinHash = hashStudentPin(pin || '');
@@ -7546,7 +7620,16 @@ class StudentGradebookService {
 
     const rows = list.map((item, index) => {
 
-      const typeLabel = item.testType === 'online_quiz' ? 'Đề Kiểm Tra Online Trắc Nghiệm' : 'Bài Tập SGK Theo Phần';
+      const typeLabel =
+        item.testType === 'online_quiz'
+          ? 'Đề Kiểm Tra Online Trắc Nghiệm'
+          : item.testType === 'gk_ck_exam'
+          ? 'Đề Kiểm Tra GK/CK'
+          : item.testType === 'hsg_exam'
+          ? 'Đề Thi Bồi Dưỡng HSG'
+          : item.testType === 'hsg_practice'
+          ? 'Luyện Tập Bồi Dưỡng HSG'
+          : 'Bài Tập SGK Theo Phần';
 
       let rankText = 'Đạt Yêu Cầu';
 
@@ -7629,6 +7712,95 @@ class StudentGradebookService {
    * Trả học sinh về trạng thái ban đầu sạch sẽ
 
    */
+
+  /**
+   * ADMIN: Tính lại điểm từ đầu (từ 0) cho học sinh dựa trên bài làm & thời gian thực tế, hoặc đặt lại về 0đ
+   */
+  public async adminRecalculateOrResetScore(
+    studentId: string,
+    mode: 'recalculate_from_subs' | 'reset_zero'
+  ): Promise<{ ok: boolean; student?: StudentProfile; message: string }> {
+    if (!systemMaintenanceService.isSessionAuthenticated()) {
+      return { ok: false, message: 'Chỉ Quản trị viên Admin mới được phép tính lại điểm từ đầu!' };
+    }
+    const stu = this.students.find(s => s.id === studentId);
+    if (!stu) {
+      return { ok: false, message: 'Không tìm thấy học sinh!' };
+    }
+
+    if (mode === 'reset_zero') {
+      stu.attendancePoints = 0;
+      stu.vocabPoints = 0;
+      stu.practicePoints = 0;
+      stu.examBonusPoints = 0;
+      stu.timePoints = 0;
+      stu.encouragementBonus = 0;
+      stu.teacherBonus = 0;
+      stu.studyTimeMinutes = 0;
+      stu.vocabUnitsCompletedCount = 0;
+      stu.studyProgressPercent = 0;
+      stu.totalMeritPoints = 0;
+    } else {
+      const stuSubs = this.submissions.filter(sub => sub.studentId === stu.id);
+      let examBonus = 0;
+      let practiceBonus = 0;
+      stuSubs.forEach(sub => {
+        if (sub.testType === 'gk_ck_exam' || sub.testType === 'hsg_exam') {
+          examBonus += Math.round(sub.score * 10);
+        } else {
+          practiceBonus += Math.max(5, Math.round(sub.score * 5));
+        }
+      });
+      stu.encouragementBonus = 0;
+      stu.examBonusPoints = examBonus;
+      stu.practicePoints = practiceBonus;
+      stu.totalMeritPoints =
+        (stu.attendancePoints || 0) +
+        (stu.vocabPoints || 0) +
+        (stu.examBonusPoints || 0) +
+        (stu.practicePoints || 0) +
+        (stu.timePoints || 0) +
+        (stu.teacherBonus || 0);
+    }
+
+    saveStudentVaultMaxPoints(stu.id, stu.totalMeritPoints || 0, stu.name, stu.className, true);
+    this.saveStudents(true);
+    const active = this.getActiveStudent();
+    if (active && active.id === stu.id) {
+      this.setActiveStudent(stu);
+    }
+
+    this.recordCheckin(
+      stu,
+      mode === 'reset_zero' ? 'Admin tính điểm lại từ 0' : 'Admin tính lại điểm thực tế từ đầu',
+      `Điểm tổng sau khi tính lại: ${stu.totalMeritPoints}đ`
+    );
+
+    try {
+      await fetch(`${CLOUD_SYNC_ENDPOINT}?_t=${Date.now()}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+          'X-Admin-Auth': 'Thaythanh2026@'
+        },
+        body: JSON.stringify({
+          action: 'admin_student_score_override',
+          adminAuth: 'Thaythanh2026@',
+          student: stu
+        })
+      });
+    } catch {}
+
+    return {
+      ok: true,
+      student: stu,
+      message:
+        mode === 'reset_zero'
+          ? `🔄 Đã đưa điểm của ${stu.name} về 0đ để bắt đầu tính từ đầu và lưu lên Cloud!`
+          : `✅ Đã tính lại điểm thực tế từ đầu cho ${stu.name}: ${stu.totalMeritPoints}đ!`
+    };
+  }
 
   public resetAllTestProgress(studentId?: string, forceAdminBypass: boolean = false): { success: boolean; count: number } {
     // KHÓA BẢO VỆ TUYỆT ĐỐI THEO CHỈ ĐẠO CỦA THẦY ĐINH THÀNH: NGHIÊM CẤM RESET HOẶC GIẢM ĐIỂM HỌC SINH!
@@ -7728,7 +7900,7 @@ class StudentGradebookService {
 
       (student.timePoints || 0) +
 
-      (student.encouragementBonus ?? 15) +
+      (student.encouragementBonus ?? 0) +
 
       (student.teacherBonus || 0);
 
@@ -7878,7 +8050,7 @@ class StudentGradebookService {
 
       (student.timePoints || 0) +
 
-      (student.encouragementBonus ?? 15) +
+      (student.encouragementBonus ?? 0) +
 
       (student.teacherBonus || 0);
 
@@ -8506,7 +8678,7 @@ class StudentGradebookService {
 
       const tme = isStudying ? (student.timePoints || 0) : 0;
 
-      const enc = isStudying ? (student.encouragementBonus ?? 15) : 0;
+      const enc = isStudying ? (student.encouragementBonus ?? 0) : 0;
 
       const tch = isStudying ? (student.teacherBonus || 0) : 0;
 
@@ -8955,7 +9127,7 @@ class StudentGradebookService {
 
         practicePoints: profile?.practicePoints || 0,
 
-        encouragementBonus: profile?.encouragementBonus ?? 15,
+        encouragementBonus: profile?.encouragementBonus ?? 0,
 
         teacherBonus: profile?.teacherBonus || 0,
 
@@ -9083,7 +9255,7 @@ class StudentGradebookService {
 
           practicePoints: student.practicePoints || 0,
 
-          encouragementBonus: student.encouragementBonus ?? 15,
+          encouragementBonus: student.encouragementBonus ?? 0,
 
           teacherBonus: student.teacherBonus || 0,
 

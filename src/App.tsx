@@ -109,38 +109,38 @@ export interface ThemeConfig {
 const THEMES: Record<ThemeMode, ThemeConfig> = {
   'pedagogical': {
     id: 'pedagogical',
-    name: 'Giao Diện Sư Phạm',
-    shortName: 'Sư Phạm',
-    icon: '🎓',
-    description: 'Tông Xanh Lam & Trắng dịu mắt, trang nhã, hỗ trợ sư phạm Việt Nam',
-    pageBg: 'bg-[#F4F7FB]',
-    topbarBg: 'bg-[#091C36]',
-    topbarText: 'text-slate-200',
-    topbarBorder: 'border-blue-900/40',
-    navbarBg: 'bg-white/95 backdrop-blur-md',
-    navBorder: 'border-slate-200/90',
-    textHeading: 'text-slate-900',
-    textBody: 'text-slate-700',
-    textMuted: 'text-slate-500',
-    heroGradient: 'bg-gradient-to-br from-[#0C233E] via-[#143B64] to-[#1E4E85]',
-    heroBorder: 'border-blue-800/40',
-    heroBadge: 'bg-cyan-400/20 text-cyan-300 border-cyan-400/30',
-    cardBg: 'bg-white',
-    cardBorder: 'border-slate-200/90',
-    cardHoverBorder: 'hover:border-blue-400',
-    cardHoverShadow: 'hover:shadow-xl hover:shadow-blue-600/10',
-    filterBoxBg: 'bg-white',
-    filterBoxBorder: 'border-slate-200/90',
-    activeTabBg: 'bg-blue-600',
-    activeTabText: 'text-white',
-    activeTabShadow: 'shadow-md shadow-blue-600/30',
-    inactiveTabBg: 'bg-slate-100 hover:bg-slate-200/80',
-    inactiveTabText: 'text-slate-700',
-    primaryBtn: 'bg-gradient-to-r from-[#103055] via-[#194573] to-[#2563EB] hover:from-[#0b223d] hover:to-blue-700 text-white',
-    badgeBg: 'bg-blue-50 text-blue-700 border-blue-200/60',
-    footerBg: 'bg-[#081526]',
-    footerBorder: 'border-slate-800',
-    accentColor: '#2563EB'
+    name: 'Xanh Dương Dịu Mắt',
+    shortName: 'Xanh Dương',
+    icon: '🌊',
+    description: 'Nền xanh dương dịu mắt, chữ trắng tương phản cao, bảo vệ thị lực khi dạy và học',
+    pageBg: 'bg-[#0B2040]',
+    topbarBg: 'bg-[#07152B]',
+    topbarText: 'text-blue-50',
+    topbarBorder: 'border-blue-800/60',
+    navbarBg: 'bg-[#0E274D]/95 backdrop-blur-md',
+    navBorder: 'border-blue-700/50',
+    textHeading: 'text-white',
+    textBody: 'text-blue-50',
+    textMuted: 'text-blue-200/80',
+    heroGradient: 'bg-gradient-to-br from-[#0F2B57] via-[#153D77] to-[#1C4E94]',
+    heroBorder: 'border-blue-400/35',
+    heroBadge: 'bg-sky-400/20 text-sky-200 border-sky-400/40',
+    cardBg: 'bg-[#112C56]',
+    cardBorder: 'border-blue-400/30',
+    cardHoverBorder: 'hover:border-sky-400',
+    cardHoverShadow: 'hover:shadow-xl hover:shadow-sky-500/15',
+    filterBoxBg: 'bg-[#10294F]',
+    filterBoxBorder: 'border-blue-400/30',
+    activeTabBg: 'bg-blue-500',
+    activeTabText: 'text-white font-black',
+    activeTabShadow: 'shadow-md shadow-blue-500/35',
+    inactiveTabBg: 'bg-[#153463] hover:bg-[#1B427D]',
+    inactiveTabText: 'text-blue-100',
+    primaryBtn: 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] hover:from-blue-500 hover:to-sky-500 text-white',
+    badgeBg: 'bg-blue-500/20 text-sky-200 border-blue-400/40',
+    footerBg: 'bg-[#07152B]',
+    footerBorder: 'border-blue-900/60',
+    accentColor: '#38BDF8'
   },
   'dark-cyber': {
     id: 'dark-cyber',
@@ -287,10 +287,24 @@ export default function App() {
     );
   };
 
+  const isHsgRoute = () => {
+    const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const rawHash = window.location.hash.toLowerCase();
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    return (
+      rawPath === '/hsg' ||
+      rawPath === '/on-thi-hsg' ||
+      rawHash === '#hsg' ||
+      rawHash === '#on-thi-hsg' ||
+      tabParam === 'hsg'
+    );
+  };
+
   const isStudentRoute = () => {
     const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const rawHash = window.location.hash.toLowerCase();
     return (
+      isHsgRoute() ||
       rawPath === '/hocsinh' ||
       rawPath === '/hoc-sinh' ||
       rawPath === '/students' ||
@@ -326,6 +340,18 @@ export default function App() {
     // Mặc định khi truy cập thẳng địa chỉ dekiemtraso.com: Hiển thị lời chào & 2 lựa chọn GV / HS
     return 'welcome';
   });
+  const [requestedStudentTab, setRequestedStudentTab] = useState<string | undefined>(() =>
+    isHsgRoute() ? 'hsg' : undefined
+  );
+  const [requestedStudentTabSeq, setRequestedStudentTabSeq] = useState<number>(0);
+
+  const openHsgPortal = () => {
+    setMainViewTab('students');
+    setRequestedStudentTab('hsg');
+    setRequestedStudentTabSeq(prev => prev + 1);
+    window.history.pushState(null, '', '/hocsinh?tab=hsg');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Tự động lắng nghe thay đổi URL (pathname, hash, popstate) và chuẩn hóa về link ngắn: dekiemtraso.com/hocsinh, /giaovien, /admin
   useEffect(() => {
@@ -333,8 +359,15 @@ export default function App() {
       if (isAdminRoute()) {
         setMainViewTab('admin');
       } else if (isStudentRoute()) {
+        const wantHsg = isHsgRoute();
         setMainViewTab('students');
-        if (window.location.pathname !== '/hocsinh' || window.location.hash) {
+        if (wantHsg) {
+          setRequestedStudentTab('hsg');
+          setRequestedStudentTabSeq(prev => prev + 1);
+          if (window.location.pathname !== '/hocsinh' || window.location.search !== '?tab=hsg' || window.location.hash) {
+            window.history.replaceState(null, '', '/hocsinh?tab=hsg');
+          }
+        } else if (window.location.pathname !== '/hocsinh' || window.location.hash) {
           window.history.replaceState(null, '', '/hocsinh');
         }
       } else if (isTeacherRoute()) {
@@ -539,6 +572,10 @@ export default function App() {
       const hash = rawHash.replace(/_/g, '-');
       if (hash === '#admin' || hash === '#quan-tri') {
         setMainViewTab('admin');
+        return;
+      }
+      if (hash === '#hsg' || hash === '#on-thi-hsg') {
+        openHsgPortal();
         return;
       }
       if (hash === '#hoc-sinh' || hash === '#students' || hash === '#hocsinh' || hash === '#tuvung' || hash === '#tu-vung') {
@@ -1497,6 +1534,17 @@ export default function App() {
                 <span>Học Sinh</span>
               </button>
 
+              <button 
+                onClick={() => {
+                  openHsgPortal();
+                  setIsMobileMenuOpen(false);
+                }}
+                className="px-3.5 py-2.5 rounded-xl font-black flex items-center gap-2.5 transition-colors text-left cursor-pointer bg-amber-400/20 hover:bg-amber-400/30 text-amber-900 dark:text-amber-300 border border-amber-400/40"
+              >
+                <span>🏆</span>
+                <span>Ôn Thi HSG (6-9)</span>
+              </button>
+
               <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
 
                 <a
@@ -1513,10 +1561,10 @@ export default function App() {
           )}
         </nav>
 
-        {/* CỔNG CHỌN NHANH PHÂN HỆ: TRANG CHỦ, GV, HS, ADMIN - TAB 3D TRONG SUỐT GLASSMORPHISM ĐỈNH CAO */}
-        <div className="bg-[#0B1E36]/90 dark:bg-slate-950/90 backdrop-blur-xl border-t border-b border-white/10 py-2 px-3 sm:px-6 shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all">
+        {/* CỔNG CHỌN NHANH PHÂN HỆ: TRANG CHỦ, GV, HS, BỒI DƯỠNG HSG, ADMIN */}
+        <div className="bg-[#091D3A]/95 backdrop-blur-xl border-t border-b border-blue-400/25 py-2 px-3 sm:px-6 shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-2 p-2 rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-emerald-400 shadow-md flex-1 sm:flex-initial">
+            <div className="inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-[#102A52]/95 backdrop-blur-xl border border-blue-400/35 shadow-md flex-1 sm:flex-initial">
               
               {/* Nút 0: TRANG CHỦ */}
               <button
@@ -1526,10 +1574,10 @@ export default function App() {
                   window.history.pushState(null, '', '/');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base md:text-lg font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
+                className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
                   mainViewTab === 'welcome'
-                    ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
+                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
                 }`}
                 title="Về Cổng Chào Mừng dekiemtraso.com"
               >
@@ -1544,10 +1592,10 @@ export default function App() {
                   setMainViewTab('teachers');
                   window.history.pushState(null, '', '/giaovien');
                 }}
-                className={`flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base md:text-lg font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
+                className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
                   mainViewTab === 'teachers'
-                    ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
+                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
                 }`}
                 title="Dành Cho Giáo Viên: Kho Tiện Ích & Phần Mềm Tạo Đề Kiểm Tra"
               >
@@ -1560,17 +1608,34 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setMainViewTab('students');
+                  setRequestedStudentTab('vocab');
+                  setRequestedStudentTabSeq(prev => prev + 1);
                   window.history.pushState(null, '', '/hocsinh');
                 }}
-                className={`flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base md:text-lg font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
-                  (mainViewTab as string) === 'students'
-                    ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-emerald-50/90 hover:bg-emerald-100 text-emerald-950 font-black border-2 border-emerald-300 shadow-xs hover:border-emerald-500'
+                className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
+                  (mainViewTab as string) === 'students' && requestedStudentTab !== 'hsg'
+                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
+                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
                 }`}
-                title="Dành Cho Học Sinh: Học Từ Vựng, Kiểm Tra Thử Online & Xem Điểm"
+                title="Dành Cho Học Sinh: Chương trình Phổ thông & Bồi dưỡng HSG"
               >
                 <span className="text-base sm:text-lg">🎓</span>
                 <span>DÀNH CHO HS</span>
+              </button>
+
+              {/* Nút 2b: BỒI DƯỠNG HSG (6-9) */}
+              <button
+                type="button"
+                onClick={openHsgPortal}
+                className={`flex-1 sm:flex-initial px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-black flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${
+                  (mainViewTab as string) === 'students' && requestedStudentTab === 'hsg'
+                    ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.5)] border-2 border-amber-300 -translate-y-0.5 scale-[1.02]'
+                    : 'bg-[#183E76] hover:bg-[#204D91] text-white font-black border border-sky-400/50 shadow-xs'
+                }`}
+                title="Bồi Dưỡng Học Sinh Giỏi Tiếng Anh 6-9 (Phải đăng ký & Admin duyệt)"
+              >
+                <span className="text-base sm:text-lg">🏆</span>
+                <span>BỒI DƯỠNG HSG</span>
               </button>
             </div>
 
@@ -1652,6 +1717,7 @@ export default function App() {
               window.history.pushState(null, '', '/hocsinh');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
+            onSelectHsg={openHsgPortal}
             onOpenAdmin={() => {
               setMainViewTab('admin');
               window.history.pushState(null, '', '/admin');
@@ -1747,6 +1813,8 @@ export default function App() {
         {/* 3. PHÂN HỆ DÀNH CHO HỌC SINH (TỪ VỰNG + KIỂM TRA ONLINE + TẢI ĐỀ) */}
         {mainViewTab === 'students' && (
           <StudentPortal 
+            requestedTab={requestedStudentTab}
+            requestedTabSeq={requestedStudentTabSeq}
             onSwitchToTeachers={() => {
               setMainViewTab('teachers');
               window.history.pushState(null, '', '/');

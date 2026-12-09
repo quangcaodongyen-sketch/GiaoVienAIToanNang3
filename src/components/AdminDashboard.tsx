@@ -53,6 +53,9 @@ import {
 import { BRAND } from '../config/brand';
 import { licenseService, LicenseRecord } from '../services/licenseService';
 import { AdminStudentGradebook } from './AdminStudentGradebook';
+import { AdminHsgApprovalPanel } from './AdminHsgApprovalPanel';
+import { hsgRegistrationService } from '../services/hsgRegistrationService';
+import { Award } from 'lucide-react';
 import { activityTrackingService, MachineProfile, ActivityLogItem, RegistrationRequest, BlockedMachineItem, isAdminMachine, AppQuotaStatItem, EcosystemQuotaSummary, AppInstalledMachineDetail } from '../services/activityTrackingService';
 import { generateEd25519Key } from '../services/nlsKeyService';
 import { generateExamLicenseKey } from '../services/taodeKeyService';
@@ -85,7 +88,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
   // Tab chuyển đổi giữa Marketing, Tracking, TTS, NLS-AI, Tạo Đề Tiếng Anh, Sinh 3 Đề Biến Thể, Screen Record V2, Cleaner Pro, Chuẩn Hóa VB, PDF Suite, Tạo Đề 8 Môn THCS, MathStudio, Tạo Đề 15P Tiếng Anh, Security Alerts
   const [userRole, setUserRole] = useState<'ADMIN' | 'SUB_ADMIN' | null>(null);
   const [currentAdminName, setCurrentAdminName] = useState<string>('');
-  const [adminTab, setAdminTab] = useState<'key_gen' | 'tracking' | 'students' | 'system' | 'tts' | 'nls' | 'taode' | 'bienthe' | 'record' | 'cleaner' | 'chuanhoavb' | 'pdfsuite' | 'thcs8m' | 'mathstudio' | 'de15p' | 'security'>('key_gen');
+  const [adminTab, setAdminTab] = useState<'key_gen' | 'tracking' | 'students' | 'hsg_approval' | 'system' | 'tts' | 'nls' | 'taode' | 'bienthe' | 'record' | 'cleaner' | 'chuanhoavb' | 'pdfsuite' | 'thcs8m' | 'mathstudio' | 'de15p' | 'security'>('key_gen');
+  const [hsgPendingCount, setHsgPendingCount] = useState<number>(() => hsgRegistrationService.getPendingCount());
   const [systemSubTab, setSystemSubTab] = useState<'quota' | 'stats' | 'machines' | 'security'>('quota');
   
   // State Tab Marketing & Quảng cáo tự động Việt Nam
@@ -564,6 +568,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
     } finally {
       setIsLoadingAlerts(false);
     }
+
+    // 5. Đồng bộ số đơn đăng ký ôn thi HSG đang chờ duyệt
+    try {
+      const hsgList = await hsgRegistrationService.fetchAllForAdmin();
+      setHsgPendingCount(hsgList.filter(r => r.status === 'PENDING').length);
+    } catch {}
   };
 
   // Hàm Khóa / Mở Khóa Tài Khoản và Thiết Bị Trực Tiếp
@@ -2355,6 +2365,25 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
             >
               <GraduationCap className="w-4 h-4 text-sky-400" />
               <span>📚 THÀNH VIÊN HỌC TỪ VỰNG</span>
+            </button>
+
+            {/* TAB DUYỆT ĐƠN ÔN THI HSG */}
+            <button
+              type="button"
+              onClick={() => setAdminTab('hsg_approval')}
+              className={`py-2.5 px-3.5 sm:px-4 rounded-xl flex items-center gap-2 transition-all cursor-pointer font-black text-xs sm:text-sm shadow-md shrink-0 ${
+                adminTab === 'hsg_approval'
+                  ? 'bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-slate-950 shadow-amber-500/30 ring-2 ring-amber-200'
+                  : 'bg-slate-800 text-amber-300 hover:text-amber-200 hover:bg-slate-700 border border-amber-500/30'
+              }`}
+            >
+              <Award className="w-4 h-4" />
+              <span>🏆 DUYỆT HSG</span>
+              {hsgPendingCount > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-black animate-pulse shadow">
+                  {hsgPendingCount}
+                </span>
+              )}
             </button>
 
             {userRole === 'ADMIN' && (
@@ -7376,6 +7405,15 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
         {adminTab === 'students' && (
           <div className="flex-1 flex flex-col min-h-0 bg-slate-900/60 rounded-2xl border border-slate-800 p-2 overflow-y-auto">
             <AdminStudentGradebook />
+          </div>
+        )}
+
+        {adminTab === 'hsg_approval' && (
+          <div className="flex-1 flex flex-col min-h-0 bg-slate-50 rounded-2xl border border-amber-300 p-4 overflow-y-auto text-slate-900">
+            <AdminHsgApprovalPanel
+              reviewerName={currentAdminName || 'Admin Thầy Đinh Thành'}
+              onCountsChanged={(pending) => setHsgPendingCount(pending)}
+            />
           </div>
         )}
 

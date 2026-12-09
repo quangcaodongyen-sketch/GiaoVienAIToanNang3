@@ -33,7 +33,9 @@ import { documentStorageService, StorageFolder, StorageFileItem } from '../servi
 import { systemMaintenanceService } from '../services/systemMaintenanceService';
 import { generateEd25519Key } from '../services/nlsKeyService';
 import { AdminStudentGradebook } from './AdminStudentGradebook';
-import { GraduationCap } from 'lucide-react';
+import { AdminHsgApprovalPanel } from './AdminHsgApprovalPanel';
+import { hsgRegistrationService } from '../services/hsgRegistrationService';
+import { GraduationCap, Award } from 'lucide-react';
 
 interface AdminPortalProps {
   onBackToHome?: () => void;
@@ -49,8 +51,9 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
 
-  // Tab Chính Trong Admin: 'licenses' | 'documents' | 'system'
-  const [adminTab, setAdminTab] = useState<'licenses' | 'documents' | 'students' | 'system'>('students');
+  // Tab Chính Trong Admin: 'licenses' | 'documents' | 'students' | 'hsg_approval' | 'system'
+  const [adminTab, setAdminTab] = useState<'licenses' | 'documents' | 'students' | 'hsg_approval' | 'system'>('students');
+  const [hsgPendingCount, setHsgPendingCount] = useState<number>(() => hsgRegistrationService.getPendingCount());
 
   // ==================== STATE QUẢN LÝ TÀI KHOẢN PRO ====================
   const [licenses, setLicenses] = useState<LicenseRecord[]>([]);
@@ -135,6 +138,9 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
     if (isAuthenticated) {
       reloadLicenses();
       reloadStorageData();
+      hsgRegistrationService.fetchAllForAdmin().then(list => {
+        setHsgPendingCount(list.filter(r => r.status === 'PENDING').length);
+      }).catch(() => {});
     }
   }, [isAuthenticated, selectedFolderId]);
 
@@ -399,6 +405,23 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
           >
             <GraduationCap className="w-3.5 h-3.5 text-amber-300" />
             <span>1. Sổ Điểm & Quản Lý Học Sinh</span>
+          </button>
+
+          <button
+            onClick={() => setAdminTab('hsg_approval')}
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+              adminTab === 'hsg_approval'
+                ? 'bg-amber-500 text-slate-950 shadow-xs font-black'
+                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 hover:bg-amber-100'
+            }`}
+          >
+            <Award className="w-3.5 h-3.5" />
+            <span>🏆 Duyệt Ôn Thi HSG</span>
+            {hsgPendingCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">
+                {hsgPendingCount}
+              </span>
+            )}
           </button>
 
           <button
@@ -819,6 +842,13 @@ Thầy có thể dán (Ctrl+V) gửi ngay cho giáo viên qua Zalo.`);
       {/* ==================== MỤC: QUẢN LÝ HỌC SINH & SỔ ĐIỂM ONLINE ==================== */}
       {adminTab === 'students' && (
         <AdminStudentGradebook />
+      )}
+
+      {/* ==================== MỤC: DUYỆT ĐƠN ĐĂNG KÝ ÔN THI HSG ==================== */}
+      {adminTab === 'hsg_approval' && (
+        <AdminHsgApprovalPanel
+          onCountsChanged={(pending) => setHsgPendingCount(pending)}
+        />
       )}
 
       {/* ==================== MỤC 3: CẤU HÌNH HỆ THỐNG & BẢO TRÌ ==================== */}

@@ -6,20 +6,21 @@ import {
   ArrowRight,
   Sparkles,
   ShieldCheck,
-  MessageCircle,
-  ExternalLink
+  MessageCircle
 } from 'lucide-react';
 import { BRAND } from '../config/brand';
 
 interface WelcomeRoleGatewayProps {
   onSelectTeachers: () => void;
   onSelectStudents: () => void;
+  onSelectHsg?: () => void;
   onOpenAdmin: () => void;
 }
 
 export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
   onSelectTeachers,
   onSelectStudents,
+  onSelectHsg,
   onOpenAdmin
 }) => {
   return (
@@ -64,28 +65,28 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
 
       {/* 2. TIÊU ĐỀ CHÍNH GỘP TINH GỌN, TRANG NHÃ */}
       <div className="text-center space-y-2 max-w-2xl mx-auto pt-1">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
           Hệ Thống Khảo Thí &amp; Tiện Ích Giáo Dục Số
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-          Tác giả: <strong className="text-blue-600 dark:text-blue-400 font-bold">{BRAND.author}</strong> • Hoàn toàn <strong className="text-emerald-600 dark:text-emerald-400 font-extrabold uppercase">Miễn phí 100%</strong> cho học sinh
+        <p className="text-xs sm:text-sm text-blue-100 font-medium">
+          Tác giả: <strong className="text-sky-300 font-bold">{BRAND.author}</strong> • Hoàn toàn <strong className="text-sky-200 font-extrabold uppercase">Miễn phí 100%</strong> cho học sinh
         </p>
       </div>
 
-      {/* 3. 2 PHÂN HỆ: GIÁO VIÊN & HỌC SINH - TAB 3D TRONG SUỐT GLASSMORPHISM ĐỈNH CAO */}
+      {/* 3. 2 PHÂN HỆ: GIÁO VIÊN & HỌC SINH - NỀN XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG TƯƠNG PHẢN */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pt-1">
         
-        {/* PHÂN HỆ GIÁO VIÊN (TAB 3D TRONG SUỐT) */}
+        {/* PHÂN HỆ GIÁO VIÊN */}
         <div 
           onClick={onSelectTeachers}
-          className="group relative rounded-3xl p-6 sm:p-7 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-white/10 hover:border-blue-400 dark:hover:border-blue-400 shadow-[0_12px_40px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] hover:shadow-[0_20px_50px_rgba(37,99,235,0.18)] transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
+          className="group relative rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#102B55]/95 to-[#15396E]/95 backdrop-blur-xl border border-blue-400/35 hover:border-sky-300 shadow-[0_12px_40px_rgba(6,18,40,0.45),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_20px_50px_rgba(37,99,235,0.3)] transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 text-white"
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-600/30 group-hover:scale-105 group-hover:rotate-2 transition-all duration-300 border border-white/20">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-sky-500 text-white flex items-center justify-center text-2xl shadow-lg shadow-blue-600/30 group-hover:scale-105 group-hover:rotate-2 transition-all duration-300 border border-white/25">
                 👨‍🏫
               </div>
-              <span className="text-xs font-black text-blue-600 dark:text-blue-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              <span className="text-xs font-black text-sky-300 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                 <span>Vào Phân Hệ</span>
                 <ArrowRight className="w-4 h-4" />
               </span>
@@ -93,14 +94,14 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
 
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h2 className="text-xl sm:text-2xl font-black text-white group-hover:text-sky-300 transition-colors">
                   Dành Cho Giáo Viên
                 </h2>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-500/30 text-sky-200 border border-sky-400/40">
                   v3.0 PRO
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
                 Kho phần mềm tạo đề kiểm tra chuẩn cấu trúc Bộ GD&amp;ĐT (CV 7991 THCS, QĐ 764 THPT), Add-in Word Ribbon và công cụ AI hỗ trợ giáo viên.
               </p>
             </div>
@@ -113,7 +114,7 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
                 e.stopPropagation();
                 onSelectTeachers();
               }}
-              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-600 text-white font-black text-sm shadow-[0_6px_20px_rgba(37,99,235,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] border border-blue-400/50 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-black text-sm shadow-[0_6px_20px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] border border-sky-300/40 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
               <Layers className="w-4 h-4" />
               <span>Vào Kho Tiện Ích Giáo Viên</span>
@@ -122,49 +123,64 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
           </div>
         </div>
 
-        {/* PHÂN HỆ HỌC SINH (TAB 3D TRONG SUỐT) */}
+        {/* PHÂN HỆ HỌC SINH */}
         <div 
           onClick={onSelectStudents}
-          className="group relative rounded-3xl p-6 sm:p-7 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-white/10 hover:border-emerald-400 dark:hover:border-emerald-400 shadow-[0_12px_40px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] hover:shadow-[0_20px_50px_rgba(16,185,129,0.18)] transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
+          className="group relative rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#102B55]/95 to-[#163D78]/95 backdrop-blur-xl border border-blue-400/35 hover:border-sky-300 shadow-[0_12px_40px_rgba(6,18,40,0.45),inset_0_1px_0_rgba(255,255,255,0.15)] hover:shadow-[0_20px_50px_rgba(56,189,248,0.28)] transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1 text-white"
         >
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white flex items-center justify-center text-2xl shadow-lg shadow-emerald-600/30 group-hover:scale-105 group-hover:rotate-2 transition-all duration-300 border border-white/20">
+              <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-sky-600/30 group-hover:scale-105 group-hover:rotate-2 transition-all duration-300 border border-white/25">
                 🎓
               </div>
-              <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-700 shadow-xs">
+              <span className="text-xs font-black text-sky-200 flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/30 border border-sky-400/40 shadow-xs">
                 <span>🎁 MIỄN PHÍ 100%</span>
               </span>
             </div>
 
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <h2 className="text-xl sm:text-2xl font-black text-white group-hover:text-sky-300 transition-colors">
                   Dành Cho Học Sinh
                 </h2>
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white shadow-xs">
-                  ONLINE 24/7
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-500 text-white shadow-xs">
+                  ĐĂNG KÝ HỌC TẬP
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-                Ôn thi Học sinh giỏi Tiếng Anh 6-9 (Lý thuyết chuyên đề, 2.000+ câu trắc nghiệm, Word Form, Đề thi online &amp; tải về), học từ vựng và tự đăng ký ẩn danh bảo mật An toàn mạng.
+              <p className="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+                Gồm 2 lộ trình khoa học: <strong>Chương trình Phổ thông (Chuẩn GDPT)</strong> và <strong>Bồi dưỡng Học sinh giỏi (HSG 6-9)</strong>. Học sinh đăng ký tài khoản để được vào học, theo dõi tiến độ và lưu trữ điểm số.
               </p>
             </div>
           </div>
 
-          <div className="pt-6">
+          <div className="pt-6 space-y-2.5">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onSelectStudents();
               }}
-              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-sm shadow-[0_6px_20px_rgba(16,185,129,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] border border-emerald-400/50 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-black text-sm shadow-[0_6px_20px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.35)] border border-sky-300/40 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
             >
               <GraduationCap className="w-4 h-4" />
-              <span>ĐĂNG NHẬP HỌC MIỄN PHÍ</span>
+              <span>ĐĂNG KÝ / ĐĂNG NHẬP VÀO HỌC</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+
+            {onSelectHsg && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectHsg();
+                }}
+                className="w-full py-2.5 px-4 rounded-2xl bg-[#18417E] hover:bg-[#1E4F99] text-white font-black text-xs sm:text-sm shadow-md border border-sky-300/50 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+              >
+                <span>🏆</span>
+                <span>LỘ TRÌNH BỒI DƯỠNG HSG (6-9) • ĐĂNG KÝ &amp; DUYỆT</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 

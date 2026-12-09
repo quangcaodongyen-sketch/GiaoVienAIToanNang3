@@ -75,14 +75,21 @@ import {
   ClassLeaderboardItem 
 
 } from '../services/studentGradebookService';
+import { AdminHsgApprovalPanel } from './AdminHsgApprovalPanel';
+import { hsgRegistrationService } from '../services/hsgRegistrationService';
 
 
 
 export const AdminStudentGradebook: React.FC = () => {
 
-  // Sub-tabs: 'gradebook' (Sổ điểm) | 'classes' (Lớp & HS) | 'leaderboard' (Bảng thi đua & Báo cáo)
+  // Sub-tabs: 'gradebook' (Sổ điểm) | 'monitoring' (Theo dõi học tập & Tính điểm) | 'classes' (Lớp & HS) | 'leaderboard' (Bảng thi đua & Báo cáo) | 'hsg_approval'
 
-  const [subTab, setSubTab] = useState<'gradebook' | 'classes' | 'leaderboard'>('gradebook');
+  const [subTab, setSubTab] = useState<'gradebook' | 'monitoring' | 'classes' | 'leaderboard' | 'hsg_approval'>('gradebook');
+  const [hsgPendingCount, setHsgPendingCount] = useState<number>(() => hsgRegistrationService.getPendingCount());
+  const [inspectedStudent, setInspectedStudent] = useState<StudentProfile | null>(null);
+  const [monitoringTrackFilter, setMonitoringTrackFilter] = useState<'ALL' | 'standard' | 'hsg'>('ALL');
+  const [monitoringSearch, setMonitoringSearch] = useState<string>('');
+  const [isRecalcBusy, setIsRecalcBusy] = useState<string | null>(null);
 
 
 
@@ -199,6 +206,9 @@ export const AdminStudentGradebook: React.FC = () => {
   useEffect(() => {
 
     refreshData();
+    hsgRegistrationService.fetchAllForAdmin().then(list => {
+      setHsgPendingCount(list.filter(r => r.status === 'PENDING').length);
+    }).catch(() => {});
 
   }, []);
 
@@ -871,6 +881,26 @@ export const AdminStudentGradebook: React.FC = () => {
 
         <button
 
+          onClick={() => setSubTab('monitoring')}
+
+          className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+
+            subTab === 'monitoring'
+
+              ? 'border-blue-700 text-blue-800 bg-blue-50/80 rounded-t-2xl shadow-xs'
+
+              : 'border-transparent text-slate-600 hover:text-blue-700 hover:bg-slate-100 rounded-t-2xl'
+
+          }`}
+
+        >
+
+          <BarChart3 className="w-4 h-4 text-blue-700" /> Theo Dõi Học Tập &amp; Tính Điểm ({students.length})
+
+        </button>
+
+        <button
+
           onClick={() => setSubTab('classes')}
 
           className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
@@ -906,6 +936,32 @@ export const AdminStudentGradebook: React.FC = () => {
         >
 
           <Award className="w-4 h-4 text-blue-700" /> Bảng Thi Đua & Báo Cáo Lớp
+
+        </button>
+
+        <button
+
+          onClick={() => setSubTab('hsg_approval')}
+
+          className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+
+            subTab === 'hsg_approval'
+
+              ? 'border-amber-600 text-amber-900 bg-amber-50 rounded-t-2xl shadow-xs'
+
+              : 'border-transparent text-amber-700 hover:text-amber-900 hover:bg-amber-50/60 rounded-t-2xl'
+
+          }`}
+
+        >
+
+          <Sparkles className="w-4 h-4 text-amber-600" />
+          <span>🏆 Duyệt Ôn Thi HSG</span>
+          {hsgPendingCount > 0 && (
+            <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black animate-pulse">
+              {hsgPendingCount}
+            </span>
+          )}
 
         </button>
 
@@ -1032,6 +1088,12 @@ export const AdminStudentGradebook: React.FC = () => {
                   <option value="online_quiz">Đề Kiểm Tra Trắc Nghiệm Online</option>
 
                   <option value="sgk_exercise">Bài Tập SGK Từng Phần</option>
+
+                  <option value="gk_ck_exam">Đề Thi Thử Giữa Kỳ / Cuối Kỳ</option>
+
+                  <option value="hsg_practice">Luyện Tập Bồi Dưỡng HSG</option>
+
+                  <option value="hsg_exam">Đề Thi Bồi Dưỡng HSG</option>
 
                 </select>
 
@@ -1609,19 +1671,29 @@ export const AdminStudentGradebook: React.FC = () => {
 
                             <td className="py-3.5 px-3 text-center">
 
-                              <button
+                              <div className="flex items-center justify-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => setInspectedStudent(stu)}
+                                  className="px-2 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] cursor-pointer"
+                                  title="Kiểm tra học tập & điểm số chi tiết"
+                                >
+                                  🔍
+                                </button>
+                                <button
 
-                                onClick={() => handleDeleteStudent(stu.id, stu.name)}
+                                  onClick={() => handleDeleteStudent(stu.id, stu.name)}
 
-                                className="p-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 cursor-pointer"
+                                  className="p-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 cursor-pointer"
 
-                                title="Xóa học sinh này"
+                                  title="Xóa học sinh này"
 
-                              >
+                                >
 
-                                <Trash2 className="w-3.5 h-3.5" />
+                                  <Trash2 className="w-3.5 h-3.5" />
 
-                              </button>
+                                </button>
+                              </div>
 
                             </td>
 
@@ -1914,6 +1986,323 @@ export const AdminStudentGradebook: React.FC = () => {
         </div>
 
       )}
+
+      {/* ========================================================================= */}
+      {/* SUB-TAB 4: XÁC NHẬN & DUYỆT ĐƠN ĐĂNG KÝ ÔN THI HSG                        */}
+      {/* ========================================================================= */}
+      {subTab === 'hsg_approval' && (
+        <AdminHsgApprovalPanel
+          onCountsChanged={(pending) => setHsgPendingCount(pending)}
+        />
+      )}
+
+      {/* ========================================================================= */}
+      {/* SUB-TAB 5: ADMIN THEO DÕI, KIỂM TRA HỌC TẬP & TÍNH ĐIỂM TỪ ĐẦU            */}
+      {/* ========================================================================= */}
+      {subTab === 'monitoring' && (
+        <div className="space-y-4">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-[#0F2A54] via-[#14376C] to-[#1A4585] text-white border border-sky-400/40 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                <BarChart3 className="w-5 h-5 text-sky-300" />
+                <span>Theo Dõi Học Tập, Kiểm Tra Tiến Độ &amp; Tính Điểm Từ Đầu</span>
+              </h3>
+              <p className="text-xs text-blue-100 mt-0.5">
+                Theo dõi thời gian học, số bài đã làm, điểm trung bình, điểm tích lũy (tính từ 0đ) và lưu trữ vĩnh viễn trên Cloud cho từng học sinh.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                await refreshData();
+                showToast('Đã đồng bộ dữ liệu học tập & điểm số mới nhất từ Cloud!');
+              }}
+              className="px-4 py-2 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-black text-xs shadow-sm flex items-center gap-1.5 cursor-pointer shrink-0"
+            >
+              <RefreshCw className="w-4 h-4" />
+              <span>Đồng Bộ Điểm Từ Cloud</span>
+            </button>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-white border border-blue-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px]">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={monitoringSearch}
+                onChange={e => setMonitoringSearch(e.target.value)}
+                placeholder="Tìm tên, mã HS, lớp..."
+                className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-semibold text-slate-900 outline-hidden focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div className="flex items-center gap-2 flex-wrap">
+              {[
+                { id: 'ALL', label: 'Tất cả lộ trình' },
+                { id: 'standard', label: '📘 Chương trình Phổ thông' },
+                { id: 'hsg', label: '🏆 Bồi dưỡng HSG' }
+              ].map(opt => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setMonitoringTrackFilter(opt.id as any)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${
+                    monitoringTrackFilter === opt.id
+                      ? 'bg-blue-700 text-white shadow-xs'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border-2 border-blue-200 bg-white overflow-hidden shadow-md">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm text-slate-800">
+                <thead className="bg-gradient-to-r from-[#0F2A54] via-[#14376C] to-[#1A4585] text-white font-black uppercase text-[11px] tracking-wider">
+                  <tr>
+                    <th className="py-3.5 px-3 text-center">STT</th>
+                    <th className="py-3.5 px-3">Mã HS / Tên</th>
+                    <th className="py-3.5 px-3 text-center">Lớp</th>
+                    <th className="py-3.5 px-3 text-center">Lộ Trình</th>
+                    <th className="py-3.5 px-3 text-center">Thời Gian Học</th>
+                    <th className="py-3.5 px-3 text-center">Số Bài Làm</th>
+                    <th className="py-3.5 px-3 text-center">Điểm TB</th>
+                    <th className="py-3.5 px-3 text-center">Điểm Tích Lũy</th>
+                    <th className="py-3.5 px-3 text-center">Kiểm Tra &amp; Tính Điểm</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {students
+                    .filter(stu => {
+                      if (monitoringTrackFilter !== 'ALL' && (stu.studyTrack || 'standard') !== monitoringTrackFilter) {
+                        return false;
+                      }
+                      const q = monitoringSearch.trim().toLowerCase();
+                      if (q) {
+                        const hay = `${stu.name} ${stu.studentCode} ${stu.className}`.toLowerCase();
+                        if (!hay.includes(q)) return false;
+                      }
+                      return true;
+                    })
+                    .map((stu, idx) => {
+                      const stuSubs = submissions.filter(s => s.studentId === stu.id);
+                      const count = stuSubs.length;
+                      const avg = count > 0
+                        ? Math.round((stuSubs.reduce((acc, s) => acc + s.score, 0) / count) * 10) / 10
+                        : 0;
+                      return (
+                        <tr key={stu.id} className="hover:bg-blue-50/60 transition-colors">
+                          <td className="py-3 px-3 text-center text-slate-500 font-mono text-xs font-bold">{idx + 1}</td>
+                          <td className="py-3 px-3">
+                            <div className="font-extrabold text-blue-950">{stu.name}</div>
+                            <div className="text-[11px] font-mono text-blue-700">{stu.studentCode}</div>
+                          </td>
+                          <td className="py-3 px-3 text-center font-bold text-slate-700">{stu.className}</td>
+                          <td className="py-3 px-3 text-center">
+                            <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                              stu.studyTrack === 'hsg'
+                                ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                : 'bg-blue-100 text-blue-800 border border-blue-200'
+                            }`}>
+                              {stu.studyTrack === 'hsg' ? '🏆 Bồi dưỡng HSG' : '📘 Phổ thông'}
+                            </span>
+                          </td>
+                          <td className="py-3 px-3 text-center font-bold text-slate-700">{stu.studyTimeMinutes || 0} phút</td>
+                          <td className="py-3 px-3 text-center font-black text-emerald-700">{count} bài</td>
+                          <td className="py-3 px-3 text-center font-black text-blue-700">{count > 0 ? avg : '-'}</td>
+                          <td className="py-3 px-3 text-center font-black text-indigo-800">{stu.totalMeritPoints || 0}đ</td>
+                          <td className="py-3 px-3">
+                            <div className="flex items-center justify-center gap-1.5 flex-wrap">
+                              <button
+                                type="button"
+                                onClick={() => setInspectedStudent(stu)}
+                                className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] cursor-pointer"
+                              >
+                                🔍 Kiểm Tra
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isRecalcBusy === stu.id}
+                                onClick={async () => {
+                                  setIsRecalcBusy(stu.id);
+                                  try {
+                                    const res = await studentGradebookService.adminRecalculateOrResetScore(stu.id, 'recalculate_from_subs');
+                                    await refreshData();
+                                    showToast(res.message);
+                                  } finally {
+                                    setIsRecalcBusy(null);
+                                  }
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                                title="Tính lại điểm từ 0 dựa trên bài làm & thời gian học thực tế"
+                              >
+                                🔄 Tính Từ Đầu
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isRecalcBusy === stu.id}
+                                onClick={async () => {
+                                  if (!window.confirm(`Đặt lại điểm tích lũy của "${stu.name}" về 0đ để bắt đầu tính từ đầu?`)) return;
+                                  setIsRecalcBusy(stu.id);
+                                  try {
+                                    const res = await studentGradebookService.adminRecalculateOrResetScore(stu.id, 'reset_zero');
+                                    await refreshData();
+                                    showToast(res.message);
+                                  } finally {
+                                    setIsRecalcBusy(null);
+                                  }
+                                }}
+                                className="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] cursor-pointer disabled:opacity-50"
+                                title="Đưa điểm tích lũy về 0đ"
+                              >
+                                0đ
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================== MODAL KIỂM TRA HỌC TẬP CHI TIẾT CỦA HỌC SINH ==================== */}
+      {inspectedStudent && (() => {
+        const stuSubs = submissions.filter(s => s.studentId === inspectedStudent.id);
+        const stuLogs = studentGradebookService.getCheckinLogs(100).filter(l => l.studentId === inspectedStudent.id);
+        return (
+          <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-[#102B54] text-white border border-sky-400/45 rounded-3xl p-5 sm:p-6 w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl space-y-4">
+              <div className="flex items-center justify-between border-b border-blue-400/30 pb-3">
+                <div>
+                  <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-400 text-slate-950">
+                    Hồ Sơ Học Tập &amp; Lưu Trữ Điểm
+                  </span>
+                  <h3 className="text-lg font-black text-white mt-1">
+                    {inspectedStudent.name} — Lớp {inspectedStudent.className} ({inspectedStudent.studentCode})
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setInspectedStudent(null)}
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
+                  <div className="text-blue-200">Điểm Tích Lũy</div>
+                  <div className="text-xl font-black text-sky-300 mt-0.5">{inspectedStudent.totalMeritPoints || 0}đ</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
+                  <div className="text-blue-200">Từ vựng / Luyện tập</div>
+                  <div className="text-xl font-black text-white mt-0.5">
+                    {(inspectedStudent.vocabPoints || 0) + (inspectedStudent.practicePoints || 0)}đ
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
+                  <div className="text-blue-200">Điểm Thi / Kiểm Tra</div>
+                  <div className="text-xl font-black text-white mt-0.5">{inspectedStudent.examBonusPoints || 0}đ</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
+                  <div className="text-blue-200">Thời Gian Học</div>
+                  <div className="text-xl font-black text-sky-200 mt-0.5">{inspectedStudent.studyTimeMinutes || 0} phút</div>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+                <div>
+                  <h4 className="text-xs font-black uppercase text-sky-200 mb-2">
+                    📝 Danh sách bài làm &amp; điểm số đã lưu ({stuSubs.length} bài)
+                  </h4>
+                  {stuSubs.length === 0 ? (
+                    <div className="p-4 rounded-2xl bg-[#0B1F40] border border-blue-400/25 text-xs text-blue-200">
+                      Học sinh chưa nộp bài kiểm tra nào.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {stuSubs.map(sub => (
+                        <div key={sub.id} className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30 flex items-center justify-between gap-3 text-xs">
+                          <div>
+                            <div className="font-black text-white">{sub.testTitle}</div>
+                            <div className="text-blue-200 mt-0.5">
+                              Đúng {sub.correctCount}/{sub.totalQuestions} câu • {new Date(sub.submittedAt).toLocaleString('vi-VN')}
+                            </div>
+                          </div>
+                          <span className="px-3 py-1 rounded-xl bg-blue-500 text-white font-black text-sm shrink-0">
+                            {sub.score}/10
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-black uppercase text-sky-200 mb-2">
+                    🕒 Nhật ký hoạt động học tập gần đây ({stuLogs.length})
+                  </h4>
+                  {stuLogs.length === 0 ? (
+                    <div className="p-4 rounded-2xl bg-[#0B1F40] border border-blue-400/25 text-xs text-blue-200">
+                      Chưa có nhật ký hoạt động.
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {stuLogs.slice(0, 15).map(log => (
+                        <div key={log.id} className="p-2.5 rounded-xl bg-[#0B1F40] border border-blue-400/25 text-xs flex items-center justify-between gap-2">
+                          <div>
+                            <strong className="text-white">{log.action}</strong>
+                            {log.detail ? <span className="text-blue-200 ml-1.5">— {log.detail}</span> : null}
+                          </div>
+                          <span className="text-[11px] text-blue-200/80 shrink-0">
+                            {new Date(log.timestamp).toLocaleString('vi-VN')}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blue-400/30 pt-3">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const bonusInput = window.prompt(`Nhập số điểm thưởng cộng thêm cho "${inspectedStudent.name}":`, '10');
+                    if (!bonusInput) return;
+                    const pts = Number(bonusInput);
+                    if (!Number.isFinite(pts) || pts <= 0) return;
+                    const reason = window.prompt('Lý do cộng điểm:', 'Chăm chỉ học tập và làm bài đầy đủ') || 'Admin thưởng điểm';
+                    const res = studentGradebookService.awardTeacherBonus(inspectedStudent.id, pts, reason, 'Admin Thầy Đinh Thành', true);
+                    await studentGradebookService.syncToCloud(true);
+                    await refreshData();
+                    if (res.student) setInspectedStudent({ ...res.student });
+                    showToast(res.message);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-black text-xs cursor-pointer"
+                >
+                  ⭐ Thưởng Điểm Cho HS
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInspectedStudent(null)}
+                  className="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs cursor-pointer"
+                >
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
 
 
