@@ -445,20 +445,8 @@ export default function App() {
     };
   }, []);
 
-  // Quản lý Chế độ Giao diện (Theme) & Bố cục Hiển thị (View Mode)
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('gvai_theme_mode_v2');
-    if (
-      saved === 'pharmacy-green' ||
-      saved === 'pedagogical' ||
-      saved === 'dark-cyber' ||
-      saved === 'emerald-sage' ||
-      saved === 'royal-purple'
-    ) {
-      return saved;
-    }
-    return 'pharmacy-green';
-  });
+  // Cố định 1 giao diện Xanh Rừng (#15803d) & Nền Trắng Sạch mặc định duy nhất
+  const themeMode: ThemeMode = 'pharmacy-green';
 
   const [appViewMode, setAppViewMode] = useState<ViewMode>(() => {
     const saved = localStorage.getItem('gvai_app_view_mode_v2');
@@ -532,22 +520,6 @@ export default function App() {
   };
 
   const [themeToast, setThemeToast] = useState<string | null>(null);
-  const [showThemeMenu, setShowThemeMenu] = useState(false);
-
-  const changeTheme = (mode: ThemeMode) => {
-    setThemeMode(mode);
-    localStorage.setItem('gvai_theme_mode_v2', mode);
-    setShowThemeMenu(false);
-    const names: Record<ThemeMode, string> = {
-      'pharmacy-green': '🍃 Xanh Rừng Dịu Mắt',
-      'pedagogical': '🎓 Giao Diện Sư Phạm',
-      'dark-cyber': '🌌 Đêm AI Chuyên Nghiệp',
-      'emerald-sage': '🌿 Xanh Tri Thức Học Đường',
-      'royal-purple': '🔮 Tím Sáng Tạo Số'
-    };
-    setThemeToast(`Đã chuyển sang giao diện: ${names[mode]}`);
-    setTimeout(() => setThemeToast(null), 3000);
-  };
 
   const changeViewMode = (mode: ViewMode) => {
     setAppViewMode(mode);
@@ -1325,22 +1297,11 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Nút đổi giao diện Sáng / Tối */}
-                <button
-                  type="button"
-                  onClick={() => changeTheme(themeMode === 'pedagogical' ? 'dark-cyber' : 'pedagogical')}
-                  className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-blue-950/60 hover:bg-blue-900 text-blue-100 hover:text-white border border-blue-700/50 transition cursor-pointer text-xs font-bold flex items-center gap-1.5"
-                  title="Chuyển đổi giao diện Sáng / Tối"
-                >
-                  <span>{themeMode === 'dark-cyber' ? '☀️' : '🌙'}</span>
-                  <span className="hidden lg:inline">{themeMode === 'dark-cyber' ? 'Chế độ Sáng' : 'Chế độ Tối'}</span>
-                </button>
-
                 {/* NÚT QUAY LẠI TOÀN TRANG WEB (CÓ GIÁO VIÊN & ADMIN) */}
                 <button
                   type="button"
                   onClick={() => {
-                    setMainViewTab('welcome');
+                    setMainViewTab('teachers');
                     window.history.pushState(null, '', '/');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -1438,72 +1399,6 @@ export default function App() {
               >
                 📱 Điện thoại
               </button>
-            </div>
-
-            {/* Bộ chuyển đổi giao diện */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setShowThemeMenu(!showThemeMenu)}
-                className="px-2.5 py-1 rounded-full bg-black/20 hover:bg-black/30 text-white border border-white/25 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Đổi tông màu giao diện website"
-              >
-                <Palette className="w-3.5 h-3.5 text-amber-200" />
-                <span className="hidden sm:inline">Giao diện:</span>
-                <span className="font-black text-amber-200">{THEMES[themeMode].shortName}</span>
-                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${showThemeMenu ? 'rotate-180' : ''}`} />
-              </button>
-
-              {showThemeMenu && (
-                <>
-                  <div
-                    className="fixed inset-0 z-40"
-                    onClick={() => setShowThemeMenu(false)}
-                  />
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 z-50 text-slate-900">
-                    <div className="px-2.5 py-1.5 border-b border-slate-100 mb-2 flex items-center justify-between">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-[#15803d] flex items-center gap-1.5">
-                        <Palette className="w-3.5 h-3.5" />
-                        Chọn màu giao diện
-                      </span>
-                      <span className="text-[10px] text-slate-400">5 chủ đề</span>
-                    </div>
-
-                    <div className="space-y-1">
-                      {(Object.keys(THEMES) as ThemeMode[]).map((mode) => {
-                        const cfg = THEMES[mode];
-                        const isAct = themeMode === mode;
-                        return (
-                          <button
-                            key={mode}
-                            type="button"
-                            onClick={() => {
-                              changeTheme(mode);
-                              setShowThemeMenu(false);
-                            }}
-                            className={`w-full px-3 py-2 rounded-xl text-left transition flex items-center justify-between cursor-pointer ${
-                              isAct
-                                ? 'bg-[#15803d] text-white font-black shadow-sm'
-                                : 'hover:bg-emerald-50 text-slate-800 font-medium'
-                            }`}
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span className="text-lg">{cfg.icon}</span>
-                              <div>
-                                <div className="text-xs font-bold leading-tight">{cfg.name}</div>
-                                <div className={`text-[10px] leading-tight mt-0.5 ${isAct ? 'text-emerald-50' : 'text-slate-500'}`}>
-                                  {cfg.shortName}
-                                </div>
-                              </div>
-                            </div>
-                            {isAct && <Check className="w-4 h-4 text-white shrink-0 stroke-[3]" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </>
-              )}
             </div>
 
             <a
