@@ -10,13 +10,13 @@
     "last_seen": "19:55:35 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://loud-tracked-stroke-waiting.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796820996.4433472,
-    "last_seen": "19:56:36 09/12/2026"
+    "timestamp": 1796821044.4615705,
+    "last_seen": "19:57:24 09/12/2026"
   }
 }
