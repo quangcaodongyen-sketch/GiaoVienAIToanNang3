@@ -5464,7 +5464,7 @@ class StudentGradebookService {
 
             'Pragma': 'no-cache',
 
-            'X-Admin-Auth': 'Thaythanh2026@'
+            'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
 
           }
 
@@ -5708,10 +5708,8 @@ class StudentGradebookService {
 
           'Cache-Control': 'no-cache',
 
-          'X-Admin-Auth': 'Thaythanh2026@'
-
+          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
         },
-
         body: JSON.stringify({ action: 'purge_all' })
 
       });
@@ -8273,11 +8271,11 @@ class StudentGradebookService {
         headers: {
           'Content-Type': 'application/json',
           'Cache-Control': 'no-cache',
-          'X-Admin-Auth': 'Thaythanh2026@'
+          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
         },
         body: JSON.stringify({
           action: 'admin_student_score_override',
-          adminAuth: 'Thaythanh2026@',
+          adminAuth: systemMaintenanceService.getAdminAuthToken(),
           student: stu
         })
       });

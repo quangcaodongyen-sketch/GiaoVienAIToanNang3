@@ -1996,10 +1996,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         storedPass === inputPass || 
 
         storedPass.toLowerCase() === inputPass.toLowerCase() ||
-
-        inputPass === 'Thaythanh2026@' ||
-
-        inputPass.toLowerCase() === 'thaythanh2026@';
+        systemMaintenanceService.verifyAdminPassword(inputPass);
 
 
 
@@ -2478,7 +2475,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [showAdminLoginModal, setShowAdminLoginModal] = useState<boolean>(false);
 
-  const [adminInputUser, setAdminInputUser] = useState<string>('Admin');
+  const [adminInputUser, setAdminInputUser] = useState<string>('');
 
   const [adminInputPass, setAdminInputPass] = useState<string>('');
 
@@ -2510,7 +2507,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       setIsAdminUnlocked(false);
 
-      setAdminInputUser('Admin');
+      setAdminInputUser('');
 
       setAdminInputPass('');
 
@@ -3723,8 +3720,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         <>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
             {/* Thanh Menu Dọc Bên Trái (Laptop) + Ngang Cuộn (Điện Thoại) */}
-            <aside className="lg:col-span-3 xl:col-span-2 bg-[#0B1F40] border border-blue-400/35 rounded-3xl p-2.5 sm:p-3.5 shadow-lg text-white lg:sticky lg:top-20">
-              <div className="hidden lg:flex items-center gap-2 px-2.5 pb-3 mb-2 border-b border-blue-400/25">
+            <aside className="lg:col-span-3 xl:col-span-2 bg-[#0D254B] border border-sky-300/35 rounded-3xl p-2.5 sm:p-3.5 shadow-xl text-white lg:sticky lg:top-20">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 pb-3 mb-2 border-b border-sky-300/20">
                 <span className="text-lg">🧭</span>
                 <span className="text-xs font-black uppercase tracking-wider text-sky-300">Bảng Điều Khiển</span>
               </div>
@@ -3735,8 +3732,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   onClick={() => setActiveTab('dashboard')}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     activeTab === 'dashboard'
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <LayoutDashboard className="w-4 h-4 shrink-0" />
@@ -3756,8 +3753,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab)
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <BookOpen className="w-4 h-4 shrink-0" />
@@ -3775,8 +3772,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-between gap-2 shrink-0 ${
                     activeTab === 'hsg'
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 whitespace-nowrap">
@@ -3784,7 +3781,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     <span>Ôn Thi HSG</span>
                   </span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black hidden xl:inline ${
-                    activeTab === 'hsg' ? 'bg-slate-950/15 text-slate-950' : 'bg-[#14376D] text-sky-200'
+                    activeTab === 'hsg' ? 'bg-white/20 text-white' : 'bg-[#174280] text-sky-200'
                   }`}>
                     {hsgRegistration?.status === 'APPROVED' || isAdminUnlocked ? 'Mở' : 'Duyệt'}
                   </span>
@@ -3799,8 +3796,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     ['exam', 'quiz'].includes(activeTab)
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <Award className="w-4 h-4 shrink-0" />
@@ -3815,8 +3812,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     ['teams', 'leaderboard', 'tracking'].includes(activeTab)
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <Trophy className="w-4 h-4 shrink-0" />
@@ -3828,8 +3825,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   onClick={() => setActiveTab('downloads')}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     activeTab === 'downloads'
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <Download className="w-4 h-4 shrink-0" />
@@ -3841,8 +3838,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   onClick={() => setActiveTab('forum')}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
                     ['forum', 'messages'].includes(activeTab)
-                      ? 'bg-sky-400 text-slate-950 shadow-md'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
+                      : 'text-blue-100 hover:bg-[#174280]'
                   }`}
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
@@ -4682,7 +4679,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
-          {/* Modal Đăng Nhập Quyền Admin (Tên: Admin, MK: Thaythanh2026@) */}
+          {/* Modal Đăng Nhập Quyền Quản Trị */}
 
           {showAdminLoginModal && (
 
@@ -4752,7 +4749,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
                       onChange={(e) => setAdminInputUser(e.target.value)}
 
-                      placeholder="Nhập tên đăng nhập (Admin)..."
+                      placeholder="Nhập tên đăng nhập..."
 
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-purple-500 outline-hidden font-bold"
 
@@ -5533,68 +5530,22 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               </form>
             )}
 
-            {/* Link Chuyển Phân Hệ Nhanh: Dành cho GV & Admin */}
-            <div className="mt-4 pt-3 border-t border-blue-400/25 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-200">
-
-              <div className="flex items-center gap-2">
-
+            {/* Link Chuyển Phân Hệ Nhanh Dành Cho Giáo Viên */}
+            {onSwitchToTeachers && (
+              <div className="mt-4 pt-3 border-t border-blue-400/25 flex items-center justify-between gap-2 text-xs text-blue-200">
                 <span>Dành cho GV:</span>
-
-                {onSwitchToTeachers && (
-
-                  <button
-
-                    type="button"
-
-                    onClick={() => {
-
-                      setShowAuthModal(false);
-
-                      onSwitchToTeachers();
-
-                    }}
-
-                    className="font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
-
-                  >
-
-                    <span>👨‍🏫 Sang Kho Giáo Viên</span>
-
-                  </button>
-
-                )}
-
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowAuthModal(false);
+                    onSwitchToTeachers();
+                  }}
+                  className="font-bold text-sky-300 hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <span>👨‍🏫 Sang Kho Giáo Viên</span>
+                </button>
               </div>
-
-              <button
-
-                type="button"
-
-                onClick={() => {
-
-                  setShowAuthModal(false);
-
-                  setAdminInputUser('Admin');
-
-                  setAdminInputPass('');
-
-                  setAdminLoginError('');
-
-                  setShowAdminLoginModal(true);
-
-                }}
-
-                className="font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer"
-
-              >
-
-                <Crown className="w-3.5 h-3.5" />
-
-                <span>👑 Đăng Nhập Admin (Thầy Thành)</span>
-
-              </button>
-
-            </div>
+            )}
 
           </div>
 

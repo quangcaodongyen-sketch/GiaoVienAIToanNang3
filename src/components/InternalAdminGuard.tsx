@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, ShieldCheck, Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import { systemMaintenanceService } from '../services/systemMaintenanceService';
 
 interface InternalAdminGuardProps {
   appName: string;
@@ -21,7 +22,7 @@ export const InternalAdminGuard: React.FC<InternalAdminGuardProps> = ({
   const handleVerify = (e: React.FormEvent) => {
     e.preventDefault();
     const pin = pinInput.trim();
-    if (pin === 'Tienganh123@') {
+    if (systemMaintenanceService.verifyAdminPassword(pin)) {
       localStorage.setItem('gvai_admin_session', 'authenticated');
       localStorage.setItem('gvai_unlimited_machine', 'true');
       onUnlocked();

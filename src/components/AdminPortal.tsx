@@ -43,11 +43,10 @@ interface AdminPortalProps {
 }
 
 export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitchToStudents }) => {
-  // Quản lý Đăng Nhập Admin (Tên: Admin, Mật khẩu chuẩn Thầy Thành: Thaythanh2026@)
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     return sessionStorage.getItem('gvai_admin_logged_in') === 'true';
   });
-  const [userInput, setUserInput] = useState('Admin');
+  const [userInput, setUserInput] = useState('');
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState(false);
 
@@ -269,7 +268,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
               <input
                 type="text"
                 required
-                placeholder="Nhập tên đăng nhập (Admin)..."
+                placeholder="Nhập tên đăng nhập..."
                 value={userInput}
                 onChange={e => {
                   setUserInput(e.target.value);

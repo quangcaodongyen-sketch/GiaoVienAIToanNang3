@@ -1,4 +1,5 @@
 import { ModalSafeFooter } from './ModalSafeFooter';
+import { systemMaintenanceService } from '../services/systemMaintenanceService';
 import React, { useState, useEffect } from 'react';
 import { 
   Crown, 
@@ -145,7 +146,7 @@ export const MathStudioModal: React.FC<MathStudioModalProps> = ({ isOpen, onClos
   const handleVerifyAdminPin = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const pin = adminPinInput.trim();
-    if (pin === 'Tienganh123@') {
+    if (systemMaintenanceService.verifyAdminPassword(pin)) {
       setIsAdminAuthorized(true);
       setIsProActive(true);
       localStorage.setItem('gvai_admin_session', 'authenticated');

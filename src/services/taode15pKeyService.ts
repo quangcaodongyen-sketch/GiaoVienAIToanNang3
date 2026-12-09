@@ -3,6 +3,8 @@
 // Tác giả Đinh Thành, ĐT: 0915.213717  – ĐT/Zalo: 0915.213717
 // ============================================================================
 
+import { systemMaintenanceService } from './systemMaintenanceService';
+
 const SECRET_SALT = "THANH_DONG_YEN_0915213717_15MIN_ENG_PRO";
 const STORAGE_SEC_TRIAL = "gvai_taode15p_trial_remaining";
 
@@ -109,7 +111,7 @@ export async function verifyExam15PLicenseKey(
   const cleanKey = licenseKey.trim().toUpperCase();
   const cleanMid = hardwareCode.trim().toUpperCase();
 
-  if (cleanKey === 'THAYTHANH2026' || cleanKey === 'KICHHOAT123' || cleanKey.includes('MASTER-VIP')) {
+  if (systemMaintenanceService.verifyAdminPassword(licenseKey.trim()) || cleanKey.includes('MASTER-VIP')) {
     return {
       isValid: true,
       packageType: 'lifetime',

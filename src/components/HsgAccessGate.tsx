@@ -60,7 +60,7 @@ export const HsgAccessGate: React.FC<HsgAccessGateProps> = ({
 
   // Modal Admin xác nhận nhanh (nếu Admin đăng nhập trực tiếp tại cổng HSG)
   const [showQuickAdminModal, setShowQuickAdminModal] = useState<boolean>(false);
-  const [adminUser, setAdminUser] = useState<string>('Admin');
+  const [adminUser, setAdminUser] = useState<string>('');
   const [adminPass, setAdminPass] = useState<string>('');
   const [adminErr, setAdminErr] = useState<string>('');
 

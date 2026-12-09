@@ -24,7 +24,6 @@ export interface HsgRegistrationRecord {
 const STORAGE_KEY = 'gvai_hsg_registrations_v1';
 const MY_REG_ID_KEY = 'gvai_my_hsg_reg_id_v1';
 const CLOUD_ENDPOINT = '/api/students';
-const ADMIN_AUTH_SECRET = 'Thaythanh2026@';
 
 function emitRegistrationsUpdated(): void {
   if (typeof window !== 'undefined') {
@@ -281,7 +280,7 @@ class HsgRegistrationService {
         cache: 'no-store',
         headers: {
           'Cache-Control': 'no-cache',
-          'X-Admin-Auth': ADMIN_AUTH_SECRET
+          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
         }
       });
       if (resp.ok) {
@@ -345,11 +344,11 @@ class HsgRegistrationService {
         headers: {
           'Content-Type': 'application/json',
           'Cache-Control': 'no-cache',
-          'X-Admin-Auth': ADMIN_AUTH_SECRET
+          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
         },
         body: JSON.stringify({
           action: 'hsg_review',
-          adminAuth: ADMIN_AUTH_SECRET,
+          adminAuth: systemMaintenanceService.getAdminAuthToken(),
           registrationId,
           decision,
           reviewerName,

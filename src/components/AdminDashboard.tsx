@@ -422,23 +422,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
 
   const [trackingSearch, setTrackingSearch] = useState('');
 
-    // Hỗ trợ 2 cấp tài khoản quản trị bảo mật cao (Ẩn tuyệt đối khỏi giao diện người dùng):
-  // 1. Kichhoat123@ -> Admin Chính: Tác giả Đinh Thành (Toàn quyền quản trị cao nhất)
-  // 2. Tiemgiang123@ -> Phó Quản trị: Thầy Nguyễn Văn Tiềm (Hỗ trợ duyệt và kích hoạt có lưu vết)
+  // Hỗ trợ 2 cấp tài khoản quản trị bảo mật cao qua SHA-256 (Ẩn tuyệt đối khỏi giao diện & mã nguồn client):
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanPin = pinInput.trim();
-    const normalized = cleanPin.toLowerCase();
-    if (
-      cleanPin === 'Thaythanh2026@' ||
-      normalized === 'thaythanh2026@' ||
-      normalized === 'thaythanh2026' ||
-      cleanPin === 'Kichhoat123@' ||
-      normalized === 'kichhoat123@' ||
-      normalized === 'kichhoat123' ||
-      cleanPin === 'Kíchhoạt123@' ||
-      normalized === 'kíchhoạt123@'
-    ) {
+    if (systemMaintenanceService.verifyAdminPassword(cleanPin)) {
       setIsAuthenticated(true);
       setUserRole('ADMIN');
       setCurrentAdminName('Tác giả Đinh Thành (Admin)');
@@ -446,13 +434,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
       setPinError(false);
       loadTrackingData();
       loadData();
-    } else if (
-      cleanPin === 'Tiemgiang123@' ||
-      normalized === 'tiemgiang123@' ||
-      normalized === 'tiemgiang123' ||
-      cleanPin === 'Tiệmgiảng123@' ||
-      normalized === 'tiệmgiảng123@'
-    ) {
+    } else if (systemMaintenanceService.verifySubAdminPassword(cleanPin)) {
       setIsAuthenticated(true);
       setUserRole('SUB_ADMIN');
       setCurrentAdminName('Thầy Nguyễn Văn Tiềm - Phó Quản trị');

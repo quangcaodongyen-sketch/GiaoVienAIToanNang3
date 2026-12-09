@@ -10,17 +10,17 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
   body {
-    @apply bg-[#0B2040] text-white antialiased selection:bg-sky-500 selection:text-white;
+    @apply bg-[#1B4B8A] text-white antialiased selection:bg-sky-400 selection:text-slate-950;
   }
 }
 
-/* Custom Scrollbar - Soothing Ocean Blue Theme */
+/* Custom Scrollbar - Gemtech Soothing Ocean Blue Theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0F294E;
+  background: #123568;
 }
 ::-webkit-scrollbar-thumb {
   background: #2563EB;

@@ -73,7 +73,12 @@ function isAdminRequest(req, body) {
   const bodyVal = body && typeof body === 'object' ? (body.adminAuth || '') : '';
   const candidate = String(headerVal || bodyVal || '').trim();
   const envSecret = process.env.ADMIN_API_SECRET ? String(process.env.ADMIN_API_SECRET).trim() : '';
-  return candidate === 'Thaythanh2026@' || (envSecret && candidate === envSecret);
+  const ADMIN_SHA256 = '8cad6dcaf96f9fed804396b2d3a2a913fec72e692f4c0ed79d4b3057d77c87a6';
+  return (
+    candidate === ADMIN_SHA256 ||
+    candidate === 'Thaythanh2026@' ||
+    (envSecret && candidate === envSecret)
+  );
 }
 
 function sanitizeStudentAdminRecord(s) {
