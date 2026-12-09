@@ -579,7 +579,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           <h2 className={`text-lg sm:text-xl font-black tracking-tight ${isGreenTheme ? 'text-[#111111]' : 'text-white'}`}>
             Danh mục công cụ giáo dục
           </h2>
-          <span className={`text-xs font-bold hidden sm:inline ${isGreenTheme ? 'text-[#54aa00]' : 'text-lime-300'}`}>
+          <span className={`text-xs font-bold hidden sm:inline ${isGreenTheme ? 'text-[#15803d]' : 'text-emerald-300'}`}>
             Bấm để lọc nhanh theo cấp học &amp; chuyên môn
           </span>
         </div>
@@ -588,7 +588,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           <button
             type="button"
             onClick={() => scrollCategories('left')}
-            className="hidden md:flex lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#54aa00] text-[#54aa00] hover:bg-[#54aa00] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
+            className="hidden md:flex lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#15803d] text-[#15803d] hover:bg-[#15803d] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
             aria-label="Cuộn sang trái"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -614,7 +614,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                   onClick={() => handleCategoryCardClick(card)}
                   className={`bg-white rounded-xl p-2.5 border text-center transition-all duration-200 flex flex-col items-center justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md ${
                     isSelected
-                      ? 'border-[#54aa00] ring-2 ring-[#54aa00]/30 shadow-md'
+                      ? 'border-[#15803d] ring-2 ring-[#15803d]/30 shadow-md'
                       : 'border-slate-200 shadow-xs'
                   }`}
                 >
@@ -632,7 +632,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                     <div className="text-[12px] font-bold text-[#111111] leading-snug line-clamp-2">
                       {card.title}
                     </div>
-                    <div className="text-[10px] font-bold text-[#54aa00]">
+                    <div className="text-[10px] font-bold text-[#15803d]">
                       {card.countText}
                     </div>
                   </div>
@@ -644,7 +644,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           <button
             type="button"
             onClick={() => scrollCategories('right')}
-            className="hidden md:flex lg:hidden absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#54aa00] text-[#54aa00] hover:bg-[#54aa00] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
+            className="hidden md:flex lg:hidden absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#15803d] text-[#15803d] hover:bg-[#15803d] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
             aria-label="Cuộn sang phải"
           >
             <ChevronRight className="w-4 h-4" />
@@ -660,13 +660,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
         <div className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-1.5 h-7 rounded-full bg-[#54aa00]" />
+              <span className="w-1.5 h-7 rounded-full bg-[#15803d]" />
               <div>
                 <h2 className="text-lg sm:text-xl font-black text-[#111111] leading-tight">
                   Phần Mềm &amp; Công Cụ Giáo Dục Nổi Bật
                 </h2>
                 <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                  Trải nghiệm trực tuyến 5 lượt miễn phí • Tải bản cài đặt <strong className="text-[#54aa00]">.zip (Pass: 123)</strong> an toàn, siêu tốc
+                  Trải nghiệm trực tuyến 5 lượt miễn phí • Tải bản cài đặt <strong className="text-[#15803d]">.zip (Pass: 123)</strong> an toàn, siêu tốc
                 </p>
               </div>
             </div>
@@ -674,13 +674,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
             <div className="flex items-center gap-2 flex-wrap">
               {/* Ô tìm kiếm tại chỗ */}
               <div className="relative min-w-[210px] sm:min-w-[250px]">
-                <Search className="w-4 h-4 text-[#54aa00] absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#15803d] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Tìm môn học, lớp hoặc app..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-full border border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#54aa00] focus:bg-white"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-full border border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#15803d] focus:bg-white"
                 />
               </div>
 
@@ -691,7 +691,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                   onClick={() => setViewMode('grid')}
                   className={`px-3 py-1.5 rounded-full font-bold flex items-center gap-1 transition cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-[#54aa00] text-white shadow-xs'
+                      ? 'bg-[#15803d] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -703,7 +703,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                   onClick={() => setViewMode('compact')}
                   className={`px-3 py-1.5 rounded-full font-bold flex items-center gap-1 transition cursor-pointer ${
                     viewMode === 'compact'
-                      ? 'bg-[#54aa00] text-white shadow-xs'
+                      ? 'bg-[#15803d] text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -717,7 +717,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           {/* Thanh Tab phân loại khoa học */}
           <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-100">
             <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#54aa00]" />
+              <Filter className="w-3.5 h-3.5 text-[#15803d]" />
               <span>Bộ lọc:</span>
             </span>
             {[
@@ -739,8 +739,8 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
                     isAct || (categoryFilter === tab.id && tab.id !== 'ALL')
-                      ? 'bg-[#54aa00] text-white shadow-xs'
-                      : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#459000]'
+                      ? 'bg-[#15803d] text-white shadow-xs'
+                      : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#166534]'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -773,7 +773,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                   return (
                     <div
                       key={app.id}
-                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#15803d] hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col justify-between group"
                     >
                       {/* Ảnh minh họa + Huy hiệu */}
                       <div
@@ -790,7 +790,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             }
                           />
                         ) : (
-                          <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#54aa00] p-4 text-center">
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#15803d] p-4 text-center">
                             <span className="text-3xl mb-1">{hl?.icon || '📚'}</span>
                             <span className="text-xs font-black">{app.levelBadge || 'GIÁO DỤC'}</span>
                           </div>
@@ -805,7 +805,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                         <span
                           className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-xs ${
                             isFree
-                              ? 'bg-[#54aa00] text-white'
+                              ? 'bg-[#15803d] text-white'
                               : isAdminOnly
                               ? 'bg-slate-900 text-amber-300'
                               : 'bg-[#ee7420] text-white'
@@ -820,7 +820,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                         <div className="space-y-1.5">
                           <h3
                             onClick={() => onOpenAppModal(app)}
-                            className="text-sm font-black text-[#111111] group-hover:text-[#54aa00] transition-colors line-clamp-2 cursor-pointer leading-snug min-h-[40px]"
+                            className="text-sm font-black text-[#111111] group-hover:text-[#15803d] transition-colors line-clamp-2 cursor-pointer leading-snug min-h-[40px]"
                             title={app.title}
                           >
                             {app.title}
@@ -842,7 +842,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             <button
                               type="button"
                               onClick={(e) => onCopyShareLink(app.url, app.title, e)}
-                              className="text-[11px] font-semibold text-slate-400 hover:text-[#54aa00] inline-flex items-center gap-1 cursor-pointer"
+                              className="text-[11px] font-semibold text-slate-400 hover:text-[#15803d] inline-flex items-center gap-1 cursor-pointer"
                               title="Sao chép link gửi đồng nghiệp"
                             >
                               <Share2 className="w-3 h-3" />
@@ -851,12 +851,12 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                           </div>
                         </div>
 
-                        {/* Cụm nút hành động chuẩn Xanh Lá #54aa00 */}
+                        {/* Cụm nút hành động chuẩn Xanh Rừng #15803d */}
                         <div className="flex items-center gap-1.5 pt-1">
                           <button
                             type="button"
                             onClick={() => onOpenAppModal(app)}
-                            className="flex-1 py-2 px-3 rounded-lg bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                            className="flex-1 py-2 px-3 rounded-lg bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>
@@ -871,7 +871,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                               href={downloads.zip || downloads.exe}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#459000] border border-emerald-200 transition flex items-center justify-center"
+                              className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#166534] border border-emerald-200 transition flex items-center justify-center"
                               title={
                                 downloads.zip
                                   ? 'Tải trực tiếp bộ cài .zip (Pass: 123)'
@@ -893,13 +893,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
               </div>
             )}
 
-            {/* Nút XEM THÊM dạng pill #54aa00 giống trang mẫu */}
+            {/* Nút XEM THÊM dạng pill #15803d giống trang mẫu */}
             {!isFiltering && filteredApps.length > 12 && (
               <div className="text-center pt-2">
                 <button
                   type="button"
                   onClick={() => setShowAllApps(!showAllApps)}
-                  className="px-7 py-2.5 rounded-full bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs sm:text-sm uppercase tracking-wide shadow-md hover:shadow-lg transition cursor-pointer inline-flex items-center gap-2"
+                  className="px-7 py-2.5 rounded-full bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs sm:text-sm uppercase tracking-wide shadow-md hover:shadow-lg transition cursor-pointer inline-flex items-center gap-2"
                 >
                   <span>
                     {showAllApps
@@ -916,7 +916,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-slate-700">
-                <thead className="bg-[#54aa00] text-white font-bold border-b border-emerald-700">
+                <thead className="bg-[#15803d] text-white font-bold border-b border-emerald-700">
                   <tr>
                     <th className="py-3 px-3 w-10 text-center">STT</th>
                     <th className="py-3 px-3 min-w-[210px]">Tên Phần Mềm &amp; Ứng Dụng</th>
@@ -941,18 +941,18 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             <button
                               type="button"
                               onClick={() => onOpenAppModal(app)}
-                              className="font-bold text-[#111111] hover:text-[#54aa00] transition text-left cursor-pointer"
+                              className="font-bold text-[#111111] hover:text-[#15803d] transition text-left cursor-pointer"
                             >
                               {app.title}
                             </button>
                             <div className="flex items-center gap-1.5 mt-1">
-                              <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-100 text-[#459000]">
+                              <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-100 text-[#166534]">
                                 {app.badge || 'PRO'}
                               </span>
                               <button
                                 type="button"
                                 onClick={(e) => onCopyShareLink(app.url, app.title, e)}
-                                className="text-[10px] text-slate-400 hover:text-[#54aa00] inline-flex items-center gap-0.5 cursor-pointer"
+                                className="text-[10px] text-slate-400 hover:text-[#15803d] inline-flex items-center gap-0.5 cursor-pointer"
                               >
                                 <Share2 className="w-2.5 h-2.5" />
                                 <span>Link</span>
@@ -979,7 +979,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             <button
                               type="button"
                               onClick={() => onOpenAppModal(app)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#54aa00] text-slate-800 hover:text-white text-xs font-bold transition cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#15803d] text-slate-800 hover:text-white text-xs font-bold transition cursor-pointer"
                             >
                               <Sparkles className="w-3 h-3" />
                               <span>Mở Online</span>
@@ -991,7 +991,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                                 href={downloads.zip || downloads.exe}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#54aa00] hover:bg-[#468e00] text-white font-bold text-xs shadow-2xs transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#15803d] hover:bg-[#166534] text-white font-bold text-xs shadow-2xs transition"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 <span>{downloads.zip ? 'Tải (.zip)' : 'Tải (.exe)'}</span>
@@ -1000,7 +1000,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onOpenAppModal(app)}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 text-[#459000] text-xs font-bold border border-emerald-200 cursor-pointer"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 text-[#166534] text-xs font-bold border border-emerald-200 cursor-pointer"
                               >
                                 <span>Xem chi tiết</span>
                               </button>
@@ -1037,12 +1037,12 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
       {/* =====================================================================
           TẦNG 3A: BANNER GIỚI THIỆU HỆ SINH THÁI (MÔ PHỎNG BANNER ĐẬM GIỮA TRANG)
          ===================================================================== */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1f4d00] via-[#3b7e00] to-[#1d4600] text-white p-6 sm:p-10 shadow-lg border border-emerald-700/40">
-        <div className="absolute -top-16 -right-16 w-64 h-64 bg-lime-300/15 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0f3d21] via-[#15803d] to-[#14532d] text-white p-6 sm:p-10 shadow-lg border border-emerald-700/40">
+        <div className="absolute -top-16 -right-16 w-64 h-64 bg-emerald-300/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-black uppercase tracking-wider text-lime-100">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-black uppercase tracking-wider text-emerald-100">
             <ShieldCheck className="w-4 h-4 text-amber-300" />
             <span>Hệ Sinh Thái Giáo Dục Số • dekiemtraso.com</span>
           </div>
@@ -1051,7 +1051,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
             HỆ THỐNG PHẦN MỀM GIÁO VIÊN AI TOÀN NĂNG
           </h2>
 
-          <p className="text-sm sm:text-base text-lime-50 font-medium max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-emerald-50 font-medium max-w-2xl mx-auto leading-relaxed">
             Chuẩn hóa Công văn 7991 (THCS), Quyết định 764 (THPT), Thông tư 27 (Tiểu học) &amp; Công văn 5512. Bảo toàn 100% công thức MathType, đồng bộ trực tiếp Add-in Microsoft Word và miễn phí 100% cho Góc Học Sinh.
           </p>
 
@@ -1060,7 +1060,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuthModal('teacher')}
-                className="px-6 py-2.5 rounded-full bg-white text-[#459000] hover:bg-lime-50 font-black text-xs sm:text-sm shadow-md transition cursor-pointer inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-full bg-white text-[#166534] hover:bg-emerald-50 font-black text-xs sm:text-sm shadow-md transition cursor-pointer inline-flex items-center gap-2"
               >
                 <Key className="w-4 h-4" />
                 <span>Đăng Ký Dùng Thử / Bản Quyền</span>
@@ -1101,13 +1101,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
               const el = document.getElementById('kho-cong-cu-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#15803d] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
           >
             <div className="space-y-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#15803d] flex items-center justify-center">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 1</div>
+              <div className="text-xs font-black text-[#15803d] uppercase">Bước 1</div>
               <h4 className="font-black text-slate-900 text-sm sm:text-base">
                 Trải Nghiệm Online 5 Lượt
               </h4>
@@ -1115,7 +1115,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                 Chọn trực tiếp phần mềm môn học và trải nghiệm thử ngay trên trình duyệt mà chưa cần cài đặt.
               </p>
             </div>
-            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+            <span className="text-xs font-black text-[#15803d] inline-flex items-center gap-1">
               <span>Chọn công cụ ngay</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -1129,13 +1129,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
               const el = document.getElementById('kho-cong-cu-section');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#15803d] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
           >
             <div className="space-y-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#15803d] flex items-center justify-center">
                 <FolderArchive className="w-5 h-5" />
               </div>
-              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 2</div>
+              <div className="text-xs font-black text-[#15803d] uppercase">Bước 2</div>
               <h4 className="font-black text-slate-900 text-sm sm:text-base">
                 Tải Bộ Cài .zip (Pass: 123)
               </h4>
@@ -1143,7 +1143,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                 Tải bản nén có mật khẩu <strong>123</strong> để tránh trình duyệt chặn nhầm, giải nén và chạy 1-Click.
               </p>
             </div>
-            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+            <span className="text-xs font-black text-[#15803d] inline-flex items-center gap-1">
               <span>Xem bảng link tải</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -1153,13 +1153,13 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
           <button
             type="button"
             onClick={() => onOpenAuthModal && onOpenAuthModal('lookup')}
-            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#15803d] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
           >
             <div className="space-y-2.5">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#15803d] flex items-center justify-center">
                 <Laptop className="w-5 h-5" />
               </div>
-              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 3</div>
+              <div className="text-xs font-black text-[#15803d] uppercase">Bước 3</div>
               <h4 className="font-black text-slate-900 text-sm sm:text-base">
                 Đăng Ký &amp; Tra Cứu Mã Máy
               </h4>
@@ -1167,7 +1167,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                 Mỗi phần mềm cấp key bản quyền độc lập theo mã máy <code>DVT-...</code>, tra cứu trạng thái tức thì.
               </p>
             </div>
-            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+            <span className="text-xs font-black text-[#15803d] inline-flex items-center gap-1">
               <span>Đăng ký / Tra cứu</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -1202,7 +1202,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
         {/* Ghi chú miễn trừ bắt buộc */}
         <div className="text-center pt-1">
           <p className="text-[11px] text-slate-500 italic flex items-center justify-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#54aa00]" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#15803d]" />
             <span>Công cụ hỗ trợ, tham khảo dành cho giáo viên.</span>
           </p>
         </div>

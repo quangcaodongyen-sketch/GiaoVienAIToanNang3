@@ -233,8 +233,8 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-emerald-200 overflow-hidden flex flex-col max-h-[92vh] text-slate-900">
-        {/* Header Xanh Lá Thương Hiệu */}
-        <div className="bg-gradient-to-r from-[#459000] via-[#54aa00] to-[#62be00] text-white px-5 py-4 flex items-center justify-between gap-3">
+        {/* Header Xanh Rừng Thương Hiệu */}
+        <div className="bg-gradient-to-r from-[#166534] via-[#15803d] to-[#16a34a] text-white px-5 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/20 border border-white/35 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-white" />
@@ -243,7 +243,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
               <h3 className="font-black text-base sm:text-lg leading-tight">
                 Tài Khoản &amp; Tra Cứu Bản Quyền
               </h3>
-              <p className="text-[11px] sm:text-xs text-lime-50 font-medium">
+              <p className="text-[11px] sm:text-xs text-emerald-50 font-medium">
                 Đăng ký Giáo viên • Đăng nhập Học sinh • Tra cứu trạng thái kích hoạt
               </p>
             </div>
@@ -266,7 +266,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
             onClick={() => setActiveTab('teacher')}
             className={`px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'teacher'
-                ? 'bg-[#54aa00] text-white shadow-sm'
+                ? 'bg-[#15803d] text-white shadow-sm'
                 : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -279,7 +279,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
             onClick={() => setActiveTab('student')}
             className={`px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'student'
-                ? 'bg-[#54aa00] text-white shadow-sm'
+                ? 'bg-[#15803d] text-white shadow-sm'
                 : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -292,7 +292,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
             onClick={() => setActiveTab('lookup')}
             className={`px-3 py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'lookup'
-                ? 'bg-[#54aa00] text-white shadow-sm'
+                ? 'bg-[#15803d] text-white shadow-sm'
                 : 'bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200'
             }`}
           >
@@ -322,7 +322,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
               {submittedReg ? (
                 <div className="space-y-4">
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-[#54aa00] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-6 h-6 text-[#15803d] shrink-0 mt-0.5" />
                     <div className="space-y-1 text-xs sm:text-sm">
                       <p className="font-black text-emerald-900 text-base">
                         Đã ghi nhận đăng ký thành công!
@@ -336,7 +336,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
                     <div className="flex justify-between gap-2">
                       <span className="text-slate-500">Mã máy tính:</span>
-                      <code className="font-mono font-bold text-[#459000]">{submittedReg.machineId}</code>
+                      <code className="font-mono font-bold text-[#166534]">{submittedReg.machineId}</code>
                     </div>
                     <div className="flex justify-between gap-2">
                       <span className="text-slate-500">Ứng dụng chọn:</span>
@@ -353,7 +353,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                       href={zaloHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 py-3 px-4 rounded-xl bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm"
+                      className="flex-1 py-3 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Nhắn Zalo Kích Hoạt Ngay ({BRAND.phone})</span>
@@ -371,10 +371,10 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                 <form onSubmit={handleTeacherSubmit} className="space-y-3.5">
                   <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Laptop className="w-4 h-4 text-[#54aa00] shrink-0" />
+                      <Laptop className="w-4 h-4 text-[#15803d] shrink-0" />
                       <div className="text-xs truncate">
                         <span className="text-slate-600 font-medium">Mã máy của Thầy/Cô: </span>
-                        <code className="font-mono font-black text-[#459000]">{machineId}</code>
+                        <code className="font-mono font-black text-[#166534]">{machineId}</code>
                       </div>
                     </div>
                     <button
@@ -399,7 +399,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Ví dụ: Nguyễn Văn An"
-                          className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#54aa00]"
+                          className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#15803d]"
                         />
                       </div>
                     </div>
@@ -415,7 +415,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                           value={phoneNumber}
                           onChange={(e) => setPhoneNumber(e.target.value)}
                           placeholder="09xx.xxx.xxx"
-                          className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#54aa00]"
+                          className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#15803d]"
                         />
                       </div>
                     </div>
@@ -432,7 +432,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                         value={schoolUnit}
                         onChange={(e) => setSchoolUnit(e.target.value)}
                         placeholder="Ví dụ: Trường THCS Đồng Yên..."
-                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#54aa00]"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#15803d]"
                       />
                     </div>
                   </div>
@@ -444,7 +444,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                     <select
                       value={selectedAppId}
                       onChange={(e) => setSelectedAppId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#54aa00]"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#15803d]"
                     >
                       {REGISTERABLE_APPS.map((app) => (
                         <option key={app.id} value={app.id}>
@@ -470,7 +470,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                           onClick={() => setSelectedPackage(pkg.id)}
                           className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
                             selectedPackage === pkg.id
-                              ? 'border-[#54aa00] bg-emerald-50 ring-2 ring-[#54aa00]/30'
+                              ? 'border-[#15803d] bg-emerald-50 ring-2 ring-[#15803d]/30'
                               : 'border-slate-200 bg-white hover:border-emerald-300'
                           }`}
                         >
@@ -492,7 +492,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 py-3 px-4 rounded-xl bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-60"
+                      className="flex-1 py-3 px-4 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-60"
                     >
                       <Send className="w-4 h-4" />
                       <span>{isSubmitting ? 'Đang gửi thông tin...' : 'Gửi Đăng Ký Dùng Thử / Bản Quyền'}</span>
@@ -520,7 +520,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
           {activeTab === 'student' && (
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-                <div className="flex items-center gap-2 text-[#459000] font-black text-sm mb-1">
+                <div className="flex items-center gap-2 text-[#166534] font-black text-sm mb-1">
                   <Sparkles className="w-4 h-4" />
                   <span>Các em học sinh thân mến !</span>
                 </div>
@@ -530,9 +530,9 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#54aa00] transition flex flex-col justify-between gap-3">
+                <div className="p-4 rounded-2xl border border-slate-200 bg-white hover:border-[#15803d] transition flex flex-col justify-between gap-3">
                   <div>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-[#459000] mb-2">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-[#166534] mb-2">
                       MIỄN PHÍ 100%
                     </span>
                     <h4 className="font-black text-slate-900 text-sm sm:text-base">
@@ -548,7 +548,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                       onOpenStudentPortal('vocab');
                       onClose();
                     }}
-                    className="w-full py-2.5 px-3 rounded-xl bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2.5 px-3 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <GraduationCap className="w-4 h-4" />
                     <span>Vào Đăng Nhập / Học Ngay</span>
@@ -595,13 +595,13 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                     value={lookupQuery}
                     onChange={(e) => setLookupQuery(e.target.value)}
                     placeholder="Nhập Mã máy (DVT-...) hoặc Số điện thoại đăng ký..."
-                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#54aa00]"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#15803d]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSearchingLookup}
-                  className="px-5 py-2.5 rounded-xl bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
+                  className="px-5 py-2.5 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
                 >
                   {isSearchingLookup ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -617,7 +617,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setLookupQuery(machineId)}
-                  className="font-mono font-bold text-[#459000] hover:underline cursor-pointer"
+                  className="font-mono font-bold text-[#166534] hover:underline cursor-pointer"
                 >
                   {machineId}
                 </button>
@@ -649,7 +649,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                 lic.status === 'ACTIVE'
-                                  ? 'bg-[#54aa00] text-white'
+                                  ? 'bg-[#15803d] text-white'
                                   : lic.status === 'PENDING'
                                   ? 'bg-amber-100 text-amber-800'
                                   : 'bg-red-100 text-red-700'
@@ -663,7 +663,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                             </span>
                           </div>
                           <div className="text-slate-600">
-                            Mã máy: <code className="font-mono font-bold text-[#459000]">{lic.machine_id}</code> • Gói: <strong>{lic.package_type}</strong>
+                            Mã máy: <code className="font-mono font-bold text-[#166534]">{lic.machine_id}</code> • Gói: <strong>{lic.package_type}</strong>
                           </div>
                         </div>
                       ))}
@@ -678,7 +678,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
                                 reg.status === 'APPROVED'
-                                  ? 'bg-[#54aa00] text-white'
+                                  ? 'bg-[#15803d] text-white'
                                   : reg.status === 'PENDING'
                                   ? 'bg-amber-100 text-amber-800'
                                   : 'bg-red-100 text-red-700'
@@ -695,7 +695,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                             {reg.fullName} ({reg.schoolUnit}) • Mã máy: <code className="font-mono font-bold">{reg.machineId}</code>
                           </div>
                           {reg.licenseKey && (
-                            <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-mono text-[11px] text-[#459000] break-all">
+                            <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200 font-mono text-[11px] text-[#166534] break-all">
                               Key kích hoạt: <strong>{reg.licenseKey}</strong>
                             </div>
                           )}
