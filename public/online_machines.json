@@ -6,8 +6,8 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796785827.8331826,
-    "last_seen": "10:10:27 09/12/2026"
+    "timestamp": 1796785955.0128322,
+    "last_seen": "10:12:35 09/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://gate-telephony-wizard-government.trycloudflare.com",
@@ -16,7 +16,7 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796785954.5225668,
-    "last_seen": "10:12:34 09/12/2026"
+    "timestamp": 1796785829.080724,
+    "last_seen": "10:10:29 09/12/2026"
   }
 }
