@@ -28,11 +28,15 @@ import {
   Info,
   ChevronRight,
   ChevronDown,
+  ChevronUp,
   BookOpen,
   Award,
-  Zap
+  Zap,
+  Key,
+  LogIn
 } from 'lucide-react';
 import { VisitorStatsBar } from './components/VisitorStatsBar';
+import { AuthHubModal, AuthHubTab } from './components/AuthHubModal';
 import { BRAND } from './config/brand';
 import { apps, AppCard } from './data/apps';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -67,7 +71,7 @@ import { StudentPortal } from './components/StudentPortal';
 import { WelcomeRoleGateway } from './components/WelcomeRoleGateway';
 
 export type MainViewTab = 'welcome' | 'teachers' | 'admin' | 'students';
-export type ThemeMode = 'pedagogical' | 'dark-cyber' | 'emerald-sage' | 'royal-purple';
+export type ThemeMode = 'pharmacy-green' | 'pedagogical' | 'dark-cyber' | 'emerald-sage' | 'royal-purple';
 export type ViewMode = 'grid' | 'compact';
 
 export interface ThemeConfig {
@@ -107,6 +111,41 @@ export interface ThemeConfig {
 }
 
 const THEMES: Record<ThemeMode, ThemeConfig> = {
+  'pharmacy-green': {
+    id: 'pharmacy-green',
+    name: 'Xanh Lá Chuẩn Hiện Đại',
+    shortName: 'Xanh Lá',
+    icon: '🍃',
+    description: 'Tông Xanh Lá #54aa00 & Nền Trắng Sạch sẽ, phân khu chức năng khoa học, dễ nhìn',
+    pageBg: 'bg-white',
+    topbarBg: 'bg-[#54aa00]',
+    topbarText: 'text-white',
+    topbarBorder: 'border-[#489300]',
+    navbarBg: 'bg-white',
+    navBorder: 'border-slate-200',
+    textHeading: 'text-[#111111]',
+    textBody: 'text-[#111111]',
+    textMuted: 'text-slate-600',
+    heroGradient: 'bg-gradient-to-r from-[#2c7700] via-[#54aa00] to-[#3f9100]',
+    heroBorder: 'border-[#489300]',
+    heroBadge: 'bg-white/20 text-white border-white/35',
+    cardBg: 'bg-white',
+    cardBorder: 'border-slate-200',
+    cardHoverBorder: 'hover:border-[#54aa00]',
+    cardHoverShadow: 'hover:shadow-lg',
+    filterBoxBg: 'bg-white',
+    filterBoxBorder: 'border-slate-200',
+    activeTabBg: 'bg-[#54aa00]',
+    activeTabText: 'text-white font-black',
+    activeTabShadow: 'shadow-sm',
+    inactiveTabBg: 'bg-slate-100 hover:bg-emerald-50',
+    inactiveTabText: 'text-slate-700',
+    primaryBtn: 'bg-[#54aa00] hover:bg-[#459000] text-white font-bold',
+    badgeBg: 'bg-emerald-50 text-[#459000] border-emerald-200',
+    footerBg: 'bg-[#54aa00]',
+    footerBorder: 'border-[#489300]',
+    accentColor: '#54aa00'
+  },
   'pedagogical': {
     id: 'pedagogical',
     name: 'Xanh Dương Dịu Mắt',
@@ -332,18 +371,37 @@ export default function App() {
     return rawPath === '/admin' || rawHash === '#admin' || rawHash === '#quan-tri';
   };
 
-  // Quản lý Phân Hệ Của Website dekiemtraso.com: Cổng Chào Mừng & Lựa Chọn | Kho Giáo Viên | Quản Trị Admin | Góc Học Sinh
+  // Quản lý Phân Hệ Của Website dekiemtraso.com: Cổng Tổng Quan & Kho Giáo Viên | Quản Trị Admin | Góc Học Sinh
   const [mainViewTab, setMainViewTab] = useState<MainViewTab>(() => {
     if (isAdminRoute()) return 'admin';
     if (isStudentRoute()) return 'students';
     if (isTeacherRoute()) return 'teachers';
-    // Mặc định khi truy cập thẳng địa chỉ dekiemtraso.com: Hiển thị lời chào & 2 lựa chọn GV / HS
-    return 'welcome';
+    // Mặc định khi truy cập dekiemtraso.com: Vào thẳng Trang Chủ Tổng Quan Đầy Đủ (phong cách hiện đại)
+    return 'teachers';
   });
   const [requestedStudentTab, setRequestedStudentTab] = useState<string | undefined>(() =>
     isHsgRoute() ? 'hsg' : undefined
   );
   const [requestedStudentTabSeq, setRequestedStudentTabSeq] = useState<number>(0);
+
+  // State tìm kiếm & lọc danh mục đồng bộ giữa Header Search, Thanh Tab Xanh & TeacherCatalog
+  const [catalogSearch, setCatalogSearch] = useState<string>('');
+  const [catalogCategory, setCatalogCategory] = useState<string>('ALL');
+  const [showAuthModal, setShowAuthModal] = useState<boolean>(false);
+  const [authModalTab, setAuthModalTab] = useState<AuthHubTab>('teacher');
+  const [openNavDropdown, setOpenNavDropdown] = useState<string | null>(null);
+  const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+
+  const openAuthModal = (tab: AuthHubTab = 'teacher') => {
+    setAuthModalTab(tab);
+    setShowAuthModal(true);
+  };
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 280);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const openHsgPortal = () => {
     setMainViewTab('students');
@@ -373,8 +431,7 @@ export default function App() {
       } else if (isTeacherRoute()) {
         setMainViewTab('teachers');
       } else {
-        // Vào thẳng dekiemtraso.com (root '/') -> Hiển thị lời chào & 2 lựa chọn Dành cho GV / Dành cho HS
-        setMainViewTab('welcome');
+        setMainViewTab('teachers');
       }
     };
 
@@ -390,37 +447,87 @@ export default function App() {
 
   // Quản lý Chế độ Giao diện (Theme) & Bố cục Hiển thị (View Mode)
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
-    const saved = localStorage.getItem('gvai_theme_mode');
-    if (saved === 'pedagogical' || saved === 'dark-cyber' || saved === 'emerald-sage' || saved === 'royal-purple') {
+    const saved = localStorage.getItem('gvai_theme_mode_v2');
+    if (
+      saved === 'pharmacy-green' ||
+      saved === 'pedagogical' ||
+      saved === 'dark-cyber' ||
+      saved === 'emerald-sage' ||
+      saved === 'royal-purple'
+    ) {
       return saved;
     }
-    return 'pedagogical';
+    return 'pharmacy-green';
   });
 
   const [appViewMode, setAppViewMode] = useState<ViewMode>(() => {
-    const saved = localStorage.getItem('gvai_app_view_mode');
+    const saved = localStorage.getItem('gvai_app_view_mode_v2');
     if (saved === 'grid' || saved === 'compact') {
       return saved;
     }
-    return 'compact';
+    return 'grid';
+  });
+
+  const detectSmartDeviceMode = (): 'desktop' | 'mobile' => {
+    if (typeof window === 'undefined') return 'desktop';
+    const width = window.innerWidth;
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    const isMobileUA = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    if (width < 768) return 'mobile';
+    if (isMobileUA && width < 900) return 'mobile';
+    return 'desktop';
+  };
+
+  const [devicePreference, setDevicePreference] = useState<'auto' | 'desktop' | 'mobile'>(() => {
+    const saved = localStorage.getItem('gvai_device_preference_v2');
+    if (saved === 'auto' || saved === 'desktop' || saved === 'mobile') {
+      return saved;
+    }
+    return 'auto';
   });
 
   const [deviceLayoutMode, setDeviceLayoutMode] = useState<'desktop' | 'mobile'>(() => {
-    const saved = localStorage.getItem('gvai_device_layout_mode');
-    if (saved === 'desktop' || saved === 'mobile') {
-      return saved;
-    }
-    return typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop';
+    const savedPref = localStorage.getItem('gvai_device_preference_v2');
+    if (savedPref === 'desktop' || savedPref === 'mobile') return savedPref;
+    return detectSmartDeviceMode();
   });
 
-  const changeDeviceLayoutMode = (mode: 'desktop' | 'mobile') => {
-    setDeviceLayoutMode(mode);
-    localStorage.setItem('gvai_device_layout_mode', mode);
-    setThemeToast(
-      mode === 'mobile'
-        ? '📱 Đã chuyển sang Giao Diện Điện Thoại (gọn 1 cột dễ chạm)'
-        : '🖥️ Đã chuyển sang Giao Diện Máy Tính (toàn màn hình LMS)'
-    );
+  useEffect(() => {
+    const syncDeviceMode = () => {
+      if (devicePreference === 'auto') {
+        setDeviceLayoutMode(detectSmartDeviceMode());
+      } else {
+        setDeviceLayoutMode(devicePreference);
+      }
+    };
+    syncDeviceMode();
+    window.addEventListener('resize', syncDeviceMode);
+    window.addEventListener('orientationchange', syncDeviceMode);
+    return () => {
+      window.removeEventListener('resize', syncDeviceMode);
+      window.removeEventListener('orientationchange', syncDeviceMode);
+    };
+  }, [devicePreference]);
+
+  const changeDeviceLayoutMode = (mode: 'desktop' | 'mobile' | 'auto') => {
+    setDevicePreference(mode);
+    localStorage.setItem('gvai_device_preference_v2', mode);
+    if (mode === 'auto') {
+      const detected = detectSmartDeviceMode();
+      setDeviceLayoutMode(detected);
+      setThemeToast(
+        detected === 'mobile'
+          ? '🤖 Tự động nhận diện: 📱 Điện thoại'
+          : '🤖 Tự động nhận diện: 🖥️ Máy tính'
+      );
+    } else {
+      setDeviceLayoutMode(mode);
+      setThemeToast(
+        mode === 'mobile'
+          ? '📱 Đã chuyển sang Giao Diện Điện Thoại'
+          : '🖥️ Đã chuyển sang Giao Diện Máy Tính'
+      );
+    }
     setTimeout(() => setThemeToast(null), 2800);
   };
 
@@ -429,9 +536,10 @@ export default function App() {
 
   const changeTheme = (mode: ThemeMode) => {
     setThemeMode(mode);
-    localStorage.setItem('gvai_theme_mode', mode);
+    localStorage.setItem('gvai_theme_mode_v2', mode);
     setShowThemeMenu(false);
     const names: Record<ThemeMode, string> = {
+      'pharmacy-green': '🍃 Xanh Lá Chuẩn Hiện Đại',
       'pedagogical': '🎓 Giao Diện Sư Phạm',
       'dark-cyber': '🌌 Đêm AI Chuyên Nghiệp',
       'emerald-sage': '🌿 Xanh Tri Thức Học Đường',
@@ -443,10 +551,10 @@ export default function App() {
 
   const changeViewMode = (mode: ViewMode) => {
     setAppViewMode(mode);
-    localStorage.setItem('gvai_app_view_mode', mode);
+    localStorage.setItem('gvai_app_view_mode_v2', mode);
     const names: Record<ViewMode, string> = {
       'grid': '🎴 Dạng Thẻ Lưới Trực Quan',
-      'compact': '📋 Dạng Danh Mục Khoa Học Gọn Gàng'
+      'compact': '📋 Dạng Bảng Danh Mục Chi Tiết'
     };
     setThemeToast(`Đã chuyển bố cục: ${names[mode]}`);
     setTimeout(() => setThemeToast(null), 2500);
@@ -1270,58 +1378,95 @@ export default function App() {
       )}
 
       {/* TOP ANNOUNCEMENT & UTILITIES BAR - TÊN MIỀN DEKIEMTRASO.COM & TÙY BIẾN GIAO DIỆN */}
-      <div className={`${t.topbarBg} ${t.topbarText} text-[11px] sm:text-xs py-2 px-3 sm:px-4 border-b ${t.topbarBorder} transition-colors duration-300`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+      <div className={`${t.topbarBg} ${t.topbarText} text-[11px] sm:text-xs py-1.5 px-3 sm:px-4 border-b ${t.topbarBorder} transition-colors duration-300`}>
+        <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
           {/* Cổng thông tin chính thức */}
           <div className="flex items-center gap-2 truncate">
-            <a 
+            <a
               href="https://dekiemtraso.com"
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 font-bold text-[10px] tracking-wide uppercase hover:bg-cyan-500/25 transition shrink-0"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white border border-white/30 font-extrabold text-[10px] tracking-wide uppercase hover:bg-white/30 transition shrink-0"
               title="Cổng thông tin & Hệ sinh thái Phần mềm Giáo Viên AI Toàn Năng"
             >
-              <Globe className="w-3 h-3 text-cyan-300 animate-pulse" />
+              <Globe className="w-3 h-3 text-lime-100" />
               <span>dekiemtraso.com</span>
             </a>
-            <span className="hidden md:inline font-medium text-slate-300 truncate">
-              Cổng Thông Tin Đề Kiểm Tra Số & Tiện Ích Giáo Viên 2026
+            <span className="hidden md:inline font-semibold text-white/95 truncate">
+              Hệ Sinh Thái Đề Kiểm Tra Chuẩn BGD&amp;ĐT (CV 7991 • QĐ 764 • CV 5512 • TT 27)
             </span>
-            <span className="md:hidden text-slate-300 font-medium truncate">
+            <span className="md:hidden text-white/95 font-semibold truncate">
               Đề Kiểm Tra Số 2026
             </span>
           </div>
 
-          {/* Thanh công cụ giao diện & Hỗ trợ kỹ thuật */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0 font-medium">
-            {/* 1 TAB DUY NHẤT: BẤM THAY ĐỔI GIAO DIỆN (TỔNG HỢP CÁC MÀU GIAO DIỆN) */}
+          {/* Thanh công cụ thông minh: Nhận diện Thiết bị + Đổi giao diện + Zalo */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 font-medium">
+            {/* Bộ nhận diện Thiết Bị Thông Minh (Tự động / Máy tính / Điện thoại) */}
+            <div
+              className="hidden sm:inline-flex items-center p-0.5 rounded-full bg-black/20 border border-white/25 text-[10px]"
+              title="Tự động nhận diện Máy tính hoặc Điện thoại để tối ưu hiển thị"
+            >
+              <button
+                type="button"
+                onClick={() => changeDeviceLayoutMode('auto')}
+                className={`px-2 py-0.5 rounded-full font-bold transition cursor-pointer ${
+                  devicePreference === 'auto'
+                    ? 'bg-white text-[#459000] shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                🤖 Tự động ({deviceLayoutMode === 'mobile' ? 'ĐT' : 'PC'})
+              </button>
+              <button
+                type="button"
+                onClick={() => changeDeviceLayoutMode('desktop')}
+                className={`px-2 py-0.5 rounded-full font-bold transition cursor-pointer ${
+                  devicePreference === 'desktop'
+                    ? 'bg-white text-[#459000] shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                🖥️ Máy tính
+              </button>
+              <button
+                type="button"
+                onClick={() => changeDeviceLayoutMode('mobile')}
+                className={`px-2 py-0.5 rounded-full font-bold transition cursor-pointer ${
+                  devicePreference === 'mobile'
+                    ? 'bg-white text-[#459000] shadow-xs'
+                    : 'text-white/90 hover:text-white'
+                }`}
+              >
+                📱 Điện thoại
+              </button>
+            </div>
+
+            {/* Bộ chuyển đổi giao diện */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowThemeMenu(!showThemeMenu)}
-                className="px-3 py-1 rounded-full bg-black/40 hover:bg-black/60 text-amber-300 hover:text-amber-200 border border-amber-400/40 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs active:scale-95"
-                title="Bấm để chọn và thay đổi màu giao diện: Sư Phạm, Đêm AI, Tri Thức, Sáng Tạo"
+                className="px-2.5 py-1 rounded-full bg-black/20 hover:bg-black/30 text-white border border-white/25 text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                title="Đổi tông màu giao diện website"
               >
-                <Palette className="w-3.5 h-3.5 text-amber-300" />
-                <span>Bấm thay đổi giao diện</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-400/30 font-semibold">
-                  {THEMES[themeMode].shortName}
-                </span>
-                <ChevronDown className={`w-3 h-3 text-amber-300 transition-transform duration-200 ${showThemeMenu ? 'rotate-180' : ''}`} />
+                <Palette className="w-3.5 h-3.5 text-amber-200" />
+                <span className="hidden sm:inline">Giao diện:</span>
+                <span className="font-black text-amber-200">{THEMES[themeMode].shortName}</span>
+                <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${showThemeMenu ? 'rotate-180' : ''}`} />
               </button>
 
-              {/* Menu chọn giao diện thả xuống */}
               {showThemeMenu && (
                 <>
-                  <div 
-                    className="fixed inset-0 z-40" 
+                  <div
+                    className="fixed inset-0 z-40"
                     onClick={() => setShowThemeMenu(false)}
                   />
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-slate-900/95 backdrop-blur-md border border-amber-400/40 rounded-2xl shadow-2xl p-2.5 z-50 animate-fadeIn text-slate-100">
-                    <div className="px-2.5 py-1.5 border-b border-white/10 mb-2 flex items-center justify-between">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                        <Palette className="w-3.5 h-3.5 text-amber-400" />
+                  <div className="absolute right-0 top-full mt-2 w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2.5 z-50 text-slate-900">
+                    <div className="px-2.5 py-1.5 border-b border-slate-100 mb-2 flex items-center justify-between">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-[#54aa00] flex items-center gap-1.5">
+                        <Palette className="w-3.5 h-3.5" />
                         Chọn màu giao diện
                       </span>
-                      <span className="text-[10px] text-slate-400">4 chủ đề</span>
+                      <span className="text-[10px] text-slate-400">5 chủ đề</span>
                     </div>
 
                     <div className="space-y-1">
@@ -1338,20 +1483,20 @@ export default function App() {
                             }}
                             className={`w-full px-3 py-2 rounded-xl text-left transition flex items-center justify-between cursor-pointer ${
                               isAct
-                                ? 'bg-amber-400 text-slate-950 font-black shadow-md'
-                                : 'hover:bg-white/10 text-slate-200 font-medium'
+                                ? 'bg-[#54aa00] text-white font-black shadow-sm'
+                                : 'hover:bg-emerald-50 text-slate-800 font-medium'
                             }`}
                           >
                             <div className="flex items-center gap-2.5">
                               <span className="text-lg">{cfg.icon}</span>
                               <div>
                                 <div className="text-xs font-bold leading-tight">{cfg.name}</div>
-                                <div className={`text-[10px] leading-tight mt-0.5 ${isAct ? 'text-slate-800' : 'text-slate-400'}`}>
-                                  {cfg.shortName} • {mode === 'pedagogical' ? 'Chuẩn ngành' : mode === 'dark-cyber' ? 'Tối dịu mắt' : mode === 'emerald-sage' ? 'Tươi sáng' : 'Đột phá'}
+                                <div className={`text-[10px] leading-tight mt-0.5 ${isAct ? 'text-lime-50' : 'text-slate-500'}`}>
+                                  {cfg.shortName}
                                 </div>
                               </div>
                             </div>
-                            {isAct && <Check className="w-4 h-4 text-slate-950 shrink-0 stroke-[3]" />}
+                            {isAct && <Check className="w-4 h-4 text-white shrink-0 stroke-[3]" />}
                           </button>
                         );
                       })}
@@ -1361,365 +1506,667 @@ export default function App() {
               )}
             </div>
 
-            {/* Bộ chuyển đổi Bố cục Thẻ lưới / Danh mục khoa học */}
-            <div className="hidden sm:flex items-center gap-0.5 bg-black/30 p-0.5 rounded-xl border border-white/10 text-[11px]">
-              <button
-                onClick={() => changeViewMode('grid')}
-                className={`px-2 py-0.5 rounded-lg transition flex items-center gap-1 cursor-pointer font-bold ${
-                  appViewMode === 'grid'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-                title="Xem dạng thẻ lưới trực quan có ảnh minh họa"
-              >
-                <LayoutGrid className="w-3 h-3" />
-                <span className="hidden xl:inline">Thẻ lưới</span>
-              </button>
-              <button
-                onClick={() => changeViewMode('compact')}
-                className={`px-2 py-0.5 rounded-lg transition flex items-center gap-1 cursor-pointer font-bold ${
-                  appViewMode === 'compact'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-                title="Xem dạng danh mục khoa học gọn gàng, tiện theo dõi"
-              >
-                <ListFilter className="w-3 h-3" />
-                <span className="hidden xl:inline">Danh mục</span>
-              </button>
-            </div>
-
-            <span className="text-white/20 hidden sm:inline">|</span>
-
-            {/* Hotline & Zalo Thầy Thành */}
             <a
               href={BRAND.zaloUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 text-white hover:text-amber-200 transition-colors"
               title="Nhắn tin Zalo trực tiếp hỗ trợ kỹ thuật"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-amber-300 animate-pulse" />
               <span className="hidden sm:inline">Zalo Tác Giả:</span>
-              <strong className="text-emerald-400 font-bold">{BRAND.phone}</strong>
+              <strong className="font-black text-amber-200">{BRAND.phone}</strong>
             </a>
 
             <button
+              type="button"
               onClick={() => {
                 navigator.clipboard.writeText('https://dekiemtraso.com');
                 setThemeToast('Đã sao chép link dekiemtraso.com để gửi cho đồng nghiệp!');
                 setTimeout(() => setThemeToast(null), 2500);
               }}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition cursor-pointer text-[10px] font-semibold border border-white/15"
-              title="Sao chép link trang web để gửi cho đồng nghiệp trong trường"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white transition cursor-pointer text-[10px] font-bold border border-white/25"
+              title="Sao chép link trang web"
             >
-              <Copy className="w-2.5 h-2.5 text-cyan-300" />
-              <span className="hidden sm:inline">Sao chép</span>
+              <Copy className="w-2.5 h-2.5" />
+              <span>Sao chép link</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* MAIN NAVBAR - SANG TRỌNG, ĐẲNG CẤP CHUẨN SAAS GIÁO DỤC */}
-      <header className={`sticky top-0 z-50 ${t.navbarBg} border-b ${t.navBorder} shadow-xs transition-colors duration-300`}>
-        <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16 sm:h-20">
-            {/* Logo & Nhận diện thương hiệu */}
-            <button 
-              type="button" 
+      {/* MAIN HEADER TRẮNG SẠCH (LOGO + THANH TÌM KIẾM XANH #54aa00 + 3 NÚT PILL CHỨC NĂNG) */}
+      <header className={`sticky top-0 z-50 ${t.navbarBg} border-b ${t.navBorder} shadow-sm transition-colors duration-300`}>
+        <div className={`${deviceLayoutMode === 'mobile' ? 'max-w-[480px]' : 'max-w-[1320px]'} mx-auto px-3 sm:px-4 lg:px-6`}>
+          <div className="flex items-center justify-between gap-2.5 lg:gap-4 py-2.5 sm:py-3">
+            {/* Logo thương hiệu */}
+            <button
+              type="button"
               onClick={() => {
-                setMainViewTab('welcome');
+                setMainViewTab('teachers');
+                setCatalogCategory('ALL');
+                setCatalogSearch('');
                 window.history.pushState(null, '', '/');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-              }} 
-              className="flex items-center gap-3 sm:gap-3.5 group cursor-pointer text-left"
-              title="Trang chủ dekiemtraso.com: Cổng Chào Mừng & Lựa Chọn Phân Hệ"
+              }}
+              className="flex items-center gap-2.5 group cursor-pointer text-left shrink-0"
+              title="Trang chủ dekiemtraso.com"
             >
-              <div className="relative">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#0B1E36] via-[#123A63] to-[#2563EB] flex items-center justify-center text-white shadow-md shadow-blue-900/20 group-hover:scale-105 group-hover:shadow-blue-600/30 transition-all duration-300 ring-2 ring-blue-500/20">
-                  <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 text-white transition-transform group-hover:-rotate-6" />
-                </div>
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-white"></span>
-                </span>
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#54aa00] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                <GraduationCap className="w-6 h-6 text-white" />
               </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-2">
-                  <h1 className={`text-base sm:text-xl font-black tracking-tight ${t.textHeading}`}>
-                    GIÁO VIÊN AI <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">TOÀN NĂNG</span>
-                  </h1>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
-                    v3.0 PRO
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className={`text-sm sm:text-lg xl:text-xl font-black tracking-tight ${themeMode === 'pharmacy-green' ? 'text-[#54aa00]' : t.textHeading}`}>
+                    GIÁO VIÊN AI
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#ee7420] text-white">
+                    PRO 2026
                   </span>
                 </div>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <p className={`text-[11px] sm:text-xs ${t.textMuted} font-medium`}>
-                    Phần mềm chuẩn BGD&ĐT 7991 & 764
-                  </p>
-                  <span className="text-slate-300 hidden sm:inline">•</span>
-                  <span className="text-[11px] text-teal-700 dark:text-teal-400 font-bold hidden sm:inline">
-                    {BRAND.author}
-                  </span>
-                </div>
+                <p className={`text-[10px] sm:text-xs font-semibold ${t.textMuted}`}>
+                  dekiemtraso.com • Tác giả Đinh Thành
+                </p>
               </div>
             </button>
 
-            {/* Huy hiệu trang nhã bên phải - Tránh trùng lặp từ với thanh điều hướng chính bên dưới */}
-            <div className="hidden lg:flex items-center gap-2 font-medium">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/60 text-xs font-bold shadow-2xs">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                <span>Nền Tảng Giáo Dục Số 2026</span>
-              </div>
-            </div>
+            {/* Ô Tìm Kiếm Nổi Bật Màu Xanh #54aa00 (Hiển thị đầy đủ trên Máy tính) */}
+            {deviceLayoutMode === 'desktop' && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setMainViewTab('teachers');
+                  const el = document.getElementById('kho-cong-cu-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="flex flex-1 max-w-md mx-2"
+              >
+                <div className="flex w-full rounded-lg overflow-hidden border-2 border-[#54aa00] shadow-xs bg-[#54aa00]">
+                  <input
+                    type="text"
+                    value={catalogSearch}
+                    onChange={(e) => {
+                      setCatalogSearch(e.target.value);
+                      if (mainViewTab !== 'teachers') setMainViewTab('teachers');
+                    }}
+                    placeholder="Tìm phần mềm tạo đề, môn học, tiện ích..."
+                    className="flex-1 px-3.5 py-2 bg-[#54aa00] text-white placeholder:text-lime-50/95 text-xs xl:text-sm font-semibold focus:outline-none min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    className="px-3.5 bg-white hover:bg-lime-50 text-[#54aa00] flex items-center justify-center transition cursor-pointer shrink-0"
+                    aria-label="Tìm kiếm"
+                  >
+                    <Search className="w-4 h-4 stroke-[2.5]" />
+                  </button>
+                </div>
+              </form>
+            )}
 
-            {/* Mobile Menu Toggle Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle Navigation Menu"
-              className="md:hidden p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-slate-200 dark:border-slate-700"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Cụm 3 Nút Pill Chức Năng Bên Phải (Hiển thị đầy đủ trên Máy tính) */}
+            {deviceLayoutMode === 'desktop' ? (
+              <div className="flex items-center gap-1.5 xl:gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('teacher')}
+                  className="px-3 xl:px-3.5 py-2 rounded-full bg-[#54aa00] hover:bg-[#459000] text-white text-[11px] xl:text-xs font-black flex items-center gap-1.5 shadow-xs transition cursor-pointer whitespace-nowrap"
+                  title="Đăng ký tài khoản Giáo viên / Đăng nhập Học sinh / Admin"
+                >
+                  <LogIn className="w-3.5 h-3.5 shrink-0" />
+                  <span>Đăng Ký / Đăng Nhập</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('lookup')}
+                  className="px-3 xl:px-3.5 py-2 rounded-full bg-[#54aa00] hover:bg-[#459000] text-white text-[11px] xl:text-xs font-black flex items-center gap-1.5 shadow-xs transition cursor-pointer whitespace-nowrap"
+                  title="Tra cứu trạng thái bản quyền & đơn đăng ký theo Mã máy / SĐT"
+                >
+                  <Key className="w-3.5 h-3.5 shrink-0" />
+                  <span>Tra Cứu Key</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('students');
+                    setRequestedStudentTab('vocab');
+                    setRequestedStudentTabSeq(prev => prev + 1);
+                    window.history.pushState(null, '', '/hocsinh');
+                  }}
+                  className="px-3 xl:px-3.5 py-2 rounded-full bg-[#ee7420] hover:bg-[#d96210] text-white text-[11px] xl:text-xs font-black flex items-center gap-1.5 shadow-xs transition cursor-pointer whitespace-nowrap"
+                  title="Vào Góc Học Sinh: Luyện từ vựng 3D & Ôn thi miễn phí 100%"
+                >
+                  <GraduationCap className="w-4 h-4 shrink-0" />
+                  <span>GÓC HỌC SINH</span>
+                </button>
+              </div>
+            ) : (
+              /* Mobile Quick Actions + Hamburger */
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('teacher')}
+                  className="px-2.5 py-1.5 rounded-full bg-[#54aa00] text-white text-[11px] font-black flex items-center gap-1 cursor-pointer"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Tài Khoản</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  aria-label="Toggle Navigation Menu"
+                  className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors border border-slate-200 cursor-pointer"
+                >
+                  {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Mobile Drawer Menu */}
-          {isMobileMenuOpen && (
-            <div className="md:hidden py-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-col gap-2 font-medium text-sm animate-fadeIn">
-              {/* Chọn giao diện trên di động */}
-              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-                <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1">
-                  <Palette className="w-3.5 h-3.5 text-blue-600" />
-                  <span>Chọn Giao Diện Website</span>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {(Object.keys(THEMES) as ThemeMode[]).map((mode) => {
-                    const cfg = THEMES[mode];
-                    const isAct = themeMode === mode;
-                    return (
-                      <button
-                        key={mode}
-                        onClick={() => changeTheme(mode)}
-                        className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                          isAct
-                            ? 'bg-blue-600 text-white shadow-sm'
-                            : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600'
-                        }`}
-                      >
-                        <span>{cfg.icon}</span>
-                        <span>{cfg.shortName}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Chọn bố cục trên di động */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => changeViewMode('grid')}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                    appViewMode === 'grid'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>Dạng Thẻ Lưới</span>
-                </button>
-                <button
-                  onClick={() => changeViewMode('compact')}
-                  className={`flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${
-                    appViewMode === 'compact'
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  <ListFilter className="w-3.5 h-3.5" />
-                  <span>Danh Mục Gọn</span>
-                </button>
-              </div>
-
-              <button 
-                onClick={() => {
+          {/* Thanh Tìm Kiếm & Tab Nhanh Luôn Hiện Trên Điện Thoại (Mobile-First) */}
+          {deviceLayoutMode === 'mobile' && (
+            <div className="pb-2.5 space-y-2">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
                   setMainViewTab('teachers');
-                  window.history.pushState(null, '', '/');
-                  setIsMobileMenuOpen(false);
+                  const el = document.getElementById('kho-cong-cu-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`px-3.5 py-2.5 rounded-xl font-bold flex items-center gap-2.5 transition-colors text-left cursor-pointer ${
-                  mainViewTab === 'teachers' ? 'bg-blue-600 text-white' : 'hover:bg-blue-50 text-slate-800 dark:text-slate-200'
-                }`}
+                className="flex rounded-lg overflow-hidden border-2 border-[#54aa00] bg-[#54aa00]"
               >
-                <Layers className="w-4 h-4 text-blue-500" />
-                <span>Giáo Viên</span>
-              </button>
-
-              {isAdminSession && (
-                <button 
-                  onClick={() => {
-                    setMainViewTab('admin');
-                    window.history.pushState(null, '', '/admin');
-                    setIsMobileMenuOpen(false);
+                <input
+                  type="text"
+                  value={catalogSearch}
+                  onChange={(e) => {
+                    setCatalogSearch(e.target.value);
+                    if (mainViewTab !== 'teachers') setMainViewTab('teachers');
                   }}
-                  className={`px-3.5 py-2.5 rounded-xl font-bold flex items-center gap-2.5 transition-colors text-left cursor-pointer ${
-                    mainViewTab === 'admin' ? 'bg-amber-500 text-slate-950 font-black' : 'hover:bg-amber-50 text-slate-800 dark:text-slate-200'
+                  placeholder="Tìm phần mềm tạo đề, môn học..."
+                  className="flex-1 px-3 py-1.5 bg-[#54aa00] text-white placeholder:text-lime-50/90 text-xs font-semibold focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="px-3 bg-white text-[#54aa00] flex items-center justify-center cursor-pointer"
+                  aria-label="Tìm"
+                >
+                  <Search className="w-4 h-4 stroke-[2.5]" />
+                </button>
+              </form>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px] font-extrabold">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('teachers');
+                    setCatalogCategory('ALL');
+                    setCatalogSearch('');
+                  }}
+                  className={`px-3 py-1 rounded-full shrink-0 cursor-pointer ${
+                    mainViewTab === 'teachers' && catalogCategory === 'ALL'
+                      ? 'bg-[#54aa00] text-white'
+                      : 'bg-slate-100 text-slate-800'
                   }`}
                 >
-                  <Crown className="w-4 h-4 text-amber-500" />
-                  <span>Quản Trị</span>
+                  Trang Chủ
                 </button>
-              )}
-
-              <button 
-                onClick={() => {
-                  setMainViewTab('students');
-                  window.history.pushState(null, '', '/hocsinh');
-                  setIsMobileMenuOpen(false);
-                }}
-                className={`px-3.5 py-2.5 rounded-xl font-bold flex items-center gap-2.5 transition-colors text-left cursor-pointer ${
-                  (mainViewTab as string) === 'students' ? 'bg-emerald-600 text-white' : 'hover:bg-emerald-50 text-slate-800 dark:text-slate-200'
-                }`}
-              >
-                <GraduationCap className="w-4 h-4 text-emerald-500" />
-                <span>Học Sinh</span>
-              </button>
-
-              <button 
-                onClick={() => {
-                  openHsgPortal();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="px-3.5 py-2.5 rounded-xl font-black flex items-center gap-2.5 transition-colors text-left cursor-pointer bg-amber-400/20 hover:bg-amber-400/30 text-amber-900 dark:text-amber-300 border border-amber-400/40"
-              >
-                <span>🏆</span>
-                <span>Ôn Thi HSG (6-9)</span>
-              </button>
-
-              <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
-
-                <a
-                  href={BRAND.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full text-center px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2"
+                {[
+                  { id: 'THCS', label: 'Đề THCS' },
+                  { id: 'THPT', label: 'Đề THPT' },
+                  { id: 'TIỂU HỌC', label: 'Tiểu Học' },
+                  { id: 'CV 5512', label: 'Giáo Án 5512' },
+                  { id: 'TIỆN ÍCH', label: 'Tiện Ích' }
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setMainViewTab('teachers');
+                      setCatalogCategory(cat.id);
+                      setCatalogSearch('');
+                      const el = document.getElementById('kho-cong-cu-section');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className={`px-3 py-1 rounded-full shrink-0 cursor-pointer ${
+                      catalogCategory === cat.id && mainViewTab === 'teachers'
+                        ? 'bg-[#54aa00] text-white'
+                        : 'bg-slate-100 text-slate-800'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('students');
+                    window.history.pushState(null, '', '/hocsinh');
+                  }}
+                  className="px-3 py-1 rounded-full shrink-0 bg-[#ee7420] text-white cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  Zalo: {BRAND.phone}
-                </a>
+                  Góc Học Sinh
+                </button>
               </div>
             </div>
           )}
-        </nav>
 
-        {/* CỔNG CHỌN NHANH PHÂN HỆ: TRANG CHỦ, GV, HS, BỒI DƯỠNG HSG, ADMIN */}
-        <div className="bg-[#091D3A]/95 backdrop-blur-xl border-t border-b border-blue-400/25 py-2 px-3 sm:px-6 shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-[#102A52]/95 backdrop-blur-xl border border-blue-400/35 shadow-md flex-1 sm:flex-initial">
-              
-              {/* Nút 0: TRANG CHỦ */}
-              <button
-                type="button"
-                onClick={() => {
-                  setMainViewTab('welcome');
-                  window.history.pushState(null, '', '/');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
-                  mainViewTab === 'welcome'
-                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
-                }`}
-                title="Về Cổng Chào Mừng dekiemtraso.com"
-              >
-                <span>🏠</span>
-                <span className="hidden sm:inline">TRANG CHỦ</span>
-              </button>
-
-              {/* Nút 1: DÀNH CHO GIÁO VIÊN */}
-              <button
-                type="button"
-                onClick={() => {
+          {/* Mobile Drawer Menu */}
+          {isMobileMenuOpen && deviceLayoutMode === 'mobile' && (
+            <div className="py-3 border-t border-slate-200 flex flex-col gap-2.5 text-sm bg-white text-slate-900">
+              {/* Mobile Search */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
                   setMainViewTab('teachers');
-                  window.history.pushState(null, '', '/giaovien');
+                  setIsMobileMenuOpen(false);
+                  const el = document.getElementById('kho-cong-cu-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
-                  mainViewTab === 'teachers'
-                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
-                }`}
-                title="Dành Cho Giáo Viên: Kho Tiện Ích & Phần Mềm Tạo Đề Kiểm Tra"
+                className="flex rounded-xl overflow-hidden border-2 border-[#54aa00]"
               >
-                <span className="text-base sm:text-lg">👨‍🏫</span>
-                <span>DÀNH CHO GV</span>
-              </button>
+                <input
+                  type="text"
+                  value={catalogSearch}
+                  onChange={(e) => setCatalogSearch(e.target.value)}
+                  placeholder="Tìm phần mềm, môn học..."
+                  className="flex-1 px-3 py-2 text-xs font-semibold focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="px-3.5 bg-[#54aa00] text-white flex items-center justify-center"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
 
-              {/* Nút 2: DÀNH CHO HỌC SINH */}
-              <button
-                type="button"
-                onClick={() => {
-                  setMainViewTab('students');
-                  setRequestedStudentTab('vocab');
-                  setRequestedStudentTabSeq(prev => prev + 1);
-                  window.history.pushState(null, '', '/hocsinh');
-                }}
-                className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base font-black flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${
-                  (mainViewTab as string) === 'students' && requestedStudentTab !== 'hsg'
-                    ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-sky-500 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.45)] border border-sky-300 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-[#16386B] hover:bg-[#1C4685] text-white font-bold border border-blue-400/30 shadow-xs'
-                }`}
-                title="Dành Cho Học Sinh: Chương trình Phổ thông & Bồi dưỡng HSG"
-              >
-                <span className="text-base sm:text-lg">🎓</span>
-                <span>DÀNH CHO HS</span>
-              </button>
-
-              {/* Nút 2b: BỒI DƯỠNG HSG (6-9) */}
-              <button
-                type="button"
-                onClick={openHsgPortal}
-                className={`flex-1 sm:flex-initial px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm md:text-base font-black flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${
-                  (mainViewTab as string) === 'students' && requestedStudentTab === 'hsg'
-                    ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-black shadow-[0_8px_22px_rgba(56,189,248,0.5)] border-2 border-amber-300 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-[#183E76] hover:bg-[#204D91] text-white font-black border border-sky-400/50 shadow-xs'
-                }`}
-                title="Bồi Dưỡng Học Sinh Giỏi Tiếng Anh 6-9 (Phải đăng ký & Admin duyệt)"
-              >
-                <span className="text-base sm:text-lg">🏆</span>
-                <span>BỒI DƯỠNG HSG</span>
-              </button>
-            </div>
-
-            {/* Nút 3: CHUYỂN MÁY TÍNH / ĐIỆN THOẠI, ADMIN & KHÓA WEB */}
-            <div className="flex items-center gap-2">
-              <div
-                className="inline-flex items-center p-0.5 rounded-xl bg-[#0D254B] border border-sky-400/35"
-                title="Chọn giao diện phù hợp cho Máy tính hoặc Điện thoại"
-              >
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => changeDeviceLayoutMode('desktop')}
-                  className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer flex items-center gap-1 ${
-                    deviceLayoutMode === 'desktop'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-blue-200 hover:text-white'
+                  onClick={() => {
+                    openAuthModal('teacher');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-3 py-2.5 rounded-xl bg-[#54aa00] text-white font-black text-xs flex items-center justify-center gap-1.5"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Đăng Ký / Nhập</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openAuthModal('lookup');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-3 py-2.5 rounded-xl bg-emerald-50 text-[#459000] border border-emerald-200 font-black text-xs flex items-center justify-center gap-1.5"
+                >
+                  <Key className="w-3.5 h-3.5" />
+                  <span>Tra Cứu Key</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { id: 'ALL', label: 'Tất Cả Công Cụ' },
+                  { id: 'THCS', label: 'Đề THCS (7991)' },
+                  { id: 'THPT', label: 'Đề THPT (764)' },
+                  { id: 'TIỂU HỌC', label: 'Tiểu Học (TT 27)' },
+                  { id: 'CV 5512', label: 'Giáo Án 5512' },
+                  { id: 'TIỆN ÍCH', label: 'Tiện Ích Số' }
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setMainViewTab('teachers');
+                      setCatalogCategory(cat.id);
+                      setCatalogSearch('');
+                      setIsMobileMenuOpen(false);
+                      const el = document.getElementById('kho-cong-cu-section');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold text-left ${
+                      catalogCategory === cat.id && mainViewTab === 'teachers'
+                        ? 'bg-[#54aa00] text-white'
+                        : 'bg-slate-100 text-slate-800'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('students');
+                    setRequestedStudentTab('vocab');
+                    setRequestedStudentTabSeq(prev => prev + 1);
+                    window.history.pushState(null, '', '/hocsinh');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-3 py-2.5 rounded-xl bg-[#ee7420] text-white font-black text-xs flex items-center justify-center gap-1.5"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span>Góc Học Sinh</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    openHsgPortal();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-3 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 font-black text-xs flex items-center justify-center gap-1.5"
+                >
+                  <span>🏆 Ôn Thi HSG</span>
+                </button>
+              </div>
+
+              {/* Chọn chế độ thiết bị thông minh trên di động */}
+              <div className="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                <button
+                  type="button"
+                  onClick={() => changeDeviceLayoutMode('auto')}
+                  className={`py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${
+                    devicePreference === 'auto' ? 'bg-[#54aa00] text-white shadow-xs' : 'text-slate-700'
                   }`}
                 >
-                  <span>🖥️</span>
-                  <span className="hidden lg:inline">Máy tính</span>
+                  🤖 Tự động
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    changeDeviceLayoutMode('desktop');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${
+                    devicePreference === 'desktop' ? 'bg-[#54aa00] text-white shadow-xs' : 'text-slate-700'
+                  }`}
+                >
+                  🖥️ Máy tính
                 </button>
                 <button
                   type="button"
                   onClick={() => changeDeviceLayoutMode('mobile')}
-                  className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer flex items-center gap-1 ${
-                    deviceLayoutMode === 'mobile'
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'text-blue-200 hover:text-white'
+                  className={`py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${
+                    devicePreference === 'mobile' ? 'bg-[#54aa00] text-white shadow-xs' : 'text-slate-700'
                   }`}
                 >
-                  <span>📱</span>
-                  <span className="hidden lg:inline">Điện thoại</span>
+                  📱 Điện thoại
                 </button>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMainViewTab('admin');
+                  window.history.pushState(null, '', '/admin');
+                  setIsMobileMenuOpen(false);
+                }}
+                className="px-3.5 py-2.5 rounded-xl bg-slate-900 text-amber-300 font-black text-xs flex items-center justify-center gap-2"
+              >
+                <Crown className="w-4 h-4" />
+                <span>{isAdminSession ? 'Bảng Quản Trị Admin' : 'Đăng Nhập Admin'}</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* THANH ĐIỀU HƯỚNG XANH LÁ FULL-WIDTH (#54aa00) VỚI MENU THẢ XUỐNG KHOA HỌC */}
+        {deviceLayoutMode === 'desktop' && (
+        <nav className="bg-[#54aa00] text-white border-t border-[#4a9700]">
+          <div className="max-w-[1320px] mx-auto px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 h-11">
+            <div className="flex items-center gap-0.5 lg:gap-1.5 text-[11px] lg:text-[12px] xl:text-[13px] font-extrabold uppercase tracking-tight whitespace-nowrap">
+              {/* TAB 1: TRANG CHỦ */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMainViewTab('teachers');
+                  setCatalogCategory('ALL');
+                  setCatalogSearch('');
+                  window.history.pushState(null, '', '/');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  mainViewTab === 'teachers' && catalogCategory === 'ALL' && !catalogSearch
+                    ? 'bg-white/20 text-white'
+                    : 'hover:bg-white/15 text-white'
+                }`}
+              >
+                TRANG CHỦ
+              </button>
+
+              {/* TAB 2: ĐỀ THCS (CV 7991) + DROPDOWN */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenNavDropdown('THCS')}
+                onMouseLeave={() => setOpenNavDropdown(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('teachers');
+                    setCatalogCategory('THCS');
+                    setCatalogSearch('');
+                    const el = document.getElementById('kho-cong-cu-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
+                    catalogCategory === 'THCS' ? 'bg-white/20' : 'hover:bg-white/15'
+                  }`}
+                >
+                  <span>ĐỀ THCS (CV 7991)</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {openNavDropdown === 'THCS' && (
+                  <div className="absolute left-0 top-full w-64 bg-white text-slate-800 rounded-b-2xl shadow-xl border border-slate-200 p-2 z-50 normal-case font-semibold text-xs space-y-0.5">
+                    {[
+                      { label: 'Tiếng Anh THCS (CV 7991)', hash: '#tao-de-tieng-anh' },
+                      { label: 'Toán học THCS (CV 7991)', hash: '#tao-de-toan' },
+                      { label: 'Ngữ văn THCS (CV 7991)', hash: '#tao-de-van' },
+                      { label: 'Khoa học tự nhiên THCS', hash: '#tao-de-khtn' },
+                      { label: 'Lịch sử & Địa lí THCS', hash: '#tao-de-sudia' },
+                      { label: 'Lịch sử THCS (Chuyên biệt)', hash: '#tao-de-lichsu' },
+                      { label: 'Địa lí THCS (Chuyên biệt)', hash: '#tao-de-dia' },
+                      { label: 'GDCD • Tin học • Công nghệ', hash: '#tao-de-tin' },
+                      { label: 'Giáo dục địa phương • HĐTN', hash: '#tao-de-gddp' }
+                    ].map((item) => (
+                      <button
+                        key={item.hash}
+                        type="button"
+                        onClick={() => {
+                          setOpenNavDropdown(null);
+                          window.location.hash = item.hash;
+                        }}
+                        className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#459000] transition cursor-pointer flex items-center justify-between"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* TAB 3: ĐỀ THPT (2025+) + DROPDOWN */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenNavDropdown('THPT')}
+                onMouseLeave={() => setOpenNavDropdown(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('teachers');
+                    setCatalogCategory('THPT');
+                    setCatalogSearch('');
+                    const el = document.getElementById('kho-cong-cu-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
+                    catalogCategory === 'THPT' ? 'bg-white/20' : 'hover:bg-white/15'
+                  }`}
+                >
+                  <span>ĐỀ THPT (QĐ 764)</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {openNavDropdown === 'THPT' && (
+                  <div className="absolute left-0 top-full w-64 bg-white text-slate-800 rounded-b-2xl shadow-xl border border-slate-200 p-2 z-50 normal-case font-semibold text-xs space-y-0.5">
+                    {[
+                      { label: 'Toán THPT (QĐ 764)', hash: '#tao-de-toan-thpt' },
+                      { label: 'Tiếng Anh THPT (2025+)', hash: '#tao-de-tieng-anh-thpt' },
+                      { label: 'Ngữ văn THPT (2025+)', hash: '#tao-de-van-thpt' },
+                      { label: 'Vật lí • Hóa học • Sinh học', hash: '#tao-de-vatli-thpt' },
+                      { label: 'Lịch sử • Địa lí THPT', hash: '#tao-de-lichsu-thpt' },
+                      { label: 'Tin học • Công nghệ • GDKT&PL', hash: '#tao-de-gdktpl-thpt' }
+                    ].map((item) => (
+                      <button
+                        key={item.hash}
+                        type="button"
+                        onClick={() => {
+                          setOpenNavDropdown(null);
+                          window.location.hash = item.hash;
+                        }}
+                        className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#459000] transition cursor-pointer flex items-center justify-between"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* TAB 4: TIỂU HỌC (TT 27) + DROPDOWN */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenNavDropdown('PRIMARY')}
+                onMouseLeave={() => setOpenNavDropdown(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('teachers');
+                    setCatalogCategory('TIỂU HỌC');
+                    setCatalogSearch('');
+                    const el = document.getElementById('kho-cong-cu-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
+                    catalogCategory === 'TIỂU HỌC' ? 'bg-white/20' : 'hover:bg-white/15'
+                  }`}
+                >
+                  <span>TIỂU HỌC (TT 27)</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {openNavDropdown === 'PRIMARY' && (
+                  <div className="absolute left-0 top-full w-60 bg-white text-slate-800 rounded-b-2xl shadow-xl border border-slate-200 p-2 z-50 normal-case font-semibold text-xs space-y-0.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenNavDropdown(null);
+                        window.location.hash = '#taode-tienganh-tieuhoc';
+                      }}
+                      className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#459000] cursor-pointer"
+                    >
+                      Tạo Đề Tiếng Anh Tiểu Học
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenNavDropdown(null);
+                        window.location.hash = '#taode-tiengviet-tieuhoc';
+                      }}
+                      className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#459000] cursor-pointer"
+                    >
+                      Tạo Đề Tiếng Việt Tiểu Học
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* TAB 5: GIÁO ÁN 5512 & NLS */}
+              <button
+                type="button"
+                onClick={() => {
+                  setMainViewTab('teachers');
+                  setCatalogCategory('CV 5512');
+                  setCatalogSearch('');
+                  const el = document.getElementById('kho-cong-cu-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  catalogCategory === 'CV 5512' ? 'bg-white/20' : 'hover:bg-white/15'
+                }`}
+              >
+                GIÁO ÁN 5512 &amp; NLS
+              </button>
+
+              {/* TAB 6: TIỆN ÍCH SỐ + DROPDOWN */}
+              <div
+                className="relative"
+                onMouseEnter={() => setOpenNavDropdown('UTILS')}
+                onMouseLeave={() => setOpenNavDropdown(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMainViewTab('teachers');
+                    setCatalogCategory('TIỆN ÍCH');
+                    setCatalogSearch('');
+                    const el = document.getElementById('kho-cong-cu-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer ${
+                    catalogCategory === 'TIỆN ÍCH' ? 'bg-white/20' : 'hover:bg-white/15'
+                  }`}
+                >
+                  <span>TIỆN ÍCH SỐ</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </button>
+                {openNavDropdown === 'UTILS' && (
+                  <div className="absolute left-0 top-full w-64 bg-white text-slate-800 rounded-b-2xl shadow-xl border border-slate-200 p-2 z-50 normal-case font-semibold text-xs space-y-0.5">
+                    {[
+                      { label: 'Trộn Đề Kiểm Tra Pro (MathType)', hash: '#tron-de-kiem-tra-pro' },
+                      { label: 'Tích Hợp NLS & AI (CV 5512)', hash: '#nls-ai' },
+                      { label: 'Tạo Bài Nghe MP3 (Smart Listening)', hash: '#smart-listening' },
+                      { label: 'Sinh 3 Đề Biến Thể AI', hash: '#sinh-de-bien-the' },
+                      { label: 'Đinh Thành MathStudio (Word)', hash: '#mathstudio' },
+                      { label: 'Chuẩn Hóa Văn Bản (NĐ 30)', hash: '#chuan-hoa-vb' },
+                      { label: 'Tách - Gộp PDF Suite', hash: '#tach-gop-pdf' },
+                      { label: 'Quay Màn Hình Full HD', hash: '#screen-record' },
+                      { label: 'Dọn Rác Máy Tính Cleaner Pro', hash: '#cleaner-pro' }
+                    ].map((item) => (
+                      <button
+                        key={item.hash}
+                        type="button"
+                        onClick={() => {
+                          setOpenNavDropdown(null);
+                          window.location.hash = item.hash;
+                        }}
+                        className="w-full text-left px-3 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#459000] transition cursor-pointer flex items-center justify-between"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* TAB 7: ÔN THI HSG (6-9) */}
+              <button
+                type="button"
+                onClick={openHsgPortal}
+                className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer flex items-center gap-1"
+              >
+                <span>🏆 ÔN THI HSG</span>
+              </button>
+            </div>
+
+            {/* Nút Trắng Chữ Cam Bên Phải (Exact mirror nút "Thương hiệu" trên nhathuoc4.themedep.top) */}
+            <div className="flex items-center gap-2 shrink-0">
               {isAdminSession && (
                 <button
                   type="button"
@@ -1728,34 +2175,19 @@ export default function App() {
                       if (window.confirm('Thầy có chắc chắn muốn MỞ KHÓA WEBSITE cho tất cả giáo viên toàn quốc ngay bây giờ?')) {
                         await systemMaintenanceService.setMaintenanceLock(false, 'Mở lại web bởi Thầy Thành từ Header');
                         setIsMaintenanceLocked(false);
-                        alert('🎉 ĐÃ MỞ KHÓA WEBSITE THÀNH CÔNG!\n\nTất cả giáo viên trên toàn quốc hiện đã có thể truy cập và sử dụng bình thường.');
+                        alert('🎉 ĐÃ MỞ KHÓA WEBSITE THÀNH CÔNG!');
                       }
                     } else {
-                      if (window.confirm('⚠️ XÁC NHẬN KHÓA WEBSITE ĐỂ NÂNG CẤP:\n\nKhi khóa, tất cả giáo viên khi truy cập website sẽ chỉ xem được thông báo:\n"Web đang nâng cấp, vui lòng ghé thăm sau!"\n\nRiêng Admin có mật khẩu vẫn vào xem và quản lý bình thường.\n\nThầy có chắc chắn muốn KHÓA WEB ngay bây giờ không?')) {
+                      if (window.confirm('⚠️ XÁC NHẬN KHÓA WEBSITE ĐỂ NÂNG CẤP:\n\nKhi khóa, tất cả giáo viên khi truy cập website sẽ chỉ xem được thông báo:\n"Web đang nâng cấp, vui lòng ghé thăm sau!"\n\nThầy có chắc chắn muốn KHÓA WEB ngay bây giờ không?')) {
                         await systemMaintenanceService.setMaintenanceLock(true, 'Nâng cấp và bảo trì hệ thống');
                         setIsMaintenanceLocked(true);
-                        alert('🔒 ĐÃ KHÓA WEBSITE THÀNH CÔNG!\n\nWebsite hiện đang ở chế độ nâng cấp. Giáo viên truy cập sẽ nhận được thông báo "Web đang nâng cấp, vui lòng ghé thăm sau!".');
+                        alert('🔒 ĐÃ KHÓA WEBSITE THÀNH CÔNG!');
                       }
                     }
                   }}
-                  className={`px-3 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer shadow-md ${
-                    isMaintenanceLocked
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 border-2 border-emerald-300 animate-pulse'
-                      : 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 border border-amber-300'
-                  }`}
-                  title={isMaintenanceLocked ? 'Website đang khóa nâng cấp. Nhấn để mở khóa.' : 'Nhấn để khóa website tạm dừng nâng cấp.'}
+                  className="px-3 py-1 rounded-full bg-amber-300 text-slate-950 font-black text-xs cursor-pointer"
                 >
-                  {isMaintenanceLocked ? (
-                    <>
-                      <Unlock className="w-3.5 h-3.5 text-slate-950 animate-spin" />
-                      <span>🔓 Mở Khóa Web</span>
-                    </>
-                  ) : (
-                    <>
-                      <Lock className="w-3.5 h-3.5 text-slate-950" />
-                      <span>🔒 Khóa Web Nâng Cấp</span>
-                    </>
-                  )}
+                  {isMaintenanceLocked ? '🔓 Mở Khóa Web' : '🔒 Khóa Web'}
                 </button>
               )}
 
@@ -1765,25 +2197,22 @@ export default function App() {
                   setMainViewTab('admin');
                   window.history.pushState(null, '', '/admin');
                 }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer ${
-                  mainViewTab === 'admin'
-                    ? 'bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600 text-slate-950 font-black shadow-[0_6px_20px_rgba(245,158,11,0.6),inset_0_1px_0_rgba(255,255,255,0.8)] border border-amber-200/80 -translate-y-0.5 scale-[1.02]'
-                    : 'bg-amber-400/10 hover:bg-amber-400/20 text-amber-300 hover:text-amber-200 font-extrabold border border-amber-400/20 backdrop-blur-md'
-                }`}
+                className="px-4 py-1 rounded-full bg-white hover:bg-orange-50 text-[#ee7420] font-black text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                 title="Quản trị hệ thống (Thầy Đinh Thành)"
               >
-                <Crown className="w-3.5 h-3.5 text-amber-300" />
-                <span>{isAdminSession ? 'Quản Trị Admin' : 'Admin'}</span>
+                <Crown className="w-3.5 h-3.5" />
+                <span>{isAdminSession ? 'Bảng Admin' : 'Quản Trị Admin'}</span>
               </button>
             </div>
           </div>
-        </div>
+        </nav>
+        )}
       </header>
       </>
       )}
 
       <main className="flex-1">
-        {/* 0. CỔNG CHÀO MỪNG & LỰA CHỌN PHÂN HỆ DEKIEMTRASO.COM */}
+        {/* 0. CỔNG CHÀO MỪNG DỰ PHÒNG NẾU CHỌN TRỰC TIẾP */}
         {mainViewTab === 'welcome' && (
           <WelcomeRoleGateway
             onSelectTeachers={() => {
@@ -1805,72 +2234,149 @@ export default function App() {
           />
         )}
 
-        {/* 1. PHÂN HỆ KHO ỨNG DỤNG GIÁO VIÊN */}
+        {/* 1. TRANG CHỦ TỔNG QUAN & KHO ỨNG DỤNG GIÁO VIÊN (PHONG CÁCH HIỆN ĐẠI) */}
         {mainViewTab === 'teachers' && (
           <>
-            {/* HERO BANNER TINH TẾ (CHỈ 1-2 DÒNG) */}
-            <section className={`pt-3 pb-2 sm:pt-4 sm:pb-2 transition-colors duration-300`}>
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className={`rounded-3xl ${t.heroGradient} text-white p-4 sm:p-6 shadow-xl border ${t.heroBorder} flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300`}>
-                  <div className="space-y-1 max-w-2xl">
-                    <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                      Kho Tiện Ích Giáo Dục &amp; Tạo Đề Kiểm Tra Tham Khảo
+            {/* HERO BANNER XANH LÁ RỰC RỠ + KHỐI MINH HỌA SẢN PHẨM */}
+            <section className={`w-full ${t.heroGradient} text-white border-b ${t.heroBorder} relative overflow-hidden`}>
+              <div className="absolute -top-24 right-10 w-80 h-80 bg-lime-300/20 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-24 left-10 w-72 h-72 bg-yellow-300/15 rounded-full blur-3xl pointer-events-none" />
+
+              <div className={`${deviceLayoutMode === 'mobile' ? 'max-w-[480px]' : 'max-w-[1320px]'} mx-auto px-3 sm:px-5 lg:px-6 py-6 sm:py-9 relative z-10`}>
+                <div className={`grid grid-cols-1 ${deviceLayoutMode === 'desktop' ? 'md:grid-cols-12' : ''} gap-6 items-center`}>
+                  {/* Cột trái: Tiêu đề nổi bật + Callout vàng + 3 nút CTA */}
+                  <div className={`${deviceLayoutMode === 'desktop' ? 'md:col-span-7' : ''} space-y-4`}>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-[11px] sm:text-xs font-black tracking-wide uppercase">
+                      <Sparkles className="w-3.5 h-3.5 text-[#fff200]" />
+                      <span>Cập Nhật 2026 • Chuẩn BGD&amp;ĐT (CV 7991 • QĐ 764 • CV 5512)</span>
+                    </div>
+
+                    <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                      Kho Phần Mềm Tạo Đề &amp;{' '}
+                      <span className="text-[#fff200]">Giáo Viên AI Toàn Năng</span>
                     </h1>
-                    <p className="text-xs sm:text-sm text-blue-100/90 leading-relaxed font-normal">
-                      Chia sẻ các phần mềm tạo đề kiểm tra &amp; tiện ích giảng dạy tải về dùng miễn phí, nâng cấp Pro qua Zalo.
+
+                    <div className="inline-block px-4 py-2 rounded-xl bg-[#fff200] text-[#111111] font-black text-xs sm:text-sm shadow-md">
+                      ⚡ TRẢI NGHIỆM ONLINE 5 LƯỢT MIỄN PHÍ • GIỮ 100% MATHTYPE &amp; ĐÁP ÁN ĐỎ
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-lime-50 leading-relaxed max-w-2xl font-medium">
+                      Tác giả: <strong className="text-white">Thầy giáo Đinh Văn Thành</strong> (Zalo: <strong>{BRAND.phone}</strong>). Hỗ trợ xuất đề Word chuẩn sư phạm, Ma trận 16 cột, Bản đặc tả &amp; Góc Học Sinh miễn phí 100%.
                     </p>
-                    <p className="text-xs text-cyan-300 font-semibold">
-                      Tác giả: Đinh Thành • Hotline / Zalo: 0915.213717 • Công cụ hỗ trợ, tham khảo dành cho giáo viên.
-                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const el = document.getElementById('kho-cong-cu-section');
+                          if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="px-5 py-2.5 rounded-full bg-white text-[#459000] hover:bg-lime-50 font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Sparkles className="w-4 h-4" />
+                        <span>Khám Phá Kho Công Cụ</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal('teacher')}
+                        className="px-5 py-2.5 rounded-full bg-[#ee7420] hover:bg-[#d96210] text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Key className="w-4 h-4" />
+                        <span>Đăng Ký / Kích Hoạt Pro</span>
+                      </button>
+
+                      <a
+                        href={BRAND.zaloUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#fff200]" />
+                        <span>Zalo: {BRAND.phone}</span>
+                      </a>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMainViewTab('students');
-                        window.history.pushState(null, '', '/hocsinh');
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-emerald-950/40 ring-2 ring-emerald-300/40 cursor-pointer"
-                      title="Chuyển sang Góc Học Sinh: Luyện Từ Vựng Siêu Trí Nhớ & Kiểm Tra Thử Online"
-                    >
-                      <GraduationCap className="w-4 h-4 text-amber-300" />
-                      <span>🎓 Sang Cổng Học Sinh &rarr;</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMainViewTab('admin');
-                        window.history.pushState(null, '', '/admin');
-                      }}
-                      className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-amber-950/40 ring-2 ring-amber-300/40 cursor-pointer"
-                      title="Đăng Nhập Quản Trị Hệ Thống (Thầy Thành)"
-                    >
-                      <Crown className="w-4 h-4 text-slate-950" />
-                      <span>👑 Đăng Nhập Admin</span>
-                    </button>
-
-                    <a
-                      href={BRAND.zaloUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
-                    >
-                      <MessageCircle className="w-4 h-4 text-teal-300" />
-                      <span>Zalo Tư Vấn Pro</span>
-                    </a>
+                  {/* Cột phải: Bệ trưng bày 4 ứng dụng chủ lực với ảnh minh họa thật */}
+                  {deviceLayoutMode === 'desktop' && (
+                  <div className="md:col-span-5 grid grid-cols-2 gap-3">
+                    {[
+                      {
+                        img: '/tronde_pro_banner.png',
+                        title: 'Trộn Đề Pro',
+                        badge: 'MathType 100%',
+                        hash: '#tron-de-kiem-tra-pro'
+                      },
+                      {
+                        img: '/giaoanNLS.png',
+                        title: 'NLS & AI (CV 5512)',
+                        badge: 'Word Add-in',
+                        hash: '#nls-ai'
+                      },
+                      {
+                        img: '/taode_tienganh.png',
+                        title: 'Đề Anh THCS & THPT',
+                        badge: '7991 & 764',
+                        hash: '#tao-de-tieng-anh'
+                      },
+                      {
+                        img: '/trolygvnn.jpg',
+                        title: 'Góc Học Sinh 6–9',
+                        badge: 'Miễn Phí 100%',
+                        isStudent: true
+                      }
+                    ].map((card, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => {
+                          if (card.isStudent) {
+                            setMainViewTab('students');
+                            window.history.pushState(null, '', '/hocsinh');
+                          } else if (card.hash) {
+                            window.location.hash = card.hash;
+                          }
+                        }}
+                        className="bg-white/95 hover:bg-white text-slate-900 rounded-2xl p-2.5 shadow-xl border border-white/60 transition-all hover:-translate-y-1 text-left cursor-pointer group"
+                      >
+                        <div className="h-20 rounded-xl overflow-hidden bg-slate-100 mb-2">
+                          <img
+                            src={card.img}
+                            alt={card.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div className="text-xs font-black text-[#111111] truncate">{card.title}</div>
+                        <div className="text-[10px] font-extrabold text-[#54aa00]">{card.badge}</div>
+                      </button>
+                    ))}
                   </div>
+                  )}
                 </div>
               </div>
             </section>
 
-            {/* BẢNG DANH MỤC ỨNG DỤNG ĐƠN GIẢN, GỌN GÀNG, KHÔNG TỐN DIỆN TÍCH */}
+            {/* KHO DANH MỤC & LƯỚI ỨNG DỤNG 3 TẦNG */}
             <TeacherCatalog
               onOpenAppModal={(app) => {
                 handleAppClick(app, { preventDefault: () => {} } as any);
               }}
               onCopyShareLink={handleCopyShareLink}
+              searchQuery={catalogSearch}
+              onSearchQueryChange={setCatalogSearch}
+              categoryFilter={catalogCategory}
+              onCategoryFilterChange={setCatalogCategory}
+              viewMode={appViewMode}
+              onViewModeChange={changeViewMode}
+              onOpenStudentPortal={() => {
+                setMainViewTab('students');
+                window.history.pushState(null, '', '/hocsinh');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenAuthModal={(tab) => openAuthModal(tab)}
+              isGreenTheme={themeMode === 'pharmacy-green' || themeMode === 'emerald-sage' || themeMode === 'royal-purple'}
+              deviceLayoutMode={deviceLayoutMode}
             />
           </>
         )}
@@ -1909,74 +2415,202 @@ export default function App() {
 
       </main>
 
-            {/* FOOTER & THONG TIN TAC GIA THEO QUY CHUAN SKILL CHIA SE & MIEN TRU TRACH NHIEM (#footer-info) */}
-      <footer id="footer-info" className={`${t.footerBg} text-white border-t ${t.footerBorder} py-4 sm:py-5 transition-colors duration-300`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            
-            {/* Nhận diện thương hiệu & Thông tin bản quyền tinh gọn */}
-            <div className="flex items-center gap-3 text-center md:text-left">
-              <div className="w-8 h-8 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 hidden sm:flex">
-                <GraduationCap className="w-4 h-4 text-cyan-400" />
-              </div>
-              <div className="space-y-0.5 text-xs">
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 font-bold text-white">
-                  <a href="https://dekiemtraso.com" className="text-cyan-400 hover:underline">
-                    dekiemtraso.com
-                  </a>
-                  <span className="text-slate-600 hidden sm:inline">•</span>
-                  <span className="text-slate-200">Tác giả: Thầy Đinh Thành</span>
-                  <span className="text-slate-600 hidden sm:inline">•</span>
-                  <span className="text-slate-400 font-normal">© 2026 Giáo Viên AI</span>
-                </div>
-                <p className="text-[11px] text-slate-400">
-                  Phần mềm hỗ trợ tạo đề kiểm tra &amp; tiện ích giáo dục tham khảo chuẩn BGD&amp;ĐT
-                </p>
+            {/* FOOTER 4 CỘT ĐẦY ĐỦ THÔNG TIN WEB THEO PHONG CÁCH XANH LÁ #54aa00 (#footer-info) */}
+      <footer id="footer-info" className={`${t.footerBg} text-white border-t ${t.footerBorder} pt-8 pb-5 transition-colors duration-300`}>
+        <div className={`${deviceLayoutMode === 'mobile' ? 'max-w-[480px]' : 'max-w-[1320px]'} mx-auto px-3 sm:px-5 lg:px-6 space-y-6`}>
+          {/* Thanh thống kê truy cập gọn gàng */}
+          <VisitorStatsBar variant="compact" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs sm:text-[13px]">
+            {/* CỘT 1: THÔNG TIN TÁC GIẢ & WEBSITE */}
+            <div className="space-y-2.5">
+              <h4 className="font-black text-sm uppercase tracking-wide text-white border-b border-white/25 pb-1.5">
+                GIÁO VIÊN AI TOÀN NĂNG
+              </h4>
+              <p className="text-lime-50 leading-relaxed">
+                <strong>Website:</strong>{' '}
+                <a href="https://dekiemtraso.com" className="underline font-bold text-white">
+                  dekiemtraso.com
+                </a>
+              </p>
+              <p className="text-lime-50">
+                <strong>Tác giả:</strong> Thầy giáo Đinh Văn Thành
+              </p>
+              <p className="text-lime-50">
+                <strong>Hotline / Zalo:</strong>{' '}
+                <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="font-black text-[#fff200] hover:underline">
+                  {BRAND.phone}
+                </a>
+              </p>
+              <p className="text-[11px] text-lime-100/90 italic">
+                Công cụ hỗ trợ, tham khảo dành cho giáo viên.
+              </p>
+              <div className="flex items-center gap-2 pt-1">
+                <a
+                  href={BRAND.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-full bg-white text-[#459000] font-black text-[11px] hover:bg-lime-50 transition inline-flex items-center gap-1"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Zalo</span>
+                </a>
+                <a
+                  href={BRAND.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-[11px] transition inline-flex items-center gap-1"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Facebook</span>
+                </a>
               </div>
             </div>
 
-            {/* Các nút liên kết & Cổng Quản trị 3D Glassmorphism tinh gọn */}
-            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-bold shrink-0">
+            {/* CỘT 2: DANH MỤC CÔNG CỤ */}
+            <div className="space-y-2">
+              <h4 className="font-black text-sm uppercase tracking-wide text-white border-b border-white/25 pb-1.5">
+                DANH MỤC CÔNG CỤ
+              </h4>
+              <ul className="space-y-1.5 text-lime-50 font-medium">
+                {[
+                  { label: 'Đề kiểm tra THCS (CV 7991)', cat: 'THCS' },
+                  { label: 'Đề kiểm tra THPT (QĐ 764)', cat: 'THPT' },
+                  { label: 'Đề Tiểu học (Thông tư 27)', cat: 'TIỂU HỌC' },
+                  { label: 'Giáo án CV 5512 & Năng lực số', cat: 'CV 5512' },
+                  { label: 'Trộn đề Pro & Tiện ích Word/PDF', cat: 'TIỆN ÍCH' }
+                ].map((item) => (
+                  <li key={item.cat}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMainViewTab('teachers');
+                        setCatalogCategory(item.cat);
+                        setCatalogSearch('');
+                        const el = document.getElementById('kho-cong-cu-section');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="hover:text-[#fff200] hover:underline transition text-left cursor-pointer"
+                    >
+                      • {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* CỘT 3: TÀI KHOẢN & HƯỚNG DẪN */}
+            <div className="space-y-2">
+              <h4 className="font-black text-sm uppercase tracking-wide text-white border-b border-white/25 pb-1.5">
+                TÀI KHOẢN &amp; HỖ TRỢ
+              </h4>
+              <ul className="space-y-1.5 text-lime-50 font-medium">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('teacher')}
+                    className="hover:text-[#fff200] hover:underline transition cursor-pointer"
+                  >
+                    • Đăng ký / Kích hoạt Giáo viên
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('lookup')}
+                    className="hover:text-[#fff200] hover:underline transition cursor-pointer"
+                  >
+                    • Tra cứu bản quyền theo Mã máy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMainViewTab('students');
+                      window.history.pushState(null, '', '/hocsinh');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="hover:text-[#fff200] hover:underline transition cursor-pointer"
+                  >
+                    • Góc Học Sinh (Miễn phí 100%)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openHsgPortal}
+                    className="hover:text-[#fff200] hover:underline transition cursor-pointer"
+                  >
+                    • Ôn Thi Học Sinh Giỏi (6–9)
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMainViewTab('admin');
+                      window.history.pushState(null, '', '/admin');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="hover:text-[#fff200] hover:underline transition cursor-pointer"
+                  >
+                    • Cổng Quản Trị Admin
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* CỘT 4: TỔNG ĐÀI HỖ TRỢ ZALO & BẢO MẬT */}
+            <div className="space-y-3">
+              <h4 className="font-black text-sm uppercase tracking-wide text-white border-b border-white/25 pb-1.5">
+                HỖ TRỢ KỸ THUẬT 24/7
+              </h4>
               <a
                 href={BRAND.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white transition-all flex items-center gap-1.5 shadow-[0_4px_12px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.4)] border border-emerald-400/40"
-                title={`Hotline / Zalo hỗ trợ cài đặt & trải nghiệm: ${BRAND.phone}`}
+                className="block p-3.5 rounded-2xl border-2 border-white/75 bg-white/10 hover:bg-white/20 transition text-center space-y-1"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Zalo: {BRAND.phone}</span>
+                <div className="text-[11px] uppercase tracking-wider font-bold text-lime-100">
+                  Zalo Tư Vấn &amp; Kích Hoạt Pro
+                </div>
+                <div className="text-xl font-black text-[#fff200] tracking-wide">
+                  {BRAND.phone}
+                </div>
+                <div className="text-[11px] text-white font-semibold">
+                  Nhấn để chat trực tiếp Thầy Thành →
+                </div>
               </a>
-
-              <a
-                href={BRAND.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white border border-white/15 backdrop-blur-md transition-all flex items-center gap-1.5"
-                title="Trang Facebook tác giả"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                <span>Facebook</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMainViewTab('admin');
-                  window.location.hash = '#admin';
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 hover:text-amber-200 font-bold border border-amber-400/30 backdrop-blur-md transition-all flex items-center gap-1.5 cursor-pointer"
-                title="Cổng Quản Trị Hệ Thống"
-              >
-                <Crown className="w-3.5 h-3.5 text-amber-400" />
-                <span>Admin</span>
-              </button>
+              <p className="text-[11px] text-lime-50/90 leading-relaxed">
+                Khuyên dùng bản nén <strong>.zip (Pass: 123)</strong> khi tải bộ cài Desktop &amp; Add-in Word.
+              </p>
             </div>
+          </div>
 
+          <div className="pt-4 border-t border-white/25 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-lime-50">
+            <div>
+              © 2026 Bản quyền thuộc về <strong>Giáo Viên AI Toàn Năng (dekiemtraso.com)</strong> • Tác giả: <strong>Đinh Thành ({BRAND.phone})</strong>
+            </div>
+            <div className="font-semibold">
+              Công cụ hỗ trợ, tham khảo dành cho giáo viên.
+            </div>
           </div>
         </div>
       </footer>
+
+      {/* NÚT LÊN ĐẦU TRANG (BACK TO TOP MÀU ĐỎ #e53935 GIỐNG MẪU) */}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-lg bg-[#e53935] hover:bg-[#c62828] text-white shadow-lg flex items-center justify-center transition cursor-pointer"
+          aria-label="Lên đầu trang"
+          title="Lên đầu trang"
+        >
+          <ChevronUp className="w-5 h-5 stroke-[2.5]" />
+        </button>
+      )}
 
       {/* THÔNG BÁO TOAST KHI CHUYỂN GIAO DIỆN HOẶC BỐ CỤC */}
       {themeToast && (
@@ -2203,6 +2837,31 @@ export default function App() {
           onClose={() => setShowTrialModal(false)}
         />
       )}
+
+      {/* MODAL ĐĂNG KÝ / ĐĂNG NHẬP / TRA CỨU BẢN QUYỀN TÍCH HỢP */}
+      <AuthHubModal
+        isOpen={showAuthModal}
+        initialTab={authModalTab}
+        onClose={() => setShowAuthModal(false)}
+        onOpenStudentPortal={(tab) => {
+          setMainViewTab('students');
+          if (tab === 'hsg') {
+            setRequestedStudentTab('hsg');
+            window.history.pushState(null, '', '/hocsinh?tab=hsg');
+          } else {
+            setRequestedStudentTab('vocab');
+            window.history.pushState(null, '', '/hocsinh');
+          }
+          setRequestedStudentTabSeq(prev => prev + 1);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onAdminLoginSuccess={() => {
+          setIsAdminSession(true);
+          setMainViewTab('admin');
+          window.history.pushState(null, '', '/admin');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
       {/* FLOATING TOAST THÔNG BÁO SAO CHÉP LINK GỬI KHÁCH THÀNH CÔNG */}
       {copyToast.visible && (
         <div className="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 z-50 max-w-sm bg-slate-950/95 border-2 border-emerald-500 text-white p-4 rounded-2xl shadow-2xl shadow-emerald-950/60 flex items-start gap-3 backdrop-blur-md animate-bounce">

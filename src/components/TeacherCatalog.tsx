@@ -1,18 +1,22 @@
-import React, { useState } from 'react';
-import { 
-  Search, 
-  Download, 
-  Sparkles, 
-  MessageCircle, 
-  ExternalLink, 
-  Filter, 
-  CheckCircle2, 
-  FileText, 
-  Layers, 
-  Share2, 
+import React, { useState, useRef } from 'react';
+import {
+  Search,
+  Download,
+  Sparkles,
+  MessageCircle,
+  Filter,
+  Share2,
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  ListFilter,
+  ArrowRight,
   Laptop,
-  Check,
-  ShieldCheck
+  Key,
+  GraduationCap,
+  CheckCircle2,
+  FolderArchive
 } from 'lucide-react';
 import { apps, AppCard } from '../data/apps';
 import { BRAND } from '../config/brand';
@@ -20,14 +24,21 @@ import { BRAND } from '../config/brand';
 interface TeacherCatalogProps {
   onOpenAppModal: (app: AppCard) => void;
   onCopyShareLink: (url: string, title: string, e: React.MouseEvent) => void;
+  searchQuery?: string;
+  onSearchQueryChange?: (q: string) => void;
+  categoryFilter?: string;
+  onCategoryFilterChange?: (cat: string) => void;
+  viewMode?: 'grid' | 'compact';
+  onViewModeChange?: (mode: 'grid' | 'compact') => void;
+  onOpenStudentPortal?: () => void;
+  onOpenAuthModal?: (tab: 'teacher' | 'student' | 'lookup' | 'admin') => void;
+  isGreenTheme?: boolean;
+  deviceLayoutMode?: 'desktop' | 'mobile';
 }
 
-// CDN lưu trữ bộ cài đặt tốc độ cao GitHub Releases (tag v3.0-nls)
-// Kho Google Drive chính thức tốc độ cao, không bao giờ bị chặn virus
 const CDN_BASE = 'https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls';
 
-// Bảng ánh xạ link tải file .exe hoặc .zip cho từng phần mềm (100% link thật CDN)
-const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
+export const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
   'tron-de-kiem-tra-pro': {
     exe: `${CDN_BASE}/Trung_Tam_Tao_De_THCS.exe`,
     zip: `${CDN_BASE}/Trung_Tam_Tao_De_THCS_Pass_123.zip`
@@ -119,6 +130,10 @@ const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
     exe: `${CDN_BASE}/Cai_Dat_TaoDe_SinhHoc_THPT.exe`,
     zip: `${CDN_BASE}/Tao_De_SinhHoc_THPT_Pass_123.zip`
   },
+  'tao-de-tin-thpt': {
+    exe: `${CDN_BASE}/Cai_Dat_TaoDe_TinHoc_THPT.exe`,
+    zip: `${CDN_BASE}/Tao_De_TinHoc_THPT_Pass_123.zip`
+  },
   'tao-de-lichsu-thpt': {
     exe: `${CDN_BASE}/Cai_Dat_TaoDe_LichSu_THPT.exe`,
     zip: `${CDN_BASE}/Tao_De_LichSu_THPT_Pass_123.zip`
@@ -126,10 +141,6 @@ const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
   'tao-de-diali-thpt': {
     exe: `${CDN_BASE}/Cai_Dat_TaoDe_DiaLi_THPT.exe`,
     zip: `${CDN_BASE}/Tao_De_DiaLi_THPT_Pass_123.zip`
-  },
-  'tao-de-tin-thpt': {
-    exe: `${CDN_BASE}/Cai_Dat_TaoDe_TinHoc_THPT.exe`,
-    zip: `${CDN_BASE}/Tao_De_TinHoc_THPT_Pass_123.zip`
   },
   'tao-de-cn-thpt': {
     exe: `${CDN_BASE}/Cai_Dat_TaoDe_CongNghe_THPT.exe`,
@@ -163,11 +174,9 @@ const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
   },
   'sinhdebienthe': {
     zip: `${CDN_BASE}/Sinh_3_De_Bien_The_VIP_Pass_123.zip`
-  },
+  }
 };
 
-
-// ==================== BẢNG DỮ LIỆU ĐẶC BIỆT: THANH 3D TRONG SUỐT VỚI CHỮ NGẮN GỌN, TƯƠNG PHẢN CAO CHO TỪNG APP ====================
 export interface AppHighlightInfo {
   icon: string;
   shortText: string;
@@ -406,359 +415,798 @@ export const APP_HIGHLIGHT_BARS: Record<string, AppHighlightInfo> = {
   }
 };
 
-export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({ 
-  onOpenAppModal, 
-  onCopyShareLink 
+// 8 Danh mục trực quan giống hàng "Danh mục sản phẩm" của trang mẫu
+const CATEGORY_CARDS = [
+  {
+    id: 'THCS',
+    title: 'Đề Kiểm Tra THCS (CV 7991)',
+    image: '/taode_tienganh.png',
+    filterKey: 'THCS',
+    countText: '11 môn chuẩn'
+  },
+  {
+    id: 'THPT',
+    title: 'Đề Kiểm Tra THPT (QĐ 764)',
+    image: '/taode_tienganh_thpt.png',
+    filterKey: 'THPT',
+    countText: '11 môn 2025+'
+  },
+  {
+    id: 'TIỂU HỌC',
+    title: 'Đề Tiểu Học (Thông Tư 27)',
+    image: '/taode_tienganh_tieuhoc.png',
+    filterKey: 'TIỂU HỌC',
+    countText: 'Anh & Tiếng Việt'
+  },
+  {
+    id: 'CV 5512',
+    title: 'Giáo Án 5512 & Năng Lực Số',
+    image: '/giaoanNLS.png',
+    filterKey: 'CV 5512',
+    countText: 'Tích hợp AI'
+  },
+  {
+    id: 'TRON_DE',
+    title: 'Trộn Đề & Sinh Biến Thể',
+    image: '/tronde_pro_banner.png',
+    filterKey: 'ALL',
+    searchPreset: 'trộn đề',
+    countText: 'Giữ 100% MathType'
+  },
+  {
+    id: 'AUDIO',
+    title: 'Smart Listening MP3 Chuẩn',
+    image: '/smart_listening_icon.png',
+    filterKey: 'TIỆN ÍCH',
+    searchPreset: 'nghe',
+    countText: 'Giọng bản ngữ'
+  },
+  {
+    id: 'TIỆN ÍCH',
+    title: 'Word, MathStudio & PDF',
+    image: '/congthucmathtype.jpg',
+    filterKey: 'TIỆN ÍCH',
+    countText: 'Tiện ích sư phạm'
+  },
+  {
+    id: 'HOC_SINH',
+    title: 'Góc Học Sinh & Ôn Thi HSG',
+    image: '/trolygvnn.jpg',
+    filterKey: 'STUDENT_PORTAL',
+    countText: 'Miễn phí 100%'
+  }
+];
+
+export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
+  onOpenAppModal,
+  onCopyShareLink,
+  searchQuery: controlledSearch,
+  onSearchQueryChange,
+  categoryFilter: controlledCategory,
+  onCategoryFilterChange,
+  viewMode: controlledViewMode,
+  onViewModeChange,
+  onOpenStudentPortal,
+  onOpenAuthModal,
+  isGreenTheme = true,
+  deviceLayoutMode = 'desktop'
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
+  const isMobile = deviceLayoutMode === 'mobile';
+  const [internalSearch, setInternalSearch] = useState('');
+  const [internalCategory, setInternalCategory] = useState<string>('ALL');
+  const [internalViewMode, setInternalViewMode] = useState<'grid' | 'compact'>('grid');
+  const [showAllApps, setShowAllApps] = useState(false);
+  const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
 
-  // Lọc danh sách app
-  const filteredApps = apps.filter(app => {
+  const searchQuery = controlledSearch !== undefined ? controlledSearch : internalSearch;
+  const setSearchQuery = (val: string) => {
+    setInternalSearch(val);
+    if (onSearchQueryChange) onSearchQueryChange(val);
+  };
+
+  const categoryFilter = controlledCategory !== undefined ? controlledCategory : internalCategory;
+  const setCategoryFilter = (cat: string) => {
+    setInternalCategory(cat);
+    if (onCategoryFilterChange) onCategoryFilterChange(cat);
+  };
+
+  const viewMode = controlledViewMode !== undefined ? controlledViewMode : internalViewMode;
+  const setViewMode = (m: 'grid' | 'compact') => {
+    setInternalViewMode(m);
+    if (onViewModeChange) onViewModeChange(m);
+  };
+
+  const filteredApps = apps.filter((app) => {
     if (!app.active) return false;
-    const matchCategory = 
+    const matchCategory =
       categoryFilter === 'ALL' ||
-      (categoryFilter === 'TIỂU HỌC' && (app.levelBadge === 'TIỂU HỌC' || app.category.includes('TIỂU HỌC'))) ||
-      (categoryFilter === 'THCS' && (app.levelBadge === 'THCS' || app.category.includes('THCS'))) ||
-      (categoryFilter === 'THPT' && (app.levelBadge === 'THPT' || app.category.includes('THPT'))) ||
-      (categoryFilter === 'CV 5512' && (app.levelBadge === 'CV 5512' || app.category.includes('5512'))) ||
-      (categoryFilter === 'TIỆN ÍCH' && (app.levelBadge === 'TIỆN ÍCH' || app.category.includes('TIỆN ÍCH')));
+      (categoryFilter === 'TIỂU HỌC' &&
+        (app.levelBadge === 'TIỂU HỌC' || app.category.includes('TIỂU HỌC'))) ||
+      (categoryFilter === 'THCS' &&
+        (app.levelBadge === 'THCS' || app.category.includes('THCS'))) ||
+      (categoryFilter === 'THPT' &&
+        (app.levelBadge === 'THPT' || app.category.includes('THPT'))) ||
+      (categoryFilter === 'CV 5512' &&
+        (app.levelBadge === 'CV 5512' || app.category.includes('5512'))) ||
+      (categoryFilter === 'TIỆN ÍCH' &&
+        (app.levelBadge === 'TIỆN ÍCH' ||
+          app.category.includes('TIỆN ÍCH') ||
+          app.category.includes('TẠO ĐỀ & TRỘN ĐỀ')));
 
-    const matchSearch = searchQuery.trim() === '' ||
-      app.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      app.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      app.category.toLowerCase().includes(searchQuery.toLowerCase());
+    const q = searchQuery.trim().toLowerCase();
+    const matchSearch =
+      q === '' ||
+      app.title.toLowerCase().includes(q) ||
+      app.description.toLowerCase().includes(q) ||
+      app.category.toLowerCase().includes(q) ||
+      (APP_HIGHLIGHT_BARS[app.id]?.shortText || '').toLowerCase().includes(q);
 
     return matchCategory && matchSearch;
   });
 
+  const isFiltering = categoryFilter !== 'ALL' || searchQuery.trim() !== '';
+  const visibleApps = isFiltering || showAllApps ? filteredApps : filteredApps.slice(0, 12);
+
+  const scrollCategories = (dir: 'left' | 'right') => {
+    if (!categoryScrollRef.current) return;
+    const offset = dir === 'left' ? -320 : 320;
+    categoryScrollRef.current.scrollBy({ left: offset, behavior: 'smooth' });
+  };
+
+  const handleCategoryCardClick = (card: (typeof CATEGORY_CARDS)[number]) => {
+    if (card.filterKey === 'STUDENT_PORTAL') {
+      if (onOpenStudentPortal) onOpenStudentPortal();
+      return;
+    }
+    setCategoryFilter(card.filterKey);
+    if (card.searchPreset) {
+      setSearchQuery(card.searchPreset);
+    } else {
+      setSearchQuery('');
+    }
+    const el = document.getElementById('kho-cong-cu-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      {/* THANH LỌC TAB 3D TRONG SUỐT & TÌM KIẾM NHANH */}
-      <div className="backdrop-blur-md bg-white/75 dark:bg-slate-900/75 p-3.5 sm:p-4 rounded-3xl border border-white/60 dark:border-slate-800/80 shadow-[0_8px_30px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300 mr-1 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-600 animate-ping" />
-            <Filter className="w-3.5 h-3.5 text-blue-600" />
-            <span>Phân loại:</span>
+    <div className={`${isMobile ? 'max-w-[480px]' : 'max-w-[1320px]'} mx-auto px-3 sm:px-5 lg:px-6 py-5 space-y-8`}>
+      {/* =====================================================================
+          TẦNG 1: DANH MỤC SẢN PHẨM / CÔNG CỤ (8 Ô VUÔNG TRẮNG GIỐNG MẪU)
+         ===================================================================== */}
+      <section aria-label="Danh mục công cụ">
+        <div className="flex items-center justify-between mb-3.5">
+          <h2 className={`text-lg sm:text-xl font-black tracking-tight ${isGreenTheme ? 'text-[#111111]' : 'text-white'}`}>
+            Danh mục công cụ giáo dục
+          </h2>
+          <span className={`text-xs font-bold hidden sm:inline ${isGreenTheme ? 'text-[#54aa00]' : 'text-lime-300'}`}>
+            Bấm để lọc nhanh theo cấp học &amp; chuyên môn
           </span>
-          {[
-            { id: 'ALL', icon: '✨', label: 'Tất Cả', sub: `${apps.length} App` },
-            { id: 'THCS', icon: '📐', label: 'THCS', sub: 'CV 7991' },
-            { id: 'THPT', icon: '🏛️', label: 'THPT', sub: 'QĐ 764' },
-            { id: 'TIỂU HỌC', icon: '🎒', label: 'Tiểu Học', sub: 'TT 27' },
-            { id: 'CV 5512', icon: '📋', label: 'Giáo Án', sub: '5512 & NLS' },
-            { id: 'TIỆN ÍCH', icon: '⚡', label: 'Tiện Ích', sub: 'Trợ Lý AI' }
-          ].map(tab => {
-            const isAct = categoryFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setCategoryFilter(tab.id)}
-                className={`relative px-3.5 py-2 rounded-2xl text-xs font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 active:scale-95 ${
-                  isAct
-                    ? 'bg-gradient-to-b from-blue-600 via-indigo-600 to-blue-700 text-white font-black shadow-[0_6px_18px_rgba(37,99,235,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] border border-blue-400/50 -translate-y-0.5'
-                    : 'bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 hover:text-blue-600 font-extrabold border border-slate-200/90 dark:border-slate-700/80 shadow-[0_2px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.9)]'
-                }`}
-              >
-                <span className="text-sm">{tab.icon}</span>
-                <span>{tab.label}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                  isAct ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300'
-                }`}>
-                  {tab.sub}
-                </span>
-              </button>
-            );
-          })}
         </div>
 
-        {/* Ô TÌM KIẾM NHANH 3D TRONG SUỐT */}
-        <div className="relative min-w-[260px] flex-1 sm:flex-initial">
-          <Search className="w-4 h-4 text-blue-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder="Tìm môn học, lớp hoặc tên công cụ..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder:text-slate-400 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)] backdrop-blur-xs"
-          />
+        <div className="relative group">
+          <button
+            type="button"
+            onClick={() => scrollCategories('left')}
+            className="hidden md:flex lg:hidden absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#54aa00] text-[#54aa00] hover:bg-[#54aa00] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
+            aria-label="Cuộn sang trái"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            ref={categoryScrollRef}
+            className={
+              isMobile
+                ? 'grid grid-cols-2 gap-2.5'
+                : 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3'
+            }
+          >
+            {CATEGORY_CARDS.map((card) => {
+              const isSelected =
+                categoryFilter === card.filterKey &&
+                (!card.searchPreset || searchQuery.toLowerCase() === card.searchPreset);
+
+              return (
+                <button
+                  key={card.id}
+                  type="button"
+                  onClick={() => handleCategoryCardClick(card)}
+                  className={`bg-white rounded-xl p-2.5 border text-center transition-all duration-200 flex flex-col items-center justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md ${
+                    isSelected
+                      ? 'border-[#54aa00] ring-2 ring-[#54aa00]/30 shadow-md'
+                      : 'border-slate-200 shadow-xs'
+                  }`}
+                >
+                  <div className="w-full h-20 rounded-lg bg-slate-50 border border-slate-100 overflow-hidden flex items-center justify-center mb-2">
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="text-[12px] font-bold text-[#111111] leading-snug line-clamp-2">
+                      {card.title}
+                    </div>
+                    <div className="text-[10px] font-bold text-[#54aa00]">
+                      {card.countText}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollCategories('right')}
+            className="hidden md:flex lg:hidden absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border-2 border-[#54aa00] text-[#54aa00] hover:bg-[#54aa00] hover:text-white items-center justify-center shadow-md transition cursor-pointer"
+            aria-label="Cuộn sang phải"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
-      </div>
+      </section>
 
-      {/* THÔNG BÁO CHUNG 3D TRONG SUỐT: LIÊN TỤC UPDATE & GHI NHẬN Ý KIẾN THẦY CÔ */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0C2340]/95 via-[#123660]/90 to-[#0A1A2E]/95 text-white p-4 sm:p-5 border border-cyan-400/40 shadow-[0_12px_32px_rgba(12,35,64,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md">
-        {/* Hiệu ứng hào quang ánh sáng 3D đa chiều */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-cyan-400/15 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          {/* Cột trái: Thông điệp Liên tục update & Ghi nhận hoàn thiện */}
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Huy hiệu 3D: LIÊN TỤC UPDATE */}
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 shadow-[0_3px_10px_rgba(245,158,11,0.45),inset_0_1px_0_rgba(255,255,255,0.7)] animate-pulse">
-                <Sparkles className="w-3.5 h-3.5 fill-current" />
-                <span>LIÊN TỤC UPDATE 2026</span>
-              </span>
-
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 shadow-xs">
-                <ShieldCheck className="w-3.5 h-3.5 text-cyan-300" />
-                <span>Chuẩn BGD&ĐT • 100% An Toàn</span>
-              </span>
+      {/* =====================================================================
+          TẦNG 2: KHO CÔNG CỤ NỔI BẬT & DANH SÁCH ĐẦY ĐỦ (LƯỚI 4 CỘT / BẢNG)
+         ===================================================================== */}
+      <section id="kho-cong-cu-section" className="space-y-4 scroll-mt-24">
+        {/* Thanh tiêu đề + Lọc + Chuyển đổi Thẻ lưới / Bảng */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-1.5 h-7 rounded-full bg-[#54aa00]" />
+              <div>
+                <h2 className="text-lg sm:text-xl font-black text-[#111111] leading-tight">
+                  Phần Mềm &amp; Công Cụ Giáo Dục Nổi Bật
+                </h2>
+                <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
+                  Trải nghiệm trực tuyến 5 lượt miễn phí • Tải bản cài đặt <strong className="text-[#54aa00]">.zip (Pass: 123)</strong> an toàn, siêu tốc
+                </p>
+              </div>
             </div>
 
-            <div>
-              <h3 className="text-sm sm:text-base font-extrabold text-white tracking-tight flex items-center gap-2">
-                <span>📢</span>
-                <span>Hệ sinh thái phần mềm được <strong className="text-amber-300 underline decoration-amber-400/60 font-black">LIÊN TỤC UPDATE</strong> đồng hành cùng Thầy/Cô</span>
-              </h3>
-              <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed mt-1">
-                Tác giả <strong className="text-cyan-300 font-bold">Thầy giáo Đinh Thành</strong> luôn trân trọng lắng nghe &amp; ghi nhận mọi yêu cầu nâng cấp, bổ sung môn học, tối ưu hóa tính năng cũng như sửa app theo góp ý thực tế của quý Thầy/Cô trên toàn quốc để các ứng dụng ngày càng hoàn thiện, phục vụ đắc lực nhất cho công tác giảng dạy &amp; ra đề kiểm tra.
-              </p>
-            </div>
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* Ô tìm kiếm tại chỗ */}
+              <div className="relative min-w-[210px] sm:min-w-[250px]">
+                <Search className="w-4 h-4 text-[#54aa00] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Tìm môn học, lớp hoặc app..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-full border border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-400 font-semibold focus:outline-none focus:ring-2 focus:ring-[#54aa00] focus:bg-white"
+                />
+              </div>
 
-            {/* Hướng dẫn tải an toàn .zip Pass 123 */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300 pt-1.5 border-t border-white/10">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Khuyên dùng: Tải bản nén <strong className="text-amber-300 font-bold font-mono bg-white/10 px-1.5 py-0.2 rounded border border-white/15">.zip (Pass: 123)</strong> để tải siêu tốc, không bị chặn nhầm.</span>
-              </span>
-              <span className="hidden sm:inline text-white/30">•</span>
-              <span>Hoặc chọn bản <strong className="text-cyan-200 font-bold">.exe</strong> cài trực tiếp qua Google Drive / Cloud CDN.</span>
+              {/* Bộ chuyển Thẻ lưới / Bảng */}
+              <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`px-3 py-1.5 rounded-full font-bold flex items-center gap-1 transition cursor-pointer ${
+                    viewMode === 'grid'
+                      ? 'bg-[#54aa00] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Thẻ lưới</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('compact')}
+                  className={`px-3 py-1.5 rounded-full font-bold flex items-center gap-1 transition cursor-pointer ${
+                    viewMode === 'compact'
+                      ? 'bg-[#54aa00] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <ListFilter className="w-3.5 h-3.5" />
+                  <span>Bảng danh mục</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Cột phải: Nút 3D tương tác gửi yêu cầu & Hotline Zalo */}
-          <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
-            <a
-              href={BRAND.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-xs shadow-[0_6px_18px_rgba(16,185,129,0.4),inset_0_1px_0_rgba(255,255,255,0.4)] border border-emerald-400/50 flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95 cursor-pointer text-center"
-              title="Gửi tin nhắn Zalo yêu cầu nâng cấp tính năng hoặc sửa app trực tiếp tới Thầy Đinh Thành"
-            >
-              <MessageCircle className="w-4 h-4 text-white shrink-0" />
-              <span>Góp Ý &amp; Yêu Cầu Nâng Cấp App</span>
-            </a>
-
-            <div className="text-[10px] text-slate-300 text-center font-medium">
-              Hotline / Zalo Thầy Thành: <strong className="text-amber-300 font-bold">{BRAND.phone}</strong> (24/7)
-            </div>
+          {/* Thanh Tab phân loại khoa học */}
+          <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-slate-100">
+            <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5 text-[#54aa00]" />
+              <span>Bộ lọc:</span>
+            </span>
+            {[
+              { id: 'ALL', label: 'Tất Cả', sub: `${apps.filter((a) => a.active).length}` },
+              { id: 'THCS', label: 'THCS (CV 7991)', sub: '11 môn' },
+              { id: 'THPT', label: 'THPT (QĐ 764)', sub: '11 môn' },
+              { id: 'TIỂU HỌC', label: 'Tiểu Học (TT 27)', sub: 'Anh & Việt' },
+              { id: 'CV 5512', label: 'Giáo Án 5512 & NLS', sub: 'AI' },
+              { id: 'TIỆN ÍCH', label: 'Tiện Ích & Trộn Đề', sub: 'Word/PDF' }
+            ].map((tab) => {
+              const isAct = categoryFilter === tab.id && searchQuery === '';
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setCategoryFilter(tab.id);
+                    if (tab.id === 'ALL') setSearchQuery('');
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+                    isAct || (categoryFilter === tab.id && tab.id !== 'ALL')
+                      ? 'bg-[#54aa00] text-white shadow-xs'
+                      : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#459000]'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isAct || (categoryFilter === tab.id && tab.id !== 'ALL')
+                        ? 'bg-white/25 text-white'
+                        : 'bg-white text-slate-500'
+                    }`}
+                  >
+                    {tab.sub}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
-      </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
-            <thead className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white font-bold border-b border-blue-800 shadow-sm">
-              <tr>
-                <th className="py-3 px-3 w-10 text-center">STT</th>
-                <th className="py-3 px-3 min-w-[200px]">Tên Phần Mềm & Ứng Dụng</th>
-                <th className="py-3 px-3 min-w-[120px]">Cấp Học / Môn</th>
-                <th className="py-3 px-3 min-w-[340px]">✨ Tính Năng Nổi Bật (3D Glass)</th>
-                <th className="py-3 px-3 text-center min-w-[130px]">Trải Nghiệm Trực Tuyến</th>
-                <th className="py-3 px-3 text-center min-w-[170px]">Tải Bộ Cài Đặt</th>
-                <th className="py-3 px-3 text-center min-w-[150px]">Hỗ Trợ Cài Đặt</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {filteredApps.length > 0 ? (
-                filteredApps.map((app, idx) => {
+        {/* HIỂN THỊ DẠNG THẺ LƯỚI (MẶC ĐỊNH GIỐNG TRANG MẪU) */}
+        {viewMode === 'grid' ? (
+          <>
+            {visibleApps.length > 0 ? (
+              <div className={isMobile ? 'grid grid-cols-1 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'}>
+                {visibleApps.map((app) => {
                   const downloads = APP_DOWNLOAD_LINKS[app.id] || {};
+                  const hl = APP_HIGHLIGHT_BARS[app.id];
+                  const isFree = (app.badge || '').toUpperCase().includes('MIỄN PHÍ');
+                  const isAdminOnly = (app.badge || '').toUpperCase().includes('ADMIN');
+
                   return (
-                    <tr 
-                      key={app.id} 
-                      className="hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-all duration-200 group hover:shadow-[0_4px_16px_rgba(37,99,235,0.06)]"
+                    <div
+                      key={app.id}
+                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-lg transition-all duration-200 overflow-hidden flex flex-col justify-between group"
                     >
-                      {/* STT */}
-                      <td className="py-3 px-3 text-center text-slate-400 font-mono font-semibold">
-                        {idx + 1}
-                      </td>
+                      {/* Ảnh minh họa + Huy hiệu */}
+                      <div
+                        onClick={() => onOpenAppModal(app)}
+                        className="relative h-44 bg-slate-50 border-b border-slate-100 overflow-hidden cursor-pointer"
+                      >
+                        {!imgErrors[app.id] && app.image ? (
+                          <img
+                            src={app.image}
+                            alt={app.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            onError={() =>
+                              setImgErrors((prev) => ({ ...prev, [app.id]: true }))
+                            }
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center bg-emerald-50 text-[#54aa00] p-4 text-center">
+                            <span className="text-3xl mb-1">{hl?.icon || '📚'}</span>
+                            <span className="text-xs font-black">{app.levelBadge || 'GIÁO DỤC'}</span>
+                          </div>
+                        )}
 
-                      {/* TÊN PHẦN MỀM */}
-                      <td className="py-3 px-3">
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => onOpenAppModal(app)}
-                            className="font-bold text-slate-900 dark:text-white hover:text-blue-600 transition text-left cursor-pointer flex items-center gap-1.5"
-                          >
-                            <span>{app.title}</span>
-                          </button>
-                        </div>
-                        <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="text-[10px] px-2 py-0.5 rounded-md font-black bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_2px_6px_rgba(37,99,235,0.3),inset_0_1px_0_rgba(255,255,255,0.4)] border border-blue-400/40">
-                            {app.badge || 'PRO'}
-                          </span>
-                          <button
-                            onClick={(e) => onCopyShareLink(app.url, app.title, e)}
-                            className="text-[10px] text-slate-400 hover:text-blue-600 transition inline-flex items-center gap-0.5"
-                            title="Sao chép link gửi cho đồng nghiệp"
-                          >
-                            <Share2 className="w-2.5 h-2.5" />
-                            <span>Link</span>
-                          </button>
-                        </div>
-                      </td>
-
-                      {/* CẤP HỌC / MÔN */}
-                      <td className="py-3 px-3">
-                        <span className="px-2.5 py-0.5 rounded-lg font-black text-[11px] bg-gradient-to-r from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300/80 dark:border-slate-600 shadow-[0_2px_4px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)]">
+                        {/* Badge Góc Trái: Cấp học */}
+                        <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-white/95 text-[#111111] border border-slate-200 shadow-xs">
                           {app.levelBadge || 'TIỆN ÍCH'}
                         </span>
-                        <p className="text-[10px] text-slate-400 mt-0.5 truncate max-w-[130px]">
-                          {app.category}
-                        </p>
-                      </td>
 
-                      {/* TÍNH NĂNG NỔI BẬT: THANH 3D TRONG SUỐT VỚI CHỮ NGẮN GỌN, TƯƠNG PHẢN CAO */}
-                      <td className="py-2 px-3 min-w-[340px]">
-                        {(() => {
-                          const hl = APP_HIGHLIGHT_BARS[app.id] || {
-                            icon: '⚡',
-                            shortText: app.description.length > 70 ? app.description.slice(0, 68) + '...' : app.description,
-                            tag: app.levelBadge || 'PRO 2026',
-                            theme: 'blue' as const
-                          };
-
-                          const themeStyles = {
-                            blue: {
-                              bar: 'bg-gradient-to-r from-blue-500/10 via-indigo-500/10 to-sky-500/10 border-blue-300/70 dark:border-blue-400/40 text-blue-950 dark:text-blue-50 shadow-[0_3px_12px_rgba(37,99,235,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-blue-500/80 hover:shadow-[0_6px_20px_rgba(37,99,235,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-[0_2px_6px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-blue-400/40',
-                              tagBg: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border border-blue-400/50 shadow-[0_2px_6px_rgba(37,99,235,0.3)]'
-                            },
-                            emerald: {
-                              bar: 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-cyan-500/10 border-emerald-300/70 dark:border-emerald-400/40 text-emerald-950 dark:text-emerald-50 shadow-[0_3px_12px_rgba(16,185,129,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-emerald-500/80 hover:shadow-[0_6px_20px_rgba(16,185,129,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-emerald-600 to-teal-600 text-white shadow-[0_2px_6px_rgba(16,185,129,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-emerald-400/40',
-                              tagBg: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border border-emerald-400/50 shadow-[0_2px_6px_rgba(16,185,129,0.3)]'
-                            },
-                            purple: {
-                              bar: 'bg-gradient-to-r from-purple-500/10 via-fuchsia-500/10 to-indigo-500/10 border-purple-300/70 dark:border-purple-400/40 text-purple-950 dark:text-purple-50 shadow-[0_3px_12px_rgba(168,85,247,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-purple-500/80 hover:shadow-[0_6px_20px_rgba(168,85,247,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white shadow-[0_2px_6px_rgba(168,85,247,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-purple-400/40',
-                              tagBg: 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white border border-purple-400/50 shadow-[0_2px_6px_rgba(168,85,247,0.3)]'
-                            },
-                            amber: {
-                              bar: 'bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-yellow-500/10 border-amber-300/70 dark:border-amber-400/40 text-amber-950 dark:text-amber-50 shadow-[0_3px_12px_rgba(245,158,11,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-amber-500/80 hover:shadow-[0_6px_20px_rgba(245,158,11,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-amber-600 to-orange-600 text-white shadow-[0_2px_6px_rgba(245,158,11,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-amber-400/40',
-                              tagBg: 'bg-gradient-to-r from-amber-600 to-orange-600 text-white border border-amber-400/50 shadow-[0_2px_6px_rgba(245,158,11,0.3)]'
-                            },
-                            rose: {
-                              bar: 'bg-gradient-to-r from-rose-500/10 via-pink-500/10 to-red-500/10 border-rose-300/70 dark:border-rose-400/40 text-rose-950 dark:text-rose-50 shadow-[0_3px_12px_rgba(244,63,94,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-rose-500/80 hover:shadow-[0_6px_20px_rgba(244,63,94,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-rose-600 to-pink-600 text-white shadow-[0_2px_6px_rgba(244,63,94,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-rose-400/40',
-                              tagBg: 'bg-gradient-to-r from-rose-600 to-red-600 text-white border border-rose-400/50 shadow-[0_2px_6px_rgba(244,63,94,0.3)]'
-                            },
-                            cyan: {
-                              bar: 'bg-gradient-to-r from-cyan-500/10 via-sky-500/10 to-blue-500/10 border-cyan-300/70 dark:border-cyan-400/40 text-slate-900 dark:text-cyan-50 shadow-[0_3px_12px_rgba(6,182,212,0.08),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:border-cyan-500/80 hover:shadow-[0_6px_20px_rgba(6,182,212,0.18)]',
-                              iconBg: 'bg-gradient-to-br from-cyan-600 to-blue-600 text-white shadow-[0_2px_6px_rgba(6,182,212,0.35),inset_0_1px_0_rgba(255,255,255,0.5)] border border-cyan-400/40',
-                              tagBg: 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white border border-cyan-400/50 shadow-[0_2px_6px_rgba(6,182,212,0.3)]'
-                            }
-                          };
-
-                          const curTheme = themeStyles[hl.theme] || themeStyles.blue;
-
-                          return (
-                            <div 
-                              className={`relative group/bar flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl backdrop-blur-md transition-all duration-300 border ${curTheme.bar} hover:-translate-y-0.5 cursor-default`}
-                              title={app.description}
-                            >
-                              {/* Vệt sáng bóng kính 3D chạy chéo */}
-                              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/30 dark:via-white/10 to-transparent pointer-events-none opacity-0 group-hover/bar:opacity-100 transition-opacity duration-300" />
-
-                              {/* Icon 3D + Chữ ngắn gọn tương phản cao */}
-                              <div className="flex items-center gap-2 min-w-0">
-                                <span className={`shrink-0 w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold ${curTheme.iconBg}`}>
-                                  {hl.icon}
-                                </span>
-                                <span className="text-[12px] font-black text-slate-900 dark:text-white tracking-tight leading-snug line-clamp-2">
-                                  {hl.shortText}
-                                </span>
-                              </div>
-
-                              {/* Tag chuẩn 3D nhỏ gọn tương phản cao */}
-                              <span className={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider ${curTheme.tagBg}`}>
-                                {hl.tag}
-                              </span>
-                            </div>
-                          );
-                        })()}
-                      </td>
-
-                      {/* DÙNG THỬ TRỰC TUYẾN (5 LƯỢT) */}
-                      <td className="py-3 px-3 text-center">
-                        <button
-                          onClick={() => onOpenAppModal(app)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 text-xs font-bold transition shadow-2xs cursor-pointer active:scale-95"
-                          title="Bấm để trải nghiệm trực tuyến ngay"
+                        {/* Badge Góc Phải: PRO / MIỄN PHÍ */}
+                        <span
+                          className={`absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow-xs ${
+                            isFree
+                              ? 'bg-[#54aa00] text-white'
+                              : isAdminOnly
+                              ? 'bg-slate-900 text-amber-300'
+                              : 'bg-[#ee7420] text-white'
+                          }`}
                         >
-                          <Sparkles className="w-3 h-3 text-cyan-600 animate-pulse" />
-                          <span>Trải nghiệm Online</span>
-                        </button>
-                      </td>
+                          {app.badge || 'BẢN QUYỀN PRO'}
+                        </span>
+                      </div>
 
-                      {/* TẢI BỘ CÀI ĐẶT DUY NHẤT (CHUẨN XANH DƯƠNG CHUYÊN NGHIỆP) */}
-                      <td className="py-3 px-3 text-center">
-                        <div className="inline-flex items-center justify-center">
-                          {downloads.zip ? (
-                            <a
-                              href={downloads.zip}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-95 cursor-pointer"
-                              title="Tải bộ cài đặt 2-in-1 (Pass giải nén: 123) - 100% không bị chặn nhầm virus"
-                            >
-                              <Download className="w-3.5 h-3.5 text-blue-100 shrink-0" />
-                              <span>Tải Bộ Cài (.zip)</span>
-                            </a>
-                          ) : downloads.exe ? (
-                            <a
-                              href={downloads.exe}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all duration-200 hover:shadow-md hover:scale-[1.02] active:scale-95 cursor-pointer"
-                              title="Tải bộ cài đặt thực thi .exe"
-                            >
-                              <Download className="w-3.5 h-3.5 text-blue-100 shrink-0" />
-                              <span>Tải Cài Đặt</span>
-                            </a>
-                          ) : (
+                      {/* Nội dung thẻ */}
+                      <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
+                        <div className="space-y-1.5">
+                          <h3
+                            onClick={() => onOpenAppModal(app)}
+                            className="text-sm font-black text-[#111111] group-hover:text-[#54aa00] transition-colors line-clamp-2 cursor-pointer leading-snug min-h-[40px]"
+                            title={app.title}
+                          >
+                            {app.title}
+                          </h3>
+
+                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed min-h-[34px]">
+                            {hl?.shortText || app.description}
+                          </p>
+
+                          {/* Dòng trạng thái cam nổi bật (thay thế vị trí giá tiền ở web mẫu, không ghi giá tiền cố định) */}
+                          <div className="pt-1 flex items-center justify-between gap-2 text-xs">
+                            <span className="font-black text-[#ee7420]">
+                              {isFree
+                                ? 'Miễn phí 100%'
+                                : isAdminOnly
+                                ? 'Nội bộ Admin'
+                                : 'Dùng thử 5 lượt • Pro'}
+                            </span>
                             <button
-                              onClick={() => onOpenAppModal(app)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-50 text-blue-600 text-xs hover:bg-blue-100 font-bold border border-blue-200 cursor-pointer"
+                              type="button"
+                              onClick={(e) => onCopyShareLink(app.url, app.title, e)}
+                              className="text-[11px] font-semibold text-slate-400 hover:text-[#54aa00] inline-flex items-center gap-1 cursor-pointer"
+                              title="Sao chép link gửi đồng nghiệp"
                             >
-                              <span>Trải nghiệm Online</span>
+                              <Share2 className="w-3 h-3" />
+                              <span>Chia sẻ</span>
                             </button>
+                          </div>
+                        </div>
+
+                        {/* Cụm nút hành động chuẩn Xanh Lá #54aa00 */}
+                        <div className="flex items-center gap-1.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => onOpenAppModal(app)}
+                            className="flex-1 py-2 px-3 rounded-lg bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                          >
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>
+                              {app.id === 'hoc-tu-vung-tieng-anh-6-12'
+                                ? 'Vào Học Ngay'
+                                : 'Trải Nghiệm / Tải'}
+                            </span>
+                          </button>
+
+                          {(downloads.zip || downloads.exe) && (
+                            <a
+                              href={downloads.zip || downloads.exe}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#459000] border border-emerald-200 transition flex items-center justify-center"
+                              title={
+                                downloads.zip
+                                  ? 'Tải trực tiếp bộ cài .zip (Pass: 123)'
+                                  : 'Tải bộ cài .exe'
+                              }
+                            >
+                              <Download className="w-4 h-4" />
+                            </a>
                           )}
                         </div>
-                      </td>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+                Không tìm thấy phần mềm phù hợp với từ khóa "<strong>{searchQuery}</strong>". Thầy/Cô vui lòng thử từ khóa khác hoặc chọn <strong>Tất Cả</strong>.
+              </div>
+            )}
 
-                      {/* HỖ TRỢ CÀI ĐẶT QUA ZALO */}
-                      <td className="py-3 px-3 text-center">
-                        <a
-                          href={BRAND.zaloUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 text-xs font-bold transition shadow-2xs"
-                          title="Nhắn tin Zalo Thầy Đinh Thành để được hướng dẫn hỗ trợ cài đặt tận tình"
-                        >
-                          <MessageCircle className="w-3 h-3 text-emerald-600" />
-                          <span>Zalo hỗ trợ cài đặt</span>
-                        </a>
+            {/* Nút XEM THÊM dạng pill #54aa00 giống trang mẫu */}
+            {!isFiltering && filteredApps.length > 12 && (
+              <div className="text-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllApps(!showAllApps)}
+                  className="px-7 py-2.5 rounded-full bg-[#54aa00] hover:bg-[#468e00] text-white font-black text-xs sm:text-sm uppercase tracking-wide shadow-md hover:shadow-lg transition cursor-pointer inline-flex items-center gap-2"
+                >
+                  <span>
+                    {showAllApps
+                      ? 'Thu Gọn Danh Sách'
+                      : `Xem Thêm Tất Cả (${filteredApps.length} Công Cụ)`}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          /* HIỂN THỊ DẠNG BẢNG DANH MỤC CHI TIẾT */
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs text-slate-700">
+                <thead className="bg-[#54aa00] text-white font-bold border-b border-emerald-700">
+                  <tr>
+                    <th className="py-3 px-3 w-10 text-center">STT</th>
+                    <th className="py-3 px-3 min-w-[210px]">Tên Phần Mềm &amp; Ứng Dụng</th>
+                    <th className="py-3 px-3 min-w-[120px]">Cấp Học / Môn</th>
+                    <th className="py-3 px-3 min-w-[320px]">Tính Năng Nổi Bật</th>
+                    <th className="py-3 px-3 text-center min-w-[140px]">Trải Nghiệm Online</th>
+                    <th className="py-3 px-3 text-center min-w-[160px]">Tải Bộ Cài Đặt</th>
+                    <th className="py-3 px-3 text-center min-w-[150px]">Hỗ Trợ Cài Đặt</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredApps.length > 0 ? (
+                    filteredApps.map((app, idx) => {
+                      const downloads = APP_DOWNLOAD_LINKS[app.id] || {};
+                      const hl = APP_HIGHLIGHT_BARS[app.id];
+                      return (
+                        <tr key={app.id} className="hover:bg-emerald-50/40 transition-colors">
+                          <td className="py-3 px-3 text-center text-slate-400 font-mono font-semibold">
+                            {idx + 1}
+                          </td>
+                          <td className="py-3 px-3">
+                            <button
+                              type="button"
+                              onClick={() => onOpenAppModal(app)}
+                              className="font-bold text-[#111111] hover:text-[#54aa00] transition text-left cursor-pointer"
+                            >
+                              {app.title}
+                            </button>
+                            <div className="flex items-center gap-1.5 mt-1">
+                              <span className="text-[10px] px-2 py-0.5 rounded-full font-black bg-emerald-100 text-[#459000]">
+                                {app.badge || 'PRO'}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => onCopyShareLink(app.url, app.title, e)}
+                                className="text-[10px] text-slate-400 hover:text-[#54aa00] inline-flex items-center gap-0.5 cursor-pointer"
+                              >
+                                <Share2 className="w-2.5 h-2.5" />
+                                <span>Link</span>
+                              </button>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3">
+                            <span className="px-2.5 py-0.5 rounded-lg font-black text-[11px] bg-slate-100 text-slate-800 border border-slate-200">
+                              {app.levelBadge || 'TIỆN ÍCH'}
+                            </span>
+                            <p className="text-[10px] text-slate-400 mt-0.5 truncate max-w-[130px]">
+                              {app.category}
+                            </p>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50/60 border border-emerald-200/70">
+                              <span className="text-sm shrink-0">{hl?.icon || '⚡'}</span>
+                              <span className="text-xs font-semibold text-slate-800 line-clamp-2">
+                                {hl?.shortText || app.description}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 text-center">
+                            <button
+                              type="button"
+                              onClick={() => onOpenAppModal(app)}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-[#54aa00] text-slate-800 hover:text-white text-xs font-bold transition cursor-pointer"
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              <span>Mở Online</span>
+                            </button>
+                          </td>
+                          <td className="py-3 px-3 text-center">
+                            {downloads.zip || downloads.exe ? (
+                              <a
+                                href={downloads.zip || downloads.exe}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#54aa00] hover:bg-[#468e00] text-white font-bold text-xs shadow-2xs transition"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                <span>{downloads.zip ? 'Tải (.zip)' : 'Tải (.exe)'}</span>
+                              </a>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => onOpenAppModal(app)}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-50 text-[#459000] text-xs font-bold border border-emerald-200 cursor-pointer"
+                              >
+                                <span>Xem chi tiết</span>
+                              </button>
+                            )}
+                          </td>
+                          <td className="py-3 px-3 text-center">
+                            <a
+                              href={BRAND.zaloUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-orange-50 hover:bg-orange-100 text-[#ee7420] border border-orange-200 text-xs font-bold transition"
+                            >
+                              <MessageCircle className="w-3 h-3" />
+                              <span>Zalo hỗ trợ</span>
+                            </a>
+                          </td>
+                        </tr>
+                      );
+                    })
+                  ) : (
+                    <tr>
+                      <td colSpan={7} className="py-8 text-center text-slate-400">
+                        Không tìm thấy phần mềm phù hợp với từ khóa "{searchQuery}".
                       </td>
                     </tr>
-                  );
-                })
-              ) : (
-                <tr>
-                  <td colSpan={7} className="py-8 text-center text-slate-400">
-                    Không tìm thấy phần mềm phù hợp với từ khóa "{searchQuery}".
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* =====================================================================
+          TẦNG 3A: BANNER GIỚI THIỆU HỆ SINH THÁI (MÔ PHỎNG BANNER ĐẬM GIỮA TRANG)
+         ===================================================================== */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1f4d00] via-[#3b7e00] to-[#1d4600] text-white p-6 sm:p-10 shadow-lg border border-emerald-700/40">
+        <div className="absolute -top-16 -right-16 w-64 h-64 bg-lime-300/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-64 h-64 bg-amber-300/15 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-black uppercase tracking-wider text-lime-100">
+            <ShieldCheck className="w-4 h-4 text-amber-300" />
+            <span>Hệ Sinh Thái Giáo Dục Số • dekiemtraso.com</span>
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight uppercase leading-tight">
+            HỆ THỐNG PHẦN MỀM GIÁO VIÊN AI TOÀN NĂNG
+          </h2>
+
+          <p className="text-sm sm:text-base text-lime-50 font-medium max-w-2xl mx-auto leading-relaxed">
+            Chuẩn hóa Công văn 7991 (THCS), Quyết định 764 (THPT), Thông tư 27 (Tiểu học) &amp; Công văn 5512. Bảo toàn 100% công thức MathType, đồng bộ trực tiếp Add-in Microsoft Word và miễn phí 100% cho Góc Học Sinh.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            {onOpenAuthModal && (
+              <button
+                type="button"
+                onClick={() => onOpenAuthModal('teacher')}
+                className="px-6 py-2.5 rounded-full bg-white text-[#459000] hover:bg-lime-50 font-black text-xs sm:text-sm shadow-md transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <Key className="w-4 h-4" />
+                <span>Đăng Ký Dùng Thử / Bản Quyền</span>
+              </button>
+            )}
+            {onOpenStudentPortal && (
+              <button
+                type="button"
+                onClick={onOpenStudentPortal}
+                className="px-6 py-2.5 rounded-full bg-[#ee7420] hover:bg-[#d96210] text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer inline-flex items-center gap-2"
+              >
+                <GraduationCap className="w-4 h-4" />
+                <span>Vào Góc Học Sinh (Miễn Phí)</span>
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* =====================================================================
+          TẦNG 3B: 4 BƯỚC SỬ DỤNG DỄ DÀNG TẠI GIÁO VIÊN AI (GIỐNG 4 CÁCH MUA THUỐC)
+         ===================================================================== */}
+      <section className="space-y-4 pb-2">
+        <div className="text-center space-y-1">
+          <h3 className={`text-lg sm:text-2xl font-black uppercase tracking-tight ${isGreenTheme ? 'text-[#111111]' : 'text-white'}`}>
+            4 Bước Sử Dụng Dễ Dàng Tại Giáo Viên AI
+          </h3>
+          <p className={`text-xs sm:text-sm font-medium ${isGreenTheme ? 'text-slate-500' : 'text-slate-300'}`}>
+            Quy trình minh bạch, cài đặt nhanh gọn và luôn có Tác giả Đinh Thành đồng hành hỗ trợ
+          </p>
+        </div>
+
+        <div className={isMobile ? 'grid grid-cols-1 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'}>
+          {/* Bước 1 */}
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('kho-cong-cu-section');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div className="space-y-2.5">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 1</div>
+              <h4 className="font-black text-slate-900 text-sm sm:text-base">
+                Trải Nghiệm Online 5 Lượt
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Chọn trực tiếp phần mềm môn học và trải nghiệm thử ngay trên trình duyệt mà chưa cần cài đặt.
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+              <span>Chọn công cụ ngay</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </button>
+
+          {/* Bước 2 */}
+          <button
+            type="button"
+            onClick={() => {
+              setViewMode('compact');
+              const el = document.getElementById('kho-cong-cu-section');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div className="space-y-2.5">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+                <FolderArchive className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 2</div>
+              <h4 className="font-black text-slate-900 text-sm sm:text-base">
+                Tải Bộ Cài .zip (Pass: 123)
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Tải bản nén có mật khẩu <strong>123</strong> để tránh trình duyệt chặn nhầm, giải nén và chạy 1-Click.
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+              <span>Xem bảng link tải</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </button>
+
+          {/* Bước 3 */}
+          <button
+            type="button"
+            onClick={() => onOpenAuthModal && onOpenAuthModal('lookup')}
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#54aa00] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3 cursor-pointer"
+          >
+            <div className="space-y-2.5">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#54aa00] flex items-center justify-center">
+                <Laptop className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-black text-[#54aa00] uppercase">Bước 3</div>
+              <h4 className="font-black text-slate-900 text-sm sm:text-base">
+                Đăng Ký &amp; Tra Cứu Mã Máy
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Mỗi phần mềm cấp key bản quyền độc lập theo mã máy <code>DVT-...</code>, tra cứu trạng thái tức thì.
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#54aa00] inline-flex items-center gap-1">
+              <span>Đăng ký / Tra cứu</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </button>
+
+          {/* Bước 4 */}
+          <a
+            href={BRAND.zaloUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white rounded-2xl border border-slate-200 hover:border-[#ee7420] hover:shadow-md p-5 text-left transition flex flex-col justify-between gap-3"
+          >
+            <div className="space-y-2.5">
+              <div className="w-11 h-11 rounded-2xl bg-orange-50 border border-orange-200 text-[#ee7420] flex items-center justify-center">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <div className="text-xs font-black text-[#ee7420] uppercase">Bước 4</div>
+              <h4 className="font-black text-slate-900 text-sm sm:text-base">
+                Chat Zalo Tác Giả {BRAND.phone}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Liên hệ Admin Thầy Thành để kích hoạt bản quyền Pro &amp; nhận báo giá ưu đãi sư phạm qua Zalo.
+              </p>
+            </div>
+            <span className="text-xs font-black text-[#ee7420] inline-flex items-center gap-1">
+              <span>Chat Zalo ngay</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </a>
+        </div>
+
+        {/* Ghi chú miễn trừ bắt buộc */}
+        <div className="text-center pt-1">
+          <p className="text-[11px] text-slate-500 italic flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#54aa00]" />
+            <span>Công cụ hỗ trợ, tham khảo dành cho giáo viên.</span>
+          </p>
+        </div>
+      </section>
     </div>
   );
 };
