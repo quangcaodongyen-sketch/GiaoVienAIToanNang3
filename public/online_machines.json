@@ -10,13 +10,13 @@
     "last_seen": "11:31:18 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://specialties-attach-beyond-fast.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796820009.2700608,
-    "last_seen": "19:40:09 09/12/2026"
+    "timestamp": 1796820019.205906,
+    "last_seen": "19:40:19 09/12/2026"
   }
 }
