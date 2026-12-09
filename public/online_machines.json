@@ -10,13 +10,13 @@
     "last_seen": "21:51:00 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://grain-appeared-labels-angle.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796827813.2043703,
-    "last_seen": "21:50:13 09/12/2026"
+    "timestamp": 1796827861.846577,
+    "last_seen": "21:51:01 09/12/2026"
   }
 }
