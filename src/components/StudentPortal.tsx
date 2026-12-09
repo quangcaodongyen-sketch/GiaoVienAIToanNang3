@@ -52,7 +52,15 @@ import {
 
   Check,
 
-  X
+  X,
+
+  Eye,
+
+  EyeOff,
+
+  UserCog,
+
+  Camera
 
 } from 'lucide-react';
 
@@ -910,25 +918,73 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [quickError, setQuickError] = useState<string>('');
 
-  // Chế độ đăng ký / đăng nhập học sinh bắt buộc (Chọn lộ trình: Phổ thông hoặc Bồi dưỡng HSG, tính điểm từ 0)
-  const [authMode, setAuthMode] = useState<'pick' | 'register'>('register');
+  // Chế độ đăng ký / đăng nhập / quên mật khẩu học sinh (Họ tên, Lớp, Tên đăng nhập, Mật khẩu đơn giản, SĐT)
+  const [authMode, setAuthMode] = useState<'pick' | 'register' | 'forgot'>('register');
   const [anonTrack, setAnonTrack] = useState<'standard' | 'hsg'>(() =>
     requestedTab === 'hsg' ? 'hsg' : 'standard'
   );
   const [anonGrade, setAnonGrade] = useState<number>(8);
   const [anonClassName, setAnonClassName] = useState<string>('8A1');
-  const [anonNickname, setAnonNickname] = useState<string>(() => generateSafeNickname(8));
+  const [anonNickname, setAnonNickname] = useState<string>('');
+  const [anonUsername, setAnonUsername] = useState<string>('');
   const [anonPin, setAnonPin] = useState<string>('');
+  const [showRegPassword, setShowRegPassword] = useState<boolean>(false);
   const [anonPhone, setAnonPhone] = useState<string>('');
   const [anonLoginId, setAnonLoginId] = useState<string>('');
   const [anonLoginPin, setAnonLoginPin] = useState<string>('');
+  const [showLoginPassword, setShowLoginPassword] = useState<boolean>(false);
   const [anonError, setAnonError] = useState<string>('');
   const [isAuthBusy, setIsAuthBusy] = useState<boolean>(false);
+
+  // Quên mật khẩu: Nhập SĐT -> Hiển thị Tên đăng nhập & Mật khẩu
+  const [forgotPhone, setForgotPhone] = useState<string>('');
+  const [forgotError, setForgotError] = useState<string>('');
+  const [forgotBusy, setForgotBusy] = useState<boolean>(false);
+  const [recoveredAccounts, setRecoveredAccounts] = useState<
+    Array<{
+      id: string;
+      name: string;
+      className: string;
+      grade: number;
+      username: string;
+      password: string;
+      hasHashedOnly?: boolean;
+      avatar?: string;
+      dob?: string;
+    }>
+  >([]);
+
+  // Modal tùy chỉnh tài khoản học sinh (Ảnh đại diện, Tên hiển thị, Lớp, Ngày sinh, Đổi mật khẩu...)
+  const [showProfileModal, setShowProfileModal] = useState<boolean>(false);
+  const [editAvatar, setEditAvatar] = useState<string>('🧑‍🎓');
+  const [editName, setEditName] = useState<string>('');
+  const [editGrade, setEditGrade] = useState<number>(8);
+  const [editClassName, setEditClassName] = useState<string>('');
+  const [editDob, setEditDob] = useState<string>('');
+  const [editPhone, setEditPhone] = useState<string>('');
+  const [editUsername, setEditUsername] = useState<string>('');
+  const [editNewPassword, setEditNewPassword] = useState<string>('');
+  const [showEditPassword, setShowEditPassword] = useState<boolean>(false);
+  const [profileError, setProfileError] = useState<string>('');
+  const [profileSuccess, setProfileSuccess] = useState<string>('');
+
   const [regFullName, setRegFullName] = useState<string>('');
   const [regClassName, setRegClassName] = useState<string>('8A1');
   const [regParentPhone, setRegParentPhone] = useState<string>('');
   const [regError, setRegError] = useState<string>('');
   const [regSuccessMessage, setRegSuccessMessage] = useState<string | null>(null);
+
+  const suggestUsernameFromInput = (fullName: string, classStr: string) => {
+    const clean = (fullName || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'd')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
+    const cls = (classStr || `${anonGrade}a1`).toLowerCase().replace(/[^a-z0-9]/g, '');
+    const suffix = Math.floor(10 + Math.random() * 89);
+    return (clean ? `${clean.slice(0, 10)}${cls}` : `hocsinh${cls}${suffix}`);
+  };
 
   useEffect(() => {
     if (requestedTab === 'hsg') {
@@ -939,16 +995,40 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   const handleAnonRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAnonError('');
+
+    const cleanName = anonNickname.trim();
+    const cleanCls = anonClassName.trim() || `${anonGrade}A1`;
+    const cleanUser = anonUsername.trim();
+    const cleanPass = anonPin.trim();
+    const cleanPhone = anonPhone.trim();
+
+    if (cleanName.length < 2) {
+      setAnonError('Vui lòng nhập đầy đủ Họ và tên học sinh!');
+      return;
+    }
+    if (!cleanUser || cleanUser.length < 3) {
+      setAnonError('Vui lòng nhập Tên đăng nhập (tối thiểu 3 ký tự, viết liền không dấu càng dễ nhớ)!');
+      return;
+    }
+    if (!cleanPass || cleanPass.length < 4) {
+      setAnonError('Vui lòng đặt Mật khẩu (tối thiểu 4 ký tự đơn giản, không cần ký tự đặc biệt)!');
+      return;
+    }
+    if (!cleanPhone || cleanPhone.replace(/\D+/g, '').length < 8) {
+      setAnonError('Vui lòng nhập Số điện thoại (tối thiểu 8 số) để lấy lại tên đăng nhập & mật khẩu khi quên!');
+      return;
+    }
+
     setIsAuthBusy(true);
     try {
-      const cleanCls = anonClassName.trim() || `${anonGrade}A1`;
       const res = studentGradebookService.registerAnonymousStudent(
-        anonNickname,
+        cleanName,
         anonGrade,
-        anonPin,
+        cleanPass,
         cleanCls,
         anonTrack,
-        anonPhone
+        cleanPhone,
+        cleanUser
       );
       if (!res.ok || !res.student) {
         setAnonError(res.msg);
@@ -962,7 +1042,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           className: res.student.className,
           grade: res.student.grade,
           schoolName: 'THCS Đồng Yên',
-          phone: anonPhone,
+          phone: cleanPhone,
           goalNote: 'Đăng ký lộ trình Bồi dưỡng HSG (6-9)'
         });
         setActiveTab('hsg');
@@ -999,6 +1079,94 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     } finally {
       setIsAuthBusy(false);
     }
+  };
+
+  const handleRecoverByPhoneSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setForgotError('');
+    setRecoveredAccounts([]);
+    setForgotBusy(true);
+    try {
+      const res = await studentGradebookService.recoverStudentByPhone(forgotPhone);
+      if (!res.ok || res.accounts.length === 0) {
+        setForgotError(res.msg);
+        return;
+      }
+      setRecoveredAccounts(res.accounts);
+    } finally {
+      setForgotBusy(false);
+    }
+  };
+
+  const openProfileModal = () => {
+    if (!currentStudent) return;
+    setEditAvatar(currentStudent.avatar || (currentStudent.gender === 'Nữ' ? '👧' : '🧑‍🎓'));
+    setEditName(currentStudent.name || '');
+    setEditGrade(currentStudent.grade || 8);
+    setEditClassName(currentStudent.className || `${currentStudent.grade || 8}A1`);
+    setEditDob(currentStudent.dob || '');
+    setEditPhone(currentStudent.parentPhone || '');
+    setEditUsername(currentStudent.username || currentStudent.studentCode || '');
+    setEditNewPassword('');
+    setShowEditPassword(false);
+    setProfileError('');
+    setProfileSuccess('');
+    setShowProfileModal(true);
+  };
+
+  const handleAvatarFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setProfileError('Vui lòng chọn tệp ảnh (.jpg, .png, .webp)!');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 160;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          setEditAvatar(canvas.toDataURL('image/jpeg', 0.8));
+          setProfileError('');
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSaveProfileSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentStudent) return;
+    setProfileError('');
+    setProfileSuccess('');
+    const res = studentGradebookService.updateSelfProfile(currentStudent.id, {
+      name: editName,
+      grade: editGrade,
+      className: editClassName,
+      dob: editDob,
+      avatar: editAvatar,
+      parentPhone: editPhone,
+      username: editUsername,
+      newPassword: editNewPassword,
+    });
+    if (!res.ok || !res.student) {
+      setProfileError(res.msg);
+      return;
+    }
+    setCurrentStudent(res.student);
+    saveStudentToDevice(res.student);
+    setEditNewPassword('');
+    setProfileSuccess(res.msg);
   };
 
   const [show3dMiniGames, setShow3dMiniGames] = useState<boolean>(false);
@@ -3224,11 +3392,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             </div>
           )}
 
-          {/* TAB CHỌN: 1. ĐĂNG KÝ TÀI KHOẢN MỚI | 2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ TẠO */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35">
+          {/* TAB CHỌN: 1. ĐĂNG KÝ | 2. ĐĂNG NHẬP | 3. QUÊN MẬT KHẨU */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35">
             <button
               type="button"
-              onClick={() => { setAuthMode('register'); setAnonError(''); }}
+              onClick={() => { setAuthMode('register'); setAnonError(''); setForgotError(''); }}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'register'
                   ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white shadow-md border border-sky-300/40'
@@ -3236,11 +3404,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               }`}
             >
               <span>✨</span>
-              <span>1. ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI</span>
+              <span>1. Đăng Ký Mới</span>
             </button>
             <button
               type="button"
-              onClick={() => { setAuthMode('pick'); setAnonError(''); }}
+              onClick={() => { setAuthMode('pick'); setAnonError(''); setForgotError(''); }}
               className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                 authMode === 'pick'
                   ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white shadow-md border border-sky-300/40'
@@ -3248,12 +3416,24 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               }`}
             >
               <span>🔑</span>
-              <span>2. ĐĂNG NHẬP TÀI KHOẢN ĐÃ ĐĂNG KÝ</span>
+              <span>2. Đăng Nhập</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => { setAuthMode('forgot'); setAnonError(''); setForgotError(''); }}
+              className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                authMode === 'forgot'
+                  ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white shadow-md border border-sky-300/40'
+                  : 'text-blue-100 hover:bg-[#143568]'
+              }`}
+            >
+              <span>❓</span>
+              <span>3. Quên Mật Khẩu</span>
             </button>
           </div>
 
           {anonError && (
-            <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs font-bold text-center">
+            <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs sm:text-sm font-bold text-center">
               ⚠️ {anonError}
             </div>
           )}
@@ -3262,7 +3442,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <form onSubmit={handleAnonRegisterSubmit} className="space-y-3.5">
               {/* CHỌN LỘ TRÌNH HỌC TẬP: PHỔ THÔNG vs BỒI DƯỠNG HSG */}
               <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2.5">
-                <label className="block text-xs font-black text-white">
+                <label className="block text-xs sm:text-sm font-black text-white">
                   1. Chọn Lộ Trình Học Tập (*):
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3277,11 +3457,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   >
                     <span className="text-2xl shrink-0">📘</span>
                     <div>
-                      <div className="text-xs sm:text-sm font-black text-white">
-                        Chương trình Phổ thông (Chuẩn GDPT)
+                      <div className="text-sm font-black text-white">
+                        Ôn luyện Phổ thông (Chuẩn GDPT)
                       </div>
-                      <div className="text-[11px] text-blue-100/90 mt-0.5">
-                        Từ vựng SGK Global Success, Bài tập SGK, Đề cương &amp; Kiểm tra định kỳ (Vào học ngay sau khi đăng ký)
+                      <div className="text-xs text-blue-100/90 mt-0.5">
+                        Từ vựng SGK Global Success, Bài tập, Đề cương &amp; Kiểm tra (Vào học ngay)
                       </div>
                     </div>
                   </button>
@@ -3297,100 +3477,133 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   >
                     <span className="text-2xl shrink-0">🏆</span>
                     <div>
-                      <div className="text-xs sm:text-sm font-black text-white">
-                        Bồi dưỡng Học sinh giỏi (HSG 6 - 9)
+                      <div className="text-sm font-black text-white">
+                        Ôn thi Học sinh giỏi (HSG 6 - 9)
                       </div>
-                      <div className="text-[11px] text-blue-100/90 mt-0.5">
-                        Chuyên đề nâng cao, Trắc nghiệm &amp; Word Form, Đề thi HSG (Cần Admin xác nhận &amp; duyệt)
+                      <div className="text-xs text-blue-100/90 mt-0.5">
+                        Chuyên đề nâng cao, Word Form, Đề thi HSG (Cần Admin xác nhận &amp; duyệt)
                       </div>
                     </div>
                   </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
-                  <label className="block text-xs font-black text-white">
-                    2. Chọn Khối &amp; Lớp (*):
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {/* Họ và tên */}
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <label className="block text-xs sm:text-sm font-black text-white">
+                    2. Họ và tên học sinh (*):
                   </label>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {[6, 7, 8, 9].map(g => (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => {
-                          setAnonGrade(g);
-                          setAnonClassName(`${g}A1`);
-                          setAnonNickname(generateSafeNickname(g));
-                        }}
-                        className={`py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
-                          anonGrade === g
-                            ? 'bg-blue-500 text-white border-sky-300 shadow-sm'
-                            : 'bg-[#133364] text-blue-100 border-blue-400/30 hover:bg-[#1A427E]'
-                        }`}
-                      >
-                        K{g}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    value={anonClassName}
-                    onChange={e => setAnonClassName(e.target.value)}
-                    placeholder="Tên lớp (VD: 8A1)"
-                    className="w-full px-3 py-1.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
-                  />
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-black text-white">
-                      3. Họ Tên / Biệt Danh (*):
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => setAnonNickname(generateSafeNickname(anonGrade))}
-                      className="text-[11px] font-black text-sky-300 hover:underline cursor-pointer"
-                    >
-                      🎲 Gợi ý
-                    </button>
-                  </div>
                   <input
                     type="text"
                     required
                     value={anonNickname}
                     onChange={e => setAnonNickname(e.target.value)}
-                    placeholder="VD: Nguyễn Minh Anh..."
-                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                    placeholder="VD: Nguyễn Minh Anh"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
-                  <label className="block text-xs font-black text-white">
-                    4. Mã PIN bảo vệ (tùy chọn):
+                {/* Khối & Lớp */}
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <label className="block text-xs sm:text-sm font-black text-white">
+                    3. Khối &amp; Lớp (*):
                   </label>
-                  <input
-                    type="password"
-                    value={anonPin}
-                    onChange={e => setAnonPin(e.target.value)}
-                    placeholder="VD: 1234 (hoặc để trống)"
-                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
-                  />
+                  <div className="flex items-center gap-2">
+                    <div className="grid grid-cols-4 gap-1 shrink-0">
+                      {[6, 7, 8, 9].map(g => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => {
+                            setAnonGrade(g);
+                            setAnonClassName(`${g}A1`);
+                          }}
+                          className={`px-2.5 py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
+                            anonGrade === g
+                              ? 'bg-sky-400 text-slate-950 border-sky-200 shadow-sm'
+                              : 'bg-[#133364] text-blue-100 border-blue-400/30 hover:bg-[#1A427E]'
+                          }`}
+                        >
+                          K{g}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      type="text"
+                      required
+                      value={anonClassName}
+                      onChange={e => setAnonClassName(e.target.value)}
+                      placeholder="VD: 8A1"
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                  </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
-                  <label className="block text-xs font-black text-white">
-                    5. SĐT/Zalo phụ huynh (nếu có):
-                  </label>
+                {/* Tên đăng nhập */}
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs sm:text-sm font-black text-white">
+                      4. Tên đăng nhập (*):
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setAnonUsername(suggestUsernameFromInput(anonNickname, anonClassName))}
+                      className="text-xs font-black text-sky-300 hover:underline cursor-pointer"
+                    >
+                      🎲 Gợi ý nhanh
+                    </button>
+                  </div>
                   <input
                     type="text"
-                    value={anonPhone}
-                    onChange={e => setAnonPhone(e.target.value)}
-                    placeholder="Để Admin xác nhận nhanh..."
-                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                    required
+                    value={anonUsername}
+                    onChange={e => setAnonUsername(e.target.value.replace(/\s+/g, ''))}
+                    placeholder="VD: minhanh8a1"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
+
+                {/* Mật khẩu đơn giản */}
+                <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                  <label className="block text-xs sm:text-sm font-black text-white">
+                    5. Mật khẩu (đơn giản, không cần ký tự đặc biệt) (*):
+                  </label>
+                  <div className="relative">
+                    <input
+                      type={showRegPassword ? 'text' : 'password'}
+                      required
+                      minLength={4}
+                      value={anonPin}
+                      onChange={e => setAnonPin(e.target.value)}
+                      placeholder="VD: 123456 hoặc matkhau..."
+                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowRegPassword(v => !v)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white cursor-pointer"
+                      title={showRegPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    >
+                      {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Số điện thoại (dùng để hiển thị lại tên đăng nhập & mật khẩu khi quên) */}
+              <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
+                <label className="block text-xs sm:text-sm font-black text-white">
+                  6. Số điện thoại (dùng lấy lại Tên đăng nhập &amp; Mật khẩu khi quên) (*):
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={anonPhone}
+                  onChange={e => setAnonPhone(e.target.value)}
+                  placeholder="VD: 0912345678"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                />
               </div>
 
               <button
@@ -3403,48 +3616,134 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   {isAuthBusy
                     ? 'Đang tạo tài khoản...'
                     : anonTrack === 'hsg'
-                    ? '🏆 ĐĂNG KÝ TÀI KHOẢN & GỬI ĐƠN BỒI DƯỠNG HSG (CHỜ ADMIN DUYỆT)'
+                    ? '🏆 ĐĂNG KÝ & GỬI ĐƠN BỒI DƯỠNG HSG (CHỜ ADMIN DUYỆT)'
                     : '🚀 ĐĂNG KÝ TÀI KHOẢN & VÀO HỌC NGAY (TÍNH ĐIỂM TỪ 0Đ)'}
                 </span>
               </button>
             </form>
-          ) : (
+          ) : authMode === 'pick' ? (
             <form onSubmit={handleAnonLoginSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
-                  <label className="block text-xs font-black text-white">
-                    Họ tên, Biệt danh hoặc Mã học sinh (*):
+                  <label className="block text-xs sm:text-sm font-black text-white">
+                    Tên đăng nhập hoặc Số điện thoại (*):
                   </label>
                   <input
                     type="text"
                     required
                     value={anonLoginId}
                     onChange={e => setAnonLoginId(e.target.value)}
-                    placeholder="VD: HS8-4921 hoặc Tên đã đăng ký..."
-                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                    placeholder="VD: minhanh8a1 hoặc 0912..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
                   />
                 </div>
                 <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-1.5">
-                  <label className="block text-xs font-black text-white">
-                    Mã PIN (nếu đã đặt):
+                  <label className="block text-xs sm:text-sm font-black text-white">
+                    Mật khẩu (*):
                   </label>
-                  <input
-                    type="password"
-                    value={anonLoginPin}
-                    onChange={e => setAnonLoginPin(e.target.value)}
-                    placeholder="Để trống nếu chưa đặt PIN..."
-                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-xs sm:text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
-                  />
+                  <div className="relative">
+                    <input
+                      type={showLoginPassword ? 'text' : 'password'}
+                      value={anonLoginPin}
+                      onChange={e => setAnonLoginPin(e.target.value)}
+                      placeholder="Nhập mật khẩu của em..."
+                      className="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword(v => !v)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white cursor-pointer"
+                    >
+                      {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={isAuthBusy}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-400 hover:to-sky-400 text-white font-black text-sm sm:text-base shadow-lg border border-sky-300/40 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
-              >
-                <span>{isAuthBusy ? 'Đang kiểm tra Cloud...' : '🔑 ĐĂNG NHẬP VÀO HỌC NGAY'}</span>
-              </button>
+              <div className="flex flex-col sm:flex-row items-center gap-2.5">
+                <button
+                  type="submit"
+                  disabled={isAuthBusy}
+                  className="w-full sm:flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-400 hover:to-sky-400 text-white font-black text-sm sm:text-base shadow-lg border border-sky-300/40 transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  <span>{isAuthBusy ? 'Đang kiểm tra tài khoản...' : '🔑 ĐĂNG NHẬP VÀO HỌC NGAY'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setAuthMode('forgot'); setAnonError(''); }}
+                  className="w-full sm:w-auto py-3.5 px-4 rounded-2xl bg-[#0B1F40] hover:bg-[#14376D] text-sky-300 border border-blue-400/35 text-xs sm:text-sm font-black cursor-pointer"
+                >
+                  ❓ Quên mật khẩu?
+                </button>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleRecoverByPhoneSubmit} className="space-y-3.5">
+              <div className="p-4 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2">
+                <label className="block text-sm font-black text-white">
+                  Nhập Số điện thoại đã đăng ký để xem Tên đăng nhập &amp; Mật khẩu:
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="tel"
+                    required
+                    value={forgotPhone}
+                    onChange={e => setForgotPhone(e.target.value)}
+                    placeholder="Nhập SĐT (VD: 0912345678)..."
+                    className="flex-1 px-4 py-2.5 rounded-xl border border-blue-400/40 bg-[#10294F] text-white placeholder:text-blue-200/60 text-sm font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                  <button
+                    type="submit"
+                    disabled={forgotBusy}
+                    className="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-sm cursor-pointer disabled:opacity-60"
+                  >
+                    {forgotBusy ? 'Đang tìm...' : '🔍 Xem Tài Khoản'}
+                  </button>
+                </div>
+              </div>
+
+              {forgotError && (
+                <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs sm:text-sm font-bold text-center">
+                  ⚠️ {forgotError}
+                </div>
+              )}
+
+              {recoveredAccounts.length > 0 && (
+                <div className="space-y-2.5">
+                  {recoveredAccounts.map(acc => (
+                    <div
+                      key={acc.id}
+                      className="p-4 rounded-2xl bg-[#102B54] border border-emerald-400/50 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                      <div className="space-y-1 text-sm">
+                        <div className="font-black text-emerald-300">
+                          ✅ Tìm thấy tài khoản: {acc.name} (Lớp {acc.className})
+                        </div>
+                        <div className="text-blue-100">
+                          • Tên đăng nhập: <strong className="text-white font-mono text-base select-all">{acc.username}</strong>
+                        </div>
+                        <div className="text-blue-100">
+                          • Mật khẩu:{' '}
+                          <strong className="text-amber-300 font-mono text-base select-all">
+                            {acc.password || (acc.hasHashedOnly ? '(Chưa đặt mật khẩu chữ rõ — liên hệ Admin)' : '(Không có mật khẩu)')}
+                          </strong>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAnonLoginId(acc.username);
+                          setAnonLoginPin(acc.password || '');
+                          setAuthMode('pick');
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shrink-0"
+                      >
+                        Điền vào Đăng nhập →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </form>
           )}
         </div>
@@ -3453,13 +3752,21 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         <div className="bg-gradient-to-r from-[#0E284F] via-[#14376D] to-[#184487] border border-sky-400/45 rounded-2xl p-3.5 sm:p-4 text-white shadow-lg mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0 border border-white/25">
-                {currentStudent.gender === 'Nữ' ? '👧' : '👦'}
-              </div>
+              {currentStudent.avatar && (currentStudent.avatar.startsWith('data:image') || currentStudent.avatar.startsWith('http')) ? (
+                <img
+                  src={currentStudent.avatar}
+                  alt={currentStudent.name}
+                  className="w-12 h-12 rounded-2xl object-cover shadow-md shrink-0 border-2 border-sky-300"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-400 text-white flex items-center justify-center text-2xl shadow-md shrink-0 border border-white/25">
+                  {currentStudent.avatar || (currentStudent.gender === 'Nữ' ? '👧' : '🧑‍🎓')}
+                </div>
+              )}
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2 py-0.5 rounded-md bg-sky-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">
-                    ✅ ĐÃ ĐĂNG KÝ &amp; ĐĂNG NHẬP
+                    ✅ ĐÃ ĐĂNG KÝ
                   </span>
                   <span className="text-base sm:text-lg font-black text-white">
                     {currentStudent.name}
@@ -3468,7 +3775,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     Lớp {currentStudent.className}
                   </span>
                   <span className="px-2 py-0.5 rounded-lg bg-[#0B1F40] border border-sky-400/40 text-sky-200 font-bold text-[11px]">
-                    {currentStudent.studyTrack === 'hsg' ? '🏆 Bồi dưỡng HSG' : '📘 Chương trình Phổ thông'}
+                    {currentStudent.studyTrack === 'hsg' ? '🏆 Bồi dưỡng HSG' : '📘 Ôn luyện Phổ thông'}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-lg bg-sky-400 text-slate-950 font-black text-xs shadow-xs">
                     ⭐ {currentStudent.totalMeritPoints || 0}đ tích lũy
@@ -3491,12 +3798,22 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   )}
                 </div>
                 <div className="flex items-center gap-2 mt-1 text-xs text-blue-100 flex-wrap">
+                  <span className="font-mono text-sky-200">
+                    👤 TK: <strong>{currentStudent.username || currentStudent.studentCode}</strong>
+                  </span>
+                  {currentStudent.dob && (
+                    <>
+                      <span>•</span>
+                      <span>🎂 {currentStudent.dob}</span>
+                    </>
+                  )}
+                  <span>•</span>
                   <span className="flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
-                    <span>Học thực tế: <strong className="text-sky-200 font-bold">{currentStudent.studyTimeMinutes || 0} phút</strong> (+3đ/10p)</span>
+                    <span>Học thực tế: <strong className="text-sky-200 font-bold">{currentStudent.studyTimeMinutes || 0} phút</strong></span>
                   </span>
                   <span>•</span>
-                  <span className="text-sky-200 font-bold">💾 Đã lưu trữ điểm số ({lastAutoSyncTime})</span>
+                  <span className="text-sky-200 font-bold">💾 Đã lưu ({lastAutoSyncTime})</span>
                 </div>
               </div>
             </div>
@@ -3504,8 +3821,17 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <div className="flex items-center gap-2 shrink-0 flex-wrap">
               <button
                 type="button"
+                onClick={openProfileModal}
+                className="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-black transition cursor-pointer flex items-center gap-1.5 shadow-sm"
+                title="Đổi ảnh đại diện, tên hiển thị, ngày sinh, mật khẩu"
+              >
+                <UserCog className="w-4 h-4" />
+                <span>Tùy Chỉnh Tài Khoản</span>
+              </button>
+              <button
+                type="button"
                 onClick={handleSwitchOtherStudent}
-                className="px-3 py-1.5 rounded-xl bg-[#0B1F40] hover:bg-[#173E78] text-white text-xs font-bold transition cursor-pointer border border-sky-400/40 flex items-center gap-1.5 shadow-xs"
+                className="px-3 py-2 rounded-xl bg-[#0B1F40] hover:bg-[#173E78] text-white text-xs font-bold transition cursor-pointer border border-sky-400/40 flex items-center gap-1.5 shadow-xs"
                 title="Đăng xuất hoặc đổi sang tài khoản khác"
               >
                 <RotateCw className="w-3.5 h-3.5 text-sky-300" />
@@ -5163,85 +5489,66 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
             {/* Header Modal */}
-
             <div className="flex items-center gap-3 mb-3">
-
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white flex items-center justify-center font-black shadow-md text-xl">
-
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-black shadow-md text-xl border border-sky-200/40">
                 🎓
-
               </div>
-
               <div>
-
                 <div className="flex items-center gap-1.5 flex-wrap">
-
-                  <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
-
-                    ĐĂNG NHẬP HỌC MIỄN PHÍ
-
+                  <h3 className="text-base sm:text-lg font-black text-white">
+                    TÀI KHOẢN HỌC TẬP MIỄN PHÍ
                   </h3>
-
-                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
-
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-400 text-slate-950">
                     MIỄN PHÍ 100%
-
                   </span>
-
                 </div>
-
-                <p className="text-xs text-slate-500">
-
-                  Trường THCS Đồng Yên • Nền tảng học tập phi lợi nhuận của Thầy Đinh Thành
-
+                <p className="text-xs text-blue-100">
+                  Cổng học tập miễn phí • Thầy Đinh Thành (0915.213717)
                 </p>
-
               </div>
-
             </div>
 
-
-
-            {/* BANNER CAM KẾT MIỄN PHÍ 100% */}
-
-            <div className="p-3 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-blue-500/15 border border-emerald-500/30 text-emerald-950 dark:text-emerald-200 text-xs flex items-start gap-2.5 mb-3.5">
-
-              <span className="text-base shrink-0">🎁</span>
-
-              <p className="leading-relaxed text-[11px] sm:text-xs">
-
-                <strong>CAM KẾT SƯ PHẠM:</strong> Toàn bộ ứng dụng ôn tập & kiểm tra trực tuyến do Thầy giáo Đinh Văn Thành xây dựng phi lợi nhuận, hoàn toàn <strong>MIỄN PHÍ 100%</strong> cho học sinh. Nhà trường, phụ huynh và học sinh hoàn toàn yên tâm ôn luyện, tuyệt đối không thu học phí hay bất kỳ lệ phí nào.
-
+            {/* BANNER XANH DƯƠNG NHẸ NHÀNG */}
+            <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/35 text-blue-100 text-xs flex items-start gap-2.5 mb-3.5">
+              <span className="text-base shrink-0">📘</span>
+              <p className="leading-relaxed">
+                <strong>Các em học sinh thân mến!</strong> Đăng ký hoặc đăng nhập để lưu trữ điểm từ 0đ và tiến độ học tập. Khi quên mật khẩu chỉ cần nhập Số điện thoại để xem lại Tên đăng nhập &amp; Mật khẩu.
               </p>
-
             </div>
 
-
-
-            {/* ĐĂNG KÝ / ĐĂNG NHẬP ẨN DANH AN TOÀN MẠNG TRONG MODAL */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl mb-4 border border-slate-200 dark:border-slate-700">
+            {/* ĐĂNG KÝ / ĐĂNG NHẬP / QUÊN MẬT KHẨU TRONG MODAL */}
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#0B1F40] rounded-2xl mb-4 border border-blue-400/35">
               <button
                 type="button"
-                onClick={() => { setAuthMode('register'); setAnonError(''); }}
-                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer ${
-                  authMode === 'register' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                onClick={() => { setAuthMode('register'); setAnonError(''); setForgotError(''); }}
+                className={`py-2 px-2 rounded-xl text-xs font-black transition cursor-pointer ${
+                  authMode === 'register' ? 'bg-sky-400 text-slate-950 shadow-sm' : 'text-blue-100 hover:bg-[#14376D]'
                 }`}
               >
-                ✨ Tự Đăng Ký Nhanh
+                ✨ Đăng Ký
               </button>
               <button
                 type="button"
-                onClick={() => { setAuthMode('pick'); setAnonError(''); }}
-                className={`py-2.5 px-3 rounded-xl text-xs font-black transition cursor-pointer ${
-                  authMode === 'pick' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'
+                onClick={() => { setAuthMode('pick'); setAnonError(''); setForgotError(''); }}
+                className={`py-2 px-2 rounded-xl text-xs font-black transition cursor-pointer ${
+                  authMode === 'pick' ? 'bg-sky-400 text-slate-950 shadow-sm' : 'text-blue-100 hover:bg-[#14376D]'
                 }`}
               >
-                🔑 Đã Có Tài Khoản
+                🔑 Đăng Nhập
+              </button>
+              <button
+                type="button"
+                onClick={() => { setAuthMode('forgot'); setAnonError(''); setForgotError(''); }}
+                className={`py-2 px-2 rounded-xl text-xs font-black transition cursor-pointer ${
+                  authMode === 'forgot' ? 'bg-sky-400 text-slate-950 shadow-sm' : 'text-blue-100 hover:bg-[#14376D]'
+                }`}
+              >
+                ❓ Quên MK
               </button>
             </div>
 
             {anonError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold mb-3">
+              <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs font-bold mb-3">
                 ⚠️ {anonError}
               </div>
             )}
@@ -5249,116 +5556,185 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             {authMode === 'register' ? (
               <form onSubmit={handleAnonRegisterSubmit} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-bold text-white mb-1.5">0. Lộ Trình Học Tập:</label>
+                  <label className="block font-bold text-white mb-1">1. Lộ Trình Học Tập:</label>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setAnonTrack('standard')}
                       className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
-                        anonTrack === 'standard' ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
+                        anonTrack === 'standard' ? 'bg-sky-400 text-slate-950 border-sky-200' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
                       }`}
                     >
-                      📘 Chương trình Phổ thông
+                      📘 Ôn luyện Phổ thông
                     </button>
                     <button
                       type="button"
                       onClick={() => setAnonTrack('hsg')}
                       className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
-                        anonTrack === 'hsg' ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
+                        anonTrack === 'hsg' ? 'bg-sky-400 text-slate-950 border-sky-200' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
                       }`}
                     >
-                      🏆 Bồi dưỡng HSG
+                      🏆 Ôn thi HSG (6-9)
                     </button>
                   </div>
                 </div>
-                <div>
-                  <label className="block font-bold text-white mb-1.5">1. Chọn Khối Học (6 - 9):</label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {[6, 7, 8, 9].map(g => (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => { setAnonGrade(g); setAnonClassName(`${g}A1`); setAnonNickname(generateSafeNickname(g)); }}
-                        className={`py-2 rounded-xl font-black border cursor-pointer ${
-                          anonGrade === g ? 'bg-blue-500 text-white border-sky-300' : 'bg-[#0B1F40] text-blue-100 border-blue-400/35'
-                        }`}
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block font-bold text-white mb-1">2. Họ và tên (*):</label>
+                    <input
+                      type="text"
+                      required
+                      value={anonNickname}
+                      onChange={e => setAnonNickname(e.target.value)}
+                      placeholder="VD: Nguyễn Minh Anh"
+                      className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-white mb-1">3. Lớp (*):</label>
+                    <div className="flex gap-1.5">
+                      <select
+                        value={anonGrade}
+                        onChange={e => {
+                          const g = Number(e.target.value);
+                          setAnonGrade(g);
+                          setAnonClassName(`${g}A1`);
+                        }}
+                        className="px-2 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
                       >
-                        Lớp {g}
-                      </button>
-                    ))}
+                        {[6, 7, 8, 9].map(g => <option key={g} value={g}>K{g}</option>)}
+                      </select>
+                      <input
+                        type="text"
+                        required
+                        value={anonClassName}
+                        onChange={e => setAnonClassName(e.target.value)}
+                        placeholder="8A1"
+                        className="w-full px-2.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block font-bold text-white mb-1">4. Tên đăng nhập (*):</label>
+                    <input
+                      type="text"
+                      required
+                      value={anonUsername}
+                      onChange={e => setAnonUsername(e.target.value.replace(/\s+/g, ''))}
+                      placeholder="VD: minhanh8a1"
+                      className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-white mb-1">5. Mật khẩu đơn giản (*):</label>
+                    <input
+                      type={showRegPassword ? 'text' : 'password'}
+                      required
+                      minLength={4}
+                      value={anonPin}
+                      onChange={e => setAnonPin(e.target.value)}
+                      placeholder="VD: 123456"
+                      className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
+                    />
                   </div>
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="font-bold text-white">2. Họ Tên / Biệt Danh:</label>
-                    <button type="button" onClick={() => setAnonNickname(generateSafeNickname(anonGrade))} className="text-sky-300 font-bold cursor-pointer">
-                      🎲 Gợi ý
-                    </button>
-                  </div>
+                  <label className="block font-bold text-white mb-1">6. Số điện thoại (khôi phục khi quên MK) (*):</label>
                   <input
-                    type="text"
+                    type="tel"
                     required
-                    value={anonNickname}
-                    onChange={e => setAnonNickname(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-white mb-1">3. Mã PIN bảo vệ (tùy chọn):</label>
-                  <input
-                    type="password"
-                    value={anonPin}
-                    onChange={e => setAnonPin(e.target.value)}
-                    placeholder="VD: 1234 (hoặc để trống)"
-                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
+                    value={anonPhone}
+                    onChange={e => setAnonPhone(e.target.value)}
+                    placeholder="VD: 0912345678"
+                    className="w-full px-3 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
-                  <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-slate-600 cursor-pointer">
+                  <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-blue-100 hover:bg-[#14376D] cursor-pointer">
                     Đóng
                   </button>
-                  <button type="submit" className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-black cursor-pointer">
+                  <button type="submit" disabled={isAuthBusy} className="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black cursor-pointer">
                     🚀 Tạo Tài Khoản &amp; Vào Học
                   </button>
                 </div>
               </form>
-            ) : (
+            ) : authMode === 'pick' ? (
               <form onSubmit={handleAnonLoginSubmit} className="space-y-3 text-xs">
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Biệt danh hoặc Mã học viên (*):</label>
+                  <label className="block font-bold text-white mb-1">Tên đăng nhập hoặc Số điện thoại (*):</label>
                   <input
                     type="text"
                     required
                     value={anonLoginId}
                     onChange={e => setAnonLoginId(e.target.value)}
-                    placeholder="VD: HS8-4921 hoặc Biệt danh..."
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold"
+                    placeholder="VD: minhanh8a1 hoặc 0912..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 dark:text-slate-300 mb-1">Mã PIN (nếu có):</label>
+                  <label className="block font-bold text-white mb-1">Mật khẩu:</label>
                   <input
-                    type="password"
+                    type={showLoginPassword ? 'text' : 'password'}
                     value={anonLoginPin}
                     onChange={e => setAnonLoginPin(e.target.value)}
-                    placeholder="Để trống nếu chưa đặt PIN"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-mono"
+                    placeholder="Nhập mật khẩu..."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
                   />
                 </div>
-                <div className="flex justify-end gap-2 pt-2">
-                  <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-slate-600 cursor-pointer">
-                    Đóng
+                <div className="flex justify-between items-center gap-2 pt-2">
+                  <button type="button" onClick={() => setAuthMode('forgot')} className="text-sky-300 font-bold hover:underline cursor-pointer">
+                    ❓ Quên mật khẩu?
                   </button>
-                  <button type="submit" className="px-5 py-2 rounded-xl bg-blue-600 text-white font-black cursor-pointer">
-                    🔑 Đăng Nhập
-                  </button>
+                  <div className="flex gap-2">
+                    <button type="button" onClick={() => setShowAuthModal(false)} className="px-4 py-2 rounded-xl font-bold text-blue-100 hover:bg-[#14376D] cursor-pointer">
+                      Đóng
+                    </button>
+                    <button type="submit" disabled={isAuthBusy} className="px-5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black cursor-pointer">
+                      🔑 Đăng Nhập
+                    </button>
+                  </div>
                 </div>
+              </form>
+            ) : (
+              <form onSubmit={handleRecoverByPhoneSubmit} className="space-y-3 text-xs">
+                <div>
+                  <label className="block font-bold text-white mb-1">Nhập Số điện thoại đã đăng ký:</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="tel"
+                      required
+                      value={forgotPhone}
+                      onChange={e => setForgotPhone(e.target.value)}
+                      placeholder="VD: 0912345678"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono"
+                    />
+                    <button type="submit" disabled={forgotBusy} className="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-black cursor-pointer">
+                      {forgotBusy ? '...' : 'Tìm'}
+                    </button>
+                  </div>
+                </div>
+                {forgotError && <p className="text-rose-300 font-bold">{forgotError}</p>}
+                {recoveredAccounts.map(acc => (
+                  <div key={acc.id} className="p-3 rounded-xl bg-[#0B1F40] border border-emerald-400/45 space-y-1">
+                    <div className="font-black text-emerald-300">{acc.name} (Lớp {acc.className})</div>
+                    <div>Tên đăng nhập: <strong className="text-white font-mono">{acc.username}</strong></div>
+                    <div>Mật khẩu: <strong className="text-amber-300 font-mono">{acc.password || '(Chưa đặt)'}</strong></div>
+                    <button
+                      type="button"
+                      onClick={() => { setAnonLoginId(acc.username); setAnonLoginPin(acc.password || ''); setAuthMode('pick'); }}
+                      className="mt-1 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black cursor-pointer"
+                    >
+                      Đăng nhập ngay →
+                    </button>
+                  </div>
+                ))}
               </form>
             )}
 
             {/* Link Chuyển Phân Hệ Nhanh: Dành cho GV & Admin */}
-
-            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <div className="mt-4 pt-3 border-t border-blue-400/25 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-200">
 
               <div className="flex items-center gap-2">
 
@@ -7314,6 +7690,180 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 Đóng
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL TÙY CHỈNH TÀI KHOẢN HỌC SINH (ẢNH ĐẠI DIỆN, HỌ TÊN, LỚP, NGÀY SINH, ĐỔI MẬT KHẨU) */}
+      {showProfileModal && currentStudent && (
+        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#0E284F] text-white w-full max-w-xl rounded-3xl border border-sky-400/45 shadow-2xl p-6 relative max-h-[92vh] overflow-y-auto">
+            <button
+              type="button"
+              onClick={() => setShowProfileModal(false)}
+              className="absolute top-4 right-4 text-blue-200 hover:text-white cursor-pointer"
+            >
+              <XCircle className="w-6 h-6" />
+            </button>
+
+            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-blue-400/25">
+              <div className="w-11 h-11 rounded-2xl bg-sky-400 text-slate-950 flex items-center justify-center shrink-0">
+                <UserCog className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-lg font-black text-white">Tùy Chỉnh Tài Khoản Học Sinh</h3>
+                <p className="text-xs text-blue-100">Cập nhật ảnh đại diện, tên hiển thị, ngày sinh, số điện thoại &amp; đổi mật khẩu</p>
+              </div>
+            </div>
+
+            {profileError && (
+              <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-400 text-rose-100 text-xs sm:text-sm font-bold mb-3">
+                ⚠️ {profileError}
+              </div>
+            )}
+            {profileSuccess && (
+              <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-400 text-emerald-200 text-xs sm:text-sm font-bold mb-3">
+                {profileSuccess}
+              </div>
+            )}
+
+            <form onSubmit={handleSaveProfileSubmit} className="space-y-4 text-xs sm:text-sm">
+              {/* Ảnh đại diện */}
+              <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 space-y-2.5">
+                <label className="block font-black text-white">1. Ảnh đại diện:</label>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div className="flex items-center gap-3">
+                    {editAvatar && (editAvatar.startsWith('data:image') || editAvatar.startsWith('http')) ? (
+                      <img src={editAvatar} alt="Avatar" className="w-16 h-16 rounded-2xl object-cover border-2 border-sky-300 shadow" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-500 to-sky-400 flex items-center justify-center text-3xl border border-white/30 shadow">
+                        {editAvatar || '🧑‍🎓'}
+                      </div>
+                    )}
+                    <label className="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-xs cursor-pointer flex items-center gap-1.5">
+                      <Camera className="w-4 h-4" />
+                      <span>Tải Ảnh Lên</span>
+                      <input type="file" accept="image/*" className="hidden" onChange={handleAvatarFileChange} />
+                    </label>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['🧑‍🎓', '👧', '👦', '🦊', '🐼', '🦁', '🦉', '🚀', '🏆', '🌟', '📘', '🎯'].map(em => (
+                      <button
+                        key={em}
+                        type="button"
+                        onClick={() => setEditAvatar(em)}
+                        className={`w-9 h-9 rounded-xl text-lg flex items-center justify-center cursor-pointer border transition ${
+                          editAvatar === em
+                            ? 'bg-sky-400 border-white scale-105'
+                            : 'bg-[#102B54] border-blue-400/30 hover:bg-[#173D76]'
+                        }`}
+                      >
+                        {em}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">2. Họ và tên hiển thị (*):</label>
+                  <input
+                    type="text"
+                    required
+                    value={editName}
+                    onChange={e => setEditName(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">3. Khối &amp; Lớp (*):</label>
+                  <div className="flex gap-2">
+                    <select
+                      value={editGrade}
+                      onChange={e => setEditGrade(Number(e.target.value))}
+                      className="px-2.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold"
+                    >
+                      {[6, 7, 8, 9].map(g => <option key={g} value={g}>Khối {g}</option>)}
+                    </select>
+                    <input
+                      type="text"
+                      required
+                      value={editClassName}
+                      onChange={e => setEditClassName(e.target.value)}
+                      placeholder="VD: 8A1"
+                      className="flex-1 px-3 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">4. Ngày tháng năm sinh:</label>
+                  <input
+                    type="date"
+                    value={editDob}
+                    onChange={e => setEditDob(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">5. Số điện thoại khôi phục MK:</label>
+                  <input
+                    type="tel"
+                    value={editPhone}
+                    onChange={e => setEditPhone(e.target.value)}
+                    placeholder="VD: 0912345678"
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">6. Tên đăng nhập (*):</label>
+                  <input
+                    type="text"
+                    required
+                    value={editUsername}
+                    onChange={e => setEditUsername(e.target.value.replace(/\s+/g, ''))}
+                    className="w-full px-3.5 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-bold outline-hidden focus:ring-2 focus:ring-sky-400"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-blue-100 mb-1">7. Đổi mật khẩu mới (để trống nếu giữ nguyên):</label>
+                  <div className="relative">
+                    <input
+                      type={showEditPassword ? 'text' : 'password'}
+                      value={editNewPassword}
+                      onChange={e => setEditNewPassword(e.target.value)}
+                      placeholder="Nhập mật khẩu đơn giản mới..."
+                      className="w-full pl-3.5 pr-10 py-2 rounded-xl border border-blue-400/40 bg-[#0B1F40] text-white font-mono outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowEditPassword(v => !v)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-200 hover:text-white cursor-pointer"
+                    >
+                      {showEditPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-3 border-t border-blue-400/25">
+                <button
+                  type="button"
+                  onClick={() => setShowProfileModal(false)}
+                  className="px-4 py-2.5 rounded-xl bg-[#0B1F40] hover:bg-[#14376D] text-blue-100 font-bold cursor-pointer"
+                >
+                  Đóng
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-black cursor-pointer shadow-lg"
+                >
+                  💾 Lưu Thay Đổi
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

@@ -21,7 +21,19 @@ function normalizeClass(c) {
   return c.toUpperCase().replace(/LỚP\s*/gi, '').replace(/\s+/g, '');
 }
 
+function normalizePhoneDigits(p) {
+  if (!p) return '';
+  let digits = String(p).replace(/\D+/g, '');
+  if (digits.startsWith('84') && digits.length >= 10) {
+    digits = '0' + digits.slice(2);
+  }
+  return digits;
+}
+
 function getStudentKey(s) {
+  if (s && s.id && String(s.id).startsWith('stu-anon-')) {
+    return String(s.id);
+  }
   const n = normalizeVietnamese(s?.name || s?.fullName || s?.username || '');
   const c = normalizeClass(s?.className || '');
   if (n && c) return `${n}__${c}`;
@@ -71,6 +83,7 @@ function sanitizeStudentAdminRecord(s) {
   delete copy.parentPhone;
   delete copy.phone;
   delete copy.password;
+  delete copy.recoverablePassword;
   return copy;
 }
 
@@ -169,10 +182,44 @@ export default async function handler(req, res) {
         }
       }
 
-      // Ho tro hoc sinh tim lai tai khoan da dang ky khi doi thiet bi (chi tra ve dung 1 tai khoan khop ma/biet danh + PIN)
+      // Quen mat khau: Chi can nhap so dien thoai -> hien thi Ten dang nhap va Mat khau tuong ung
+      if (action === 'recover_by_phone') {
+        const targetPhone = normalizePhoneDigits(req.query?.phone || '');
+        if (targetPhone.length < 8) {
+          return res.status(200).json({ ok: false, accounts: [], msg: 'Số điện thoại không hợp lệ (cần ít nhất 8 chữ số).' });
+        }
+        try {
+          const data = await fetchCloudBinData();
+          const allStus = Array.isArray(data?.students) ? data.students.filter(isSelfRegisteredStudent) : [];
+          const matches = allStus.filter(s => {
+            const p1 = normalizePhoneDigits(s.parentPhone || '');
+            const p2 = normalizePhoneDigits(s.phone || '');
+            return p1 === targetPhone || p2 === targetPhone;
+          });
+          return res.status(200).json({
+            ok: matches.length > 0,
+            accounts: matches.map(m => ({
+              id: m.id,
+              name: m.name,
+              className: m.className,
+              grade: m.grade || 8,
+              username: m.username || m.studentCode || '',
+              password: m.recoverablePassword || '',
+              hasHashedOnly: Boolean(!m.recoverablePassword && m.password),
+              avatar: m.avatar || '',
+              dob: m.dob || ''
+            }))
+          });
+        } catch (err) {
+          return res.status(200).json({ ok: false, accounts: [], isCloudOffline: true });
+        }
+      }
+
+      // Ho tro hoc sinh tim lai tai khoan da dang ky khi doi thiet bi (khop Ten dang nhap / Ma / Ho ten + Mat khau)
       if (action === 'student_lookup') {
         const rawId = String(req.query?.identifier || '').trim().toLowerCase();
         const pinHash = String(req.query?.pinHash || '').trim();
+        const plainPin = String(req.query?.plainPin || '').trim();
         if (!rawId) {
           return res.status(200).json({ ok: false, student: null });
         }
@@ -180,15 +227,23 @@ export default async function handler(req, res) {
           const data = await fetchCloudBinData();
           const allStus = Array.isArray(data?.students) ? data.students.filter(isSelfRegisteredStudent) : [];
           const normTarget = normalizeVietnamese(rawId);
+          const phoneTarget = normalizePhoneDigits(rawId);
           const matched = allStus.find(s =>
             String(s.studentCode || '').toLowerCase() === rawId ||
             String(s.username || '').toLowerCase() === rawId ||
+            (phoneTarget.length >= 8 && (normalizePhoneDigits(s.parentPhone) === phoneTarget || normalizePhoneDigits(s.phone) === phoneTarget)) ||
             normalizeVietnamese(s.name || '') === normTarget
           );
           if (!matched) {
             return res.status(200).json({ ok: false, student: null });
           }
-          if (matched.password && matched.password !== pinHash) {
+          const hasPass = Boolean(matched.recoverablePassword || matched.password);
+          const passOk =
+            !hasPass ||
+            (plainPin && matched.recoverablePassword && matched.recoverablePassword === plainPin) ||
+            (pinHash && matched.password && matched.password === pinHash) ||
+            (plainPin && matched.password && matched.password === plainPin);
+          if (!passOk) {
             return res.status(200).json({ ok: false, wrongPin: true, student: null });
           }
           const mySubs = Array.isArray(data?.submissions)
@@ -525,7 +580,27 @@ export default async function handler(req, res) {
               }
             }
 
-            if (incoming.password && !existing.password) existing.password = incoming.password;
+            const incomingUpdated = Number(incoming.profileUpdatedAt || 0);
+            const existingUpdated = Number(existing.profileUpdatedAt || 0);
+            if (incomingUpdated > existingUpdated) {
+              if (incoming.name) existing.name = incoming.name;
+              if (incoming.className) existing.className = incoming.className;
+              if (incoming.grade) existing.grade = incoming.grade;
+              if (incoming.username) existing.username = incoming.username;
+              if (incoming.dob !== undefined) existing.dob = incoming.dob;
+              if (incoming.avatar !== undefined) existing.avatar = incoming.avatar;
+              if (incoming.parentPhone !== undefined) existing.parentPhone = incoming.parentPhone;
+              if (incoming.password !== undefined) existing.password = incoming.password;
+              if (incoming.recoverablePassword !== undefined) existing.recoverablePassword = incoming.recoverablePassword;
+              existing.profileUpdatedAt = incomingUpdated;
+            } else {
+              if (incoming.password && !existing.password) existing.password = incoming.password;
+              if (incoming.recoverablePassword && !existing.recoverablePassword) existing.recoverablePassword = incoming.recoverablePassword;
+              if (incoming.username && !existing.username) existing.username = incoming.username;
+              if (incoming.parentPhone && !existing.parentPhone) existing.parentPhone = incoming.parentPhone;
+              if (incoming.dob && !existing.dob) existing.dob = incoming.dob;
+              if (incoming.avatar && !existing.avatar) existing.avatar = incoming.avatar;
+            }
             if (incoming.studentCode && !existing.studentCode) existing.studentCode = incoming.studentCode;
             if (incoming.studyTrack) existing.studyTrack = incoming.studyTrack;
             if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
@@ -558,7 +633,13 @@ export default async function handler(req, res) {
             totalMeritPoints: pts,
             isSelfRegistered: true
           };
+          if (s.username) c.username = s.username;
           if (s.password) c.password = s.password;
+          if (s.recoverablePassword) c.recoverablePassword = s.recoverablePassword;
+          if (s.parentPhone || s.phone) c.parentPhone = s.parentPhone || s.phone;
+          if (s.dob) c.dob = s.dob;
+          if (s.avatar) c.avatar = s.avatar;
+          if (s.profileUpdatedAt) c.profileUpdatedAt = s.profileUpdatedAt;
           if (s.vocabPoints) c.vocabPoints = s.vocabPoints;
           if (s.practicePoints) c.practicePoints = s.practicePoints;
           if (s.examBonusPoints) c.examBonusPoints = s.examBonusPoints;

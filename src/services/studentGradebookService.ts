@@ -1328,6 +1328,9 @@ export interface StudentProfile {
   acceptedInvites?: string[];        // Danh sách ID lời mời đã chấp nhận
   isSelfRegistered?: boolean;        // Tài khoản do học sinh tự đăng ký sau chuẩn bảo mật
   studyTrack?: 'standard' | 'hsg';   // Lộ trình học tập: Chương trình Phổ thông (standard) hoặc Bồi dưỡng HSG (hsg)
+  avatar?: string;                   // Ảnh đại diện (emoji hoặc data URL ảnh tải lên)
+  recoverablePassword?: string;      // Mật khẩu đơn giản phục vụ khôi phục qua số điện thoại
+  profileUpdatedAt?: number;         // Mốc thời gian cập nhật hồ sơ cá nhân gần nhất
 }
 
 export interface PeerStudyInvitation {
@@ -7410,7 +7413,19 @@ class StudentGradebookService {
   }
 
   /**
-   * ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI (TÍNH ĐIỂM TỪ 0, LƯU TRỮ TRÊN MÁY VÀ CLOUD)
+   * Chuẩn hóa số điện thoại (chuyển +84 -> 0, giữ lại chữ số)
+   */
+  private normalizePhoneDigits(phone?: string): string {
+    if (!phone) return '';
+    let digits = String(phone).replace(/\D+/g, '');
+    if (digits.startsWith('84') && digits.length >= 10) {
+      digits = '0' + digits.slice(2);
+    }
+    return digits;
+  }
+
+  /**
+   * ĐĂNG KÝ TÀI KHOẢN HỌC SINH MỚI (Họ tên, Lớp, Tên đăng nhập, Mật khẩu đơn giản, Số điện thoại)
    */
   public registerAnonymousStudent(
     nickname: string,
@@ -7418,22 +7433,58 @@ class StudentGradebookService {
     pin?: string,
     classLabel?: string,
     studyTrack: 'standard' | 'hsg' = 'standard',
-    parentPhone?: string
+    parentPhone?: string,
+    username?: string
   ): { ok: boolean; student?: StudentProfile; msg: string } {
     const cleanNick = (nickname || '').trim().replace(/\s+/g, ' ');
     if (cleanNick.length < 2) {
-      return { ok: false, msg: 'Vui lòng nhập Họ tên hoặc Biệt danh học tập (từ 2 ký tự trở lên)!' };
+      return { ok: false, msg: 'Vui lòng nhập Họ và tên học sinh (từ 2 ký tự trở lên)!' };
     }
     const g = [6, 7, 8, 9].includes(Number(grade)) ? Number(grade) : 8;
     const cleanCls = (classLabel || `Khối ${g}`).trim().toUpperCase().replace(/^LỚP\s*/i, '');
-    const existing = this.students.find(
-      s => normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanNick) && s.grade === g
-    );
-    const pinHash = pin && pin.trim() ? hashStudentPin(pin.trim()) : '';
+    const cleanUsername = (username || '').trim().replace(/\s+/g, '');
+    const cleanPass = (pin || '').trim();
+    const rawPhone = (parentPhone || '').trim();
+    const phoneDigits = this.normalizePhoneDigits(rawPhone);
+
+    if (cleanPass && cleanPass.length < 4) {
+      return { ok: false, msg: 'Mật khẩu cần tối thiểu 4 ký tự (không bắt buộc ký tự đặc biệt)!' };
+    }
+    if (rawPhone && phoneDigits.length < 8) {
+      return { ok: false, msg: 'Số điện thoại không hợp lệ (cần tối thiểu 8 chữ số) để khôi phục khi quên mật khẩu!' };
+    }
+
+    if (cleanUsername) {
+      const dupUser = this.students.find(
+        s => (s.username || '').toLowerCase() === cleanUsername.toLowerCase()
+      );
+      if (dupUser) {
+        const dupPassOk =
+          (!dupUser.password && !dupUser.recoverablePassword) ||
+          (cleanPass && (dupUser.recoverablePassword === cleanPass || dupUser.password === hashStudentPin(cleanPass)));
+        if (!dupPassOk) {
+          return {
+            ok: false,
+            msg: `Tên đăng nhập "${cleanUsername}" đã được sử dụng trên máy này. Em hãy chọn tên đăng nhập khác hoặc sang mục Đăng Nhập!`
+          };
+        }
+        if (studyTrack && dupUser.studyTrack !== studyTrack) {
+          dupUser.studyTrack = studyTrack;
+          this.saveStudents();
+        }
+        this.setActiveStudent(dupUser);
+        return { ok: true, student: dupUser, msg: `Chào mừng ${dupUser.name} quay lại học tập!` };
+      }
+    }
+
+    const existing = !cleanUsername
+      ? this.students.find(s => normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanNick) && s.grade === g)
+      : undefined;
+    const pinHash = cleanPass ? hashStudentPin(cleanPass) : '';
 
     if (existing) {
-      if (existing.password && pinHash && existing.password !== pinHash) {
-        return { ok: false, msg: 'Tên/Biệt danh này đã tồn tại trên thiết bị với mã PIN khác. Vui lòng nhập đúng mã PIN hoặc đổi tên khác!' };
+      if (existing.password && pinHash && existing.password !== pinHash && existing.recoverablePassword !== cleanPass) {
+        return { ok: false, msg: 'Tên này đã tồn tại trên thiết bị với mật khẩu khác. Vui lòng nhập đúng mật khẩu hoặc dùng tên đăng nhập riêng!' };
       }
       if (studyTrack && existing.studyTrack !== studyTrack) {
         existing.studyTrack = studyTrack;
@@ -7444,18 +7495,21 @@ class StudentGradebookService {
     }
 
     const code = generateAnonymousStudentCode(g);
+    const finalUsername = cleanUsername || code;
     const newStu: StudentProfile = {
       id: `stu-anon-${Date.now().toString(36)}`,
       studentCode: code,
       name: cleanNick,
-      username: code,
+      username: finalUsername,
       password: pinHash,
+      recoverablePassword: cleanPass,
       classId: `cls-k${g}`,
       className: cleanCls,
       grade: g,
       gender: 'Nam',
       dob: '',
-      parentPhone: (parentPhone || '').trim(),
+      avatar: '🧑‍🎓',
+      parentPhone: phoneDigits || rawPhone,
       totalMeritPoints: 0,
       attendancePoints: 0,
       encouragementBonus: 0,
@@ -7471,6 +7525,7 @@ class StudentGradebookService {
       lastLoginDate: getLocalDateString(),
       isSelfRegistered: true,
       studyTrack,
+      profileUpdatedAt: Date.now(),
     };
 
     this.students.push(newStu);
@@ -7479,13 +7534,13 @@ class StudentGradebookService {
     this.recordCheckin(
       newStu,
       'Đăng ký học tập mới',
-      `Lộ trình: ${studyTrack === 'hsg' ? 'Bồi dưỡng HSG' : 'Chương trình Phổ thông'} • Khối ${g} (Điểm khởi đầu: 0đ)`
+      `Tài khoản: ${finalUsername} • Lộ trình: ${studyTrack === 'hsg' ? 'Bồi dưỡng HSG' : 'Chương trình Phổ thông'} • Khối ${g} (Điểm khởi đầu: 0đ)`
     );
     this.syncToCloud(true).catch(() => {});
     return {
       ok: true,
       student: newStu,
-      msg: `Đăng ký thành công! Mã học sinh của em là ${code}. Điểm tích lũy bắt đầu từ 0 điểm và tự động lưu trữ khi em học bài.`
+      msg: `Đăng ký thành công! Tên đăng nhập của em là "${finalUsername}". Điểm tích lũy bắt đầu từ 0 điểm và tự động lưu trữ.`
     };
   }
 
@@ -7500,18 +7555,20 @@ class StudentGradebookService {
     if (!cleanId) return localRes;
 
     try {
-      const pinHash = pin && pin.trim() ? hashStudentPin(pin.trim()) : '';
+      const cleanPin = (pin || '').trim();
+      const pinHash = cleanPin ? hashStudentPin(cleanPin) : '';
       const qs = new URLSearchParams({
         action: 'student_lookup',
         identifier: cleanId,
         pinHash,
+        plainPin: cleanPin,
         _t: String(Date.now())
       });
       const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
       if (resp.ok) {
         const json = await resp.json();
         if (json?.wrongPin) {
-          return { ok: false, msg: 'Mã PIN / Mật khẩu chưa đúng!' };
+          return { ok: false, msg: 'Tên đăng nhập hoặc mật khẩu chưa đúng! Nếu quên mật khẩu, em hãy bấm "Quên mật khẩu?" và nhập Số điện thoại.' };
         }
         if (json?.ok && json.student) {
           const cloudStu: StudentProfile = { ...json.student, isSelfRegistered: true };
@@ -7549,25 +7606,215 @@ class StudentGradebookService {
   ): { ok: boolean; student?: StudentProfile; msg: string } {
     const cleanId = (identifier || '').trim().toLowerCase();
     if (!cleanId) {
-      return { ok: false, msg: 'Vui lòng nhập Họ tên, Biệt danh hoặc Mã học sinh!' };
+      return { ok: false, msg: 'Vui lòng nhập Tên đăng nhập, Số điện thoại hoặc Họ tên!' };
     }
+    const phoneDigits = this.normalizePhoneDigits(identifier);
     const found = this.students.find(s =>
-      (s.studentCode || '').toLowerCase() === cleanId ||
       (s.username || '').toLowerCase() === cleanId ||
+      (s.studentCode || '').toLowerCase() === cleanId ||
+      (phoneDigits.length >= 8 && this.normalizePhoneDigits(s.parentPhone) === phoneDigits) ||
       normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanId)
     );
     if (!found) {
-      return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Em hãy chuyển sang tab "Đăng Ký Mới" nhé!' };
+      return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Nếu mới học, em hãy chọn "Đăng Ký Mới" nhé!' };
     }
-    if (found.password) {
-      const pinHash = hashStudentPin(pin || '');
-      if (!pin || pinHash !== found.password) {
-        return { ok: false, msg: 'Mã PIN / Mật khẩu chưa đúng!' };
+    const cleanPin = (pin || '').trim();
+    if (found.recoverablePassword || found.password) {
+      const pinHash = hashStudentPin(cleanPin);
+      const okPass =
+        (found.recoverablePassword && cleanPin === found.recoverablePassword) ||
+        (found.password && (pinHash === found.password || cleanPin === found.password));
+      if (!cleanPin || !okPass) {
+        return { ok: false, msg: 'Mật khẩu chưa đúng! Nếu quên, em hãy dùng chức năng "Quên mật khẩu" bằng Số điện thoại.' };
       }
     }
     this.setActiveStudent(found);
     this.recordDailyLogin(found.id);
     return { ok: true, student: found, msg: `Đăng nhập thành công! Chào ${found.name}.` };
+  }
+
+  /**
+   * QUÊN MẬT KHẨU: Nhập Số điện thoại -> hiển thị Tên đăng nhập và Mật khẩu đã đăng ký
+   */
+  public async recoverStudentByPhone(phone: string): Promise<{
+    ok: boolean;
+    accounts: Array<{
+      id: string;
+      name: string;
+      className: string;
+      grade: number;
+      username: string;
+      password: string;
+      hasHashedOnly?: boolean;
+      avatar?: string;
+      dob?: string;
+    }>;
+    msg: string;
+  }> {
+    const targetDigits = this.normalizePhoneDigits(phone);
+    if (targetDigits.length < 8) {
+      return { ok: false, accounts: [], msg: 'Vui lòng nhập đúng số điện thoại đã đăng ký (tối thiểu 8 chữ số)!' };
+    }
+
+    const resultMap = new Map<string, {
+      id: string;
+      name: string;
+      className: string;
+      grade: number;
+      username: string;
+      password: string;
+      hasHashedOnly?: boolean;
+      avatar?: string;
+      dob?: string;
+    }>();
+
+    // 1. Tìm trên thiết bị hiện tại
+    this.students.forEach(s => {
+      if (this.normalizePhoneDigits(s.parentPhone) === targetDigits) {
+        const key = s.id || s.username || s.studentCode;
+        resultMap.set(key, {
+          id: s.id,
+          name: s.name,
+          className: s.className,
+          grade: s.grade,
+          username: s.username || s.studentCode,
+          password: s.recoverablePassword || '',
+          hasHashedOnly: Boolean(!s.recoverablePassword && s.password),
+          avatar: s.avatar || '',
+          dob: s.dob || ''
+        });
+      }
+    });
+
+    // 2. Tra cứu thêm trên Cloud
+    try {
+      const qs = new URLSearchParams({
+        action: 'recover_by_phone',
+        phone: targetDigits,
+        _t: String(Date.now())
+      });
+      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (Array.isArray(json?.accounts)) {
+          json.accounts.forEach((acc: any) => {
+            if (!acc) return;
+            const key = acc.id || acc.username;
+            const prev = resultMap.get(key);
+            resultMap.set(key, {
+              id: acc.id || prev?.id || key,
+              name: acc.name || prev?.name || '',
+              className: acc.className || prev?.className || '',
+              grade: acc.grade || prev?.grade || 8,
+              username: acc.username || prev?.username || '',
+              password: acc.password || prev?.password || '',
+              hasHashedOnly: Boolean(!(acc.password || prev?.password) && (acc.hasHashedOnly || prev?.hasHashedOnly)),
+              avatar: acc.avatar || prev?.avatar || '',
+              dob: acc.dob || prev?.dob || ''
+            });
+          });
+        }
+      }
+    } catch {}
+
+    const accounts = Array.from(resultMap.values());
+    if (accounts.length === 0) {
+      return {
+        ok: false,
+        accounts: [],
+        msg: 'Không tìm thấy tài khoản học sinh nào khớp với số điện thoại này. Em hãy kiểm tra lại số điện thoại đã đăng ký nhé!'
+      };
+    }
+
+    return {
+      ok: true,
+      accounts,
+      msg: `Đã tìm thấy ${accounts.length} tài khoản khớp với số điện thoại ${phone.trim()}!`
+    };
+  }
+
+  /**
+   * HỌC SINH TÙY CHỈNH TÀI KHOẢN CÁ NHÂN (Ảnh đại diện, Tên hiển thị, Lớp, Ngày sinh, SĐT, Tên đăng nhập, Đổi mật khẩu)
+   */
+  public updateSelfProfile(
+    studentId: string,
+    updates: {
+      name?: string;
+      className?: string;
+      grade?: number;
+      dob?: string;
+      avatar?: string;
+      parentPhone?: string;
+      username?: string;
+      newPassword?: string;
+    }
+  ): { ok: boolean; student?: StudentProfile; msg: string } {
+    const idx = this.students.findIndex(s => s.id === studentId);
+    if (idx === -1) {
+      return { ok: false, msg: 'Không tìm thấy hồ sơ học sinh đang đăng nhập!' };
+    }
+
+    const current = this.students[idx];
+    const cleanName = updates.name !== undefined ? updates.name.trim().replace(/\s+/g, ' ') : current.name;
+    if (!cleanName || cleanName.length < 2) {
+      return { ok: false, msg: 'Họ và tên hiển thị cần tối thiểu 2 ký tự!' };
+    }
+
+    const cleanUsername = updates.username !== undefined ? updates.username.trim().replace(/\s+/g, '') : (current.username || current.studentCode);
+    if (!cleanUsername || cleanUsername.length < 3) {
+      return { ok: false, msg: 'Tên đăng nhập cần tối thiểu 3 ký tự liền nhau!' };
+    }
+
+    const dupUser = this.students.find(
+      s => s.id !== studentId && (s.username || '').toLowerCase() === cleanUsername.toLowerCase()
+    );
+    if (dupUser) {
+      return { ok: false, msg: `Tên đăng nhập "${cleanUsername}" đã có người dùng. Em hãy chọn tên khác!` };
+    }
+
+    const cleanPhone = updates.parentPhone !== undefined ? this.normalizePhoneDigits(updates.parentPhone) || updates.parentPhone.trim() : current.parentPhone;
+    if (updates.parentPhone && updates.parentPhone.trim() && this.normalizePhoneDigits(updates.parentPhone).length < 8) {
+      return { ok: false, msg: 'Số điện thoại cần tối thiểu 8 chữ số!' };
+    }
+
+    const cleanNewPass = (updates.newPassword || '').trim();
+    if (cleanNewPass && cleanNewPass.length < 4) {
+      return { ok: false, msg: 'Mật khẩu mới cần tối thiểu 4 ký tự (không cần ký tự đặc biệt)!' };
+    }
+
+    const validGrade = updates.grade && [6, 7, 8, 9].includes(Number(updates.grade)) ? Number(updates.grade) : current.grade;
+    const cleanClass = updates.className !== undefined && updates.className.trim()
+      ? updates.className.trim().toUpperCase().replace(/^LỚP\s*/i, '')
+      : current.className;
+
+    const updated: StudentProfile = {
+      ...current,
+      name: cleanName,
+      className: cleanClass,
+      grade: validGrade,
+      dob: updates.dob !== undefined ? updates.dob.trim() : current.dob,
+      avatar: updates.avatar !== undefined ? updates.avatar : current.avatar,
+      parentPhone: cleanPhone,
+      username: cleanUsername,
+      ...(cleanNewPass
+        ? {
+            password: hashStudentPin(cleanNewPass),
+            recoverablePassword: cleanNewPass,
+          }
+        : {}),
+      profileUpdatedAt: Date.now(),
+    };
+
+    this.students[idx] = updated;
+    this.saveStudents();
+    this.setActiveStudent(updated);
+    this.syncToCloud(true).catch(() => {});
+
+    return {
+      ok: true,
+      student: updated,
+      msg: '✅ Đã lưu thay đổi thông tin tài khoản học sinh thành công!'
+    };
   }
 
 
