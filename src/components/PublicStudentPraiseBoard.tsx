@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { studentGradebookService } from '../services/studentGradebookService';
+import { visitorStatsService } from '../services/visitorStatsService';
 
 export interface PublicPraiseLearner {
   studentId: string;
@@ -75,10 +76,12 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
   );
   const [selectedClass, setSelectedClass] = useState<string>('ALL');
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [webTraffic, setWebTraffic] = useState(() => visitorStatsService.getStats());
 
   const loadStats = async () => {
     setIsRefreshing(true);
     try {
+      setWebTraffic(visitorStatsService.getStats());
       const next = await studentGradebookService.fetchCloudPublicPraiseStats();
       if (next && next.ok) {
         setReport(next);
@@ -210,15 +213,15 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
               {
                 icon: <Users className="w-5 h-5 text-emerald-600" />,
                 label: 'Tổng lượt học sinh tham gia học',
-                value: `${report.totalParticipations.toLocaleString('vi-VN')} lượt`,
-                sub: `${report.totalStudentsActive} tài khoản học viên`,
+                value: `${Math.max(report.totalParticipations, webTraffic.totalVisits).toLocaleString('vi-VN')} lượt`,
+                sub: `Hôm nay: ${webTraffic.todayVisits.toLocaleString('vi-VN')} lượt • Đang online: ${webTraffic.onlineCount} bạn`,
                 tone: isPortal ? 'bg-[#0B1F40] border-emerald-400/40 text-white' : 'bg-white border-emerald-200 text-slate-900',
               },
               {
                 icon: <Award className="w-5 h-5 text-amber-500" />,
                 label: 'Bài thi & luyện tập đã chấm',
                 value: `${report.totalSubmissionsCount.toLocaleString('vi-VN')} bài`,
-                sub: `${report.totalHsgExamsCompleted} lượt thi đề HSG`,
+                sub: `${report.totalHsgExamsCompleted} lượt thi đề HSG • ${report.totalStudentsActive} học viên`,
                 tone: isPortal ? 'bg-[#0B1F40] border-amber-400/40 text-white' : 'bg-white border-amber-200 text-slate-900',
               },
               {
@@ -346,7 +349,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
 
               {currentGradeGroup.topLearners.length === 0 ? (
                 <div className={`p-6 text-center text-sm ${isPortal ? 'text-blue-200' : 'text-slate-500'}`}>
-                  Khối {selectedGrade} đang chờ những học viên đầu tiên ghi danh lên Bảng Vàng Tuyên Dương!
+                  {selectedGrade === 0 ? 'Toàn trường (Khối 6–9)' : `Khối ${selectedGrade}`} đang chờ những học viên tiếp theo ghi danh lên Bảng Vàng Tuyên Dương!
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">

@@ -7192,11 +7192,16 @@ class StudentGradebookService {
   public async fetchCloudPublicPraiseStats() {
     const localReport = this.getLocalPublicPraiseReport();
     try {
-      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?action=public_stats&_t=${Date.now()}`, { cache: 'no-store' });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json && json.ok && Number(json.totalStudentsActive || 0) >= localReport.totalStudentsActive) {
-          return json;
+      const host = typeof window !== 'undefined' ? (window.location.hostname || '').toLowerCase() : '';
+      const isStaticHost = host.includes('github.io') || host === 'dekiemtraso.com' || host.endsWith('.dekiemtraso.com');
+      if (!isStaticHost) {
+        const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?action=public_stats&_t=${Date.now()}`, { cache: 'no-store' });
+        const ct = resp.headers.get('content-type') || '';
+        if (resp.ok && ct.includes('application/json')) {
+          const json = await resp.json();
+          if (json && json.ok && Number(json.totalStudentsActive || 0) >= localReport.totalStudentsActive) {
+            return json;
+          }
         }
       }
     } catch {}
