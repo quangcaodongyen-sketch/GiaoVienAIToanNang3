@@ -60,13 +60,16 @@ import {
 
   UserCog,
 
-  Camera
+  Camera,
+
+  LayoutDashboard
 
 } from 'lucide-react';
 
 import { BRAND } from '../config/brand';
 
 import { OnlineExamPortal } from './OnlineExamPortal';
+import { StudentLmsOverview } from './StudentLmsOverview';
 import { StudentStudyReminder } from './StudentStudyReminder';
 
 import { English8RevisionPortal } from './English8RevisionPortal';
@@ -107,7 +110,7 @@ import { launchFireworks } from '../utils/fireworks';
 
 import { removeDiacritics } from '../services/appMatcher';
 
-import { Trophy, Target, Upload, Trash2, PlusCircle, Lock, ShieldCheck, AlertCircle, LogOut, User, UserPlus, Eye, EyeOff, MessageSquare, Mail, FileUp, Crown } from 'lucide-react';
+import { Trophy, Target, Upload, Trash2, PlusCircle, Lock, ShieldCheck, AlertCircle, LogOut, User, UserPlus, MessageSquare, Mail, FileUp, Crown } from 'lucide-react';
 
 import { documentStorageService, StorageFileItem } from '../services/documentStorageService';
 
@@ -1060,7 +1063,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         });
         setActiveTab('hsg');
       } else {
-        setActiveTab('vocab');
+        setActiveTab('dashboard');
       }
 
       setCurrentStudent(res.student);
@@ -3003,7 +3006,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
-  const [activeTab, setActiveTab] = useState<'missions' | 'vocab' | 'sgk' | 'quiz' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams'>(() => {
 
     try {
 
@@ -3065,7 +3068,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
     } catch (e) {}
 
-    return (requestedTab === 'hsg' ? 'hsg' : 'vocab');
+    return (requestedTab === 'hsg' ? 'hsg' : 'dashboard');
 
   });
 
@@ -3714,145 +3717,169 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* =========================================================================
-          KHU VỰC HỌC TẬP (1 THANH TAB DUY NHẤT - KHÔNG TRÙNG LẶP)
+          KHU VỰC HỌC TẬP LMS (SIDEBAR TRÁI TRÊN LAPTOP + THANH GỌN TRÊN ĐIỆN THOẠI)
       ========================================================================= */}
       {(currentStudent || isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) && (
         <>
-      <div className="p-2.5 sm:p-3 rounded-2xl bg-[#102B54] border border-blue-400/40 shadow-lg flex flex-col xl:flex-row items-center justify-between gap-2.5 mb-3 text-white">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 w-full xl:w-auto flex-1">
-          {/* 1. HỌC PHỔ THÔNG */}
-          <button
-            type="button"
-            onClick={() => {
-              if (!['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)) {
-                setActiveTab('vocab');
-              }
-              if (currentStudent && currentStudent.studyTrack !== 'standard') {
-                studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'standard' });
-                setCurrentStudent({ ...currentStudent, studyTrack: 'standard' });
-              }
-            }}
-            className={`p-2.5 sm:p-3 rounded-xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-              ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab)
-                ? 'bg-sky-400 text-slate-950 font-black shadow-md'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30'
-            }`}
-          >
-            <BookOpen className="w-5 h-5 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-sm font-black truncate">HỌC PHỔ THÔNG</div>
-              <div className={`text-[11px] truncate hidden sm:block ${['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab) ? 'text-slate-800' : 'text-blue-200'}`}>
-                SGK &amp; Đề cương
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            {/* Thanh Menu Dọc Bên Trái (Laptop) + Ngang Cuộn (Điện Thoại) */}
+            <aside className="lg:col-span-3 xl:col-span-2 bg-[#0B1F40] border border-blue-400/35 rounded-3xl p-2.5 sm:p-3.5 shadow-lg text-white lg:sticky lg:top-20">
+              <div className="hidden lg:flex items-center gap-2 px-2.5 pb-3 mb-2 border-b border-blue-400/25">
+                <span className="text-lg">🧭</span>
+                <span className="text-xs font-black uppercase tracking-wider text-sky-300">Bảng Điều Khiển</span>
               </div>
-            </div>
-          </button>
 
-          {/* 2. ÔN THI HSG (6-9) */}
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('hsg');
-              if (currentStudent && currentStudent.studyTrack !== 'hsg') {
-                studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'hsg' });
-                setCurrentStudent({ ...currentStudent, studyTrack: 'hsg' });
-              }
-            }}
-            className={`p-2.5 sm:p-3 rounded-xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-              activeTab === 'hsg'
-                ? 'bg-sky-400 text-slate-950 font-black shadow-md'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30'
-            }`}
-          >
-            <span className="text-lg shrink-0">🏆</span>
-            <div className="min-w-0 flex-1">
-              <div className="text-sm font-black truncate">ÔN THI HSG (6-9)</div>
-              <div className={`text-[11px] truncate ${activeTab === 'hsg' ? 'text-slate-800' : 'text-sky-200'}`}>
-                {(isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated())
-                  ? 'Admin Toàn Quyền'
-                  : hsgRegistration?.status === 'APPROVED'
-                  ? 'Đã duyệt'
-                  : hsgRegistration?.status === 'PENDING'
-                  ? 'Chờ Admin duyệt'
-                  : 'Đăng ký & Duyệt'}
-              </div>
-            </div>
-          </button>
+              <nav className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('dashboard')}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    activeTab === 'dashboard'
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <LayoutDashboard className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Tổng Quan</span>
+                </button>
 
-          {/* 3. KIỂM TRA THỬ */}
-          <button
-            type="button"
-            onClick={() => {
-              if (!['exam', 'quiz'].includes(activeTab)) {
-                setActiveTab('exam');
-              }
-            }}
-            className={`p-2.5 sm:p-3 rounded-xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-              ['exam', 'quiz'].includes(activeTab)
-                ? 'bg-sky-400 text-slate-950 font-black shadow-md'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30'
-            }`}
-          >
-            <Award className="w-5 h-5 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-sm font-black truncate">KIỂM TRA THỬ</div>
-              <div className={`text-[11px] truncate hidden sm:block ${['exam', 'quiz'].includes(activeTab) ? 'text-slate-800' : 'text-blue-200'}`}>
-                5 Phút &amp; Đề thi
-              </div>
-            </div>
-          </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)) {
+                      setActiveTab('vocab');
+                    }
+                    if (currentStudent && currentStudent.studyTrack !== 'standard') {
+                      studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'standard' });
+                      setCurrentStudent({ ...currentStudent, studyTrack: 'standard' });
+                    }
+                  }}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab)
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Học Phổ Thông</span>
+                </button>
 
-          {/* 4. KẾT QUẢ */}
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('leaderboard');
-              setCompetitionSubTab('all');
-            }}
-            className={`p-2.5 sm:p-3 rounded-xl text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-              ['teams', 'leaderboard', 'tracking'].includes(activeTab)
-                ? 'bg-sky-400 text-slate-950 font-black shadow-md'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30'
-            }`}
-          >
-            <Trophy className="w-5 h-5 shrink-0" />
-            <div className="min-w-0">
-              <div className="text-sm font-black truncate">KẾT QUẢ &amp; ĐIỂM</div>
-              <div className={`text-[11px] truncate hidden sm:block ${['teams', 'leaderboard', 'tracking'].includes(activeTab) ? 'text-slate-800' : 'text-blue-200'}`}>
-                Điểm &amp; Tiến độ
-              </div>
-            </div>
-          </button>
-        </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('hsg');
+                    if (currentStudent && currentStudent.studyTrack !== 'hsg') {
+                      studentGradebookService.updateStudent(currentStudent.id, { studyTrack: 'hsg' });
+                      setCurrentStudent({ ...currentStudent, studyTrack: 'hsg' });
+                    }
+                  }}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center justify-between gap-2 shrink-0 ${
+                    activeTab === 'hsg'
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 whitespace-nowrap">
+                    <span className="text-base leading-none">🏆</span>
+                    <span>Ôn Thi HSG</span>
+                  </span>
+                  <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black hidden xl:inline ${
+                    activeTab === 'hsg' ? 'bg-slate-950/15 text-slate-950' : 'bg-[#14376D] text-sky-200'
+                  }`}>
+                    {hsgRegistration?.status === 'APPROVED' || isAdminUnlocked ? 'Mở' : 'Duyệt'}
+                  </span>
+                </button>
 
-        {/* Nút tiện ích phụ: Tài Liệu Tải Về & Hỏi Thầy */}
-        <div className="flex items-center gap-2 shrink-0 self-end xl:self-center">
-          <button
-            type="button"
-            onClick={() => setActiveTab('downloads')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'downloads'
-                ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white font-black shadow-md border border-sky-300'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
-            }`}
-          >
-            <Download className="w-4 h-4 text-sky-200" />
-            <span>Tài Liệu</span>
-          </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!['exam', 'quiz'].includes(activeTab)) {
+                      setActiveTab('exam');
+                    }
+                  }}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    ['exam', 'quiz'].includes(activeTab)
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <Award className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Kiểm Tra Thử</span>
+                </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab('forum')}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
-              ['forum', 'messages'].includes(activeTab)
-                ? 'bg-gradient-to-r from-blue-500 to-sky-500 text-white font-black shadow-md border border-sky-300'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-white font-bold border border-blue-400/30 shadow-xs'
-            }`}
-          >
-            <MessageSquare className="w-4 h-4 text-sky-200" />
-            <span>Hỏi Thầy</span>
-          </button>
-        </div>
-      </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('leaderboard');
+                    setCompetitionSubTab('all');
+                  }}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    ['teams', 'leaderboard', 'tracking'].includes(activeTab)
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <Trophy className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Kết Quả &amp; Điểm</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('downloads')}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    activeTab === 'downloads'
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Tài Liệu</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('forum')}
+                  className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
+                    ['forum', 'messages'].includes(activeTab)
+                      ? 'bg-sky-400 text-slate-950 shadow-md'
+                      : 'text-blue-100 hover:bg-[#14376D]'
+                  }`}
+                >
+                  <MessageSquare className="w-4 h-4 shrink-0" />
+                  <span className="whitespace-nowrap">Hỏi Thầy</span>
+                </button>
+              </nav>
+            </aside>
+
+            {/* Không Gian Làm Việc Chính Bên Phải */}
+            <div className="lg:col-span-9 xl:col-span-10 min-w-0">
+              {activeTab === 'dashboard' && (
+                <StudentLmsOverview
+                  student={currentStudent}
+                  submissions={
+                    currentStudent
+                      ? studentGradebookService.getSubmissions({ studentId: currentStudent.id })
+                      : []
+                  }
+                  hsgStatus={hsgRegistration?.status || null}
+                  isAdmin={isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()}
+                  onGoVocab={() => setActiveTab('vocab')}
+                  onGoDecuong={() => {
+                    const g = currentStudent?.grade || 8;
+                    if (g === 6) setActiveTab('decuong_e6');
+                    else if (g === 7) setActiveTab('decuong_e7');
+                    else if (g === 9) setActiveTab('decuong_e9');
+                    else setActiveTab('decuong_e8');
+                  }}
+                  onGoExam={() => setActiveTab('exam')}
+                  onGoHsg={() => setActiveTab('hsg')}
+                  onGoResults={() => {
+                    setActiveTab('leaderboard');
+                    setCompetitionSubTab('all');
+                  }}
+                  onGoDownloads={() => setActiveTab('downloads')}
+                />
+              )}
 
       {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 3: VÀO HỌC (XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG) */}
       {['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab) && (
@@ -5218,7 +5245,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         />
 
       )}
-
+            </div>
+          </div>
         </>
       )}
 
