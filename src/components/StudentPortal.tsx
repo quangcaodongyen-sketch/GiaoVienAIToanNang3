@@ -1049,6 +1049,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       setAnonError('Vui lòng nhập Tên đăng nhập (tối thiểu 3 ký tự)!');
       return;
     }
+    if (/^admin/i.test(cleanUser) || cleanUser.toLowerCase() === 'quantri') {
+      setAnonError('Tên đăng nhập không được dùng từ khóa quản trị (Admin). Em vui lòng chọn tên khác nhé!');
+      return;
+    }
     if (!cleanPass || cleanPass.length < 4) {
       setAnonError('Vui lòng đặt Mật khẩu (tối thiểu 4 ký tự đơn giản, không cần ký tự đặc biệt)!');
       return;
@@ -3438,7 +3442,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           )}
 
           {authMode === 'register' ? (
-            <form onSubmit={handleAnonRegisterSubmit} className="space-y-3">
+            <form onSubmit={handleAnonRegisterSubmit} autoComplete="off" className="space-y-3">
               {/* Chọn lộ trình gọn 2 nút */}
               <div>
                 <label className="block text-xs font-bold text-blue-100 mb-1">Chương trình học</label>
@@ -3528,6 +3532,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   </div>
                   <input
                     type="text"
+                    name="student_reg_handle"
+                    autoComplete="off"
+                    readOnly
+                    onFocus={e => { e.currentTarget.readOnly = false; }}
+                    onPointerDown={e => { e.currentTarget.readOnly = false; }}
                     required
                     value={anonUsername}
                     onChange={e => setAnonUsername(e.target.value.replace(/\s+/g, ''))}
@@ -3540,6 +3549,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <div className="relative">
                     <input
                       type={showRegPassword ? 'text' : 'password'}
+                      name="student_reg_pin"
+                      autoComplete="new-password"
+                      readOnly
+                      onFocus={e => { e.currentTarget.readOnly = false; }}
+                      onPointerDown={e => { e.currentTarget.readOnly = false; }}
                       required
                       minLength={4}
                       value={anonPin}
@@ -3586,13 +3600,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               </button>
             </form>
           ) : authMode === 'pick' ? (
-            <form onSubmit={handleAnonLoginSubmit} className="space-y-3">
+            <form onSubmit={handleAnonLoginSubmit} autoComplete="off" className="space-y-3">
               <div>
                 <label className="block text-xs font-bold text-blue-100 mb-1">
                   Tên đăng nhập hoặc Số điện thoại (*)
                 </label>
                 <input
                   type="text"
+                  name="student_login_handle"
+                  autoComplete="off"
+                  readOnly
+                  onFocus={e => { e.currentTarget.readOnly = false; }}
+                  onPointerDown={e => { e.currentTarget.readOnly = false; }}
                   required
                   value={anonLoginId}
                   onChange={e => setAnonLoginId(e.target.value)}
@@ -3614,6 +3633,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <div className="relative">
                   <input
                     type={showLoginPassword ? 'text' : 'password'}
+                    name="student_login_pin"
+                    autoComplete="new-password"
+                    readOnly
+                    onFocus={e => { e.currentTarget.readOnly = false; }}
+                    onPointerDown={e => { e.currentTarget.readOnly = false; }}
                     value={anonLoginPin}
                     onChange={e => setAnonLoginPin(e.target.value)}
                     placeholder="Nhập mật khẩu"
@@ -5421,7 +5445,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             )}
 
             {authMode === 'register' ? (
-              <form onSubmit={handleAnonRegisterSubmit} className="space-y-3 text-xs">
+              <form onSubmit={handleAnonRegisterSubmit} autoComplete="off" className="space-y-3 text-xs">
                 <div>
                   <label className="block font-bold text-white mb-1">1. Lộ Trình Học Tập:</label>
                   <div className="grid grid-cols-2 gap-2">
@@ -5491,6 +5515,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     <label className="block font-bold text-white mb-1">4. Tên đăng nhập (*):</label>
                     <input
                       type="text"
+                      name="modal_reg_handle"
+                      autoComplete="off"
+                      readOnly
+                      onFocus={e => { e.currentTarget.readOnly = false; }}
+                      onPointerDown={e => { e.currentTarget.readOnly = false; }}
                       required
                       value={anonUsername}
                       onChange={e => setAnonUsername(e.target.value.replace(/\s+/g, ''))}
@@ -5502,6 +5531,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     <label className="block font-bold text-white mb-1">5. Mật khẩu đơn giản (*):</label>
                     <input
                       type={showRegPassword ? 'text' : 'password'}
+                      name="modal_reg_pin"
+                      autoComplete="new-password"
+                      readOnly
+                      onFocus={e => { e.currentTarget.readOnly = false; }}
+                      onPointerDown={e => { e.currentTarget.readOnly = false; }}
                       required
                       minLength={4}
                       value={anonPin}
@@ -5532,11 +5566,16 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 </div>
               </form>
             ) : authMode === 'pick' ? (
-              <form onSubmit={handleAnonLoginSubmit} className="space-y-3 text-xs">
+              <form onSubmit={handleAnonLoginSubmit} autoComplete="off" className="space-y-3 text-xs">
                 <div>
                   <label className="block font-bold text-white mb-1">Tên đăng nhập hoặc Số điện thoại (*):</label>
                   <input
                     type="text"
+                    name="modal_login_handle"
+                    autoComplete="off"
+                    readOnly
+                    onFocus={e => { e.currentTarget.readOnly = false; }}
+                    onPointerDown={e => { e.currentTarget.readOnly = false; }}
                     required
                     value={anonLoginId}
                     onChange={e => setAnonLoginId(e.target.value)}
@@ -5548,6 +5587,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <label className="block font-bold text-white mb-1">Mật khẩu:</label>
                   <input
                     type={showLoginPassword ? 'text' : 'password'}
+                    name="modal_login_pin"
+                    autoComplete="new-password"
+                    readOnly
+                    onFocus={e => { e.currentTarget.readOnly = false; }}
+                    onPointerDown={e => { e.currentTarget.readOnly = false; }}
                     value={anonLoginPin}
                     onChange={e => setAnonLoginPin(e.target.value)}
                     placeholder="Nhập mật khẩu..."
@@ -7657,6 +7701,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <div className="relative">
                     <input
                       type={showEditPassword ? 'text' : 'password'}
+                      name="student_edit_pin"
+                      autoComplete="new-password"
+                      readOnly
+                      onFocus={e => { e.currentTarget.readOnly = false; }}
+                      onPointerDown={e => { e.currentTarget.readOnly = false; }}
                       value={editNewPassword}
                       onChange={e => setEditNewPassword(e.target.value)}
                       placeholder="Nhập mật khẩu đơn giản mới..."

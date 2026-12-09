@@ -710,7 +710,7 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
 
           {/* TAB 4: ĐĂNG NHẬP QUẢN TRỊ ADMIN */}
           {activeTab === 'admin' && (
-            <form onSubmit={handleAdminSubmit} className="space-y-3.5 max-w-md mx-auto py-2">
+            <form onSubmit={handleAdminSubmit} autoComplete="off" className="space-y-3.5 max-w-md mx-auto py-2">
               <div className="text-center space-y-1">
                 <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 text-[#ee7420] mx-auto flex items-center justify-center">
                   <Crown className="w-6 h-6" />
@@ -729,6 +729,8 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                 </label>
                 <input
                   type="text"
+                  name="gvai_adm_alias"
+                  autoComplete="off"
                   value={adminUser}
                   onChange={(e) => setAdminUser(e.target.value)}
                   placeholder="admin"
@@ -744,6 +746,8 @@ export const AuthHubModal: React.FC<AuthHubModalProps> = ({
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
+                    name="gvai_adm_key"
+                    autoComplete="new-password"
                     value={adminPass}
                     onChange={(e) => setAdminPass(e.target.value)}
                     placeholder="Nhập mật khẩu Admin..."
