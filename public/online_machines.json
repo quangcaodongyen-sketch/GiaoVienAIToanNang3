@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.1.15:8888",
+    "url": "https://restructuring-sympathy-reverse-ensures.trycloudflare.com",
     "local_ip": "192.168.1.15",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796824588.312976,
-    "last_seen": "20:56:28 09/12/2026"
+    "timestamp": 1796824610.5363204,
+    "last_seen": "20:56:50 09/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "http://192.168.1.16:8888",
