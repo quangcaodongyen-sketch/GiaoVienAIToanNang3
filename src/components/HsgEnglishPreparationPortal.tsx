@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Award,
   BookOpen,
@@ -25,13 +25,21 @@ import { documentStorageService, StorageFileItem } from '../services/documentSto
 import { systemMaintenanceService } from '../services/systemMaintenanceService';
 import { studentGradebookService } from '../services/studentGradebookService';
 import {
+  hsgProgressService,
+  HsgStudentSnapshot,
+  formatDurationCompact,
+  formatTimerClock
+} from '../services/hsgProgressService';
+import {
   hsgBankService,
   HsgTheoryTopic,
   HsgMcqQuestion,
   HsgWordFormQuestion,
   HsgWritingTopic,
   HsgExamPaper,
-  HsgWordPack
+  HsgWordPack,
+  HSG_EXAM_BLUEPRINTS,
+  HsgExamBlueprintSpec
 } from '../services/hsgBankService';
 
 export interface HsgEnglishPreparationPortalProps {
@@ -107,11 +115,30 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const [examsByGrade, setExamsByGrade] = useState<Record<number, HsgExamPaper[]>>({});
   const [isLoadingBank, setIsLoadingBank] = useState<boolean>(true);
 
-  // State Tab 1: Lý thuyết chuyên đề
+  // State Tab 1: Lý thuyết chuyên đề khoa học + Bài tập bổ sung + Đếm giờ ôn từng chuyên đề
   const [theoryCategoryFilter, setTheoryCategoryFilter] = useState<string>('ALL');
+  const [theoryStatusFilter, setTheoryStatusFilter] = useState<'all' | 'studied' | 'unstudied'>('all');
   const [theorySearch, setTheorySearch] = useState<string>('');
   const [selectedTopic, setSelectedTopic] = useState<HsgTheoryTopic | null>(null);
   const [sampleQuizChoices, setSampleQuizChoices] = useState<Record<string, string>>({});
+  const [suppWfInputs, setSuppWfInputs] = useState<Record<string, string>>({});
+  const [suppSubmittedTopics, setSuppSubmittedTopics] = useState<Record<string, boolean>>({});
+  const [liveTopicSeconds, setLiveTopicSeconds] = useState<number>(0);
+
+  // Tiến độ học HSG cá nhân đồng bộ với studentGradebookService (đã ôn / chưa ôn, thời gian từng chuyên đề, số lần thi từng mã đề)
+  const [hsgProgress, setHsgProgress] = useState<HsgStudentSnapshot>(() => {
+    const stu = studentGradebookService.getActiveStudent();
+    const localSnap = hsgProgressService.loadSnapshot(stu?.id);
+    if (stu && (stu.hsgTopicProgress || stu.hsgExamAttempts)) {
+      return hsgProgressService.mergeSnapshots(localSnap, {
+        lastEnteredAt: stu.lastEnteredAt,
+        topics: stu.hsgTopicProgress,
+        exams: stu.hsgExamAttempts,
+        sessions: stu.activityTimeline,
+      });
+    }
+    return localSnap;
+  });
 
   // State Tab 2: Luyện Bài Tập Trắc Nghiệm & Word Form
   const [practiceMode, setPracticeMode] = useState<'mcq' | 'wordform'>('mcq');
@@ -126,19 +153,22 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const [wfInputs, setWfInputs] = useState<Record<string, string>>({});
   const [isWfSubmitted, setIsWfSubmitted] = useState<boolean>(false);
 
-  // State Tab 3: Thi Online Đề HSG (Theo Khối 6-9) & Kiểm soát tiến độ đã làm / chưa làm
+  // State Tab 3: Thi Online Đề HSG (Mặc định ưu tiên Lớp 8 & 9) & Kiểm soát số lần làm trên từng mã đề
   const [examGradeTab, setExamGradeTab] = useState<number>(
-    defaultGrade && [6, 7, 8, 9].includes(defaultGrade) ? defaultGrade : 6
+    defaultGrade && [6, 7, 8, 9].includes(defaultGrade) ? defaultGrade : 8
   );
+  const [selectedBlueprintId, setSelectedBlueprintId] = useState<HsgExamBlueprintSpec['id']>('standard_60');
   const [examStatusFilter, setExamStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [completedExamsMap, setCompletedExamsMap] = useState<
-    Record<string, { score10: number; correct: number; total: number; doneAt: string }>
+    Record<string, { score10: number; bestScore10: number; attemptCount: number; correct: number; total: number; doneAt: string; attempts?: Array<{ score10: number; score20: number; correct: number; total: number; timeSpentSeconds: number; submittedAt: string }> }>
   >({});
   const [activeExam, setActiveExam] = useState<HsgExamPaper | null>(null);
   const [examViewMode, setExamViewMode] = useState<'interactive' | 'full_paper' | 'answer_key'>('interactive');
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
+  const [examWfInputs, setExamWfInputs] = useState<Record<string, string>>({});
+  const [examWritingDraft, setExamWritingDraft] = useState<string>('');
   const [isExamSubmitted, setIsExamSubmitted] = useState<boolean>(false);
-  const [examScore, setExamScore] = useState<{ correct: number; total: number; scaled10: number; scaled20: number } | null>(null);
+  const [examScore, setExamScore] = useState<{ correct: number; total: number; mcqCorrect: number; mcqTotal: number; wfCorrect: number; wfTotal: number; scaled10: number; scaled20: number } | null>(null);
   const [timeLeftSeconds, setTimeLeftSeconds] = useState<number>(0);
   const [isTimerRunning, setIsTimerRunning] = useState<boolean>(false);
 
@@ -212,43 +242,100 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   }, [subTab, wordPacks.length, isLoadingPacks]);
 
   const getCompletionStorageKey = () => {
-    const stu = studentGradebookService.getCurrentStudent();
+    const stu = studentGradebookService.getActiveStudent();
     return `gvai_hsg_completed_exams_v1_${stu?.id || 'guest'}`;
   };
 
+  const getCustomExamsStorageKey = () => {
+    const stu = studentGradebookService.getActiveStudent();
+    return `gvai_hsg_custom_exams_v1_${stu?.id || 'guest'}`;
+  };
+
   const loadCompletedExamsProgress = () => {
-    const map: Record<string, { score10: number; correct: number; total: number; doneAt: string }> = {};
+    const stu = studentGradebookService.getActiveStudent();
+    const map: Record<string, { score10: number; bestScore10: number; attemptCount: number; correct: number; total: number; doneAt: string; attempts?: Array<{ score10: number; score20: number; correct: number; total: number; timeSpentSeconds: number; submittedAt: string }> }> = {};
     try {
       const saved = localStorage.getItem(getCompletionStorageKey());
-      if (saved) Object.assign(map, JSON.parse(saved));
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        Object.entries(parsed).forEach(([k, v]: [string, any]) => {
+          if (v) {
+            map[k] = {
+              score10: Number(v.score10 || 0),
+              bestScore10: Number(v.bestScore10 || v.score10 || 0),
+              attemptCount: Number(v.attemptCount || 1),
+              correct: Number(v.correct || 0),
+              total: Number(v.total || 0),
+              doneAt: v.doneAt || new Date().toISOString(),
+              attempts: Array.isArray(v.attempts) ? v.attempts : undefined,
+            };
+          }
+        });
+      }
+    } catch {}
+    // Nạp từ hsgProgressService (có đầy đủ lịch sử từng lần làm theo mã đề)
+    try {
+      const snap = hsgProgressService.loadSnapshot(stu?.id);
+      Object.entries(snap.exams || {}).forEach(([k, rec]) => {
+        if (!rec) return;
+        const val = {
+          score10: rec.lastScore10,
+          bestScore10: rec.bestScore10,
+          attemptCount: rec.attemptCount,
+          correct: rec.lastCorrect,
+          total: rec.total,
+          doneAt: rec.lastDoneAt,
+          attempts: rec.attempts,
+        };
+        map[k.toLowerCase()] = val;
+        if (rec.examId) map[rec.examId.toLowerCase()] = val;
+      });
     } catch {}
     try {
-      const stu = studentGradebookService.getCurrentStudent();
-      const subs = studentGradebookService.getSubmissions(stu?.id);
+      const subs = studentGradebookService.getSubmissions({ studentId: stu?.id });
       subs
         .filter(s => s.testType === 'hsg_exam')
         .forEach(s => {
-          const codeMatch = (s.testTitle || '').match(/(HSG-L\d-\d+|hsg-l\d-\d+)/i);
-          const key = codeMatch ? codeMatch[1].toLowerCase() : s.testTitle;
+          const codeMatch = (s.testTitle || '').match(/(HSG-L\d-(?:TU)?\d+|hsg-l\d-(?:tu)?\d+)/i);
+          const key = (codeMatch ? codeMatch[1] : s.testTitle || '').toLowerCase();
           if (key) {
-            map[key] = {
-              score10: s.score,
-              correct: s.correctCount,
-              total: s.totalQuestions,
-              doneAt: s.submittedAt || new Date().toISOString(),
-            };
+            const cur = map[key];
+            if (!cur) {
+              map[key] = {
+                score10: s.score,
+                bestScore10: s.score,
+                attemptCount: 1,
+                correct: s.correctCount,
+                total: s.totalQuestions,
+                doneAt: s.submittedAt || new Date().toISOString(),
+              };
+            } else {
+              cur.bestScore10 = Math.max(cur.bestScore10 || 0, s.score || 0);
+            }
           }
         });
     } catch {}
     setCompletedExamsMap(map);
   };
 
-  // Nạp dữ liệu HSG từ JSON tĩnh và chuẩn hóa đầy đủ đề & đáp án
+  // Nạp dữ liệu HSG từ JSON tĩnh và chuẩn hóa đầy đủ đề & đáp án (ưu tiên Lớp 8 & Lớp 9)
   useEffect(() => {
     let mounted = true;
+    const stu = studentGradebookService.getActiveStudent();
     reloadHsgDocs();
     loadCompletedExamsProgress();
     setIsAdmin(systemMaintenanceService.isSessionAuthenticated());
+
+    // Ghi nhận thời điểm học sinh vào học phân hệ HSG
+    const enterSnap = hsgProgressService.recordEntrySession({
+      studentId: stu?.id,
+      module: 'hsg_theory',
+      detail: `Vào Trung tâm Bồi dưỡng HSG Tiếng Anh (Mặc định Khối ${defaultGrade || 8})`,
+    });
+    setHsgProgress(enterSnap);
+    if (stu) {
+      studentGradebookService.syncHsgProgressSnapshot(stu.id, enterSnap);
+    }
 
     (async () => {
       setIsLoadingBank(true);
@@ -285,14 +372,26 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
       const g8 = hsgBankService.standardizeGradeExams(8, g8Raw, loadedMcq, loadedWf, loadedWriting);
       const g9 = hsgBankService.standardizeGradeExams(9, g9Raw, loadedMcq, loadedWf, loadedWriting);
 
-      const examMap: Record<number, HsgExamPaper[]> = { 6: g6, 7: g7, 8: g8, 9: g9 };
+      // Nạp các đề tự sinh vô hạn học sinh đã tạo trước đó
+      let savedCustomExams: Record<number, HsgExamPaper[]> = {};
+      try {
+        const rawCustom = localStorage.getItem(getCustomExamsStorageKey());
+        if (rawCustom) savedCustomExams = JSON.parse(rawCustom);
+      } catch {}
+
+      const examMap: Record<number, HsgExamPaper[]> = {
+        6: [...(savedCustomExams[6] || []), ...g6],
+        7: [...(savedCustomExams[7] || []), ...g7],
+        8: [...(savedCustomExams[8] || []), ...g8],
+        9: [...(savedCustomExams[9] || []), ...g9],
+      };
       setExamsByGrade(examMap);
 
-      const initialGrade = defaultGrade && [6, 7, 8, 9].includes(defaultGrade) ? defaultGrade : 6;
-      const initialList = examMap[initialGrade] || g6 || [];
+      const initialGrade = defaultGrade && [6, 7, 8, 9].includes(defaultGrade) ? defaultGrade : 8;
+      const initialList = examMap[initialGrade] || g8 || g9 || g6 || [];
       if (initialList.length > 0) {
         setActiveExam(initialList[0]);
-        setTimeLeftSeconds((initialList[0].timeMinutes || 90) * 60);
+        setTimeLeftSeconds((initialList[0].timeMinutes || 120) * 60);
         setExamViewMode('interactive');
       }
       setIsLoadingBank(false);
@@ -337,7 +436,51 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
     return () => clearInterval(timer);
   }, [isTimerRunning, isExamSubmitted, subTab, timeLeftSeconds]);
 
-  // Lọc danh sách chuyên đề lý thuyết theo Khối + Nhóm + Từ khóa
+  // Theo dõi & tích lũy thời gian học thực tế của từng Chuyên đề Lý thuyết HSG
+  const pendingTopicDeltaRef = useRef<number>(0);
+  const activeTopicRef = useRef<HsgTheoryTopic | null>(null);
+  activeTopicRef.current = selectedTopic;
+
+  const flushTopicStudySeconds = (topicToFlush?: HsgTheoryTopic | null) => {
+    const target = topicToFlush || activeTopicRef.current;
+    const delta = pendingTopicDeltaRef.current;
+    if (!target || delta <= 0) return;
+    pendingTopicDeltaRef.current = 0;
+    const stu = studentGradebookService.getActiveStudent();
+    const updatedSnap = hsgProgressService.addTopicStudyTime({
+      studentId: stu?.id,
+      topicId: target.id,
+      topicTitle: target.title,
+      category: target.category,
+      grade: gradeFilter || target.grade || 8,
+      deltaSeconds: delta,
+      markStudiedIfAboveSeconds: 20,
+    });
+    setHsgProgress(updatedSnap);
+    if (stu) {
+      studentGradebookService.syncHsgProgressSnapshot(stu.id, updatedSnap);
+    }
+  };
+
+  useEffect(() => {
+    setLiveTopicSeconds(0);
+    if (subTab !== 'theory' || !selectedTopic) return;
+    const currentT = selectedTopic;
+    const timer = setInterval(() => {
+      setLiveTopicSeconds(prev => prev + 1);
+      pendingTopicDeltaRef.current += 1;
+      if (pendingTopicDeltaRef.current >= 10) {
+        flushTopicStudySeconds(currentT);
+      }
+    }, 1000);
+
+    return () => {
+      clearInterval(timer);
+      flushTopicStudySeconds(currentT);
+    };
+  }, [subTab, selectedTopic?.id]);
+
+  // Lọc danh sách chuyên đề lý thuyết theo Khối + Nhóm + Trạng thái (Đã ôn/Chưa ôn) + Từ khóa
   const filteredTopics = useMemo(() => {
     return topics.filter(t => {
       const matchGrade =
@@ -345,15 +488,43 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
         t.grade === gradeFilter ||
         (Array.isArray(t.grades) && t.grades.includes(gradeFilter));
       const matchCat = theoryCategoryFilter === 'ALL' || (t.category || 'Ngữ pháp') === theoryCategoryFilter;
+      const isStudied = Boolean(hsgProgress.topics[t.id]?.studied);
+      const matchStatus =
+        theoryStatusFilter === 'all' ||
+        (theoryStatusFilter === 'studied' && isStudied) ||
+        (theoryStatusFilter === 'unstudied' && !isStudied);
       const q = theorySearch.trim().toLowerCase();
       const matchSearch =
         !q ||
         t.title.toLowerCase().includes(q) ||
         t.summary.toLowerCase().includes(q) ||
         t.topicCode.toLowerCase().includes(q);
-      return matchGrade && matchCat && matchSearch;
+      return matchGrade && matchCat && matchStatus && matchSearch;
     });
-  }, [topics, gradeFilter, theoryCategoryFilter, theorySearch]);
+  }, [topics, gradeFilter, theoryCategoryFilter, theoryStatusFilter, theorySearch, hsgProgress]);
+
+  const studiedTopicsCount = useMemo(
+    () => topics.filter(t => Boolean(hsgProgress.topics[t.id]?.studied)).length,
+    [topics, hsgProgress]
+  );
+
+  const totalTopicStudySeconds = useMemo(
+    () => Object.values(hsgProgress.topics || {}).reduce((acc, t) => acc + (t.secondsSpent || 0), 0) + liveTopicSeconds,
+    [hsgProgress, liveTopicSeconds]
+  );
+
+  const structuredTheorySections = useMemo(
+    () => (selectedTopic ? hsgBankService.parseStructuredTheoryTopic(selectedTopic) : []),
+    [selectedTopic]
+  );
+
+  const supplementalPractice = useMemo(
+    () =>
+      selectedTopic
+        ? hsgBankService.getTopicSupplementalPractice(selectedTopic, mcqBank, wordFormBank, gradeFilter || defaultGrade || 8)
+        : { mcqs: [], wordForms: [] },
+    [selectedTopic, mcqBank, wordFormBank, gradeFilter, defaultGrade]
+  );
 
   const theoryCategories = useMemo(() => {
     const cats = new Set<string>(['Ngữ pháp', 'Từ vựng & Idioms', 'Cấu tạo từ', 'Ngữ âm', 'Giao tiếp']);
@@ -421,68 +592,125 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
   const selectExamPaper = (exam: HsgExamPaper) => {
     setActiveExam(exam);
     setUserAnswers({});
+    setExamWfInputs({});
+    setExamWritingDraft('');
     setIsExamSubmitted(false);
     setExamScore(null);
-    setTimeLeftSeconds((exam.timeMinutes || 90) * 60);
+    setTimeLeftSeconds((exam.timeMinutes || 120) * 60);
     setIsTimerRunning(false);
     setExamViewMode(exam.questions && exam.questions.length > 0 ? 'interactive' : 'full_paper');
   };
 
-  // Sinh đề thi thử HSG chuẩn 5 phần đầy đủ (50 Trắc nghiệm + 10 Word Form + 1 Bài Viết luận)
-  const handleGenerateRandomHsgMock = (g: number) => {
-    const targetGrade = g === 0 ? 8 : g;
-    const pool = mcqBank.filter(q => !q.grades || q.grades.includes(targetGrade));
-    const chosen = shuffleArray(pool.length >= 50 ? pool : mcqBank).slice(0, 50);
-    if (chosen.length === 0) return;
+  // Sinh vô số đề thi HSG chuẩn mẫu mới với Mã đề đánh số tuần tự riêng (lưu vĩnh viễn để làm & theo dõi số lần thi)
+  const handleGenerateRandomHsgMock = (g: number, blueprintId: HsgExamBlueprintSpec['id'] = selectedBlueprintId) => {
+    const targetGrade = [6, 7, 8, 9].includes(g) ? g : 8;
+    if (mcqBank.length === 0) return;
 
-    const wfPool = wordFormBank.filter(w => !w.grades || w.grades.includes(targetGrade));
-    const chosenWf = shuffleArray(wfPool.length >= 10 ? wfPool : wordFormBank).slice(0, 10);
-    const wrPool = writingTopics.filter(t => !t.grades || t.grades.includes(targetGrade));
-    const chosenWr = wrPool.length > 0 ? shuffleArray(wrPool)[0] : writingTopics[0];
-    const mockCode = `HSG-L${targetGrade}-00`;
+    const existingList = examsByGrade[targetGrade] || [];
+    const customExisting = existingList.filter(ex => /-TU\d+$/i.test(ex.examCode || ''));
+    const nextSeq = customExisting.length + 1;
 
-    const rawSynthetic: HsgExamPaper = {
-      id: mockCode.toLowerCase(),
-      examCode: mockCode,
+    const newPaper = hsgBankService.createUniqueHsgExamPaper({
       grade: targetGrade,
-      title: `Đề Thi Thử HSG Tiếng Anh Lớp ${targetGrade} — Đề Tự Luyện Chuẩn`,
-      timeMinutes: targetGrade >= 8 ? 120 : 90,
-      totalInteractive: chosen.length,
-      hasAnswerKey: true,
-      description: `Đề tự luyện chuẩn cấu trúc 5 phần (${chosen.length} Trắc nghiệm + ${chosenWf.length} Word Form${
-        chosenWr ? ' + Viết luận' : ''
-      }) kèm đáp án, giải thích, Ma trận & Đặc tả.`,
-      questions: chosen.map((q, i) => ({
-        id: `rq-${i + 1}`,
-        num: i + 1,
-        part: q.topic.toUpperCase(),
-        q: q.q,
-        options: q.options,
-        answer: q.answer,
-        explanation: q.explanation,
-      })),
-      wordFormQuestions: chosenWf,
-      writingTopic: chosenWr,
-      examFullText: chosen
-        .map((q, i) => `${i + 1}. ${q.q}\n   ${q.options.join('   ')}`)
-        .join('\n\n') +
-        (chosenWf.length > 0 ? `\n\nPART IV. WORD FORMATION\n` + chosenWf.map((w, i) => `${i + 1}. ${w.q}`).join('\n') : '') +
-        (chosenWr ? `\n\nPART V. WRITING\nTopic: ${chosenWr.title}\n${chosenWr.prompt}` : ''),
-      answerKeyText: chosen
-        .map((q, i) => `Câu ${i + 1}: ${q.answer} — ${hsgBankService.getConciseExplanation(q)}`)
-        .join('\n') +
-        (chosenWf.length > 0 ? `\n\nPART IV. WORD FORMATION\n` + chosenWf.map((w, i) => `Câu ${i + 1}: ${w.answer.toUpperCase()} — ${w.fullSentence}`).join('\n') : '') +
-        (chosenWr ? `\n\nPART V. BÀI LUẬN MẪU\n${chosenWr.sampleEssay}` : ''),
-    };
+      seqNumber: nextSeq,
+      blueprintId,
+      mcqPool: mcqBank,
+      wfPool: wordFormBank,
+      writingPool: writingTopics,
+    });
+
+    setExamsByGrade(prev => {
+      const updatedForGrade = [newPaper, ...(prev[targetGrade] || [])];
+      const next = { ...prev, [targetGrade]: updatedForGrade };
+      try {
+        const rawSaved = localStorage.getItem(getCustomExamsStorageKey());
+        const savedObj: Record<number, HsgExamPaper[]> = rawSaved ? JSON.parse(rawSaved) : {};
+        savedObj[targetGrade] = [newPaper, ...(savedObj[targetGrade] || [])].slice(0, 60);
+        localStorage.setItem(getCustomExamsStorageKey(), JSON.stringify(savedObj));
+      } catch {}
+      return next;
+    });
 
     setExamGradeTab(targetGrade);
-    setActiveExam(rawSynthetic);
+    setActiveExam(newPaper);
     setUserAnswers({});
+    setExamWfInputs({});
+    setExamWritingDraft('');
     setIsExamSubmitted(false);
     setExamScore(null);
-    setTimeLeftSeconds((rawSynthetic.timeMinutes || 90) * 60);
+    setTimeLeftSeconds((newPaper.timeMinutes || 120) * 60);
     setIsTimerRunning(true);
     setExamViewMode('interactive');
+  };
+
+  // Chấm điểm bài tập bổ sung ngay dưới chuyên đề lý thuyết & đánh dấu Đã ôn
+  const handleGradeSupplementalTopic = (topic: HsgTheoryTopic) => {
+    const mcqs = supplementalPractice.mcqs;
+    const wfs = supplementalPractice.wordForms;
+    const total = mcqs.length + wfs.length;
+    if (total === 0) return;
+
+    let correct = 0;
+    mcqs.forEach((q, idx) => {
+      const chosen = sampleQuizChoices[`${topic.id}_${idx}`] || '';
+      const normAns = (q.answer || '').trim().toUpperCase().slice(0, 1);
+      if (chosen === normAns) correct++;
+    });
+    wfs.forEach((w, idx) => {
+      const ans = (suppWfInputs[`${topic.id}_wf_${idx}`] || '').trim().toLowerCase();
+      if (ans && ans === (w.answer || '').trim().toLowerCase()) correct++;
+    });
+
+    const score10 = Number(((correct / total) * 10).toFixed(1));
+    setSuppSubmittedTopics(prev => ({ ...prev, [topic.id]: true }));
+    flushTopicStudySeconds(topic);
+
+    const stu = studentGradebookService.getActiveStudent();
+    const updatedSnap = hsgProgressService.markTopicCompleted({
+      studentId: stu?.id,
+      topicId: topic.id,
+      topicTitle: topic.title,
+      category: topic.category,
+      grade: gradeFilter || topic.grade || 8,
+      studied: true,
+      exerciseCorrect: correct,
+      exerciseTotal: total,
+      exerciseScore10: score10,
+    });
+    setHsgProgress(updatedSnap);
+    if (stu) {
+      studentGradebookService.syncHsgProgressSnapshot(stu.id, updatedSnap);
+    }
+
+    onRecordHsgSubmission?.({
+      testType: 'hsg_practice',
+      testTitle: `[BT Lý thuyết] ${topic.title}`,
+      grade: gradeFilter || defaultGrade || 8,
+      correctCount: correct,
+      totalQuestions: total,
+      score: score10,
+      timeSpentSeconds: Math.max(30, liveTopicSeconds),
+    });
+    if (onPracticeReward && score10 >= 5) {
+      onPracticeReward(`Hoàn thành BT Chuyên đề: ${topic.title}`, Math.max(8, Math.round(score10 * 2)));
+    }
+  };
+
+  const handleToggleTopicStudied = (topic: HsgTheoryTopic, studied: boolean) => {
+    flushTopicStudySeconds(topic);
+    const stu = studentGradebookService.getActiveStudent();
+    const updatedSnap = hsgProgressService.markTopicCompleted({
+      studentId: stu?.id,
+      topicId: topic.id,
+      topicTitle: topic.title,
+      category: topic.category,
+      grade: gradeFilter || topic.grade || 8,
+      studied,
+    });
+    setHsgProgress(updatedSnap);
+    if (stu) {
+      studentGradebookService.syncHsgProgressSnapshot(stu.id, updatedSnap);
+    }
   };
 
   // Nộp bài luyện trắc nghiệm theo chuyên đề
@@ -510,31 +738,65 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
     }
   };
 
-  // Nộp bài thi thử HSG online & lưu vết đề đã hoàn thành
+  // Nộp bài thi thử HSG online (chấm cả Trắc nghiệm + Word Form) & tăng số lần làm của đúng Mã Đề đó
   const handleSubmitExam = () => {
     if (!activeExam || activeExam.questions.length === 0) return;
-    let correct = 0;
+    let mcqCorrect = 0;
     activeExam.questions.forEach(q => {
-      if (userAnswers[q.id] === q.answer) correct++;
+      if (userAnswers[q.id] === q.answer) mcqCorrect++;
     });
-    const total = activeExam.questions.length;
+    const mcqTotal = activeExam.questions.length;
+
+    const wfs = activeExam.wordFormQuestions || [];
+    let wfCorrect = 0;
+    wfs.forEach((w, wi) => {
+      const inp = (examWfInputs[w.id || `wf-${wi}`] || '').trim().toLowerCase();
+      if (inp && inp === (w.answer || '').trim().toLowerCase()) wfCorrect++;
+    });
+    const wfTotal = wfs.length;
+
+    const correct = mcqCorrect + wfCorrect;
+    const total = mcqTotal + wfTotal;
     const scaled10 = Number(((correct / total) * 10).toFixed(2));
     const scaled20 = Number(((correct / total) * 20).toFixed(2));
-    setExamScore({ correct, total, scaled10, scaled20 });
+    setExamScore({ correct, total, mcqCorrect, mcqTotal, wfCorrect, wfTotal, scaled10, scaled20 });
     setIsExamSubmitted(true);
     setIsTimerRunning(false);
 
-    const record = {
+    const totalBudgetSec = (activeExam.timeMinutes || 120) * 60;
+    const spentSec = Math.max(30, totalBudgetSec - timeLeftSeconds);
+    const stu = studentGradebookService.getActiveStudent();
+    const { snapshot: updatedSnap, record: attemptRecord } = hsgProgressService.recordExamAttempt({
+      studentId: stu?.id,
+      examId: activeExam.id,
+      examCode: activeExam.examCode || activeExam.id.toUpperCase(),
+      title: activeExam.title,
+      grade: activeExam.grade,
       score10: Number(scaled10.toFixed(1)),
+      score20: Number(scaled20.toFixed(1)),
       correct,
       total,
-      doneAt: new Date().toISOString(),
+      timeSpentSeconds: spentSec,
+    });
+    setHsgProgress(updatedSnap);
+    if (stu) {
+      studentGradebookService.syncHsgProgressSnapshot(stu.id, updatedSnap);
+    }
+
+    const uiRecord = {
+      score10: attemptRecord.lastScore10,
+      bestScore10: attemptRecord.bestScore10,
+      attemptCount: attemptRecord.attemptCount,
+      correct,
+      total,
+      doneAt: attemptRecord.lastDoneAt,
+      attempts: attemptRecord.attempts,
     };
     setCompletedExamsMap(prev => {
       const next = {
         ...prev,
-        [activeExam.id]: record,
-        ...(activeExam.examCode ? { [activeExam.examCode.toLowerCase()]: record } : {}),
+        [activeExam.id]: uiRecord,
+        ...(activeExam.examCode ? { [activeExam.examCode.toLowerCase()]: uiRecord } : {}),
       };
       try {
         localStorage.setItem(getCompletionStorageKey(), JSON.stringify(next));
@@ -542,11 +804,11 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
       return next;
     });
 
-    const totalBudgetSec = (activeExam.timeMinutes || 90) * 60;
-    const spentSec = Math.max(30, totalBudgetSec - timeLeftSeconds);
     onRecordHsgSubmission?.({
       testType: 'hsg_exam',
-      testTitle: activeExam.examCode ? `[${activeExam.examCode}] ${activeExam.title}` : activeExam.title,
+      testTitle: activeExam.examCode
+        ? `[${activeExam.examCode} • Lần ${attemptRecord.attemptCount}] ${activeExam.title}`
+        : activeExam.title,
       grade: activeExam.grade,
       correctCount: correct,
       totalQuestions: total,
@@ -554,7 +816,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
       timeSpentSeconds: spentSec
     });
     if (onPracticeReward && scaled10 >= 5) {
-      onPracticeReward(`Thi thử HSG Lớp ${activeExam.grade}`, Math.max(10, Math.round(scaled10 * 3)));
+      onPracticeReward(`Thi thử HSG Lớp ${activeExam.grade} (${activeExam.examCode || ''})`, Math.max(10, Math.round(scaled10 * 3)));
     }
   };
 
@@ -825,11 +1087,22 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
               <span>Bồi Dưỡng Học Sinh Giỏi Tiếng Anh THCS (Lớp 6 - 9)</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
-              <span>🏆 Trung Tâm Bồi Dưỡng Học Sinh Giỏi Tiếng Anh 6 - 9</span>
+              <span>🏆 Trung Tâm Bồi Dưỡng Học Sinh Giỏi Tiếng Anh 6 - 9 (Trọng Tâm Lớp 8 &amp; 9)</span>
             </h2>
             <p className="text-xs sm:text-sm text-blue-100 mt-1 max-w-3xl leading-relaxed">
-              Chào các em học sinh thân mến! Toàn bộ kho <strong>{topics.length} chuyên đề lý thuyết</strong>, <strong>{mcqBank.length.toLocaleString('vi-VN')}+ câu trắc nghiệm có giải thích chi tiết</strong>, <strong>{wordFormBank.length} câu Word Form</strong>, <strong>{writingTopics.length} chủ đề viết luận</strong> và <strong>{totalExamsCount} đề thi HSG Lớp 6-9</strong> đã sẵn sàng. Điểm và bài làm của các em được tự động lưu trữ để Admin theo dõi!
+              Các em học sinh thân mến! Toàn bộ kho <strong>{topics.length} chuyên đề lý thuyết đóng khung mẫu câu</strong>, <strong>{mcqBank.length.toLocaleString('vi-VN')}+ câu trắc nghiệm có giải thích</strong>, <strong>{wordFormBank.length} câu Word Form</strong>, <strong>{writingTopics.length} chủ đề viết luận</strong> và <strong>{totalExamsCount}+ đề thi chuẩn (tạo vô hạn mã đề mới)</strong> đã sẵn sàng. Tiến độ ôn chuyên đề, thời gian học và số lần làm từng mã đề được lưu đầy đủ cho Admin!
             </p>
+            <div className="flex flex-wrap items-center gap-2 mt-2.5 text-xs">
+              <span className="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-black">
+                📚 Đã ôn lý thuyết: {studiedTopicsCount}/{topics.length} chuyên đề
+              </span>
+              <span className="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-black">
+                ⏱️ Thời gian học lý thuyết HSG: {formatDurationCompact(totalTopicStudySeconds)}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 font-black">
+                🔁 Tổng lượt làm đề: {Object.values(hsgProgress.exams || {}).reduce((acc, ex) => acc + (ex.attemptCount || 0), 0)} lượt
+              </span>
+            </div>
           </div>
 
           {/* Nút Quyền Admin */}
@@ -930,257 +1203,473 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
         </div>
       )}
 
-      {/* ==================== TAB 1: LÝ THUYẾT THEO CHUYÊN ĐỀ ==================== */}
+      {/* ==================== TAB 1: LÝ THUYẾT KHOA HỌC & BÀI TẬP BỔ SUNG THEO CHUYÊN ĐỀ ==================== */}
       {subTab === 'theory' && (
         <div className="space-y-4">
-          <div className="bg-[#0B1F40] p-4 rounded-2xl border border-blue-400/35 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 flex-wrap">
-              {theoryCategories.map(cat => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setTheoryCategoryFilter(cat)}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-                    theoryCategoryFilter === cat
-                      ? 'bg-sky-400 text-slate-950 shadow font-black'
-                      : 'bg-[#14376D] hover:bg-[#1B4990] text-white border border-blue-400/30'
-                  }`}
-                >
-                  {cat === 'ALL' ? 'Tất cả nhóm kiến thức' : cat}
-                </button>
-              ))}
+          <div className="bg-[#0B1F40] p-4 rounded-2xl border border-blue-400/35 shadow-lg space-y-3">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 flex-wrap">
+                {theoryCategories.map(cat => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setTheoryCategoryFilter(cat)}
+                    className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      theoryCategoryFilter === cat
+                        ? 'bg-sky-400 text-slate-950 shadow font-black'
+                        : 'bg-[#14376D] hover:bg-[#1B4990] text-white border border-blue-400/30'
+                    }`}
+                  >
+                    {cat === 'ALL' ? 'Tất cả nhóm kiến thức' : cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="relative w-full md:w-72">
+                <Search className="w-4 h-4 text-blue-200 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={theorySearch}
+                  onChange={e => setTheorySearch(e.target.value)}
+                  placeholder="Tìm chuyên đề (VD: Đảo ngữ, Thì...)"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl border border-blue-400/35 bg-[#102B54] text-sm text-white placeholder:text-blue-200/70 outline-hidden focus:ring-2 focus:ring-sky-400"
+                />
+              </div>
             </div>
 
-            <div className="relative w-full md:w-72">
-              <Search className="w-4 h-4 text-blue-200 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={theorySearch}
-                onChange={e => setTheorySearch(e.target.value)}
-                placeholder="Tìm chuyên đề (VD: Đảo ngữ, Thì...)"
-                className="w-full pl-9 pr-3 py-2 rounded-xl border border-blue-400/35 bg-[#102B54] text-sm text-white placeholder:text-blue-200/70 outline-hidden focus:ring-2 focus:ring-sky-400"
-              />
+            {/* Thanh lọc Đã ôn / Chưa ôn + Tổng tiến độ thời gian học chuyên đề */}
+            <div className="pt-3 border-t border-blue-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                {[
+                  { id: 'all', label: `Tất cả chuyên đề (${topics.length})` },
+                  { id: 'studied', label: `✅ Đã ôn (${studiedTopicsCount})` },
+                  { id: 'unstudied', label: `⬜ Chưa ôn (${Math.max(0, topics.length - studiedTopicsCount)})` },
+                ].map(st => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setTheoryStatusFilter(st.id as 'all' | 'studied' | 'unstudied')}
+                    className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer ${
+                      theoryStatusFilter === st.id
+                        ? 'bg-emerald-400 text-slate-950 shadow'
+                        : 'bg-[#102B54] text-blue-100 border border-blue-400/30 hover:bg-[#173D76]'
+                    }`}
+                  >
+                    {st.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-2">
+                <Clock className="w-4 h-4 text-amber-300" />
+                <span>
+                  Tổng giờ ôn chuyên đề: <strong className="text-white">{formatDurationCompact(totalTopicStudySeconds)}</strong>
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            {/* Danh sách chuyên đề bên trái */}
-            <div className="lg:col-span-5 space-y-2.5 max-h-[760px] overflow-y-auto pr-1">
-              {filteredTopics.map(topic => (
-                <div
-                  key={topic.id}
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`p-4 rounded-2xl border transition cursor-pointer ${
-                    selectedTopic?.id === topic.id
-                      ? 'bg-[#1B4A91] border-sky-300 shadow-md ring-2 ring-sky-300/50'
-                      : 'bg-[#0B1F40] border-blue-400/30 hover:border-sky-300/60 hover:bg-[#102B54]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 font-mono font-bold">
-                      {topic.topicCode}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      {topic.category && (
-                        <span className="px-2 py-0.5 rounded-full bg-blue-500/25 text-blue-100 border border-blue-400/30 font-bold text-xs">
-                          {topic.category}
-                        </span>
-                      )}
-                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs">
-                        Lớp {topic.grades ? topic.grades.join(',') : topic.grade}
+            {/* Danh sách chuyên đề bên trái: thể hiện rõ Đã ôn / Chưa ôn & thời gian đã học từng chuyên đề */}
+            <div className="lg:col-span-5 space-y-2.5 max-h-[820px] overflow-y-auto pr-1">
+              {filteredTopics.map(topic => {
+                const prog = hsgProgress.topics[topic.id];
+                const isStudied = Boolean(prog?.studied);
+                const secs = (prog?.secondsSpent || 0) + (selectedTopic?.id === topic.id ? liveTopicSeconds : 0);
+                return (
+                  <div
+                    key={topic.id}
+                    onClick={() => setSelectedTopic(topic)}
+                    className={`p-4 rounded-2xl border transition cursor-pointer ${
+                      selectedTopic?.id === topic.id
+                        ? 'bg-[#1B4A91] border-sky-300 shadow-md ring-2 ring-sky-300/50'
+                        : isStudied
+                        ? 'bg-[#0C2A45] border-emerald-400/40 hover:border-emerald-300/70 hover:bg-[#103554]'
+                        : 'bg-[#0B1F40] border-blue-400/30 hover:border-sky-300/60 hover:bg-[#102B54]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between text-xs mb-1.5 gap-1.5 flex-wrap">
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 font-mono font-bold">
+                        {topic.topicCode}
                       </span>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span
+                          className={`px-2 py-0.5 rounded-full font-black text-[11px] ${
+                            isStudied
+                              ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
+                              : 'bg-slate-800/80 text-blue-200 border border-blue-400/30'
+                          }`}
+                        >
+                          {isStudied ? '✅ Đã ôn' : '⬜ Chưa ôn'}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[11px]">
+                          Lớp {topic.grades ? topic.grades.join(',') : topic.grade}
+                        </span>
+                      </div>
+                    </div>
+                    <h4 className="text-base font-black text-white mb-1">{topic.title}</h4>
+                    <p className="text-xs sm:text-sm text-blue-100 line-clamp-2">{topic.summary}</p>
+                    <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-blue-400/25 text-xs gap-2">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <span className="text-amber-300 font-bold flex items-center gap-1">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{secs > 0 ? formatDurationCompact(secs) : '0s'}</span>
+                        </span>
+                        {prog?.exerciseScore10 !== undefined && (
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-black">
+                            BT: {prog.exerciseScore10}/10đ
+                          </span>
+                        )}
+                      </div>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            handleDeleteTopic(topic.id);
+                          }}
+                          className="p-1 text-rose-300 hover:bg-rose-500/20 rounded cursor-pointer"
+                          title="Xóa chuyên đề"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
-                  <h4 className="text-base font-black text-white mb-1">{topic.title}</h4>
-                  <p className="text-xs sm:text-sm text-blue-100 line-clamp-2">{topic.summary}</p>
-                  <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-blue-400/25 text-xs">
-                    <span className="text-sky-300 font-bold">
-                      {topic.theoryContent.length} mục lý thuyết • {topic.keyRules.length} quy tắc
-                    </span>
-                    {isAdmin && (
-                      <button
-                        type="button"
-                        onClick={e => {
-                          e.stopPropagation();
-                          handleDeleteTopic(topic.id);
-                        }}
-                        className="p-1 text-rose-300 hover:bg-rose-500/20 rounded cursor-pointer"
-                        title="Xóa chuyên đề"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
               {filteredTopics.length === 0 && (
                 <div className="p-6 text-center text-sm text-blue-200 bg-[#0B1F40] rounded-2xl border border-blue-400/30">
-                  Không tìm thấy chuyên đề phù hợp. Thử đổi từ khóa hoặc chọn "Tất cả nhóm kiến thức".
+                  Không tìm thấy chuyên đề phù hợp. Thử đổi bộ lọc "Tất cả chuyên đề" hoặc từ khóa khác.
                 </div>
               )}
             </div>
 
-            {/* Chi tiết chuyên đề bên phải */}
+            {/* Chi tiết chuyên đề khoa học bên phải: Đóng khung mẫu câu + Giải thích + Ví dụ + Bài tập bổ sung */}
             <div className="lg:col-span-7">
-              {selectedTopic ? (
+              {selectedTopic ? (() => {
+                const topicProg = hsgProgress.topics[selectedTopic.id];
+                const isStudied = Boolean(topicProg?.studied);
+                const totalSecsForTopic = (topicProg?.secondsSpent || 0) + liveTopicSeconds;
+                const isSuppSubmitted = Boolean(suppSubmittedTopics[selectedTopic.id]);
+                return (
                 <div className="bg-[#0B1F40] p-5 sm:p-6 rounded-2xl border border-blue-400/35 shadow-lg space-y-5">
-                  <div className="border-b border-blue-400/25 pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                        <span className="px-3 py-0.5 rounded-full bg-sky-400 text-slate-950 font-black text-xs">
-                          LỚP {selectedTopic.grades ? selectedTopic.grades.join(' - ') : selectedTopic.grade}
-                        </span>
-                        <span className="text-xs font-mono font-bold text-blue-200">{selectedTopic.topicCode}</span>
+                  <div className="border-b border-blue-400/25 pb-4 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div>
+                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                          <span className="px-3 py-0.5 rounded-full bg-sky-400 text-slate-950 font-black text-xs">
+                            LỚP {selectedTopic.grades ? selectedTopic.grades.join(' - ') : selectedTopic.grade}
+                          </span>
+                          <span className="text-xs font-mono font-bold text-blue-200">{selectedTopic.topicCode}</span>
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-black ${
+                              isStudied
+                                ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200'
+                                : 'bg-amber-500/20 border border-amber-400/40 text-amber-200'
+                            }`}
+                          >
+                            {isStudied ? '✅ Chuyên đề Đã ôn' : '⬜ Chưa ôn xong'}
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-black text-white">{selectedTopic.title}</h3>
+                        <p className="text-sm text-blue-100 mt-1">{selectedTopic.summary}</p>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-black text-white">{selectedTopic.title}</h3>
-                      <p className="text-sm text-blue-100 mt-1">{selectedTopic.summary}</p>
+
+                      <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleTopicStudied(selectedTopic, !isStudied)}
+                          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shadow-xs transition flex items-center gap-1.5 cursor-pointer ${
+                            isStudied
+                              ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+                              : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>{isStudied ? 'Đã Ôn Xong (Nhấn để bỏ)' : 'Đánh Dấu Đã Ôn'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            hsgBankService.exportWordDocument(
+                              hsgBankService.buildCleanTheoryFilename(
+                                Math.max(0, topics.findIndex(tp => tp.id === selectedTopic.id)),
+                                selectedTopic.title
+                              ),
+                              selectedTopic.title,
+                              `${selectedTopic.topicCode} • Tài liệu ôn thi HSG Tiếng Anh THCS`,
+                              [
+                                'I. TÓM TẮT MỤC TIÊU',
+                                selectedTopic.summary,
+                                'II. QUY TẮC VÀNG & MẪU CÂU CẦN NHỚ',
+                                ...selectedTopic.keyRules.map(r => `★ ${r}`),
+                                'III. NỘI DUNG LÝ THUYẾT CHI TIẾT',
+                                ...(selectedTopic.fullTheoryText
+                                  ? selectedTopic.fullTheoryText.split('\n')
+                                  : selectedTopic.theoryContent),
+                              ]
+                            )
+                          }
+                          className="px-3.5 py-2 rounded-xl bg-[#14376D] hover:bg-[#1B4990] text-white border border-blue-400/35 text-xs sm:text-sm font-black shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Download className="w-4 h-4" />
+                          <span>Tải (.doc)</span>
+                        </button>
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          hsgBankService.exportWordDocument(
-                            hsgBankService.buildCleanTheoryFilename(
-                              Math.max(0, topics.findIndex(tp => tp.id === selectedTopic.id)),
-                              selectedTopic.title
-                            ),
-                            selectedTopic.title,
-                            `${selectedTopic.topicCode} • Tài liệu ôn thi HSG Tiếng Anh THCS`,
-                            [
-                              'I. TÓM TẮT MỤC TIÊU',
-                              selectedTopic.summary,
-                              'II. QUY TẮC VÀNG CẦN NHỚ',
-                              ...selectedTopic.keyRules.map(r => `★ ${r}`),
-                              'III. NỘI DUNG LÝ THUYẾT CHI TIẾT',
-                              ...(selectedTopic.fullTheoryText
-                                ? selectedTopic.fullTheoryText.split('\n')
-                                : selectedTopic.theoryContent),
-                            ]
-                          )
-                        }
-                        className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-xs transition flex items-center gap-1.5 cursor-pointer"
-                      >
-                        <Download className="w-4 h-4" />
-                        <span>Tải Lý Thuyết (.doc)</span>
-                      </button>
+                    {/* Thanh đồng hồ thống kê thời gian học trực tiếp của chuyên đề */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#07152E] border border-sky-400/35 text-xs">
+                      <div className="flex items-center gap-2 text-sky-200 font-bold">
+                        <Clock className="w-4 h-4 text-amber-300 animate-pulse" />
+                        <span>
+                          Đang học phiên này: <strong className="font-mono text-amber-300 text-sm">{formatTimerClock(liveTopicSeconds)}</strong>
+                        </span>
+                        <span className="text-blue-400">•</span>
+                        <span>
+                          Tổng thời gian đã ôn chuyên đề này:{' '}
+                          <strong className="text-emerald-300">{formatDurationCompact(totalSecsForTopic)}</strong>
+                        </span>
+                      </div>
+                      {topicProg?.lastStudiedAt && (
+                        <span className="text-[11px] text-blue-200/80">
+                          Học gần nhất: {new Date(topicProg.lastStudiedAt).toLocaleString('vi-VN')}
+                        </span>
+                      )}
+                    </div>
+                  </div>
 
+                  {/* Khung kiến thức khoa học phân lớp màu sắc: Công thức đóng khung + Giải thích + Ví dụ + Lưu ý HSG */}
+                  <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1">
+                    {structuredTheorySections.map((sec, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="rounded-2xl border border-blue-400/35 bg-[#0F2852] p-4 space-y-3 shadow-md"
+                      >
+                        <div className="flex items-center gap-2 border-b border-blue-400/25 pb-2">
+                          <span className="w-6 h-6 rounded-lg bg-sky-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">
+                            {sIdx + 1}
+                          </span>
+                          <h4 className="text-base font-black text-sky-200">{sec.heading}</h4>
+                        </div>
+
+                        {/* 1. ĐÓNG KHUNG CÔNG THỨC & MẪU CÂU CHUẨN */}
+                        {sec.formulas.length > 0 && (
+                          <div className="rounded-xl border-2 border-amber-400/75 bg-gradient-to-br from-[#071734] via-[#0B224B] to-[#122D5E] p-3.5 space-y-2 shadow-inner">
+                            <div className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                              <span>📐 MẪU CÂU &amp; CÔNG THỨC ĐÓNG KHUNG</span>
+                            </div>
+                            <div className="space-y-1.5">
+                              {sec.formulas.map((f, fi) => (
+                                <div
+                                  key={fi}
+                                  className="px-3 py-2 rounded-lg bg-[#051024] border border-amber-300/45 text-amber-100 font-mono text-xs sm:text-sm font-bold leading-relaxed"
+                                >
+                                  {f}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* 2. LÝ THUYẾT GIẢI THÍCH RÕ RÀNG */}
+                        {sec.rules.length > 0 && (
+                          <div className="rounded-xl border-l-4 border-sky-400 bg-[#123163] p-3.5 space-y-1.5">
+                            <div className="text-[11px] font-black uppercase tracking-wider text-sky-300">
+                              📘 LÝ THUYẾT &amp; CÁCH DÙNG CHI TIẾT
+                            </div>
+                            <ul className="space-y-1.5 text-sm text-white leading-relaxed">
+                              {sec.rules.map((r, ri) => (
+                                <li key={ri} className="flex items-start gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-sky-300 mt-2 shrink-0" />
+                                  <span>{r}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {/* 3. VÍ DỤ MINH HỌA TRỰC QUAN */}
+                        {sec.examples.length > 0 && (
+                          <div className="rounded-xl border border-emerald-400/50 bg-emerald-950/45 p-3.5 space-y-1.5">
+                            <div className="text-[11px] font-black uppercase tracking-wider text-emerald-300">
+                              💡 VÍ DỤ MINH HỌA CHUẨN ĐỀ
+                            </div>
+                            <div className="space-y-1.5 text-sm text-emerald-50">
+                              {sec.examples.map((ex, ei) => (
+                                <div key={ei} className="flex items-start gap-2">
+                                  <span className="text-emerald-300 font-black shrink-0">→</span>
+                                  <span className="font-semibold italic">{ex}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* 4. DẤU HIỆU NHẬN BIẾT & BẪY ĐỀ HSG */}
+                        {sec.notes.length > 0 && (
+                          <div className="rounded-xl border border-rose-400/45 bg-rose-950/30 p-3.5 space-y-1.5">
+                            <div className="text-[11px] font-black uppercase tracking-wider text-rose-300">
+                              ⚠️ DẤU HIỆU NHẬN BIẾT &amp; LƯU Ý BẪY ĐỀ HSG
+                            </div>
+                            <div className="space-y-1 text-xs sm:text-sm text-rose-100 leading-relaxed">
+                              {sec.notes.map((n, ni) => (
+                                <div key={ni} className="flex items-start gap-2">
+                                  <span className="text-rose-300 shrink-0">•</span>
+                                  <span>{n}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* ==================== BÀI TẬP BỔ SUNG THÊM CHO LÝ THUYẾT CHUYÊN ĐỀ ==================== */}
+                  <div className="rounded-2xl border-2 border-emerald-400/50 bg-[#0F2B52] p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-400/25 pb-3">
+                      <div>
+                        <h4 className="text-base font-black text-emerald-300 flex items-center gap-2">
+                          <CheckCircle2 className="w-5 h-5" />
+                          <span>
+                            Bài Tập Bổ Sung Cho Lý Thuyết ({supplementalPractice.mcqs.length} Trắc nghiệm + {supplementalPractice.wordForms.length} Word Form)
+                          </span>
+                        </h4>
+                        <p className="text-xs text-blue-100 mt-0.5">
+                          Luyện tập trực tiếp để kiểm tra mức độ hiểu chuyên đề này. Khi nộp bài, chuyên đề tự động chuyển sang trạng thái <strong>Đã ôn</strong> và lưu điểm!
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={() => {
-                          setSubTab('practice');
-                          setPracticeMode('mcq');
-                          buildPracticeSet(mcqBank, gradeFilter, 'ALL', mcqCount);
+                          const prefix = `${selectedTopic.id}_`;
+                          setSampleQuizChoices(prev => {
+                            const next = { ...prev };
+                            Object.keys(next).forEach(k => { if (k.startsWith(prefix)) delete next[k]; });
+                            return next;
+                          });
+                          setSuppWfInputs(prev => {
+                            const next = { ...prev };
+                            Object.keys(next).forEach(k => { if (k.startsWith(prefix)) delete next[k]; });
+                            return next;
+                          });
+                          setSuppSubmittedTopics(prev => ({ ...prev, [selectedTopic.id]: false }));
                         }}
-                        className="px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-sm font-black shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-black text-blue-100 cursor-pointer shrink-0"
                       >
-                        <Zap className="w-4 h-4" />
-                        <span>Luyện Trắc Nghiệm</span>
+                        🔄 Làm lại bài tập
                       </button>
                     </div>
-                  </div>
 
-                  {/* Quy tắc vàng */}
-                  {selectedTopic.keyRules.length > 0 && (
-                    <div className="space-y-2">
-                      <h4 className="text-base font-black text-amber-300 flex items-center gap-2">
-                        <Sparkles className="w-4 h-4" />
-                        <span>Quy Tắc Vàng &amp; Công Thức Trọng Tâm</span>
-                      </h4>
-                      <div className="space-y-2 bg-[#102B54] p-3.5 rounded-xl border border-amber-400/35 text-sm sm:text-base font-mono">
-                        {selectedTopic.keyRules.map((rule, idx) => (
-                          <div key={idx} className="p-2.5 rounded-lg bg-[#07152E] border border-blue-400/25 flex items-start gap-2 text-white">
-                            <span className="text-amber-300 font-bold shrink-0">★</span>
-                            <span>{rule}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Nội dung lý thuyết */}
-                  <div className="space-y-2">
-                    <h4 className="text-base font-black text-sky-300 flex items-center gap-2">
-                      <BookOpen className="w-4 h-4" />
-                      <span>Nội Dung Lý Thuyết Chuyên Sâu</span>
-                    </h4>
-                    <div className="max-h-[440px] overflow-y-auto space-y-2.5 bg-[#102B54] p-4 rounded-xl border border-blue-400/30 text-sm sm:text-base text-white leading-relaxed">
-                      {selectedTopic.theoryContent.map((item, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5">
-                          <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0 mt-2.5" />
-                          <span>{item}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Câu hỏi vận dụng nhanh tương tác trực tiếp */}
-                  {selectedTopic.sampleQuestions && selectedTopic.sampleQuestions.length > 0 && (
-                    <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-base font-black text-emerald-300 flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Bài Tập Vận Dụng Tương Tác ({selectedTopic.sampleQuestions.length} câu — Bấm chọn đáp án)</span>
-                        </h4>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const prefix = `${selectedTopic.id}_`;
-                            setSampleQuizChoices(prev => {
-                              const next = { ...prev };
-                              Object.keys(next).forEach(k => { if (k.startsWith(prefix)) delete next[k]; });
-                              return next;
-                            });
-                          }}
-                          className="text-xs font-bold text-blue-200 hover:text-sky-300 cursor-pointer"
-                        >
-                          Làm lại
-                        </button>
-                      </div>
-                      <div className="space-y-3">
-                        {selectedTopic.sampleQuestions.map((q, idx) => {
-                          const keyId = `${selectedTopic.id}_${idx}`;
-                          const chosen = sampleQuizChoices[keyId] || '';
-                          const normAns = (q.answer || '').trim().toUpperCase().slice(0, 1);
-                          return (
-                            <div key={idx} className="p-4 rounded-xl bg-[#102B54] border border-blue-400/30 text-sm space-y-2.5">
-                              <p className="font-bold text-white text-base leading-relaxed">Câu {idx + 1}: {q.q}</p>
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {q.options.map((opt, oi) => {
-                                  const letter = String.fromCharCode(65 + oi);
-                                  const isPicked = chosen === letter;
-                                  const isRight = letter === normAns;
-                                  let btnCls = 'bg-[#0B1F40] border-blue-400/30 text-white hover:border-sky-300';
-                                  if (chosen) {
-                                    if (isRight) btnCls = 'bg-emerald-600/35 border-emerald-300 text-white font-bold';
-                                    else if (isPicked) btnCls = 'bg-rose-600/35 border-rose-300 text-white font-bold';
-                                  }
-                                  return (
-                                    <button
-                                      key={oi}
-                                      type="button"
-                                      onClick={() => setSampleQuizChoices(prev => ({ ...prev, [keyId]: letter }))}
-                                      className={`p-2.5 rounded-lg border text-left text-sm sm:text-base transition cursor-pointer ${btnCls}`}
-                                    >
-                                      {opt}
-                                    </button>
-                                  );
-                                })}
+                    <div className="space-y-3">
+                      {supplementalPractice.mcqs.map((q, idx) => {
+                        const keyId = `${selectedTopic.id}_${idx}`;
+                        const chosen = sampleQuizChoices[keyId] || '';
+                        const normAns = (q.answer || '').trim().toUpperCase().slice(0, 1);
+                        const showImmediate = Boolean(chosen) || isSuppSubmitted;
+                        return (
+                          <div key={idx} className="p-4 rounded-xl bg-[#0B1F40] border border-blue-400/30 text-sm space-y-2.5">
+                            <p className="font-bold text-white text-sm sm:text-base leading-relaxed">
+                              Câu {idx + 1}: {q.q}
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              {q.options.map((opt, oi) => {
+                                const letter = String.fromCharCode(65 + oi);
+                                const isPicked = chosen === letter;
+                                const isRight = letter === normAns;
+                                let btnCls = 'bg-[#102B54] border-blue-400/30 text-white hover:border-sky-300';
+                                if (showImmediate) {
+                                  if (isRight) btnCls = 'bg-emerald-600/40 border-emerald-300 text-white font-bold';
+                                  else if (isPicked) btnCls = 'bg-rose-600/40 border-rose-300 text-white font-bold';
+                                } else if (isPicked) {
+                                  btnCls = 'bg-sky-500 border-sky-200 text-slate-950 font-black';
+                                }
+                                return (
+                                  <button
+                                    key={oi}
+                                    type="button"
+                                    onClick={() => setSampleQuizChoices(prev => ({ ...prev, [keyId]: letter }))}
+                                    className={`p-2.5 rounded-lg border text-left text-xs sm:text-sm transition cursor-pointer ${btnCls}`}
+                                  >
+                                    {opt}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                            {showImmediate && (
+                              <div
+                                className={`p-3 rounded-lg border text-xs sm:text-sm font-semibold ${
+                                  chosen === normAns
+                                    ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100'
+                                    : 'bg-[#14376D] border-amber-300/40 text-amber-100'
+                                }`}
+                              >
+                                {chosen === normAns ? '✅ Chính xác!' : `❌ Đáp án đúng: ${normAns}.`}{' '}
+                                {hsgBankService.getConciseExplanation(q)}
                               </div>
-                              {chosen && (
-                                <div className={`p-3 rounded-lg border text-sm font-semibold ${chosen === normAns ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100' : 'bg-[#14376D] border-amber-300/40 text-amber-100'}`}>
-                                  {chosen === normAns ? '✅ Chính xác!' : `❌ Chưa đúng (Đáp án: ${normAns}).`}{' '}
-                                  {hsgBankService.getConciseExplanation(q)}
-                                </div>
+                            )}
+                          </div>
+                        );
+                      })}
+
+                      {supplementalPractice.wordForms.map((wf, wIdx) => {
+                        const wfKey = `${selectedTopic.id}_wf_${wIdx}`;
+                        const val = suppWfInputs[wfKey] || '';
+                        const isWfOk = isSuppSubmitted && val.trim().toLowerCase() === (wf.answer || '').trim().toLowerCase();
+                        return (
+                          <div key={wf.id || wIdx} className="p-4 rounded-xl bg-[#0B1F40] border border-purple-400/35 text-sm space-y-2">
+                            <div className="flex items-center justify-between gap-2 text-xs">
+                              <span className="px-2.5 py-0.5 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-200 font-black">
+                                Word Form bổ sung #{wIdx + 1} • Gốc: {wf.root}
+                              </span>
+                              {isSuppSubmitted && (
+                                <span className={`px-2.5 py-0.5 rounded-full font-black text-white ${isWfOk ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+                                  {isWfOk ? '✓ Đúng' : `✗ Đáp án: ${wf.answer}`}
+                                </span>
                               )}
                             </div>
-                          );
-                        })}
-                      </div>
+                            <p className="font-bold text-white leading-relaxed">{wf.q}</p>
+                            <input
+                              type="text"
+                              disabled={isSuppSubmitted}
+                              value={val}
+                              onChange={e => setSuppWfInputs(prev => ({ ...prev, [wfKey]: e.target.value }))}
+                              placeholder={`Nhập dạng từ đúng của ${wf.root}...`}
+                              className="w-full sm:w-80 px-3 py-2 rounded-lg border border-blue-400/40 bg-[#102B54] text-sm font-bold text-white placeholder:text-blue-200/70 outline-hidden focus:ring-2 focus:ring-sky-400"
+                            />
+                            {isSuppSubmitted && (
+                              <div className="p-2.5 rounded-lg bg-[#14376D] text-xs text-emerald-100 border border-emerald-400/30">
+                                <strong>Câu hoàn chỉnh:</strong> {wf.fullSentence}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
-                  )}
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                      {!isSuppSubmitted ? (
+                        <button
+                          type="button"
+                          onClick={() => handleGradeSupplementalTopic(selectedTopic)}
+                          className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg cursor-pointer flex items-center gap-2"
+                        >
+                          <Award className="w-4 h-4" />
+                          <span>Nộp &amp; Chấm Bài Tập Bổ Sung</span>
+                        </button>
+                      ) : (
+                        <div className="px-4 py-2.5 rounded-xl bg-emerald-600/25 border border-emerald-400 text-emerald-200 font-black text-sm">
+                          🏆 Kết quả bài tập chuyên đề: {topicProg?.exerciseCorrect ?? 0}/{topicProg?.exerciseTotal ?? 0} câu ({topicProg?.exerciseScore10 ?? 0}/10đ) — Đã lưu vào sổ theo dõi Admin!
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              ) : (
+                );
+              })() : (
                 <div className="p-8 text-center text-blue-200 bg-[#0B1F40] border border-dashed border-blue-400/40 rounded-2xl">
                   Chọn một chuyên đề bên trái để đọc lý thuyết.
                 </div>
@@ -1565,14 +2054,14 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
         </div>
       )}
 
-      {/* ==================== TAB 3: THI ONLINE ĐỀ HSG THEO KHỐI 6 - 9 ==================== */}
+      {/* ==================== TAB 3: THI ONLINE ĐỀ HSG CHUẨN MẪU & TẠO VÔ SỐ ĐỀ (ƯU TIÊN LỚP 8 - 9) ==================== */}
       {subTab === 'online_exam' && (
         <div className="space-y-4">
-          {/* Thanh chọn khối thi, theo dõi tiến độ Đã làm / Chưa làm & sinh đề nhanh */}
-          <div className="bg-[#0B1F40] p-4 sm:p-5 rounded-2xl border border-blue-400/35 shadow-lg space-y-3">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Bảng thông số Cấu trúc Đề HSG Lớp 8 & 9 + Xưởng Sinh Đề Vô Hạn Tại Chỗ */}
+          <div className="bg-gradient-to-br from-[#0B1F40] via-[#102B54] to-[#153B75] p-4 sm:p-5 rounded-2xl border border-sky-400/40 shadow-lg space-y-3.5">
+            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap">
-                {[6, 7, 8, 9].map(g => (
+                {[8, 9, 7, 6].map(g => (
                   <button
                     key={g}
                     type="button"
@@ -1581,33 +2070,62 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                       const list = examsByGrade[g] || [];
                       if (list.length > 0) selectExamPaper(list[0]);
                     }}
-                    className={`px-4 py-2 rounded-xl text-sm font-black transition cursor-pointer ${
+                    className={`px-4 py-2 rounded-xl text-sm font-black transition cursor-pointer flex items-center gap-1.5 ${
                       examGradeTab === g
                         ? 'bg-sky-400 text-slate-950 shadow-md ring-2 ring-sky-200'
                         : 'bg-[#14376D] text-white border border-blue-400/30 hover:bg-[#1B4990]'
                     }`}
                   >
-                    Đề HSG Lớp {g} ({(examsByGrade[g] || []).length})
+                    {g >= 8 && <span>⭐</span>}
+                    <span>Đề HSG Lớp {g} ({(examsByGrade[g] || []).length})</span>
                   </button>
                 ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleGenerateRandomHsgMock(examGradeTab)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-sm shadow cursor-pointer flex items-center gap-1.5 self-start lg:self-auto"
-              >
-                <Shuffle className="w-4 h-4" />
-                <span>Tạo Đề Tự Luyện Chuẩn 5 Phần (Lớp {examGradeTab})</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={selectedBlueprintId}
+                  onChange={e => setSelectedBlueprintId(e.target.value as HsgExamBlueprintSpec['id'])}
+                  className="px-3 py-2 rounded-xl bg-[#07152E] border border-sky-400/40 text-xs sm:text-sm font-bold text-white outline-hidden"
+                >
+                  {HSG_EXAM_BLUEPRINTS.map(bp => (
+                    <option key={bp.id} value={bp.id}>
+                      {bp.label}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => handleGenerateRandomHsgMock(examGradeTab, selectedBlueprintId)}
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs sm:text-sm shadow cursor-pointer flex items-center gap-1.5"
+                >
+                  <Shuffle className="w-4 h-4" />
+                  <span>⚡ Sinh Đề Mới HSG Lớp {examGradeTab} (Vô Hạn)</span>
+                </button>
+              </div>
             </div>
 
-            <div className="pt-3 border-t border-blue-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            {/* Khung giới thiệu kiến thức & phân bổ câu hỏi chuẩn trong 1 đề thi HSG Lớp 8 & 9 */}
+            <div className="p-3 rounded-xl bg-[#07152E]/80 border border-sky-400/30 text-xs text-blue-100 flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-0.5">
+                <div className="font-black text-amber-300">
+                  📋 Cấu Trúc Chuẩn Đề Thi HSG Tiếng Anh Lớp {examGradeTab} (Thang 10 &amp; Thang 20 • Làm Online hoặc In Giấy):
+                </div>
+                <div>
+                  {(HSG_EXAM_BLUEPRINTS.find(b => b.id === selectedBlueprintId) || HSG_EXAM_BLUEPRINTS[0]).shortDesc}
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-black shrink-0">
+                Chấm điểm tự động Trắc nghiệm + Word Form
+              </span>
+            </div>
+
+            <div className="pt-2 border-t border-blue-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-2 text-sm font-bold text-blue-100">
                 <span>
                   Tiến độ Lớp {examGradeTab}:{' '}
                   <strong className="text-emerald-300">{currentGradeDoneCount}</strong> /{' '}
-                  <strong className="text-white">{currentGradeTotalCount}</strong> đề đã hoàn thành
+                  <strong className="text-white">{currentGradeTotalCount}</strong> mã đề đã từng làm
                 </span>
               </div>
 
@@ -1635,11 +2153,14 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            {/* Cột trái: Danh sách đề của khối */}
-            <div className="lg:col-span-4 space-y-2.5 max-h-[800px] overflow-y-auto pr-1">
+            {/* Cột trái: Danh sách đề của khối (Hiển thị số lần đã làm ngay trên từng Mã đề) */}
+            <div className="lg:col-span-4 space-y-2.5 max-h-[820px] overflow-y-auto pr-1">
               {currentGradeExams.map(ex => {
                 const doneRec = completedExamsMap[ex.id] || (ex.examCode ? completedExamsMap[ex.examCode.toLowerCase()] : undefined);
+                const attemptCount = doneRec?.attemptCount || 0;
+                const bestScore = doneRec?.bestScore10 ?? doneRec?.score10;
                 const isSelected = activeExam?.id === ex.id;
+                const isCustom = /-TU\d+$/i.test(ex.examCode || '');
                 return (
                   <button
                     key={ex.id}
@@ -1648,26 +2169,38 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                     className={`w-full text-left p-4 rounded-2xl border transition cursor-pointer ${
                       isSelected
                         ? 'bg-[#1B4A91] border-sky-300 shadow-lg ring-2 ring-sky-300/60'
+                        : attemptCount > 0
+                        ? 'bg-[#0C2A45] border-emerald-400/40 hover:border-emerald-300 hover:bg-[#103554]'
                         : 'bg-[#0B1F40] border-blue-400/30 hover:border-sky-300/70 hover:bg-[#102B54]'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs mb-1.5 gap-2">
+                    <div className="flex items-center justify-between text-xs mb-1.5 gap-1.5 flex-wrap">
                       <span className="px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 font-mono font-black">
                         {ex.examCode || `HSG-L${ex.grade}`} • {ex.timeMinutes}p
+                        {isCustom ? ' ✨' : ''}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full font-black text-xs ${
-                          doneRec
-                            ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/40'
+                        className={`px-2 py-0.5 rounded-full font-black text-[11px] ${
+                          attemptCount > 0
+                            ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-400/50'
                             : 'bg-blue-900/70 text-blue-200 border border-blue-400/30'
                         }`}
                       >
-                        {doneRec ? `✅ Đã làm (${doneRec.score10}đ)` : '⬜ Chưa làm'}
+                        {attemptCount > 0
+                          ? `🔁 Đã làm ${attemptCount} lần • Cao nhất: ${bestScore}/10đ`
+                          : '⬜ Chưa làm (0 lần)'}
                       </span>
                     </div>
                     <div className="text-sm sm:text-base font-black text-white leading-snug">{ex.title}</div>
-                    <div className="text-xs text-blue-200 mt-1">
-                      50 Trắc nghiệm • 10 Word Form • 1 Viết luận
+                    <div className="text-xs text-blue-200 mt-1 flex items-center justify-between gap-2">
+                      <span>
+                        {ex.questions.length} Trắc nghiệm • {(ex.wordFormQuestions || []).length} Word Form • {ex.writingTopic ? '1 Viết luận' : 'Đủ cấu trúc'}
+                      </span>
+                      {doneRec?.doneAt && (
+                        <span className="text-[11px] text-emerald-300 shrink-0">
+                          Gần nhất: {doneRec.score10}đ
+                        </span>
+                      )}
                     </div>
                   </button>
                 );
@@ -1681,7 +2214,15 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
 
             {/* Cột phải: Không gian làm bài thi online / xem toàn văn / tải đề */}
             <div className="lg:col-span-8 space-y-4">
-              {activeExam ? (
+              {activeExam ? (() => {
+                const activeDoneRec =
+                  completedExamsMap[activeExam.id] ||
+                  (activeExam.examCode ? completedExamsMap[activeExam.examCode.toLowerCase()] : undefined);
+                const wfList = activeExam.wordFormQuestions || [];
+                const totalInteractiveItems = activeExam.questions.length + wfList.length;
+                const answeredMcqCount = Object.keys(userAnswers).length;
+                const answeredWfCount = wfList.filter((w, wi) => (examWfInputs[w.id || `wf-${wi}`] || '').trim().length > 0).length;
+                return (
                 <>
                   <div className="bg-[#0B1F40] p-5 rounded-2xl border border-blue-400/35 shadow-lg space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1690,22 +2231,32 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                           <span className="px-3 py-1 rounded-full bg-sky-400 text-slate-950 font-black text-xs">
                             MÃ ĐỀ: {activeExam.examCode || `HSG-L${activeExam.grade}`}
                           </span>
-                          {(completedExamsMap[activeExam.id] ||
-                            (activeExam.examCode && completedExamsMap[activeExam.examCode.toLowerCase()])) && (
-                            <span className="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-200 font-black text-xs">
-                              ✅ Đã làm (
-                              {(
-                                completedExamsMap[activeExam.id] ||
-                                completedExamsMap[activeExam.examCode!.toLowerCase()]
-                              )?.score10}
-                              /10đ)
-                            </span>
-                          )}
+                          <span
+                            className={`px-3 py-1 rounded-full font-black text-xs ${
+                              activeDoneRec && activeDoneRec.attemptCount > 0
+                                ? 'bg-emerald-500/25 border border-emerald-300/50 text-emerald-200'
+                                : 'bg-slate-800/80 border border-blue-400/35 text-blue-200'
+                            }`}
+                          >
+                            {activeDoneRec && activeDoneRec.attemptCount > 0
+                              ? `🔁 Đã làm ${activeDoneRec.attemptCount} lần • Cao nhất: ${activeDoneRec.bestScore10}/10đ • Gần nhất: ${activeDoneRec.score10}/10đ`
+                              : '⬜ Chưa làm (0 lần)'}
+                          </span>
                         </div>
                         <h3 className="text-lg sm:text-xl font-black text-white mt-2">
                           {activeExam.title}
                         </h3>
                         <p className="text-sm text-blue-100 mt-1">{activeExam.description}</p>
+                        {activeDoneRec?.attempts && activeDoneRec.attempts.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-1.5 mt-2 text-[11px]">
+                            <span className="text-sky-300 font-bold">Lịch sử làm mã đề {activeExam.examCode}:</span>
+                            {activeDoneRec.attempts.slice(0, 5).map((at, ai) => (
+                              <span key={ai} className="px-2 py-0.5 rounded bg-[#07152E] border border-blue-400/30 text-blue-100">
+                                Lần {activeDoneRec.attempts!.length - ai}: <strong className="text-amber-300">{at.score10}đ</strong> ({at.correct}/{at.total})
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       {activeExam.questions.length > 0 && (
@@ -1727,7 +2278,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                       )}
                     </div>
 
-                    {/* Thanh chuyển chế độ xem & tải về theo 1 mẫu chung */}
+                    {/* Thanh chuyển chế độ xem & tải về làm ra giấy theo 1 mẫu chung */}
                     <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-blue-400/25">
                       <div className="flex items-center gap-2 flex-wrap">
                         {activeExam.questions.length > 0 && (
@@ -1740,7 +2291,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                                 : 'bg-[#14376D] text-white border border-blue-400/30 hover:bg-[#1B4990]'
                             }`}
                           >
-                            ⚡ Thi Trắc Nghiệm ({activeExam.questions.length} câu)
+                            ⚡ Thi Online Đủ Phần ({totalInteractiveItems} câu)
                           </button>
                         )}
                         <button
@@ -1799,7 +2350,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                           className="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1"
                         >
                           <Download className="w-3.5 h-3.5" />
-                          <span>Đề Thi (.doc)</span>
+                          <span>Đề In Làm Ra Giấy (.doc)</span>
                         </button>
                         <button
                           type="button"
@@ -1825,11 +2376,12 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                   {examViewMode === 'interactive' && isExamSubmitted && examScore && (
                     <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <h4 className="text-base font-black">
-                          🏆 Điểm Thi HSG Online: {examScore.scaled10}/10 (Thang 20: {examScore.scaled20}/20)
+                        <h4 className="text-base sm:text-lg font-black">
+                          🏆 Điểm Thi HSG ({activeExam.examCode}): {examScore.scaled10}/10 (Thang 20: {examScore.scaled20}/20)
                         </h4>
-                        <p className="text-xs text-emerald-100 mt-1">
-                          Đúng {examScore.correct}/{examScore.total} câu ({Math.round((examScore.correct / examScore.total) * 100)}%). Xem đáp án chi tiết bên dưới.
+                        <p className="text-xs sm:text-sm text-emerald-100 mt-1">
+                          Tổng đúng <strong>{examScore.correct}/{examScore.total}</strong> câu ({Math.round((examScore.correct / examScore.total) * 100)}%) • Trắc nghiệm: {examScore.mcqCorrect}/{examScore.mcqTotal} • Word Form: {examScore.wfCorrect}/{examScore.wfTotal}.
+                          {activeDoneRec ? ` (Tổng số lần em đã làm mã đề này: ${activeDoneRec.attemptCount} lần)` : ''}
                         </p>
                       </div>
                       <button
@@ -1842,89 +2394,183 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                     </div>
                   )}
 
-                  {/* Nội dung theo từng chế độ xem */}
+                  {/* Nội dung thi tương tác đủ Phần I–III Trắc nghiệm + Phần IV Word Form + Phần V Viết luận */}
                   {examViewMode === 'interactive' && activeExam.questions.length > 0 && (
                     <div className="space-y-3.5">
                       {activeExam.questions.map((q, idx) => {
                         const selected = userAnswers[q.id];
                         const isOk = isExamSubmitted && selected === q.answer;
                         const isBad = isExamSubmitted && selected && selected !== q.answer;
+                        const prevPart = idx > 0 ? activeExam.questions[idx - 1].part : '';
+                        const showPartBanner = idx === 0 || q.part !== prevPart;
                         return (
-                          <div
-                            key={q.id}
-                            className={`p-5 rounded-2xl border shadow-md ${
-                              isExamSubmitted
-                                ? isOk
-                                  ? 'bg-[#0C2D3E] border-emerald-400'
-                                  : isBad
-                                  ? 'bg-[#2C152B] border-rose-400'
-                                  : 'bg-[#0B1F40] border-blue-400/35'
-                                : 'bg-[#0B1F40] border-blue-400/35'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between text-xs sm:text-sm mb-2.5 gap-2">
-                              <span className="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 font-mono font-bold text-sky-200">
-                                CÂU {idx + 1} • {q.part}
-                              </span>
-                              {isExamSubmitted && (
-                                <span className={`px-3 py-1 rounded-full font-black text-white ${isOk ? 'bg-emerald-600' : 'bg-rose-600'}`}>
-                                  {isOk ? '✓ Đúng' : `✗ Đáp án: ${q.answer}`}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-base sm:text-lg font-bold text-white mb-3.5 leading-relaxed">{q.q}</p>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                              {q.options.map(opt => {
-                                const letter = opt.substring(0, 1);
-                                const isSel = selected === letter;
-                                const isRight = isExamSubmitted && q.answer === letter;
-                                return (
-                                  <button
-                                    key={opt}
-                                    type="button"
-                                    disabled={isExamSubmitted}
-                                    onClick={() => {
-                                      if (!isTimerRunning) setIsTimerRunning(true);
-                                      setUserAnswers(prev => ({ ...prev, [q.id]: letter }));
-                                    }}
-                                    className={`p-3 rounded-xl border text-left text-sm sm:text-base font-semibold transition cursor-pointer flex items-center justify-between ${
-                                      isRight
-                                        ? 'bg-emerald-600/35 border-emerald-300 text-white font-black'
-                                        : isSel
-                                        ? isExamSubmitted
-                                          ? 'bg-rose-600/35 border-rose-300 text-white font-black'
-                                          : 'bg-sky-500 border-sky-200 text-slate-950 font-black'
-                                        : 'bg-[#102B54] border-blue-400/30 hover:border-sky-300 text-white hover:bg-[#163B72]'
-                                    }`}
-                                  >
-                                    <span>{opt}</span>
-                                    {isRight && <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                            {isExamSubmitted && (
-                              <div
-                                className={`mt-3.5 p-3.5 rounded-xl border text-sm leading-relaxed ${
-                                  isOk
-                                    ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100'
-                                    : 'bg-[#14376D] border-amber-300/40 text-blue-50'
-                                }`}
-                              >
-                                <strong className={isOk ? 'text-emerald-300' : 'text-amber-300'}>
-                                  💡 Lý thuyết &amp; Giải thích chi tiết:{' '}
-                                </strong>
-                                <span>{hsgBankService.getConciseExplanation(q)}</span>
+                          <React.Fragment key={q.id}>
+                            {showPartBanner && (
+                              <div className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/25 to-blue-600/20 border border-sky-400/45 text-sky-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                                📌 {q.part}
                               </div>
                             )}
-                          </div>
+                            <div
+                              className={`p-5 rounded-2xl border shadow-md ${
+                                isExamSubmitted
+                                  ? isOk
+                                    ? 'bg-[#0C2D3E] border-emerald-400'
+                                    : isBad
+                                    ? 'bg-[#2C152B] border-rose-400'
+                                    : 'bg-[#0B1F40] border-blue-400/35'
+                                  : 'bg-[#0B1F40] border-blue-400/35'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between text-xs sm:text-sm mb-2.5 gap-2">
+                                <span className="px-3 py-1 rounded-full bg-sky-400/20 border border-sky-300/35 font-mono font-bold text-sky-200">
+                                  CÂU {idx + 1} • {q.part}
+                                </span>
+                                {isExamSubmitted && (
+                                  <span className={`px-3 py-1 rounded-full font-black text-white ${isOk ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+                                    {isOk ? '✓ Đúng' : `✗ Đáp án: ${q.answer}`}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-base sm:text-lg font-bold text-white mb-3.5 leading-relaxed">{q.q}</p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                {q.options.map(opt => {
+                                  const letter = opt.substring(0, 1);
+                                  const isSel = selected === letter;
+                                  const isRight = isExamSubmitted && q.answer === letter;
+                                  return (
+                                    <button
+                                      key={opt}
+                                      type="button"
+                                      disabled={isExamSubmitted}
+                                      onClick={() => {
+                                        if (!isTimerRunning) setIsTimerRunning(true);
+                                        setUserAnswers(prev => ({ ...prev, [q.id]: letter }));
+                                      }}
+                                      className={`p-3 rounded-xl border text-left text-sm sm:text-base font-semibold transition cursor-pointer flex items-center justify-between ${
+                                        isRight
+                                          ? 'bg-emerald-600/35 border-emerald-300 text-white font-black'
+                                          : isSel
+                                          ? isExamSubmitted
+                                            ? 'bg-rose-600/35 border-rose-300 text-white font-black'
+                                            : 'bg-sky-500 border-sky-200 text-slate-950 font-black'
+                                          : 'bg-[#102B54] border-blue-400/30 hover:border-sky-300 text-white hover:bg-[#163B72]'
+                                      }`}
+                                    >
+                                      <span>{opt}</span>
+                                      {isRight && <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              {isExamSubmitted && (
+                                <div
+                                  className={`mt-3.5 p-3.5 rounded-xl border text-sm leading-relaxed ${
+                                    isOk
+                                      ? 'bg-emerald-950/60 border-emerald-400/40 text-emerald-100'
+                                      : 'bg-[#14376D] border-amber-300/40 text-blue-50'
+                                  }`}
+                                >
+                                  <strong className={isOk ? 'text-emerald-300' : 'text-amber-300'}>
+                                    💡 Lý thuyết &amp; Giải thích chi tiết:{' '}
+                                  </strong>
+                                  <span>{hsgBankService.getConciseExplanation(q)}</span>
+                                </div>
+                              )}
+                            </div>
+                          </React.Fragment>
                         );
                       })}
 
+                      {/* PHẦN IV: WORD FORMATION CHẤM ĐIỂM TRỰC TIẾP TRONG BÀI THI */}
+                      {wfList.length > 0 && (
+                        <div className="space-y-3 pt-2">
+                          <div className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-500/30 to-indigo-600/25 border border-purple-400/50 text-purple-200 font-black text-xs sm:text-sm uppercase tracking-wide">
+                            📌 PART IV. WORD FORMATION ({wfList.length} CÂU — ĐIỀN DẠNG ĐÚNG CỦA TỪ TRONG NGOẶC)
+                          </div>
+                          {wfList.map((w, wi) => {
+                            const key = w.id || `wf-${wi}`;
+                            const val = (examWfInputs[key] || '').trim();
+                            const isWfOk = isExamSubmitted && val.toLowerCase() === (w.answer || '').trim().toLowerCase();
+                            return (
+                              <div
+                                key={key}
+                                className={`p-5 rounded-2xl border shadow-md space-y-2.5 ${
+                                  isExamSubmitted
+                                    ? isWfOk
+                                      ? 'bg-[#0C2D3E] border-emerald-400'
+                                      : 'bg-[#2C152B] border-rose-400'
+                                    : 'bg-[#0B1F40] border-purple-400/35'
+                                }`}
+                              >
+                                <div className="flex items-center justify-between text-xs gap-2">
+                                  <span className="px-3 py-1 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-200 font-black">
+                                    WORD FORM #{wi + 1} • Từ gốc: {w.root}
+                                  </span>
+                                  {isExamSubmitted && (
+                                    <span className={`px-3 py-1 rounded-full font-black text-white ${isWfOk ? 'bg-emerald-600' : 'bg-rose-600'}`}>
+                                      {isWfOk ? '✓ Đúng' : `✗ Đáp án: ${w.answer}`}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-base font-bold text-white leading-relaxed">{w.q}</p>
+                                <input
+                                  type="text"
+                                  disabled={isExamSubmitted}
+                                  value={examWfInputs[key] || ''}
+                                  onChange={e => {
+                                    if (!isTimerRunning) setIsTimerRunning(true);
+                                    setExamWfInputs(prev => ({ ...prev, [key]: e.target.value }));
+                                  }}
+                                  placeholder={`Nhập dạng từ đúng của ${w.root}...`}
+                                  className="w-full sm:w-96 px-4 py-2.5 rounded-xl border border-purple-400/40 bg-[#102B54] text-base font-bold text-white placeholder:text-blue-200/70 outline-hidden focus:ring-2 focus:ring-purple-400"
+                                />
+                                {isExamSubmitted && (
+                                  <div className="p-3 rounded-xl bg-[#14376D] border border-emerald-400/30 text-sm text-emerald-100">
+                                    <strong>Câu hoàn chỉnh:</strong> {w.fullSentence}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* PHẦN V: VIẾT LUẬN HSG & ĐỐI CHIẾU BÀI MẪU */}
+                      {activeExam.writingTopic && (
+                        <div className="p-5 rounded-2xl bg-[#0B1F40] border border-amber-400/45 space-y-3">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs">
+                              📌 PART V. WRITING ESSAY (140 - 180 từ)
+                            </span>
+                            <span className="text-xs font-mono font-bold text-amber-300">
+                              Số từ em viết: {examWritingDraft.trim() ? examWritingDraft.trim().split(/\s+/).length : 0} từ
+                            </span>
+                          </div>
+                          <h4 className="text-base font-black text-white">{activeExam.writingTopic.title}</h4>
+                          <p className="text-sm text-blue-100">{activeExam.writingTopic.prompt}</p>
+                          <textarea
+                            rows={5}
+                            value={examWritingDraft}
+                            onChange={e => setExamWritingDraft(e.target.value)}
+                            placeholder="Em hãy viết đoạn văn/bài luận Tiếng Anh của mình vào đây rồi đối chiếu bài mẫu sau khi nộp..."
+                            className="w-full p-3.5 rounded-xl border border-blue-400/35 bg-[#102B54] text-sm text-white placeholder:text-blue-200/70 outline-hidden focus:ring-2 focus:ring-amber-400"
+                          />
+                          {isExamSubmitted && (
+                            <div className="p-4 rounded-xl bg-[#102B54] border border-emerald-400/45 space-y-1.5 text-sm text-emerald-50">
+                              <div className="font-black text-emerald-300">🌟 Bài Luận Mẫu Tham Khảo (Đối chiếu sau khi nộp):</div>
+                              <p className="whitespace-pre-wrap leading-relaxed">{activeExam.writingTopic.sampleEssay}</p>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       {!isExamSubmitted && (
-                        <div className="sticky bottom-4 bg-[#07152E]/95 backdrop-blur-md p-4 rounded-2xl border border-sky-400/50 shadow-2xl flex items-center justify-between gap-3">
+                        <div className="sticky bottom-4 bg-[#07152E]/95 backdrop-blur-md p-4 rounded-2xl border border-sky-400/50 shadow-2xl flex flex-wrap items-center justify-between gap-3">
                           <span className="text-sm font-bold text-blue-100">
-                            Đã chọn <strong className="text-amber-300">{Object.keys(userAnswers).length}/{activeExam.questions.length}</strong> câu
+                            Trắc nghiệm: <strong className="text-amber-300">{answeredMcqCount}/{activeExam.questions.length}</strong>
+                            {wfList.length > 0 && (
+                              <> • Word Form: <strong className="text-purple-300">{answeredWfCount}/{wfList.length}</strong></>
+                            )}
                           </span>
                           <button
                             type="button"
@@ -1932,7 +2578,7 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                             className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-lg cursor-pointer flex items-center gap-2"
                           >
                             <Award className="w-4 h-4" />
-                            <span>Nộp Bài &amp; Chấm Điểm</span>
+                            <span>Nộp Bài &amp; Chấm Điểm ({totalInteractiveItems} câu)</span>
                           </button>
                         </div>
                       )}
@@ -1961,7 +2607,8 @@ export const HsgEnglishPreparationPortal: React.FC<HsgEnglishPreparationPortalPr
                     </div>
                   )}
                 </>
-              ) : (
+                );
+              })() : (
                 <div className="p-8 text-center text-base text-blue-200 bg-[#0B1F40] rounded-2xl border border-dashed border-blue-400/40">
                   Chọn một đề thi bên trái để bắt đầu làm bài hoặc tải về Word chuẩn.
                 </div>

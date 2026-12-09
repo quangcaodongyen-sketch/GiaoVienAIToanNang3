@@ -3,6 +3,12 @@ import officialRosterData from '../data/officialStudentRoster.json';
 import { midtermMissionService } from './midtermMissionService';
 import { systemMaintenanceService } from './systemMaintenanceService';
 import { maskStudentPublicName, generateAnonymousStudentCode, hashStudentPin } from '../utils/privacyUtils';
+import type {
+  HsgStudentSnapshot,
+  HsgTopicProgressRecord,
+  HsgExamProgressRecord,
+  StudentActivitySession,
+} from './hsgProgressService';
 
 // =========================================================================
 
@@ -1331,6 +1337,10 @@ export interface StudentProfile {
   avatar?: string;                   // Ảnh đại diện (emoji hoặc data URL ảnh tải lên)
   recoverablePassword?: string;      // Mật khẩu đơn giản phục vụ khôi phục qua số điện thoại
   profileUpdatedAt?: number;         // Mốc thời gian cập nhật hồ sơ cá nhân gần nhất
+  lastEnteredAt?: string;            // Thời điểm vào học gần nhất (ISO timestamp)
+  hsgTopicProgress?: Record<string, HsgTopicProgressRecord>; // Tiến độ + thời gian từng chuyên đề HSG
+  hsgExamAttempts?: Record<string, HsgExamProgressRecord>;   // Số lần làm đề HSG & lịch sử điểm theo mã đề
+  activityTimeline?: StudentActivitySession[];               // Nhật ký chi tiết vào học gì, lúc nào
 }
 
 export interface PeerStudyInvitation {
@@ -1795,8 +1805,6 @@ export function getOfficialNameSuggestions(query: string, className?: string, li
     return list.slice(0, limit);
 
   }
-
-
 
   const matches = list.filter(item => {
 
@@ -5577,6 +5585,23 @@ class StudentGradebookService {
               existing.lastLoginDate = cStu.lastLoginDate;
 
             }
+            if (cStu.lastEnteredAt && (!existing.lastEnteredAt || cStu.lastEnteredAt > existing.lastEnteredAt)) {
+              existing.lastEnteredAt = cStu.lastEnteredAt;
+            }
+            if (cStu.hsgTopicProgress) {
+              existing.hsgTopicProgress = { ...(existing.hsgTopicProgress || {}), ...cStu.hsgTopicProgress };
+            }
+            if (cStu.hsgExamAttempts) {
+              existing.hsgExamAttempts = { ...(existing.hsgExamAttempts || {}), ...cStu.hsgExamAttempts };
+            }
+            if (Array.isArray(cStu.activityTimeline) && cStu.activityTimeline.length > 0) {
+              const sMap = new Map<string, StudentActivitySession>();
+              (existing.activityTimeline || []).forEach(s => { if (s?.id) sMap.set(s.id, s); });
+              cStu.activityTimeline.forEach(s => { if (s?.id) sMap.set(s.id, s); });
+              existing.activityTimeline = Array.from(sMap.values())
+                .sort((a, b) => (a.enteredAt < b.enteredAt ? 1 : -1))
+                .slice(0, 60);
+            }
 
           }
 
@@ -7033,6 +7058,149 @@ class StudentGradebookService {
 
     return list.slice(0, limit);
 
+  }
+
+  public getAdminCheckinLogs(limit = 150, studentId?: string): StudentCheckinLog[] {
+    const stuById = new Map<string, StudentProfile>();
+    this.students.forEach(s => stuById.set(s.id, s));
+
+    let list = [...this.checkinLogs].map(l => {
+      const matched = stuById.get(l.studentId);
+      return {
+        ...l,
+        studentName: matched?.name || l.studentName,
+        className: matched?.className || l.className,
+        studentCode: matched?.studentCode || l.studentCode,
+      };
+    });
+    if (studentId) {
+      list = list.filter(l => l.studentId === studentId);
+    }
+    return list.slice(0, limit);
+  }
+
+  public syncHsgProgressSnapshot(studentId: string, snapshot: HsgStudentSnapshot): void {
+    const idx = this.students.findIndex(s => s.id === studentId);
+    if (idx === -1) return;
+    const stu = this.students[idx];
+    stu.lastEnteredAt = snapshot.lastEnteredAt || new Date().toISOString();
+    stu.hsgTopicProgress = snapshot.topics;
+    stu.hsgExamAttempts = snapshot.exams;
+    stu.activityTimeline = snapshot.sessions;
+    const totalHsgSeconds = Object.values(snapshot.topics || {}).reduce((acc, t) => acc + (t.secondsSpent || 0), 0);
+    const totalHsgMinutes = Math.floor(totalHsgSeconds / 60);
+    if (totalHsgMinutes > 0) {
+      stu.studyTimeMinutes = Math.max(stu.studyTimeMinutes || 0, totalHsgMinutes);
+    }
+    this.saveStudents();
+    const active = this.getActiveStudent();
+    if (active && active.id === stu.id) {
+      this.setActiveStudent(stu);
+    }
+    this.syncToCloud().catch(() => {});
+  }
+
+  public getLocalPublicPraiseReport() {
+    const subsByStudent = new Map<string, StudentSubmission[]>();
+    this.submissions.forEach(sub => {
+      const list = subsByStudent.get(sub.studentId) || [];
+      list.push(sub);
+      subsByStudent.set(sub.studentId, list);
+    });
+
+    let totalTopicsStudied = 0;
+    let totalHsgExamsCompleted = 0;
+    const entries = this.students.map(s => {
+      const subs = subsByStudent.get(s.id) || [];
+      const topicsList = Object.values(s.hsgTopicProgress || {});
+      const studiedTopicsCount = topicsList.filter(t => t.studied).length;
+      const examsList = Object.values(s.hsgExamAttempts || {});
+      const examAttemptsTotal = examsList.reduce((acc, ex) => acc + (ex.attemptCount || 0), 0);
+      totalTopicsStudied += studiedTopicsCount;
+      totalHsgExamsCompleted += examAttemptsTotal;
+
+      const bestScore = subs.length > 0 ? Math.max(...subs.map(sub => sub.score || 0)) : 0;
+      const avgScore = subs.length > 0
+        ? Math.round((subs.reduce((a, b) => a + (b.score || 0), 0) / subs.length) * 10) / 10
+        : 0;
+      const sessionsCount = (s.activityTimeline || []).length;
+      return {
+        studentId: s.id,
+        studentCode: s.studentCode || '',
+        displayName: maskStudentPublicName(s.name, s.studentCode, s.grade, s.isSelfRegistered),
+        className: normalizeClassName(s.className || '') || `K${s.grade || 8}`,
+        grade: Number(s.grade) || 8,
+        totalMeritPoints: Number(s.totalMeritPoints || 0),
+        studyTimeMinutes: Number(s.studyTimeMinutes || 0),
+        submissionsCount: subs.length,
+        bestScore,
+        avgScore,
+        studiedTopicsCount,
+        examAttemptsTotal,
+        participationsCount: Math.max(1, subs.length + examAttemptsTotal + sessionsCount),
+        lastEnteredAt: s.lastEnteredAt || s.lastLoginDate || '',
+        studyTrack: s.studyTrack || 'standard',
+      };
+    });
+
+    const byGrade = [8, 9, 7, 6].map(g => {
+      const gItems = entries
+        .filter(e => e.grade === g)
+        .sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.bestScore - a.bestScore);
+      return {
+        grade: g,
+        studentsCount: gItems.length,
+        participationsCount: gItems.reduce((acc, e) => acc + e.participationsCount, 0),
+        topLearners: gItems.slice(0, 8),
+      };
+    });
+
+    const classMap = new Map<string, typeof entries>();
+    entries.forEach(e => {
+      const list = classMap.get(e.className) || [];
+      list.push(e);
+      classMap.set(e.className, list);
+    });
+
+    const byClass = Array.from(classMap.entries())
+      .map(([className, list]) => {
+        const sorted = [...list].sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.bestScore - a.bestScore);
+        return {
+          className,
+          grade: sorted[0]?.grade || 8,
+          studentsCount: sorted.length,
+          participationsCount: sorted.reduce((acc, e) => acc + e.participationsCount, 0),
+          totalMeritPoints: sorted.reduce((acc, e) => acc + e.totalMeritPoints, 0),
+          topLearners: sorted.slice(0, 6),
+        };
+      })
+      .sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.studentsCount - a.studentsCount);
+
+    return {
+      ok: true,
+      totalParticipations: entries.reduce((acc, e) => acc + e.participationsCount, 0) + this.checkinLogs.length,
+      totalStudentsActive: entries.length,
+      totalSubmissionsCount: this.submissions.length,
+      totalTopicsStudied,
+      totalHsgExamsCompleted,
+      byGrade,
+      byClass,
+      updatedAt: Date.now(),
+    };
+  }
+
+  public async fetchCloudPublicPraiseStats() {
+    const localReport = this.getLocalPublicPraiseReport();
+    try {
+      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?action=public_stats&_t=${Date.now()}`, { cache: 'no-store' });
+      if (resp.ok) {
+        const json = await resp.json();
+        if (json && json.ok && Number(json.totalStudentsActive || 0) >= localReport.totalStudentsActive) {
+          return json;
+        }
+      }
+    } catch {}
+    return localReport;
   }
 
 

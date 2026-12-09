@@ -260,6 +260,121 @@ export default async function handler(req, res) {
         }
       }
 
+      // Thong ke cong khai luot hoc & Bang tuyen duong cong khai theo Khoi, theo Lop (An toan mang: an PII)
+      if (action === 'public_stats') {
+        try {
+          const data = await fetchCloudBinData();
+          const allStudents = Array.isArray(data?.students) ? data.students : [];
+          const allSubmissions = Array.isArray(data?.submissions) ? data.submissions : [];
+          const webParticipations = Number(data?.publicWebParticipations || 0);
+
+          const subByStudent = new Map();
+          allSubmissions.forEach(sub => {
+            if (!sub?.studentId) return;
+            const list = subByStudent.get(sub.studentId) || [];
+            list.push(sub);
+            subByStudent.set(sub.studentId, list);
+          });
+
+          const maskSafeName = (stu) => {
+            const code = String(stu.studentCode || '').trim();
+            const rawName = String(stu.name || '').trim();
+            if (!rawName || isLikelyRealFullName(rawName)) {
+              const digits = code.replace(/\D/g, '').slice(-4) || String(Math.abs((stu.id || '').length * 137 + 1000)).slice(-4);
+              return `Học viên K${stu.grade || 8} #${digits}`;
+            }
+            return rawName;
+          };
+
+          let totalTopicsStudied = 0;
+          let totalHsgExamsCompleted = 0;
+          const entries = allStudents.map(s => {
+            const subs = subByStudent.get(s.id) || [];
+            const topicMap = s.hsgTopicProgress && typeof s.hsgTopicProgress === 'object' ? Object.values(s.hsgTopicProgress) : [];
+            const studiedTopicsCount = topicMap.filter(t => t && t.studied).length;
+            const examMap = s.hsgExamAttempts && typeof s.hsgExamAttempts === 'object' ? Object.values(s.hsgExamAttempts) : [];
+            const examAttemptsTotal = examMap.reduce((acc, e) => acc + Number(e?.attemptCount || 0), 0);
+            totalTopicsStudied += studiedTopicsCount;
+            totalHsgExamsCompleted += examAttemptsTotal;
+
+            const bestScore = subs.length > 0 ? Math.max(...subs.map(sub => Number(sub.score || 0))) : 0;
+            const avgScore = subs.length > 0
+              ? Math.round((subs.reduce((a, b) => a + Number(b.score || 0), 0) / subs.length) * 10) / 10
+              : 0;
+            const sessionsCount = Array.isArray(s.activityTimeline) ? s.activityTimeline.length : 0;
+            return {
+              studentId: s.id,
+              studentCode: s.studentCode || '',
+              displayName: maskSafeName(s),
+              className: normalizeClass(s.className || '') || `K${s.grade || 8}`,
+              grade: Number(s.grade) || 8,
+              totalMeritPoints: Number(s.totalMeritPoints || 0),
+              studyTimeMinutes: Number(s.studyTimeMinutes || 0),
+              submissionsCount: subs.length,
+              bestScore,
+              avgScore,
+              studiedTopicsCount,
+              examAttemptsTotal,
+              participationsCount: Math.max(1, subs.length + examAttemptsTotal + sessionsCount),
+              lastEnteredAt: s.lastEnteredAt || s.lastLoginDate || '',
+              studyTrack: s.studyTrack || 'standard',
+            };
+          });
+
+          const byGrade = [8, 9, 7, 6].map(g => {
+            const gItems = entries
+              .filter(e => e.grade === g)
+              .sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.bestScore - a.bestScore);
+            return {
+              grade: g,
+              studentsCount: gItems.length,
+              participationsCount: gItems.reduce((acc, e) => acc + e.participationsCount, 0),
+              topLearners: gItems.slice(0, 8),
+            };
+          });
+
+          const classGroups = new Map();
+          entries.forEach(e => {
+            const cls = e.className || `K${e.grade}`;
+            const cur = classGroups.get(cls) || [];
+            cur.push(e);
+            classGroups.set(cls, cur);
+          });
+          const byClass = Array.from(classGroups.entries())
+            .map(([className, list]) => {
+              const sorted = [...list].sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.bestScore - a.bestScore);
+              return {
+                className,
+                grade: sorted[0]?.grade || 8,
+                studentsCount: sorted.length,
+                participationsCount: sorted.reduce((acc, e) => acc + e.participationsCount, 0),
+                totalMeritPoints: sorted.reduce((acc, e) => acc + e.totalMeritPoints, 0),
+                topLearners: sorted.slice(0, 6),
+              };
+            })
+            .sort((a, b) => b.totalMeritPoints - a.totalMeritPoints || b.studentsCount - a.studentsCount);
+
+          const totalParticipations = Math.max(
+            webParticipations,
+            entries.reduce((acc, e) => acc + e.participationsCount, 0) + allSubmissions.length
+          );
+
+          return res.status(200).json({
+            ok: true,
+            totalParticipations,
+            totalStudentsActive: entries.length,
+            totalSubmissionsCount: allSubmissions.length,
+            totalTopicsStudied,
+            totalHsgExamsCompleted,
+            byGrade,
+            byClass,
+            updatedAt: data?.updatedAt || Date.now(),
+          });
+        } catch (err) {
+          return res.status(200).json({ ok: false, isCloudOffline: true });
+        }
+      }
+
       // CHI ADMIN MOI DUOC PHEP XEM DANH SACH HOC SINH, DIEM SO VA DON DANG KY HSG
       if (!isAdminRequest(req, null)) {
         return res.status(200).json({
@@ -611,6 +726,76 @@ export default async function handler(req, res) {
             if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
               existing.lastLoginDate = incoming.lastLoginDate;
             }
+            if (incoming.lastEnteredAt && (!existing.lastEnteredAt || incoming.lastEnteredAt > existing.lastEnteredAt)) {
+              existing.lastEnteredAt = incoming.lastEnteredAt;
+            }
+            if (incoming.hsgTopicProgress && typeof incoming.hsgTopicProgress === 'object') {
+              const curTopics = existing.hsgTopicProgress && typeof existing.hsgTopicProgress === 'object'
+                ? { ...existing.hsgTopicProgress }
+                : {};
+              Object.entries(incoming.hsgTopicProgress).forEach(([tk, tv]) => {
+                if (!tv) return;
+                const prev = curTopics[tk];
+                if (!prev) {
+                  curTopics[tk] = tv;
+                } else {
+                  curTopics[tk] = {
+                    ...prev,
+                    ...tv,
+                    studied: Boolean(prev.studied || tv.studied),
+                    secondsSpent: Math.max(Number(prev.secondsSpent || 0), Number(tv.secondsSpent || 0)),
+                    exerciseScore10: prev.exerciseScore10 !== undefined || tv.exerciseScore10 !== undefined
+                      ? Math.max(Number(prev.exerciseScore10 || 0), Number(tv.exerciseScore10 || 0))
+                      : undefined,
+                  };
+                }
+              });
+              existing.hsgTopicProgress = curTopics;
+            }
+            if (incoming.hsgExamAttempts && typeof incoming.hsgExamAttempts === 'object') {
+              const curExams = existing.hsgExamAttempts && typeof existing.hsgExamAttempts === 'object'
+                ? { ...existing.hsgExamAttempts }
+                : {};
+              Object.entries(incoming.hsgExamAttempts).forEach(([ek, ev]) => {
+                if (!ev) return;
+                const prev = curExams[ek];
+                if (!prev) {
+                  curExams[ek] = ev;
+                } else {
+                  const seen = new Set((prev.attempts || []).map(a => a?.submittedAt));
+                  const mergedAttempts = [...(prev.attempts || [])];
+                  (ev.attempts || []).forEach(a => {
+                    if (a && !seen.has(a.submittedAt)) {
+                      mergedAttempts.push(a);
+                      seen.add(a.submittedAt);
+                    }
+                  });
+                  mergedAttempts.sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1));
+                  curExams[ek] = {
+                    ...prev,
+                    ...ev,
+                    attemptCount: Math.max(Number(prev.attemptCount || 0), Number(ev.attemptCount || 0), mergedAttempts.length),
+                    bestScore10: Math.max(Number(prev.bestScore10 || 0), Number(ev.bestScore10 || 0)),
+                    attempts: mergedAttempts.slice(0, 30),
+                  };
+                }
+              });
+              existing.hsgExamAttempts = curExams;
+            }
+            if (Array.isArray(incoming.activityTimeline) && incoming.activityTimeline.length > 0) {
+              const sMap = new Map();
+              (existing.activityTimeline || []).forEach(it => { if (it?.id) sMap.set(it.id, it); });
+              incoming.activityTimeline.forEach(it => {
+                if (!it?.id) return;
+                const prev = sMap.get(it.id);
+                if (!prev || (it.durationSeconds || 0) >= (prev.durationSeconds || 0)) {
+                  sMap.set(it.id, it);
+                }
+              });
+              existing.activityTimeline = Array.from(sMap.values())
+                .sort((a, b) => (a.enteredAt < b.enteredAt ? 1 : -1))
+                .slice(0, 60);
+            }
           }
         });
 
@@ -656,6 +841,12 @@ export default async function handler(req, res) {
           if (s.vocabUnitsCompletedCount) c.vocabUnitsCompletedCount = s.vocabUnitsCompletedCount;
           if (s.studyProgressPercent) c.studyProgressPercent = s.studyProgressPercent;
           if (s.lastLoginDate) c.lastLoginDate = s.lastLoginDate;
+          if (s.lastEnteredAt) c.lastEnteredAt = s.lastEnteredAt;
+          if (s.hsgTopicProgress) c.hsgTopicProgress = s.hsgTopicProgress;
+          if (s.hsgExamAttempts) c.hsgExamAttempts = s.hsgExamAttempts;
+          if (Array.isArray(s.activityTimeline) && s.activityTimeline.length > 0) {
+            c.activityTimeline = s.activityTimeline.slice(0, 60);
+          }
           return c;
         });
 

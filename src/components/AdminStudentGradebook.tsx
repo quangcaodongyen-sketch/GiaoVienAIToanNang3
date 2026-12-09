@@ -77,6 +77,7 @@ import {
 } from '../services/studentGradebookService';
 import { AdminHsgApprovalPanel } from './AdminHsgApprovalPanel';
 import { hsgRegistrationService } from '../services/hsgRegistrationService';
+import { formatDurationCompact } from '../services/hsgProgressService';
 
 
 
@@ -2064,9 +2065,9 @@ export const AdminStudentGradebook: React.FC = () => {
                 <thead className="bg-gradient-to-r from-[#0F2A54] via-[#14376C] to-[#1A4585] text-white font-black uppercase text-[11px] tracking-wider">
                   <tr>
                     <th className="py-3.5 px-3 text-center">STT</th>
-                    <th className="py-3.5 px-3">Mã HS / Tên</th>
+                    <th className="py-3.5 px-3">Mã HS / Tên / Vào học lúc</th>
                     <th className="py-3.5 px-3 text-center">Lớp</th>
-                    <th className="py-3.5 px-3 text-center">Lộ Trình</th>
+                    <th className="py-3.5 px-3 text-center">Lộ Trình &amp; Tiến Độ HSG</th>
                     <th className="py-3.5 px-3 text-center">Thời Gian Học</th>
                     <th className="py-3.5 px-3 text-center">Số Bài Làm</th>
                     <th className="py-3.5 px-3 text-center">Điểm TB</th>
@@ -2093,12 +2094,18 @@ export const AdminStudentGradebook: React.FC = () => {
                       const avg = count > 0
                         ? Math.round((stuSubs.reduce((acc, s) => acc + s.score, 0) / count) * 10) / 10
                         : 0;
+                      const studiedTopics = Object.values(stu.hsgTopicProgress || {}).filter(t => t.studied).length;
+                      const hsgExamRuns = Object.values(stu.hsgExamAttempts || {}).reduce((acc, e) => acc + (e.attemptCount || 0), 0);
+                      const enteredTimeStr = stu.lastEnteredAt
+                        ? new Date(stu.lastEnteredAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })
+                        : stu.lastLoginDate || 'Chưa vào';
                       return (
                         <tr key={stu.id} className="hover:bg-blue-50/60 transition-colors">
                           <td className="py-3 px-3 text-center text-slate-500 font-mono text-xs font-bold">{idx + 1}</td>
                           <td className="py-3 px-3">
                             <div className="font-extrabold text-blue-950">{stu.name}</div>
                             <div className="text-[11px] font-mono text-blue-700">{stu.studentCode}</div>
+                            <div className="text-[10px] font-bold text-emerald-700 mt-0.5">⏰ Vào: {enteredTimeStr}</div>
                           </td>
                           <td className="py-3 px-3 text-center font-bold text-slate-700">{stu.className}</td>
                           <td className="py-3 px-3 text-center">
@@ -2109,6 +2116,11 @@ export const AdminStudentGradebook: React.FC = () => {
                             }`}>
                               {stu.studyTrack === 'hsg' ? '🏆 Bồi dưỡng HSG' : '📘 Phổ thông'}
                             </span>
+                            {(studiedTopics > 0 || hsgExamRuns > 0) && (
+                              <div className="text-[10px] font-bold text-slate-600 mt-1">
+                                {studiedTopics} CĐ • {hsgExamRuns} lượt thi
+                              </div>
+                            )}
                           </td>
                           <td className="py-3 px-3 text-center font-bold text-slate-700">{stu.studyTimeMinutes || 0} phút</td>
                           <td className="py-3 px-3 text-center font-black text-emerald-700">{count} bài</td>
@@ -2175,16 +2187,31 @@ export const AdminStudentGradebook: React.FC = () => {
       {/* ==================== MODAL KIỂM TRA HỌC TẬP CHI TIẾT CỦA HỌC SINH ==================== */}
       {inspectedStudent && (() => {
         const stuSubs = submissions.filter(s => s.studentId === inspectedStudent.id);
-        const stuLogs = studentGradebookService.getCheckinLogs(100).filter(l => l.studentId === inspectedStudent.id);
+        const stuLogs = studentGradebookService.getAdminCheckinLogs(150, inspectedStudent.id);
+        const topicList = Object.values(inspectedStudent.hsgTopicProgress || {}).sort((a, b) =>
+          (b.lastStudiedAt || '').localeCompare(a.lastStudiedAt || '')
+        );
+        const examAttemptList = Object.values(inspectedStudent.hsgExamAttempts || {}).sort((a, b) =>
+          (b.lastDoneAt || '').localeCompare(a.lastDoneAt || '')
+        );
+        const sessionList = inspectedStudent.activityTimeline || [];
         return (
           <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-[#102B54] text-white border border-sky-400/45 rounded-3xl p-5 sm:p-6 w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl space-y-4">
+            <div className="bg-[#102B54] text-white border border-sky-400/45 rounded-3xl p-5 sm:p-6 w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl space-y-4">
               <div className="flex items-center justify-between border-b border-blue-400/30 pb-3">
                 <div>
-                  <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-400 text-slate-950">
-                    Hồ Sơ Học Tập &amp; Lưu Trữ Điểm
-                  </span>
-                  <h3 className="text-lg font-black text-white mt-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-400 text-slate-950">
+                      Hồ Sơ Học Tập &amp; Giám Sát Admin
+                    </span>
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200">
+                      ⏰ Vào học gần nhất:{' '}
+                      {inspectedStudent.lastEnteredAt
+                        ? new Date(inspectedStudent.lastEnteredAt).toLocaleString('vi-VN')
+                        : inspectedStudent.lastLoginDate || 'Chưa ghi nhận'}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-black text-white mt-1.5">
                     {inspectedStudent.name} — Lớp {inspectedStudent.className} ({inspectedStudent.studentCode})
                   </h3>
                 </div>
@@ -2203,14 +2230,16 @@ export const AdminStudentGradebook: React.FC = () => {
                   <div className="text-xl font-black text-sky-300 mt-0.5">{inspectedStudent.totalMeritPoints || 0}đ</div>
                 </div>
                 <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
-                  <div className="text-blue-200">Từ vựng / Luyện tập</div>
-                  <div className="text-xl font-black text-white mt-0.5">
-                    {(inspectedStudent.vocabPoints || 0) + (inspectedStudent.practicePoints || 0)}đ
+                  <div className="text-blue-200">Chuyên Đề Đã Ôn</div>
+                  <div className="text-xl font-black text-emerald-300 mt-0.5">
+                    {topicList.filter(t => t.studied).length}/{topicList.length} CĐ
                   </div>
                 </div>
                 <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
-                  <div className="text-blue-200">Điểm Thi / Kiểm Tra</div>
-                  <div className="text-xl font-black text-white mt-0.5">{inspectedStudent.examBonusPoints || 0}đ</div>
+                  <div className="text-blue-200">Lượt Thi HSG</div>
+                  <div className="text-xl font-black text-amber-300 mt-0.5">
+                    {examAttemptList.reduce((acc, e) => acc + (e.attemptCount || 0), 0)} lượt ({examAttemptList.length} mã đề)
+                  </div>
                 </div>
                 <div className="p-3 rounded-2xl bg-[#0B1F40] border border-blue-400/30">
                   <div className="text-blue-200">Thời Gian Học</div>
@@ -2219,6 +2248,76 @@ export const AdminStudentGradebook: React.FC = () => {
               </div>
 
               <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+                {/* 1. CHUYÊN ĐỀ LÝ THUYẾT ĐÃ ÔN & THỜI GIAN TỪNG CHUYÊN ĐỀ */}
+                <div>
+                  <h4 className="text-xs font-black uppercase text-emerald-300 mb-2">
+                    📚 Chuyên đề HSG đã học &amp; Thời gian từng chuyên đề ({topicList.length})
+                  </h4>
+                  {topicList.length === 0 ? (
+                    <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/25 text-xs text-blue-200">
+                      Học sinh chưa mở học chuyên đề lý thuyết HSG nào.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {topicList.map(tp => (
+                        <div key={tp.topicId} className="p-3 rounded-2xl bg-[#0B1F40] border border-emerald-400/30 flex items-center justify-between gap-3 text-xs">
+                          <div>
+                            <div className="font-black text-white flex items-center gap-2 flex-wrap">
+                              <span>{tp.studied ? '✅' : '⬜'} {tp.topicTitle}</span>
+                              {tp.exerciseScore10 !== undefined && (
+                                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-black">
+                                  BT bổ sung: {tp.exerciseScore10}/10đ
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-blue-200 mt-0.5">
+                              Bắt đầu: {new Date(tp.firstStudiedAt).toLocaleString('vi-VN')} • Gần nhất: {new Date(tp.lastStudiedAt).toLocaleString('vi-VN')}
+                            </div>
+                          </div>
+                          <span className="px-3 py-1 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 font-black shrink-0">
+                            ⏱️ {formatDurationCompact(tp.secondsSpent)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 2. ĐỀ THI ĐÃ LÀM & SỐ LẦN LÀM THEO TỪNG MÃ ĐỀ */}
+                <div>
+                  <h4 className="text-xs font-black uppercase text-amber-300 mb-2">
+                    🏆 Thống kê Đề thi HSG theo từng Mã Đề &amp; Số lần làm ({examAttemptList.length} mã đề)
+                  </h4>
+                  {examAttemptList.length === 0 ? (
+                    <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/25 text-xs text-blue-200">
+                      Chưa ghi nhận lượt nộp đề HSG theo mã đề.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {examAttemptList.map(ex => (
+                        <div key={ex.examCode} className="p-3 rounded-2xl bg-[#0B1F40] border border-amber-400/35 text-xs space-y-1">
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="font-black text-white">
+                              [{ex.examCode}] {ex.title}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 font-black">
+                              🔁 {ex.attemptCount} lần • Cao nhất: {ex.bestScore10}/10đ
+                            </span>
+                          </div>
+                          <div className="text-blue-200 flex flex-wrap gap-2">
+                            {(ex.attempts || []).slice(0, 5).map((at, ai) => (
+                              <span key={ai} className="px-2 py-0.5 rounded bg-[#14376D]">
+                                Lần {(ex.attempts || []).length - ai}: {at.score10}đ ({at.correct}/{at.total}) lúc {new Date(at.submittedAt).toLocaleString('vi-VN')}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. DANH SÁCH BÀI NỘP CHÍNH THỨC */}
                 <div>
                   <h4 className="text-xs font-black uppercase text-sky-200 mb-2">
                     📝 Danh sách bài làm &amp; điểm số đã lưu ({stuSubs.length} bài)
@@ -2246,16 +2345,31 @@ export const AdminStudentGradebook: React.FC = () => {
                   )}
                 </div>
 
+                {/* 4. THỜI ĐIỂM VÀO HỌC & NHẬT KÝ HOẠT ĐỘNG */}
                 <div>
                   <h4 className="text-xs font-black uppercase text-sky-200 mb-2">
-                    🕒 Nhật ký hoạt động học tập gần đây ({stuLogs.length})
+                    🕒 Nhật ký Vào học lúc nào &amp; Hoạt động ({sessionList.length + stuLogs.length} sự kiện)
                   </h4>
-                  {stuLogs.length === 0 ? (
+                  {sessionList.length === 0 && stuLogs.length === 0 ? (
                     <div className="p-4 rounded-2xl bg-[#0B1F40] border border-blue-400/25 text-xs text-blue-200">
                       Chưa có nhật ký hoạt động.
                     </div>
                   ) : (
                     <div className="space-y-1.5">
+                      {sessionList.slice(0, 15).map(sess => (
+                        <div key={sess.id} className="p-2.5 rounded-xl bg-[#0B1F40] border border-emerald-400/25 text-xs flex items-center justify-between gap-2">
+                          <div>
+                            <strong className="text-emerald-300">[{sess.module.toUpperCase()}]</strong>{' '}
+                            <span className="text-white font-bold">{sess.detail}</span>
+                            {sess.durationSeconds > 0 && (
+                              <span className="text-amber-300 ml-1.5">({formatDurationCompact(sess.durationSeconds)})</span>
+                            )}
+                          </div>
+                          <span className="text-[11px] text-blue-200/90 shrink-0">
+                            Vào lúc {new Date(sess.enteredAt).toLocaleString('vi-VN')}
+                          </span>
+                        </div>
+                      ))}
                       {stuLogs.slice(0, 15).map(log => (
                         <div key={log.id} className="p-2.5 rounded-xl bg-[#0B1F40] border border-blue-400/25 text-xs flex items-center justify-between gap-2">
                           <div>

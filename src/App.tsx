@@ -69,6 +69,7 @@ import { AdminPortal } from './components/AdminPortal';
 import { MasterAdminBar } from './components/MasterAdminBar';
 import { StudentPortal } from './components/StudentPortal';
 import { WelcomeRoleGateway } from './components/WelcomeRoleGateway';
+import { PublicStudentPraiseBoard } from './components/PublicStudentPraiseBoard';
 
 export type MainViewTab = 'welcome' | 'teachers' | 'admin' | 'students';
 export type ThemeMode = 'pharmacy-green' | 'pedagogical' | 'dark-cyber' | 'emerald-sage' | 'royal-purple';
@@ -2272,6 +2273,21 @@ export default function App() {
               onOpenAuthModal={(tab) => openAuthModal(tab)}
               isGreenTheme={themeMode === 'pharmacy-green' || themeMode === 'emerald-sage' || themeMode === 'royal-purple'}
               deviceLayoutMode={deviceLayoutMode}
+            />
+
+            {/* BẢNG THỐNG KÊ LƯỢT HỌC SINH THAM GIA HỌC & TUYÊN DƯƠNG CÔNG KHAI THEO KHỐI • LỚP */}
+            <PublicStudentPraiseBoard
+              variant="homepage"
+              defaultGrade={8}
+              onOpenStudentPortal={(tab) => {
+                if (tab === 'hsg') {
+                  openHsgPortal();
+                } else {
+                  setMainViewTab('students');
+                  window.history.pushState(null, '', '/hocsinh');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
           </>
         )}

@@ -98,6 +98,78 @@ export interface HsgWordPack {
   charCount?: number;
 }
 
+export interface HsgStructuredTheorySection {
+  heading: string;
+  formulas: string[];
+  rules: string[];
+  examples: string[];
+  notes: string[];
+}
+
+export interface HsgExamBlueprintSpec {
+  id: 'standard_60' | 'district_75' | 'province_95' | 'quick_40';
+  label: string;
+  shortDesc: string;
+  timeMinutes: number;
+  phoneticsCount: number;
+  lexicoCount: number;
+  skillsCount: number;
+  wfCount: number;
+  includeWriting: boolean;
+  recommendedGrades: number[];
+}
+
+export const HSG_EXAM_BLUEPRINTS: HsgExamBlueprintSpec[] = [
+  {
+    id: 'standard_60',
+    label: 'Đề Chuẩn HSG 60 Câu + Luận (120p)',
+    shortDesc: '5 Ngữ âm + 30 Ngữ pháp-Từ vựng + 15 Kỹ năng câu & đọc + 10 Word Form + 1 Viết luận',
+    timeMinutes: 120,
+    phoneticsCount: 5,
+    lexicoCount: 30,
+    skillsCount: 15,
+    wfCount: 10,
+    includeWriting: true,
+    recommendedGrades: [8, 9],
+  },
+  {
+    id: 'district_75',
+    label: 'Đề HSG Cấp Huyện 75 Câu + Luận (120p)',
+    shortDesc: '5 Ngữ âm + 35 Ngữ pháp-Từ vựng + 20 Kỹ năng câu & đọc + 15 Word Form + 1 Viết luận',
+    timeMinutes: 120,
+    phoneticsCount: 5,
+    lexicoCount: 35,
+    skillsCount: 20,
+    wfCount: 15,
+    includeWriting: true,
+    recommendedGrades: [8, 9],
+  },
+  {
+    id: 'province_95',
+    label: 'Đề HSG Cấp Tỉnh / Chuyên 100 Câu + Luận (150p)',
+    shortDesc: '10 Ngữ âm + 45 Ngữ pháp-Từ vựng + 25 Kỹ năng câu & đọc + 20 Word Form + 1 Viết luận',
+    timeMinutes: 150,
+    phoneticsCount: 10,
+    lexicoCount: 45,
+    skillsCount: 25,
+    wfCount: 20,
+    includeWriting: true,
+    recommendedGrades: [8, 9],
+  },
+  {
+    id: 'quick_40',
+    label: 'Đề Luyện Nhanh 40 Câu + Luận (90p)',
+    shortDesc: '5 Ngữ âm + 20 Ngữ pháp-Từ vựng + 5 Kỹ năng + 10 Word Form + 1 Viết luận',
+    timeMinutes: 90,
+    phoneticsCount: 5,
+    lexicoCount: 20,
+    skillsCount: 5,
+    wfCount: 10,
+    includeWriting: true,
+    recommendedGrades: [6, 7, 8, 9],
+  },
+];
+
 const cache: {
   theory?: HsgTheoryTopic[];
   mcq?: HsgMcqQuestion[];
@@ -181,6 +253,10 @@ function isWrongGradeOrFragmentExam(raw: HsgExamPaper, targetGrade: number): boo
 
   // Kiểm tra đề ghi nhầm khối lớp khác trong cùng tệp
   const explicitGrades: number[] = [];
+  if (/^\s*anh\s*([6-9])\b/i.test(titleLower)) {
+    const firstG = Number(titleLower.match(/^\s*anh\s*([6-9])\b/i)?.[1]);
+    if (firstG && firstG !== targetGrade) return true;
+  }
   for (const g of [6, 7, 8, 9]) {
     const regex = new RegExp(`(?:anh|lớp|lop|tiếng anh|tieng anh|ta|hsg|k)\\s*[-_]?\\s*${g}(?!\\d)`, 'i');
     if (regex.test(titleLower)) explicitGrades.push(g);
@@ -1226,5 +1302,294 @@ export const hsgBankService = {
       variantHtmlBlocks.join('\n')
     );
     triggerWordDownload(filename, fullHtml);
+  },
+
+  // Sinh đề thi HSG chuẩn mẫu với Mã đề tuần tự duy nhất (không giới hạn số lượng đề)
+  createUniqueHsgExamPaper(params: {
+    grade: number;
+    seqNumber: number;
+    blueprintId?: HsgExamBlueprintSpec['id'];
+    mcqPool: HsgMcqQuestion[];
+    wfPool: HsgWordFormQuestion[];
+    writingPool: HsgWritingTopic[];
+    customSeed?: number;
+  }): HsgExamPaper {
+    const {
+      grade,
+      seqNumber,
+      blueprintId = 'standard_60',
+      mcqPool,
+      wfPool,
+      writingPool,
+      customSeed,
+    } = params;
+    const bp = HSG_EXAM_BLUEPRINTS.find(b => b.id === blueprintId) || HSG_EXAM_BLUEPRINTS[0];
+    const targetGrade = [6, 7, 8, 9].includes(grade) ? grade : 8;
+    const seqStr = pad2(seqNumber);
+    const examCode = `HSG-L${targetGrade}-TU${seqStr}`;
+    const seed = customSeed ?? (targetGrade * 1009 + seqNumber * 97 + Date.now() % 997);
+
+    const gradeMcq = mcqPool.filter(q => !q.grades || q.grades.includes(targetGrade));
+    const usableMcq = gradeMcq.length >= bp.phoneticsCount + bp.lexicoCount + bp.skillsCount ? gradeMcq : mcqPool;
+
+    const phoneticsPool = usableMcq.filter(q => classifyMcqPart(q.topic) === 'PHONETICS');
+    const lexicoPool = usableMcq.filter(q => classifyMcqPart(q.topic) === 'LEXICO');
+    const skillsPool = usableMcq.filter(q => classifyMcqPart(q.topic) === 'SKILLS');
+
+    const gradeWf = wfPool.filter(w => !w.grades || w.grades.includes(targetGrade));
+    const usableWf = gradeWf.length >= bp.wfCount ? gradeWf : wfPool;
+    const gradeWr = writingPool.filter(t => !t.grades || t.grades.includes(targetGrade));
+    const usableWr = gradeWr.length > 0 ? gradeWr : writingPool;
+
+    const seenQ = new Set<string>();
+    const pickPart = (pool: HsgMcqQuestion[], need: number, partLabel: string, offset: number): HsgExamQuestion[] => {
+      const source = pool.length >= need ? pool : usableMcq;
+      const picked = deterministicPick(source, need, seed + offset, it => seenQ.has((it.q || '').trim().toLowerCase()));
+      return picked.map((it, pi) => {
+        seenQ.add((it.q || '').trim().toLowerCase());
+        return {
+          id: `${examCode}-${offset}-${pi + 1}`,
+          part: partLabel,
+          q: it.q,
+          options: it.options,
+          answer: normalizeQuestionAnswer(it.answer),
+          explanation: it.explanation || '',
+        };
+      });
+    };
+
+    const p1 = pickPart(phoneticsPool, bp.phoneticsCount, 'PART I. PHONETICS & STRESS', 11);
+    const p2 = pickPart(lexicoPool, bp.lexicoCount, 'PART II. LEXICO - GRAMMAR', 37);
+    const p3 = pickPart(skillsPool, bp.skillsCount, 'PART III. SENTENCE SKILLS & CLAUSES', 73);
+    const mergedMcqs = [...p1, ...p2, ...p3].map((q, qi) => ({ ...q, num: qi + 1 }));
+
+    const pickedWf = deterministicPick(usableWf, bp.wfCount, seed + 131);
+    const pickedWr =
+      bp.includeWriting && usableWr.length > 0
+        ? usableWr[(Math.abs(seed) + seqNumber) % usableWr.length]
+        : undefined;
+
+    const examLines: string[] = [
+      `${examCode} — Đề Thi HSG Tiếng Anh Lớp ${targetGrade} Tự Sinh #${seqStr}`,
+      `Thời gian: ${bp.timeMinutes} phút • Cấu trúc: ${bp.shortDesc}`,
+      '',
+      `PART I. PHONETICS & STRESS (Câu 1 – ${p1.length})`,
+      ...p1.map((q, i) => `${i + 1}. ${q.q}\n   ${q.options.join('   ')}`),
+      '',
+      `PART II. LEXICO - GRAMMAR (Câu ${p1.length + 1} – ${p1.length + p2.length})`,
+      ...p2.map((q, i) => `${p1.length + i + 1}. ${q.q}\n   ${q.options.join('   ')}`),
+      '',
+      `PART III. SENTENCE SKILLS & CLAUSES (Câu ${p1.length + p2.length + 1} – ${mergedMcqs.length})`,
+      ...p3.map((q, i) => `${p1.length + p2.length + i + 1}. ${q.q}\n   ${q.options.join('   ')}`),
+    ];
+    if (pickedWf.length > 0) {
+      examLines.push('', `PART IV. WORD FORMATION (${pickedWf.length} câu — Cho dạng đúng của từ trong ngoặc)`);
+      pickedWf.forEach((w, wi) => {
+        examLines.push(`${wi + 1}. ${w.q}${w.q.includes(w.root) ? '' : ` (${w.root})`}`);
+      });
+    }
+    if (pickedWr) {
+      examLines.push(
+        '',
+        `PART V. WRITING ESSAY (Viết đoạn văn / bài luận 140 - 180 từ)`,
+        `Topic: ${pickedWr.title}`,
+        pickedWr.prompt
+      );
+    }
+
+    const keyLines: string[] = [
+      `ĐÁP ÁN & GIẢI THÍCH CHI TIẾT — ${examCode}`,
+      '',
+      `1. TRẮC NGHIỆM (PART I – III: ${mergedMcqs.length} câu):`,
+      ...mergedMcqs.map((q, i) => `Câu ${i + 1}: ${q.answer} — ${this.getConciseExplanation(q)}`),
+    ];
+    if (pickedWf.length > 0) {
+      keyLines.push('', `2. WORD FORMATION (PART IV: ${pickedWf.length} câu):`);
+      pickedWf.forEach((w, wi) => {
+        keyLines.push(`Câu ${wi + 1}: ${w.answer.toUpperCase()} (Từ gốc: ${w.root}) — ${w.fullSentence}`);
+      });
+    }
+    if (pickedWr) {
+      keyLines.push('', `3. BÀI LUẬN MẪU THAM KHẢO (PART V — ${pickedWr.title}):`, pickedWr.sampleEssay);
+    }
+
+    return {
+      id: examCode.toLowerCase(),
+      examCode,
+      grade: targetGrade,
+      title: `Đề Tự Sinh HSG Tiếng Anh Lớp ${targetGrade} — Đề #${seqStr}`,
+      timeMinutes: bp.timeMinutes,
+      totalInteractive: mergedMcqs.length + pickedWf.length,
+      hasAnswerKey: true,
+      description: `${mergedMcqs.length} Trắc nghiệm + ${pickedWf.length} Word Form${pickedWr ? ' + 1 Viết luận' : ''} • ${bp.label}`,
+      questions: mergedMcqs,
+      wordFormQuestions: pickedWf,
+      writingTopic: pickedWr,
+      examFullText: examLines.join('\n'),
+      answerKeyText: keyLines.join('\n'),
+    };
+  },
+
+  // Phân tách nội dung lý thuyết thô thành các khối khoa học: Công thức đóng khung, Giải thích, Ví dụ, Bẫy HSG
+  parseStructuredTheoryTopic(topic: HsgTheoryTopic): HsgStructuredTheorySection[] {
+    const rawSegments: string[] = [];
+    const pushUniqueLine = (line: string) => {
+      const cleaned = line.replace(/\s+/g, ' ').trim();
+      if (!cleaned || cleaned.length < 3) return;
+      if (rawSegments.length > 0 && rawSegments[rawSegments.length - 1] === cleaned) return;
+      if (!rawSegments.includes(cleaned)) {
+        rawSegments.push(cleaned);
+      }
+    };
+
+    const rawText = (topic.fullTheoryText || '').trim();
+    if (rawText) {
+      rawText.split(/\r?\n/).forEach(l => pushUniqueLine(l));
+    }
+    (topic.theoryContent || []).forEach(line => pushUniqueLine(line));
+
+    const sections: HsgStructuredTheorySection[] = [];
+    let current: HsgStructuredTheorySection = {
+      heading: topic.title || 'Kiến thức trọng tâm',
+      formulas: [...(topic.keyRules || [])],
+      rules: [],
+      examples: [],
+      notes: [],
+    };
+
+    const isHeadingLine = (line: string) =>
+      line.length < 110 &&
+      !line.includes('|') &&
+      /^(?:[IVX]+\.\s|[A-E]\.\s|\d+\.\s+[A-ZÀ-Ỹ]|[❶❷❸❹❺✌★🔹]|CHUYÊN ĐỀ|QUY TẮC|CÁC TRƯỜNG HỢP|POSITIONS|FORMULAS|DEFINITION|TYPES|USES|CÁCH DÙNG|CẤU TRÚC|PHÂN BIỆT)/i.test(
+        line
+      );
+
+    const isFormulaChunk = (text: string) =>
+      /(?:\(\+\)|\(\-\)|\(\?\)|\bS\s*\+\s*|\bV\s*\(|\bV-?ing\b|\bV2\/?ed\b|\bPII\b|\bAux\s*\+|=>|⇨|\bhad\s*\+\s*S|\b(?:am|is|are|was|were|will|would|should|could|have|has|had)\s*\+)/i.test(
+        text
+      ) && text.length <= 260;
+
+    const isExampleChunk = (text: string) =>
+      /^(?:examples?:|ex:|vd:|ví dụ:|- [A-Z][a-z])/i.test(text) ||
+      (/^[A-Z][a-z]+(?:\s+[a-zA-Z'’,-]+){2,}[.?!]$/.test(text) && !isFormulaChunk(text));
+
+    const isNoteChunk = (text: string) =>
+      /(?:lưu ý|chú ý|ngoại lệ|exception|note:|cẩn thận|tránh nhầm|bẫy|always|usually|often|seldom|never|yesterday|since|for)/i.test(
+        text
+      );
+
+    rawSegments.forEach(line => {
+      if (isHeadingLine(line)) {
+        if (
+          current.formulas.length > 0 ||
+          current.rules.length > 0 ||
+          current.examples.length > 0 ||
+          current.notes.length > 0
+        ) {
+          sections.push(current);
+          current = { heading: line.replace(/^[✌🔹★]+\s*/, ''), formulas: [], rules: [], examples: [], notes: [] };
+        } else {
+          current.heading = line.replace(/^[✌🔹★]+\s*/, '');
+        }
+        return;
+      }
+
+      const parts = line.includes('|')
+        ? line
+            .split('|')
+            .map(p => p.trim())
+            .filter(Boolean)
+        : [line];
+
+      parts.forEach(part => {
+        if (part.startsWith('(') && part.endsWith(')') && part.length < 60 && sections.length === 0) return;
+        if (isFormulaChunk(part)) {
+          if (!current.formulas.includes(part)) current.formulas.push(part);
+        } else if (isExampleChunk(part)) {
+          const cleanEx = part.replace(/^(?:examples?:|ex:|vd:|ví dụ:)\s*/i, '').trim();
+          if (cleanEx && !current.examples.includes(cleanEx)) current.examples.push(cleanEx);
+        } else if (isNoteChunk(part)) {
+          if (!current.notes.includes(part)) current.notes.push(part);
+        } else {
+          if (!current.rules.includes(part)) current.rules.push(part);
+        }
+      });
+    });
+
+    if (
+      current.formulas.length > 0 ||
+      current.rules.length > 0 ||
+      current.examples.length > 0 ||
+      current.notes.length > 0 ||
+      sections.length === 0
+    ) {
+      sections.push(current);
+    }
+
+    return sections;
+  },
+
+  // Lấy bộ bài tập bổ sung ngay cuối chuyên đề lý thuyết từ ngân hàng MCQ & Word Form
+  getTopicSupplementalPractice(
+    topic: HsgTheoryTopic,
+    mcqPool: HsgMcqQuestion[],
+    wfPool: HsgWordFormQuestion[],
+    targetGrade: number = 8
+  ): { mcqs: HsgTheorySampleQuestion[]; wordForms: HsgWordFormQuestion[] } {
+    const titleWords = (topic.title || '')
+      .toLowerCase()
+      .replace(/[()&:,-]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 3 && !['trong', 'tiếng', 'anh', 'các', 'vấn', 'đề', 'của', 'và'].includes(w));
+
+    const gradeMcq = [6, 7, 8, 9].includes(targetGrade)
+      ? mcqPool.filter(q => !q.grades || q.grades.includes(targetGrade))
+      : mcqPool;
+    const pool = gradeMcq.length >= 20 ? gradeMcq : mcqPool;
+
+    const scored = pool
+      .map(q => {
+        const hay = `${q.topic || ''} ${q.q || ''} ${q.explanation || ''}`.toLowerCase();
+        let score = 0;
+        titleWords.forEach(w => {
+          if (hay.includes(w)) score += 3;
+        });
+        if (topic.category && (q.topic || '').toLowerCase().includes(topic.category.toLowerCase())) {
+          score += 1;
+        }
+        return { q, score };
+      })
+      .sort((a, b) => b.score - a.score);
+
+    const existingSampleSet = new Set((topic.sampleQuestions || []).map(s => s.q.trim().toLowerCase()));
+    const matchedMcqs: HsgTheorySampleQuestion[] = [...(topic.sampleQuestions || [])];
+
+    const seed = (topic.num || topic.title.length || 1) * 31 + targetGrade;
+    const bestMatched = scored.filter(x => x.score > 0).map(x => x.q);
+    const candidateList = bestMatched.length >= 8 ? bestMatched : [...bestMatched, ...deterministicPick(pool, 12, seed)];
+
+    for (const item of candidateList) {
+      if (matchedMcqs.length >= 8) break;
+      const qKey = (item.q || '').trim().toLowerCase();
+      if (!qKey || existingSampleSet.has(qKey)) continue;
+      existingSampleSet.add(qKey);
+      matchedMcqs.push({
+        q: item.q,
+        options: item.options,
+        answer: normalizeQuestionAnswer(item.answer),
+        explanation: item.explanation || this.getConciseExplanation(item),
+      });
+    }
+
+    const gradeWf = [6, 7, 8, 9].includes(targetGrade)
+      ? wfPool.filter(w => !w.grades || w.grades.includes(targetGrade))
+      : wfPool;
+    const usableWf = gradeWf.length >= 3 ? gradeWf : wfPool;
+    const matchedWf = deterministicPick(usableWf, 3, seed + 17);
+
+    return {
+      mcqs: matchedMcqs,
+      wordForms: matchedWf,
+    };
   },
 };

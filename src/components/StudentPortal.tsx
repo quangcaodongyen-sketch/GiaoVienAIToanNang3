@@ -99,6 +99,8 @@ import { classTeamService } from '../services/classTeamService';
 import { HsgEnglishPreparationPortal } from './HsgEnglishPreparationPortal';
 import { HsgAccessGate } from './HsgAccessGate';
 import { hsgRegistrationService, HsgRegistrationRecord } from '../services/hsgRegistrationService';
+import { PublicStudentPraiseBoard } from './PublicStudentPraiseBoard';
+import { hsgProgressService } from '../services/hsgProgressService';
 
 import { StudentForumView } from './StudentForumView';
 
@@ -3122,24 +3124,38 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     onlinePresenceService.setCurrentStudent(currentStudent);
     if (!currentStudent) return;
 
-    if (activeTab === 'vocab') {
-      onlinePresenceService.updateAction('Đang luyện Từ Vựng Tiếng Anh');
-    } else if (activeTab === 'hsg') {
-      onlinePresenceService.updateAction('Đang vào mục Ôn thi HSG (6-9)');
-    } else if (activeTab === 'exam') {
-      onlinePresenceService.updateAction('Đang làm Đề Kiểm Tra GK1');
-    } else if (activeTab === 'quiz') {
-      onlinePresenceService.updateAction('Đang làm trắc nghiệm 5 phút');
-    } else if (['decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)) {
-      onlinePresenceService.updateAction('Đang ôn Đề Cương GK1');
-    } else if (['teams', 'leaderboard'].includes(activeTab)) {
-      onlinePresenceService.updateAction('Đang xem Thi Đua 4 Tổ & Bảng Vàng');
-    } else if (activeTab === 'forum') {
-      onlinePresenceService.updateAction('Đang hỏi bài Thầy Thành');
-    } else {
-      onlinePresenceService.updateAction('Đang vào học trực tuyến');
-    }
-  }, [activeTab, currentStudent]);
+    const moduleMap: Record<string, 'hsg_theory' | 'vocab' | 'exam' | 'portal'> = {
+      hsg: 'hsg_theory',
+      vocab: 'vocab',
+      exam: 'exam',
+    };
+    const actionText =
+      activeTab === 'vocab'
+        ? 'Đang luyện Từ Vựng Tiếng Anh'
+        : activeTab === 'hsg'
+        ? 'Đang vào mục Ôn thi HSG (6-9)'
+        : activeTab === 'exam'
+        ? 'Đang làm Đề Kiểm Tra GK1'
+        : activeTab === 'quiz'
+        ? 'Đang làm trắc nghiệm 5 phút'
+        : ['decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)
+        ? 'Đang ôn Đề Cương GK1'
+        : ['teams', 'leaderboard'].includes(activeTab)
+        ? 'Đang xem Thi Đua 4 Tổ & Bảng Vàng'
+        : activeTab === 'forum'
+        ? 'Đang hỏi bài Thầy Thành'
+        : 'Đang vào học trực tuyến';
+
+    onlinePresenceService.updateAction(actionText);
+    try {
+      const snap = hsgProgressService.recordEntrySession({
+        studentId: currentStudent.id,
+        module: moduleMap[activeTab] || 'portal',
+        detail: actionText,
+      });
+      studentGradebookService.syncHsgProgressSnapshot(currentStudent.id, snap);
+    } catch {}
+  }, [activeTab, currentStudent?.id]);
 
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -4519,6 +4535,15 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 );
               })()
             )}
+
+            {/* BẢNG TUYÊN DƯƠNG CÔNG KHAI THEO KHỐI & THEO LỚP */}
+            <PublicStudentPraiseBoard
+              variant="portal"
+              defaultGrade={currentStudent?.grade || 8}
+              onOpenStudentPortal={(tab) => {
+                if (tab === 'hsg') setActiveTab('hsg');
+              }}
+            />
           </div>
         )
       )}
@@ -5246,7 +5271,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             onRecordHsgSubmission={(subData) => {
               if (currentStudent) {
                 try {
-                  studentGradebookService.submitTestResult({
+                  studentGradebookService.recordSubmission({
                     studentId: currentStudent.id,
                     studentCode: currentStudent.studentCode,
                     studentName: currentStudent.name,
