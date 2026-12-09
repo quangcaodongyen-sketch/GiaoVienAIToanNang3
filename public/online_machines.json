@@ -10,13 +10,13 @@
     "last_seen": "21:59:26 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://audio-proportion-templates-individuals.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796828466.8661094,
-    "last_seen": "22:01:06 09/12/2026"
+    "timestamp": 1796828486.6324728,
+    "last_seen": "22:01:26 09/12/2026"
   }
 }
