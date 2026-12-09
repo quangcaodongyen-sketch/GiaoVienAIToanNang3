@@ -10,13 +10,13 @@
     "last_seen": "11:31:18 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://lights-database-five-invitations.trycloudflare.com",
+    "url": "https://pad-manager-connecting-comparable.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796815818.8968832,
-    "last_seen": "18:30:18 09/12/2026"
+    "timestamp": 1796815829.3581872,
+    "last_seen": "18:30:29 09/12/2026"
   }
 }
