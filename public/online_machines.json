@@ -10,13 +10,13 @@
     "last_seen": "20:17:14 09/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://julia-productivity-empirical-aluminium.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796822218.6518312,
-    "last_seen": "20:16:58 09/12/2026"
+    "timestamp": 1796822267.8093271,
+    "last_seen": "20:17:47 09/12/2026"
   }
 }
