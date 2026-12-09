@@ -16,6 +16,7 @@ export interface StudentLmsOverviewProps {
   submissions: StudentSubmission[];
   hsgStatus?: 'PENDING' | 'APPROVED' | 'REJECTED' | null;
   isAdmin?: boolean;
+  isMobileLayout?: boolean;
   onGoVocab: () => void;
   onGoDecuong: () => void;
   onGoExam: () => void;
@@ -29,6 +30,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
   submissions,
   hsgStatus,
   isAdmin,
+  isMobileLayout = false,
   onGoVocab,
   onGoDecuong,
   onGoExam,
@@ -131,11 +133,11 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-white">
+    <div className={`grid gap-4 text-white ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
       {/* ==================== CỘT CHÍNH TRUNG TÂM (8 CỘT) ==================== */}
-      <div className="lg:col-span-8 space-y-4">
+      <div className={`${isMobileLayout ? '' : 'lg:col-span-8'} space-y-4`}>
         {/* 1. WELCOME BANNER CARD */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#1D63DC] via-[#2678F0] to-[#3A95FF] border border-sky-300/45 p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+        <div className={`rounded-3xl bg-gradient-to-r from-[#1D63DC] via-[#2678F0] to-[#3A95FF] border border-sky-300/45 p-5 sm:p-6 shadow-xl flex gap-4 relative overflow-hidden ${isMobileLayout ? 'flex-col items-stretch' : 'flex-col sm:flex-row sm:items-center justify-between'}`}>
           <div className="absolute -right-8 -top-8 w-44 h-44 bg-sky-300/15 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-1.5 relative z-10">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 text-xs font-bold">
@@ -161,9 +163,9 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         </div>
 
         {/* 2. PROGRESS BARS & DONUT RING (2 CARDS SONG SONG) */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div className={`grid gap-4 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-12'}`}>
           {/* Card Trái: Tiến Độ Học Tập (7 cột) */}
-          <div className="md:col-span-7 bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-4">
+          <div className={`${isMobileLayout ? '' : 'md:col-span-7'} bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-4`}>
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-white">Tiến Độ Học Tập</h3>
               <button
@@ -206,7 +208,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
           </div>
 
           {/* Card Phải: Biểu Đồ Tròn Hoàn Thành (5 cột) */}
-          <div className="md:col-span-5 bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg flex flex-col justify-between">
+          <div className={`${isMobileLayout ? '' : 'md:col-span-5'} bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg flex flex-col justify-between`}>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-base font-black text-white">Tổng Quan</h3>
               <span className="px-2.5 py-0.5 rounded-lg bg-[#14376D] text-sky-200 text-[11px] font-bold flex items-center gap-1">
@@ -270,7 +272,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         </div>
 
         {/* 3. 2 THẺ HÀNH ĐỘNG NHANH (CAM ẤM & XANH DƯƠNG ĐẬM NHƯ ẢNH MẪU) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className={`grid gap-4 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
           <div
             onClick={onGoVocab}
             className="rounded-3xl bg-gradient-to-br from-[#D9531E] via-[#EA580C] to-[#F59E0B] p-5 shadow-lg cursor-pointer hover:brightness-105 transition flex flex-col justify-between min-h-[148px] text-white"
@@ -312,7 +314,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
       </div>
 
       {/* ==================== CỘT PHẢI: LỊCH HỌC & BÀI HỌC TRỌNG TÂM (4 CỘT) ==================== */}
-      <div className="lg:col-span-4 space-y-4">
+      <div className={`${isMobileLayout ? '' : 'lg:col-span-4'} space-y-4`}>
         {/* Lịch Tháng Hiện Tại */}
         <div className="bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-3">
           <div className="flex items-center justify-between">

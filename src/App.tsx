@@ -405,6 +405,25 @@ export default function App() {
     return 'compact';
   });
 
+  const [deviceLayoutMode, setDeviceLayoutMode] = useState<'desktop' | 'mobile'>(() => {
+    const saved = localStorage.getItem('gvai_device_layout_mode');
+    if (saved === 'desktop' || saved === 'mobile') {
+      return saved;
+    }
+    return typeof window !== 'undefined' && window.innerWidth < 768 ? 'mobile' : 'desktop';
+  });
+
+  const changeDeviceLayoutMode = (mode: 'desktop' | 'mobile') => {
+    setDeviceLayoutMode(mode);
+    localStorage.setItem('gvai_device_layout_mode', mode);
+    setThemeToast(
+      mode === 'mobile'
+        ? '📱 Đã chuyển sang Giao Diện Điện Thoại (gọn 1 cột dễ chạm)'
+        : '🖥️ Đã chuyển sang Giao Diện Máy Tính (toàn màn hình LMS)'
+    );
+    setTimeout(() => setThemeToast(null), 2800);
+  };
+
   const [themeToast, setThemeToast] = useState<string | null>(null);
   const [showThemeMenu, setShowThemeMenu] = useState(false);
 
@@ -1165,8 +1184,39 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Nút tác vụ nhanh: Chuyển giao diện Sáng/Tối & NÚT TRỞ VỀ TOÀN TRANG WEB (GV & ADMIN) */}
-              <div className="flex items-center gap-2 sm:gap-3">
+              {/* Nút tác vụ nhanh: Chuyển Máy tính / Điện thoại, Sáng/Tối & NÚT TRỞ VỀ TOÀN TRANG WEB (GV & ADMIN) */}
+              <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
+                {/* Bộ chuyển Giao diện Máy tính / Điện thoại */}
+                <div
+                  className="inline-flex items-center p-0.5 rounded-xl bg-[#07152B] border border-sky-400/35 shadow-inner"
+                  title="Chọn giao diện phù hợp cho Máy tính hoặc Điện thoại"
+                >
+                  <button
+                    type="button"
+                    onClick={() => changeDeviceLayoutMode('desktop')}
+                    className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center gap-1 ${
+                      deviceLayoutMode === 'desktop'
+                        ? 'bg-[#2563EB] text-white shadow-xs'
+                        : 'text-blue-200 hover:text-white'
+                    }`}
+                  >
+                    <span>🖥️</span>
+                    <span className="hidden md:inline">Máy tính</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => changeDeviceLayoutMode('mobile')}
+                    className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center gap-1 ${
+                      deviceLayoutMode === 'mobile'
+                        ? 'bg-[#2563EB] text-white shadow-xs'
+                        : 'text-blue-200 hover:text-white'
+                    }`}
+                  >
+                    <span>📱</span>
+                    <span className="hidden md:inline">Điện thoại</span>
+                  </button>
+                </div>
+
                 {/* Nút đổi giao diện Sáng / Tối */}
                 <button
                   type="button"
@@ -1175,7 +1225,7 @@ export default function App() {
                   title="Chuyển đổi giao diện Sáng / Tối"
                 >
                   <span>{themeMode === 'dark-cyber' ? '☀️' : '🌙'}</span>
-                  <span className="hidden md:inline">{themeMode === 'dark-cyber' ? 'Chế độ Sáng' : 'Chế độ Tối'}</span>
+                  <span className="hidden lg:inline">{themeMode === 'dark-cyber' ? 'Chế độ Sáng' : 'Chế độ Tối'}</span>
                 </button>
 
                 {/* NÚT QUAY LẠI TOÀN TRANG WEB (CÓ GIÁO VIÊN & ADMIN) */}
@@ -1639,8 +1689,37 @@ export default function App() {
               </button>
             </div>
 
-            {/* Nút 3: ADMIN & NÚT KHÓA WEB NÂNG CẤP (DÀNH CHO ADMIN) */}
+            {/* Nút 3: CHUYỂN MÁY TÍNH / ĐIỆN THOẠI, ADMIN & KHÓA WEB */}
             <div className="flex items-center gap-2">
+              <div
+                className="inline-flex items-center p-0.5 rounded-xl bg-[#0D254B] border border-sky-400/35"
+                title="Chọn giao diện phù hợp cho Máy tính hoặc Điện thoại"
+              >
+                <button
+                  type="button"
+                  onClick={() => changeDeviceLayoutMode('desktop')}
+                  className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer flex items-center gap-1 ${
+                    deviceLayoutMode === 'desktop'
+                      ? 'bg-[#2563EB] text-white shadow-xs'
+                      : 'text-blue-200 hover:text-white'
+                  }`}
+                >
+                  <span>🖥️</span>
+                  <span className="hidden lg:inline">Máy tính</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeDeviceLayoutMode('mobile')}
+                  className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer flex items-center gap-1 ${
+                    deviceLayoutMode === 'mobile'
+                      ? 'bg-[#2563EB] text-white shadow-xs'
+                      : 'text-blue-200 hover:text-white'
+                  }`}
+                >
+                  <span>📱</span>
+                  <span className="hidden lg:inline">Điện thoại</span>
+                </button>
+              </div>
               {isAdminSession && (
                 <button
                   type="button"
@@ -1815,6 +1894,8 @@ export default function App() {
           <StudentPortal 
             requestedTab={requestedStudentTab}
             requestedTabSeq={requestedStudentTabSeq}
+            deviceLayoutMode={deviceLayoutMode}
+            onChangeDeviceLayoutMode={changeDeviceLayoutMode}
             onSwitchToTeachers={() => {
               setMainViewTab('teachers');
               window.history.pushState(null, '', '/');
