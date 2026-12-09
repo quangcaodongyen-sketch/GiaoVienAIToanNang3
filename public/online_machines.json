@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://127.0.0.1:8888",
-    "local_ip": "127.0.0.1",
+    "url": "https://metro-testimonials-irc-warnings.trycloudflare.com",
+    "local_ip": "192.168.1.15",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796820459.4044547,
-    "last_seen": "19:47:39 09/12/2026"
+    "timestamp": 1796820468.3250148,
+    "last_seen": "19:47:48 09/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://seconds-theories-independence-essentials.trycloudflare.com",
