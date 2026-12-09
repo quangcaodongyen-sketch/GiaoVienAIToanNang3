@@ -6,8 +6,8 @@
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796822818.8050308,
-    "last_seen": "20:26:58 09/12/2026"
+    "timestamp": 1796822870.4208288,
+    "last_seen": "20:27:50 09/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "http://192.168.1.16:8888",
@@ -16,7 +16,7 @@
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796822869.3809257,
-    "last_seen": "20:27:49 09/12/2026"
+    "timestamp": 1796822823.5046628,
+    "last_seen": "20:27:03 09/12/2026"
   }
 }
