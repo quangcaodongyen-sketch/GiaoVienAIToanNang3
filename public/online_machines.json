@@ -10,13 +10,13 @@
     "last_seen": "11:09:23 10/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://realty-ourselves-insulation-downtown.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796875809.1159704,
-    "last_seen": "11:10:09 10/12/2026"
+    "timestamp": 1796875817.653803,
+    "last_seen": "11:10:17 10/12/2026"
   }
 }
