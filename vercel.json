@@ -232,6 +232,22 @@
       "destination": "/tuvung/index.html"
     },
     {
+      "source": "/15phut",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/15phut/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kiemtra15phut",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/kiemtra15phut/",
+      "destination": "/index.html"
+    },
+    {
       "source": "/hocsinh",
       "destination": "/index.html"
     },

@@ -44,6 +44,8 @@ jobs:
           cp dist/index.html dist/404.html
           mkdir -p dist/hocsinh && cp dist/index.html dist/hocsinh/index.html
           mkdir -p dist/admin && cp dist/index.html dist/admin/index.html
+          mkdir -p dist/15phut && cp dist/index.html dist/15phut/index.html
+          mkdir -p dist/kiemtra15phut && cp dist/index.html dist/kiemtra15phut/index.html
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v4

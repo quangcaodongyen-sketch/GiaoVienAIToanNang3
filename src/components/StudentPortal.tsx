@@ -85,6 +85,7 @@ import { MidtermMissionCard } from './MidtermMissionCard';
 import { midtermMissionService } from '../services/midtermMissionService';
 
 import { OnlineQuizPortal } from './OnlineQuizPortal';
+import { Quiz15PhutPortal } from './Quiz15PhutPortal';
 
 import { TextbookExercisePortal } from './TextbookExercisePortal';
 
@@ -329,6 +330,8 @@ export interface StudentPortalProps {
 
   onOpenAdminPortal?: () => void;
 
+  onOpenQuiz15m?: () => void;
+
   requestedTab?: string;
 
   requestedTabSeq?: number;
@@ -346,6 +349,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   onSwitchToTeachers,
 
   onOpenAdminPortal,
+
+  onOpenQuiz15m,
 
   requestedTab,
 
@@ -3032,7 +3037,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams'>(() => {
 
     try {
 
@@ -3043,6 +3048,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       const rawPath = window.location.pathname.toLowerCase();
 
       const rawHash = window.location.hash.toLowerCase();
+
+      if (tabParam === '15phut' || tabParam === 'quiz15m' || rawHash === '#15phut' || rawHash === '#quiz15m') {
+        return 'quiz15m';
+      }
 
       if (
 
@@ -3101,6 +3110,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   useEffect(() => {
     if (requestedTab === 'hsg') {
       setActiveTab('hsg');
+    } else if (requestedTab === 'quiz15m') {
+      setActiveTab('quiz15m');
     } else if (requestedTab === 'vocab' && requestedTabSeq) {
       setActiveTab('vocab');
     }
@@ -3136,6 +3147,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         ? 'Đang vào mục Ôn thi HSG (6-9)'
         : activeTab === 'exam'
         ? 'Đang làm Đề Kiểm Tra GK1'
+        : activeTab === 'quiz15m'
+        ? 'Đang làm Đề Kiểm Tra 15 Phút (50 Mã)'
         : activeTab === 'quiz'
         ? 'Đang làm trắc nghiệm 5 phút'
         : ['decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk'].includes(activeTab)
@@ -3383,6 +3396,17 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <p className="text-xs sm:text-sm text-blue-100">
               Đăng ký hoặc đăng nhập để học &amp; lưu điểm (Khối 6 – 9 • Miễn phí)
             </p>
+            {onOpenQuiz15m && (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={onOpenQuiz15m}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow transition cursor-pointer"
+                >
+                  <span>⚡ Hoặc làm &amp; tải ngay 50 Mã Đề 15 Phút (Không cần ĐN) →</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Thanh tiếp tục 1-chạm gọn nhẹ nếu đã lưu trên máy */}
@@ -3911,12 +3935,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    if (!['exam', 'quiz'].includes(activeTab)) {
-                      setActiveTab('exam');
+                    if (!['exam', 'quiz', 'quiz15m'].includes(activeTab)) {
+                      setActiveTab('quiz15m');
                     }
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
-                    ['exam', 'quiz'].includes(activeTab)
+                    ['exam', 'quiz', 'quiz15m'].includes(activeTab)
                       ? 'bg-[#2563EB] text-white shadow-md ring-1 ring-sky-300/60'
                       : 'text-blue-100 hover:bg-[#174280]'
                   }`}
@@ -3990,7 +4014,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     else if (g === 9) setActiveTab('decuong_e9');
                     else setActiveTab('decuong_e8');
                   }}
-                  onGoExam={() => setActiveTab('exam')}
+                  onGoExam={() => setActiveTab('quiz15m')}
                   onGoHsg={() => setActiveTab('hsg')}
                   onGoResults={() => {
                     setActiveTab('leaderboard');
@@ -4110,9 +4134,22 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* THANH ĐIỀU HƯỚNG CON CHO KIỂM TRA THỬ */}
-      {['exam', 'quiz'].includes(activeTab) && (
+      {['exam', 'quiz', 'quiz15m'].includes(activeTab) && (
         <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-sm text-xs sm:text-sm md:text-base font-black text-white">
           <span className="text-sky-200 font-black px-1.5 hidden sm:inline text-sm">Chế độ kiểm tra:</span>
+          <button
+            type="button"
+            onClick={() => setActiveTab('quiz15m')}
+            className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
+              activeTab === 'quiz15m'
+                ? 'bg-amber-400 text-slate-950 font-black shadow-md border border-amber-200 text-xs sm:text-sm md:text-base'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>⚡ 1. Kiểm Tra 15 Phút (50 Mã Đề/Unit)</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setActiveTab('quiz')}
@@ -4123,7 +4160,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }`}
           >
             <Clock className="w-4 h-4 text-sky-200" />
-            <span>⏱️ 1. Kiểm Tra Nhanh 5 Phút (Khởi Động)</span>
+            <span>⏱️ 2. Luyện Nhanh Theo Bài (Lớp 6–12)</span>
           </button>
 
           <button
@@ -4136,7 +4173,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             }`}
           >
             <Award className="w-4 h-4 text-sky-200" />
-            <span>📝 2. Đề Thi Thử Giữa Kỳ 1 (Bấm Giờ &amp; Tự Chấm Điểm Chuẩn)</span>
+            <span>📝 3. Đề Thi Thử Giữa &amp; Cuối Kỳ (Audio)</span>
           </button>
         </div>
       )}
@@ -4178,7 +4215,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
       {/* NHẮC NHỞ NHẸ NẾU HỌC SINH ĐANG Ở BƯỚC 3 HOẶC BƯỚC 4 MÀ CHƯA ĐĂNG NHẬP */}
-      {!currentStudent && ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'exam', 'quiz'].includes(activeTab) && (
+      {!currentStudent && ['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'exam', 'quiz', 'quiz15m'].includes(activeTab) && (
         <div className="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200 mb-3">
           <div className="flex items-center gap-2">
             <span className="text-base">💡</span>
@@ -4417,6 +4454,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       )}
 
 
+
+      {/* ==================== PHÂN HỆ 3B: KIỂM TRA 15 PHÚT (50 MÃ ĐỀ / UNIT) ==================== */}
+
+      {activeTab === 'quiz15m' && (
+        <Quiz15PhutPortal studentGrade={currentStudent?.grade} embeddedInStudentPortal={true} />
+      )}
 
       {/* ==================== PHÂN HỆ 3: KIỂM TRA ONLINE ==================== */}
 

@@ -70,8 +70,9 @@ import { MasterAdminBar } from './components/MasterAdminBar';
 import { StudentPortal } from './components/StudentPortal';
 import { WelcomeRoleGateway } from './components/WelcomeRoleGateway';
 import { PublicStudentPraiseBoard } from './components/PublicStudentPraiseBoard';
+import { Quiz15PhutPortal } from './components/Quiz15PhutPortal';
 
-export type MainViewTab = 'welcome' | 'teachers' | 'admin' | 'students';
+export type MainViewTab = 'welcome' | 'teachers' | 'admin' | 'students' | 'quiz15m';
 export type ThemeMode = 'pharmacy-green' | 'pedagogical' | 'dark-cyber' | 'emerald-sage' | 'royal-purple';
 export type ViewMode = 'grid' | 'compact';
 
@@ -366,15 +367,33 @@ export default function App() {
     );
   };
 
+  const isQuiz15mRoute = () => {
+    const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const rawHash = window.location.hash.toLowerCase().replace(/_/g, '-');
+    return (
+      rawPath === '/15phut' ||
+      rawPath === '/kiemtra15phut' ||
+      rawPath === '/de-15p' ||
+      rawPath === '/de15p' ||
+      rawHash === '#15phut' ||
+      rawHash === '#de-15p' ||
+      rawHash === '#de-15-phut' ||
+      rawHash === '#kiem-tra-15-phut' ||
+      rawHash === '#kho-de-15p-tienganh' ||
+      rawHash === '#15p-tienganh'
+    );
+  };
+
   const isAdminRoute = () => {
     const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const rawHash = window.location.hash.toLowerCase();
     return rawPath === '/admin' || rawHash === '#admin' || rawHash === '#quan-tri';
   };
 
-  // Quản lý Phân Hệ Của Website dekiemtraso.com: Cổng Tổng Quan & Kho Giáo Viên | Quản Trị Admin | Góc Học Sinh
+  // Quản lý Phân Hệ Của Website dekiemtraso.com: Cổng Tổng Quan & Kho Giáo Viên | Quản Trị Admin | Góc Học Sinh | Kho Đề 15 Phút
   const [mainViewTab, setMainViewTab] = useState<MainViewTab>(() => {
     if (isAdminRoute()) return 'admin';
+    if (isQuiz15mRoute()) return 'quiz15m';
     if (isStudentRoute()) return 'students';
     if (isTeacherRoute()) return 'teachers';
     // Mặc định khi truy cập dekiemtraso.com: Vào thẳng Trang Chủ Tổng Quan Đầy Đủ (phong cách hiện đại)
@@ -412,11 +431,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Tự động lắng nghe thay đổi URL (pathname, hash, popstate) và chuẩn hóa về link ngắn: dekiemtraso.com/hocsinh, /giaovien, /admin
+  const openQuiz15mPortal = () => {
+    setMainViewTab('quiz15m');
+    if (window.location.pathname !== '/15phut' || window.location.hash) {
+      window.history.pushState(null, '', '/15phut');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Tự động lắng nghe thay đổi URL (pathname, hash, popstate) và chuẩn hóa về link ngắn: dekiemtraso.com/hocsinh, /giaovien, /admin, /15phut
   useEffect(() => {
     const syncCurrentRoute = () => {
       if (isAdminRoute()) {
         setMainViewTab('admin');
+      } else if (isQuiz15mRoute()) {
+        setMainViewTab('quiz15m');
       } else if (isStudentRoute()) {
         const wantHsg = isHsgRoute();
         setMainViewTab('students');
@@ -847,9 +876,14 @@ export default function App() {
         setShowMathStudioModal(true);
         webSecurityGuard.setActiveApp('mathstudio-pro', 'Đinh Thành MathStudio 2026+ Pro');
       }
-      else if (hash === '#tao-de-15p-tienganh' || hash === '#15p-tienganh' || hash === '#de-15p') {
+      else if (hash === '#tao-de-15p-tienganh') {
         setShowTaoDe15PhutModal(true);
         webSecurityGuard.setActiveApp('tao-de-15p-tienganh', 'Tạo Đề 15 Phút Tiếng Anh (Global Success)');
+      }
+      else if (hash === '#15phut' || hash === '#de-15p' || hash === '#de-15-phut' || hash === '#15p-tienganh' || hash === '#kiem-tra-15-phut' || hash === '#kho-de-15p-tienganh') {
+        openQuiz15mPortal();
+        webSecurityGuard.setActiveApp('kho-de-15p-tienganh-online', 'Kho Đề 15 Phút Tiếng Anh THCS (50 Mã/Khối)');
+        return;
       }
       else if (hash === '#admin') {
         setShowAdminDashboard(true);
@@ -939,6 +973,11 @@ export default function App() {
 
   const handleAppClick = (app: AppCard, e: React.MouseEvent) => {
     webSecurityGuard.setActiveApp(app.id, app.title);
+    if (app.id === 'kho-de-15p-tienganh-online' || app.url === '/15phut' || app.url === '#de-15-phut') {
+      e.preventDefault();
+      openQuiz15mPortal();
+      return;
+    }
     if (app.id === 'hoc-tu-vung-tieng-anh-6-12' || app.url === '/hocsinh' || app.url === '#hoc-sinh') {
       e.preventDefault();
       setMainViewTab('students');
@@ -1636,6 +1675,15 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
+                    openQuiz15mPortal();
+                  }}
+                  className="px-3 py-1 rounded-full shrink-0 bg-amber-400 text-slate-950 font-black cursor-pointer"
+                >
+                  ⚡ Đề 15 Phút
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
                     setMainViewTab('students');
                     window.history.pushState(null, '', '/hocsinh');
                   }}
@@ -1732,7 +1780,17 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    openQuiz15mPortal();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-2.5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1"
+                >
+                  <span>⚡ Đề 15P</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -1742,10 +1800,10 @@ export default function App() {
                     window.history.pushState(null, '', '/hocsinh');
                     setIsMobileMenuOpen(false);
                   }}
-                  className="px-3 py-2.5 rounded-xl bg-[#ee7420] text-white font-black text-xs flex items-center justify-center gap-1.5"
+                  className="px-2.5 py-2.5 rounded-xl bg-[#ee7420] text-white font-black text-xs flex items-center justify-center gap-1"
                 >
-                  <GraduationCap className="w-4 h-4" />
-                  <span>Góc Học Sinh</span>
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>Học Sinh</span>
                 </button>
                 <button
                   type="button"
@@ -1753,9 +1811,9 @@ export default function App() {
                     openHsgPortal();
                     setIsMobileMenuOpen(false);
                   }}
-                  className="px-3 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 font-black text-xs flex items-center justify-center gap-1.5"
+                  className="px-2.5 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 font-black text-xs flex items-center justify-center gap-1"
                 >
-                  <span>🏆 Ôn Thi HSG</span>
+                  <span>🏆 HSG</span>
                 </button>
               </div>
 
@@ -1858,6 +1916,7 @@ export default function App() {
                 {openNavDropdown === 'THCS' && (
                   <div className="absolute left-0 top-full w-64 bg-white text-slate-800 rounded-b-2xl shadow-xl border border-slate-200 p-2 z-50 normal-case font-semibold text-xs space-y-0.5">
                     {[
+                      { label: '⚡ Kho Đề 15 Phút (50 Mã/Khối)', hash: '#de-15-phut' },
                       { label: 'Tiếng Anh THCS (CV 7991)', hash: '#tao-de-tieng-anh' },
                       { label: 'Toán học THCS (CV 7991)', hash: '#tao-de-toan' },
                       { label: 'Ngữ văn THCS (CV 7991)', hash: '#tao-de-van' },
@@ -2058,6 +2117,20 @@ export default function App() {
                 className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer flex items-center gap-1"
               >
                 <span>🏆 ÔN THI HSG</span>
+              </button>
+
+              {/* TAB 8: ĐỀ 15 PHÚT (50 MÃ ĐỀ/KHỐI) */}
+              <button
+                type="button"
+                onClick={openQuiz15mPortal}
+                className={`px-2.5 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1 ${
+                  mainViewTab === 'quiz15m'
+                    ? 'bg-amber-400 text-slate-950 shadow'
+                    : 'bg-amber-400/90 hover:bg-amber-300 text-slate-950'
+                }`}
+                title="Kho Đề Kiểm Tra 15 Phút Tiếng Anh THCS (50 Mã Đề/Khối)"
+              >
+                <span>⚡ ĐỀ 15 PHÚT (50 MÃ)</span>
               </button>
             </div>
 
@@ -2313,6 +2386,7 @@ export default function App() {
             requestedTabSeq={requestedStudentTabSeq}
             deviceLayoutMode={deviceLayoutMode}
             onChangeDeviceLayoutMode={changeDeviceLayoutMode}
+            onOpenQuiz15m={openQuiz15mPortal}
             onSwitchToTeachers={() => {
               setMainViewTab('teachers');
               window.history.pushState(null, '', '/');
@@ -2322,6 +2396,26 @@ export default function App() {
               window.history.pushState(null, '', '/admin');
             }}
           />
+        )}
+
+        {/* 4. KHO ĐỀ KIỂM TRA 15 PHÚT TIẾNG ANH THCS (50 MÃ ĐỀ / KHỐI - LÀM ONLINE & TẢI WORD) */}
+        {mainViewTab === 'quiz15m' && (
+          <div className={`${deviceLayoutMode === 'mobile' ? 'max-w-[480px]' : 'max-w-[1320px]'} mx-auto px-3 sm:px-5 lg:px-6 py-5 sm:py-7`}>
+            <Quiz15PhutPortal
+              onBackHome={() => {
+                setMainViewTab('teachers');
+                window.history.pushState(null, '', '/');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenStudentPortal={() => {
+                setMainViewTab('students');
+                setRequestedStudentTab('quiz15m');
+                setRequestedStudentTabSeq(prev => prev + 1);
+                window.history.pushState(null, '', '/hocsinh?tab=15phut');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </div>
         )}
 
       </main>

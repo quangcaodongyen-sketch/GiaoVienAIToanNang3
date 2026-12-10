@@ -47,6 +47,21 @@ export const apps: AppCard[] = [
     order: 0
   },
 
+  // ==================== KHO ĐỀ KIỂM TRA 15 PHÚT TIẾNG ANH THCS (50 MÃ ĐỀ / KHỐI) ====================
+  {
+    id: "kho-de-15p-tienganh-online",
+    title: "KHO ĐỀ 15 PHÚT ANH THCS (50 MÃ/KHỐI)",
+    description: "Kho 2.400 mã đề kiểm tra 15 phút Tiếng Anh THCS (Lớp 6, 7, 8, 9 - Global Success), mỗi khối 50 mã đề độc lập (601-650, 701-750, 801-850, 901-950). Làm online sôi động chấm điểm ngay hoặc tải từng mã đề Word (.docx) chuẩn mẫu 3 trang kèm Phiếu TLTN!",
+    image: "/taode_15p_tienganh.png",
+    url: "/15phut",
+    category: "ĐỀ KIỂM TRA CẤP THCS (CV 7991)",
+    levelBadge: "THCS",
+    badge: "MIỄN PHÍ • 50 MÃ",
+    active: true,
+    featured: true,
+    order: 0
+  },
+
   // ==================== HỌC TỪ VỰNG TIẾNG ANH THCS (6 - 9) & THPT ADMIN ====================
   {
     id: "hoc-tu-vung-tieng-anh-6-12",

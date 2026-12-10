@@ -197,6 +197,12 @@ export const APP_HIGHLIGHT_BARS: Record<string, AppHighlightInfo> = {
     tag: 'IN 1-CHẠM',
     theme: 'emerald'
   },
+  'kho-de-15p-tienganh-online': {
+    icon: '⚡',
+    shortText: '48 Units × 50 Mã Độc Lập • Làm Online Sôi Động & Tải Word Chuẩn 3 Trang',
+    tag: '50 MÃ/KHỐI',
+    theme: 'blue'
+  },
   'hoc-tu-vung-tieng-anh-6-12': {
     icon: '💡',
     shortText: 'Flashcard 3D • Nhạc Chant sôi động • 11 game trí tuệ',
@@ -862,6 +868,8 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             <span>
                               {app.id === 'hoc-tu-vung-tieng-anh-6-12'
                                 ? 'Vào Học Ngay'
+                                : app.id === 'kho-de-15p-tienganh-online'
+                                ? 'Làm Online / Tải Đề'
                                 : 'Trải Nghiệm / Tải'}
                             </span>
                           </button>
