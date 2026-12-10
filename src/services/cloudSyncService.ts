@@ -92,15 +92,43 @@ ${JSON.stringify(payloadData, null, 2)}
 \`\`\`
 `;
 
-      const response = await fetch(`${GITHUB_API_URL}/issues`, {
-        method: 'POST',
-        headers: getHeaders(),
-        body: JSON.stringify({
-          title: `[ĐĂNG KÝ CLOUD] ${req.machineId} - ${req.fullName} - ${req.appName} - ${req.packageType === '3YEAR' ? 'Gói 3 Năm' : req.packageType === '2YEAR' ? 'Gói 2 Năm' : req.packageType === '1YEAR' ? 'Gói 1 Năm' : 'Dùng thử'}`,
-          body: bodyText,
-          labels: ['registration', 'status:pending']
-        })
-      });
+      const normMid = (req.machineId || '').trim().toUpperCase();
+      const normApp = (req.appId || req.appName || '').toLowerCase();
+      const titleText = `[ĐĂNG KÝ CLOUD] ${req.machineId} - ${req.fullName} - ${req.appName} - ${req.packageType === '3YEAR' ? 'Gói 3 Năm' : req.packageType === '2YEAR' ? 'Gói 2 Năm' : req.packageType === '1YEAR' ? 'Gói 1 Năm' : 'Dùng thử'}`;
+
+      // Kiểm tra xem đã có Issue đang mở cho cùng (machineId + app) chưa -> PATCH để tránh gửi 2 đơn trùng
+      let existingOpenNumber: number | null = null;
+      try {
+        const listResp = await fetch(`${GITHUB_API_URL}/issues?state=open&per_page=100`, { headers: getHeaders() });
+        if (listResp.ok) {
+          const openIssues = await listResp.json();
+          if (Array.isArray(openIssues)) {
+            const matched = openIssues.find((iss: any) => {
+              const t = String(iss.title || '');
+              const b = String(iss.body || '');
+              const lbls = (iss.labels || []).map((l: any) => l.name);
+              const isReg = lbls.includes('registration') || t.includes('[ĐĂNG KÝ') || t.includes('[XIN GIA HẠN]');
+              if (!isReg || lbls.includes('status:deleted')) return false;
+              if (!normMid || (!t.toUpperCase().includes(normMid) && !b.toUpperCase().includes(normMid))) return false;
+              return !normApp || b.toLowerCase().includes(normApp) || t.toLowerCase().includes(normApp);
+            });
+            if (matched?.number) existingOpenNumber = matched.number;
+          }
+        }
+      } catch {}
+
+      const response = await fetch(
+        existingOpenNumber ? `${GITHUB_API_URL}/issues/${existingOpenNumber}` : `${GITHUB_API_URL}/issues`,
+        {
+          method: existingOpenNumber ? 'PATCH' : 'POST',
+          headers: getHeaders(),
+          body: JSON.stringify({
+            title: titleText,
+            body: bodyText,
+            labels: ['registration', 'status:pending']
+          })
+        }
+      );
 
       if (response.ok) {
         const data = await response.json();
