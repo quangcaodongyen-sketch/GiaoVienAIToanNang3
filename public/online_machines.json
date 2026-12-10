@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://presented-apr-grad-dom.trycloudflare.com",
-    "local_ip": "192.168.1.15",
+    "url": "https://jacob-llp-duke-seek.trycloudflare.com",
+    "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796841271.58154,
-    "last_seen": "01:34:31 10/12/2026"
+    "timestamp": 1796862323.1978407,
+    "last_seen": "07:25:23 10/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://legitimate-pacific-belongs-bias.trycloudflare.com",
