@@ -10,13 +10,13 @@
     "last_seen": "16:29:55 10/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://detective-exchange-cheap-oakland.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796909164.9607332,
-    "last_seen": "20:26:04 10/12/2026"
+    "timestamp": 1796909179.5474124,
+    "last_seen": "20:26:19 10/12/2026"
   }
 }
