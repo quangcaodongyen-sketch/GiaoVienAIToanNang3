@@ -99,7 +99,7 @@ ${JSON.stringify(payloadData, null, 2)}
       // Kiểm tra xem đã có Issue đang mở cho cùng (machineId + app) chưa -> PATCH để tránh gửi 2 đơn trùng
       let existingOpenNumber: number | null = null;
       try {
-        const listResp = await fetch(`${GITHUB_API_URL}/issues?state=open&per_page=100`, { headers: getHeaders() });
+        const listResp = await fetch(`${GITHUB_API_URL}/issues?state=open&labels=registration&per_page=100`, { headers: getHeaders() });
         if (listResp.ok) {
           const openIssues = await listResp.json();
           if (Array.isArray(openIssues)) {
@@ -132,6 +132,19 @@ ${JSON.stringify(payloadData, null, 2)}
 
       if (response.ok) {
         const data = await response.json();
+        // Gửi đúng 1 thông báo đẩy về App Key Tổng (iPhone/PC)
+        try {
+          fetch('https://ntfy.sh/gvai-dvt-keytong-0915213717-alerts', {
+            method: 'POST',
+            headers: {
+              'Title': `Dang ky moi: ${req.appName}`,
+              'Priority': 'high',
+              'Tags': 'key,bell',
+              'Click': 'https://www.dekiemtraso.com/keytong.html'
+            },
+            body: `GV: ${req.fullName}\nTruong: ${req.schoolUnit}\nSDT: ${req.phoneNumber}\nMa may: ${req.machineId}`
+          }).catch(() => {});
+        } catch {}
         return {
           success: true,
           issueNumber: data.number,
@@ -151,7 +164,7 @@ ${JSON.stringify(payloadData, null, 2)}
   // Tải toàn bộ đơn đăng ký từ Cloud về cho Admin Thầy Thành & Cô Mai Tình xem
   public async fetchRegistrationsFromCloud(): Promise<Array<RegistrationRequest & { issueNumber?: number }>> {
     try {
-      const response = await fetch(`${GITHUB_API_URL}/issues?state=all&per_page=100`, {
+      const response = await fetch(`${GITHUB_API_URL}/issues?labels=registration&state=all&per_page=100`, {
         headers: getHeaders()
       });
 

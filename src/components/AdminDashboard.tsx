@@ -2245,6 +2245,16 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
           </div>
 
           <div className="flex items-center gap-2">
+            <a
+              href="/keytong.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white border border-sky-300/60 transition-all flex items-center gap-1.5 text-xs font-black shadow-md"
+              title="Mở App Tạo Key Tổng độc lập cho iPhone (PWA - Cài ra màn hình chính & nhận thông báo)"
+            >
+              <span>📱 App Key iPhone</span>
+            </a>
+
             {/* NÚT KHÓA / MỞ KHÓA WEB (NÂNG CẤP BẢO TRÌ) */}
             <button
               type="button"

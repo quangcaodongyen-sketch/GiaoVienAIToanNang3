@@ -1,0 +1,25 @@
+{
+  "name": "App Tạo Key Tổng - Đinh Thành",
+  "short_name": "Key Tổng DVT",
+  "description": "Quản lý duyệt đơn bản quyền, thông báo tức thì và cấp Key toàn hệ sinh thái Giáo Viên AI trên iPhone & PC",
+  "start_url": "/keytong.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#1e1b4b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/keytong_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/keytong_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

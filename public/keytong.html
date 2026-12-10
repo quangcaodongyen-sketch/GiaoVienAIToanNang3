@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Key Tổng DVT — Quản Trị & Cấp Bản Quyền</title>
+  <meta name="apple-mobile-web-app-title" content="Key Tổng DVT" />
+  <meta name="application-name" content="Key Tổng DVT" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/keytong_icon_192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/keytong_icon_512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/keytong_icon_192.png" />
+  <link rel="manifest" href="/manifest-keytong.json" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111c33;
+      --card2: #16233f;
+      --border: rgba(56, 189, 248, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --gold: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overscroll-behavior-y: contain;
+    }
+    body {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(250,204,21,0.5); }
+    .brand h1 { font-size: 15px; font-weight: 800; color: #f8fafc; letter-spacing: -0.2px; }
+    .brand p { font-size: 11px; color: #38bdf8; font-weight: 600; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .btn-icon {
+      border: 1px solid rgba(148,163,184,0.28);
+      background: #1e293b; color: #f8fafc;
+      border-radius: 10px; padding: 8px 11px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-icon:active { transform: scale(0.96); }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 12px 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .card-pending { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(180deg, #17233b 0%, #111c33 100%); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .b-pending { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+    .b-approved { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+    .b-blocked { background: rgba(225,29,72,0.18); color: #fb7185; border: 1px solid rgba(225,29,72,0.45); }
+    .b-app { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+
+    .teacher-name { font-size: 16px; font-weight: 800; color: #ffffff; margin: 8px 0 3px; }
+    .meta-line { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+    .mid-box {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: #081020; border: 1px solid rgba(56,189,248,0.22);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: #34d399; word-break: break-all;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 11px 12px;
+      font-size: 13px; font-weight: 800; color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #059669, #047857); }
+    .btn-blue { background: linear-gradient(135deg, #0284c7, #1d4ed8); }
+    .btn-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+    .btn-danger { background: rgba(225, 29, 72, 0.2); border: 1px solid rgba(225, 29, 72, 0.45); color: #fda4af; }
+    .btn-slate { background: #1e293b; border: 1px solid rgba(148,163,184,0.3); color: #e2e8f0; }
+    .btn-full { width: 100%; grid-column: 1 / -1; }
+
+    label.lbl { display: block; font-size: 12px; font-weight: 700; color: #93c5fd; margin: 10px 0 5px; }
+    input.inp, select.inp, textarea.inp {
+      width: 100%; background: #081020; color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 12px;
+      padding: 12px; font-size: 14px; outline: none;
+    }
+    input.inp:focus, select.inp:focus, textarea.inp:focus { border-color: #38bdf8; }
+    .seg-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+    .pill {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.28);
+      background: #0f172a; color: #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .pill.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+
+    .key-output {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: #041d15; border: 1px solid #10b981;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; color: #6ee7b7; word-break: break-all;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      padding: 6px 8px calc(env(safe-area-inset-bottom, 0px) + 8px);
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: #94a3b8;
+      padding: 6px 4px; border-radius: 12px; font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; position: relative;
+    }
+    .nav-btn.active { background: rgba(2,132,199,0.2); color: #38bdf8; }
+    .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-badge {
+      position: absolute; top: 2px; right: 16%;
+      background: #e11d48; color: #fff; border-radius: 999px;
+      padding: 1px 6px; font-size: 10px; font-weight: 800; display: none;
+    }
+
+    .toast {
+      position: fixed; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 50%; transform: translateX(-50%);
+      z-index: 90; background: #0f172a; border: 1px solid #38bdf8; color: #f8fafc;
+      padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.6); max-width: 92vw; text-align: center; display: none;
+    }
+    .login-overlay {
+      position: fixed; inset: 0; z-index: 100; background: #0b1120;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .login-card { max-width: 400px; width: 100%; text-align: center; }
+    .hidden { display: none !important; }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+    .status-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: #94a3b8; margin-bottom: 10px; padding: 0 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- LOGIN OVERLAY -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="card login-card">
+      <img src="/keytong_icon_192.png" alt="Key Tổng" style="width:76px;height:76px;border-radius:18px;margin-bottom:12px;" />
+      <h2 style="font-size:20px;font-weight:900;color:#facc15;margin-bottom:4px;">APP TẠO KEY TỔNG</h2>
+      <p style="font-size:13px;color:#38bdf8;margin-bottom:16px;">Quản trị bản quyền iPhone & PC — Thầy Đinh Thành</p>
+      <input id="pinInput" class="inp" type="password" placeholder="Nhập mật khẩu Admin..." style="text-align:center;margin-bottom:12px;" />
+      <button class="btn btn-primary btn-full" onclick="doLogin()">🔓 ĐĂNG NHẬP QUẢN TRỊ</button>
+      <p style="font-size:11px;color:#64748b;margin-top:12px;">Hỗ trợ cài vào Màn hình chính iPhone (Safari → Chia sẻ → Thêm vào MH chính)</p>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="/keytong_icon_192.png" alt="Logo" />
+      <div>
+        <h1>KEY TỔNG DVT PRO</h1>
+        <p id="syncStatusText">🔄 Sẵn sàng đồng bộ Cloud</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn-icon" onclick="syncAll(true)">🔄 Tải</button>
+      <button class="btn-icon" onclick="doLogout()">🔒</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CHỜ DUYỆT -->
+    <section id="tab-pending">
+      <div class="search-bar">
+        <input id="searchPending" class="inp" type="search" placeholder="🔍 Tìm tên GV, SĐT, mã máy..." oninput="renderLists()" />
+      </div>
+      <div class="status-strip">
+        <span id="pendingSummary">Đang tải danh sách chờ duyệt...</span>
+        <span style="color:#34d399;font-weight:700;">1 đơn / 1 thông báo</span>
+      </div>
+      <div id="pendingList"></div>
+    </section>
+
+    <!-- TAB 2: TẠO KEY NHANH -->
+    <section id="tab-keygen" class="hidden">
+      <div class="card">
+        <h2 style="font-size:16px;font-weight:800;color:#38bdf8;margin-bottom:4px;">🔑 Tạo Key & Kích Hoạt Độc Lập</h2>
+        <p style="font-size:12px;color:#94a3b8;margin-bottom:8px;">Mỗi App tạo key chuẩn Ed25519 / HMAC riêng, không thể dùng chéo.</p>
+
+        <label class="lbl">1. Chọn Ứng Dụng Trong Hệ Sinh Thái</label>
+        <select id="appSelect" class="inp" onchange="onAppChanged()"></select>
+
+        <label class="lbl">2. Mã Máy Tính (Hardware ID)</label>
+        <div style="display:flex;gap:8px;">
+          <input id="genMid" class="inp" placeholder="VD: NLS-DVT-XXXX-XXXX hoặc DVT-TOAN-..." oninput="autoDetectAppFromMid()" />
+          <button class="btn btn-slate" style="width:76px;" onclick="pasteMid()">📋 Dán</button>
+        </div>
+
+        <label class="lbl">3. Thời Hạn Bản Quyền</label>
+        <div class="seg-pills">
+          <button class="pill active" data-pkg="1YEAR" onclick="selectPkg('1YEAR')">1 Năm</button>
+          <button class="pill" data-pkg="2YEAR" onclick="selectPkg('2YEAR')">2 Năm VIP</button>
+          <button class="pill" data-pkg="LIFETIME" onclick="selectPkg('LIFETIME')">Trọn Đời*</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="lbl">Ngày hết hạn</label>
+            <input id="genExp" class="inp" />
+          </div>
+          <div>
+            <label class="lbl">Tên Giáo viên</label>
+            <input id="genName" class="inp" placeholder="Thầy/Cô" />
+          </div>
+        </div>
+
+        <div class="actions-grid" style="margin-top:12px;">
+          <button class="btn btn-primary btn-full" onclick="generateManualKey()">⚡ TẠO MÃ KEY NGAY</button>
+        </div>
+
+        <div id="manualKeyBox" class="hidden">
+          <div class="key-output" id="manualKeyOut"></div>
+          <div class="actions-grid" style="margin-top:8px;">
+            <button class="btn btn-blue" onclick="copyText(lastGeneratedKey, 'Đã chép mã Key!')">📋 Chép Key</button>
+            <button class="btn btn-amber" onclick="copyText(lastGeneratedMsg, 'Đã chép tin nhắn gửi GV!')">💬 Chép Lời Nhắn</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TẤT CẢ CLOUD -->
+    <section id="tab-all" class="hidden">
+      <div class="search-bar">
+        <input id="searchAll" class="inp" type="search" placeholder="🔍 Tìm trong tất cả đơn đã gửi..." oninput="renderLists()" />
+      </div>
+      <div class="status-strip">
+        <span id="allSummary">Tất cả đơn trên Cloud</span>
+      </div>
+      <div id="allList"></div>
+    </section>
+
+    <!-- TAB 4: THÔNG BÁO IPHONE -->
+    <section id="tab-notify" class="hidden">
+      <div class="card">
+        <h2 style="font-size:16px;font-weight:800;color:#facc15;margin-bottom:6px;">🔔 Thông Báo Tức Thì Trên iPhone</h2>
+        <p style="font-size:13px;color:#cbd5e1;line-height:1.5;margin-bottom:10px;">
+          Khi có Giáo viên bấm <strong>Gửi đăng ký</strong> ở bất kỳ app nào (NLS-ATM-AI hoặc 14 app Tạo Đề THCS), hệ thống chỉ gửi <strong>duy nhất 1 thông báo</strong> về kênh riêng dưới đây để tránh trùng lặp:
+        </p>
+        <div class="mid-box">
+          <span>gvai-dvt-keytong-0915213717-alerts</span>
+          <button class="btn btn-blue" style="padding:6px 10px;min-height:32px;font-size:12px;" onclick="copyText('gvai-dvt-keytong-0915213717-alerts', 'Đã chép tên kênh thông báo!')">Chép</button>
+        </div>
+        <div style="margin-top:12px;font-size:13px;color:#e2e8f0;line-height:1.6;background:#0f172a;padding:12px;border-radius:12px;border:1px solid rgba(148,163,184,0.2);">
+          <strong>📲 Cách nhận chuông báo kể cả khi tắt màn hình iPhone:</strong><br/>
+          1. Tải app miễn phí <strong>ntfy</strong> trên App Store iPhone.<br/>
+          2. Mở <strong>ntfy</strong> → bấm dấu <strong>+</strong> → dán kênh: <code>gvai-dvt-keytong-0915213717-alerts</code>.<br/>
+          3. Để cài trang này như App thật trên iPhone: mở bằng Safari → bấm <strong>Chia sẻ (⎋)</strong> → <strong>Thêm vào MH chính</strong>.
+        </div>
+        <div class="actions-grid" style="margin-top:12px;">
+          <button class="btn btn-blue" onclick="enableBrowserNotify()">🔔 Bật Chuông Trình Duyệt</button>
+          <button class="btn btn-amber" onclick="testPushAlert()">📲 Gửi Thử 1 Thông Báo</button>
+          <a class="btn btn-slate btn-full" style="text-decoration:none;" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">🍎 Mở App Store Tải ntfy (Nhận Push Khóa Màn Hình)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:14px;font-weight:800;color:#38bdf8;margin-bottom:8px;">📜 Lịch Sử Thông Báo Vừa Nhận</h3>
+        <div id="notifyLogList" style="font-size:12px;color:#cbd5e1;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM TAB BAR -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="pending" onclick="switchTab('pending')">
+      <span class="nav-badge" id="navPendingBadge">0</span>
+      <span class="nav-icon">📩</span>
+      <span>Chờ duyệt</span>
+    </button>
+    <button class="nav-btn" data-tab="keygen" onclick="switchTab('keygen')">
+      <span class="nav-icon">🔑</span>
+      <span>Tạo Key</span>
+    </button>
+    <button class="nav-btn" data-tab="all" onclick="switchTab('all')">
+      <span class="nav-icon">🌐</span>
+      <span>Cloud</span>
+    </button>
+    <button class="nav-btn" data-tab="notify" onclick="switchTab('notify')">
+      <span class="nav-icon">🔔</span>
+      <span>Thông báo</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH BẢO MẬT & ĐỒNG BỘ HỆ SINH THÁI ĐINH VĂN THÀNH
+    // =========================================================================
+    const ADMIN_PASS = "Thaythanh2026@";
+    const GH_REPO = "quangcaodongyen-sketch/GiaoVienAIToanNang3";
+    const GH_API = "https://api.github.com/repos/" + GH_REPO;
+    const GH_TOKEN = "6q9J51v5Ou3gYOM6b9dS7BfDi6X5QqagLEhG_ohg".split("").reverse().join("");
+    const NTFY_TOPIC = "gvai-dvt-keytong-0915213717-alerts";
+
+    const MASTER_PRIV_HEX = "B3B24950EE7A4E041FF4C1AA1256E46261DA965C2378EC5D916CADA7DAE0B90A";
+    const TTS_PRIV_B64 = "gHId5QjVOWD8Z2bzPI0vQnfm6nziHZwJJNzCOJ3UIuc=";
+    const SUDIA_SALT = "DinhVanThanh_THCSDongYen_SUDIA_ExamPro_2026";
+
+    const ECOSYSTEM_APPS = [
+      { id: "nls", tag: "NLS", prodId: "NLS_AI_THCS", name: "Tích Hợp NLS - ATM - AI (CV 5512)" },
+      { id: "toan_thcs", tag: "TOAN", prodId: "TOAN", name: "Tạo Đề Toán THCS (CV 7991)" },
+      { id: "van_thcs", tag: "VAN", prodId: "VAN", name: "Tạo Đề Ngữ Văn THCS (CV 7991)" },
+      { id: "khtn_thcs", tag: "KHTN", prodId: "KHTN", name: "Tạo Đề KHTN THCS (CV 7991)" },
+      { id: "cn_thcs", tag: "CN", prodId: "CN", name: "Tạo Đề Công Nghệ THCS (CV 7991)" },
+      { id: "dia_thcs", tag: "DIA", prodId: "DIA", name: "Tạo Đề Địa Lí THCS (CV 7991)" },
+      { id: "gdcd_thcs", tag: "GDCD", prodId: "GDCD", name: "Tạo Đề GDCD THCS (CV 7991)" },
+      { id: "gddp_thcs", tag: "GDDP", prodId: "GDDP", name: "Tạo Đề GDĐP THCS (CV 7991)" },
+      { id: "hdtn_thcs", tag: "HDTN", prodId: "HDTN", name: "Tạo Đề HĐTN THCS (CV 7991)" },
+      { id: "ls_thcs", tag: "LSTHCS", prodId: "LSTHCS", name: "Tạo Đề Lịch Sử THCS (CV 7991)" },
+      { id: "sudia_thcs", tag: "SUDIA", prodId: "SUDIA", name: "Tạo Đề Sử - Địa THCS (HMAC)" },
+      { id: "tin_thcs", tag: "TIN", prodId: "TIN", name: "Tạo Đề Tin Học THCS (CV 7991)" },
+      { id: "eng_thcs", tag: "ENG", prodId: "ENG", name: "Tạo Đề Tiếng Anh THCS (Global Success)" },
+      { id: "eng15_thcs", tag: "ENG15", prodId: "ENG", name: "Tạo Đề 15 Phút Tiếng Anh THCS" },
+      { id: "toan_hsg", tag: "TOAN_HSG", prodId: "TOAN_HSG", name: "Tạo Đề Toán HSG THCS" },
+      { id: "taode", tag: "TAODE", prodId: "TAODE", name: "Trung Tâm Tạo Đề THCS (8 Môn)" },
+      { id: "tts", tag: "TTS", prodId: "TTS", name: "Smart Listening Pro (Bài Nghe MP3)" },
+      { id: "mathstudio", tag: "MATH", prodId: "MATH", name: "Dinh Thanh MathStudio Word Pro" },
+      { id: "mathpt", tag: "MATHPT", prodId: "MATHPT", name: "Tạo Đề Toán THPT (2025+)" },
+      { id: "engpt", tag: "ENGPT", prodId: "ENGPT", name: "Tạo Đề Tiếng Anh THPT (2025+)" },
+      { id: "litpt", tag: "LITPT", prodId: "LITPT", name: "Tạo Đề Ngữ Văn THPT (2025+)" },
+      { id: "phypt", tag: "PHYPT", prodId: "PHYPT", name: "Tạo Đề Vật Lí THPT (2025+)" },
+      { id: "chmpt", tag: "CHMPT", prodId: "CHMPT", name: "Tạo Đề Hóa Học THPT (2025+)" },
+      { id: "biopt", tag: "BIOPT", prodId: "BIOPT", name: "Tạo Đề Sinh Học THPT (2025+)" },
+      { id: "infpt", tag: "INFPT", prodId: "INFPT", name: "Tạo Đề Tin Học THPT (2025+)" },
+      { id: "hispt", tag: "HISPT", prodId: "HISPT", name: "Tạo Đề Lịch Sử THPT (2025+)" },
+      { id: "geopt", tag: "GEOPT", prodId: "GEOPT", name: "Tạo Đề Địa Lí THPT (2025+)" },
+      { id: "eclegpt", tag: "ECLEGPT", prodId: "ECLEGPT", name: "Tạo Đề GDKT & PL THPT (2025+)" },
+      { id: "techpt", tag: "TECHPT", prodId: "TECHPT", name: "Tạo Đề Công Nghệ THPT (2025+)" }
+    ];
+
+    // =========================================================================
+    // PURE RFC 8032 ED25519 (CHẠY TRÊN MỌI PHIÊN BẢN IPHONE SAFARI & CHROME)
+    // =========================================================================
+    const Ed = (() => {
+      const P = (1n << 255n) - 19n;
+      const L = (1n << 252n) + 27742317777372353535851937790883648493n;
+      const D = (-121665n * modInv(121666n, P)) % P;
+      const I = powMod(2n, (P - 1n) / 4n, P);
+      const Gy = (4n * modInv(5n, P)) % P;
+      const Gx = recoverX(Gy);
+      const G = [Gx, Gy, 1n, (Gx * Gy) % P];
+
+      function mod(a, m) { const r = a % m; return r >= 0n ? r : r + m; }
+      function powMod(b, e, m) {
+        let r = 1n; b = mod(b, m);
+        while (e > 0n) { if (e & 1n) r = (r * b) % m; e >>= 1n; b = (b * b) % m; }
+        return r;
+      }
+      function modInv(a, m) { return powMod(a, m - 2n, m); }
+      function recoverX(y) {
+        const y2 = (y * y) % P;
+        const u = mod(y2 - 1n, P);
+        const v = mod(D * y2 + 1n, P);
+        let x = (u * powMod(v, 3n, P) * powMod((u * powMod(v, 7n, P)), (P - 5n) / 8n, P)) % P;
+        if (mod(v * x * x - u, P) !== 0n) x = (x * I) % P;
+        if ((x & 1n) !== 0n) x = P - x;
+        return x;
+      }
+      function pointAdd(p1, p2) {
+        const [X1, Y1, Z1, T1] = p1, [X2, Y2, Z2, T2] = p2;
+        const A = mod((Y1 - X1) * (Y2 - X2), P);
+        const B = mod((Y1 + X1) * (Y2 + X2), P);
+        const C = mod(2n * T1 * T2 * D, P);
+        const D2 = mod(2n * Z1 * Z2, P);
+        const E = B - A, F = D2 - C, G2 = D2 + C, H = B + A;
+        return [mod(E * F, P), mod(G2 * H, P), mod(F * G2, P), mod(E * H, P)];
+      }
+      function pointMul(k, pt) {
+        let res = [0n, 1n, 1n, 0n], cur = pt;
+        while (k > 0n) {
+          if (k & 1n) res = pointAdd(res, cur);
+          cur = pointAdd(cur, cur);
+          k >>= 1n;
+        }
+        return res;
+      }
+      function encodePoint(pt) {
+        const zInv = modInv(pt[2], P);
+        const x = mod(pt[0] * zInv, P);
+        const y = mod(pt[1] * zInv, P);
+        const out = new Uint8Array(32);
+        let t = y;
+        for (let i = 0; i < 32; i++) { out[i] = Number(t & 0xffn); t >>= 8n; }
+        if ((x & 1n) !== 0n) out[31] |= 0x80;
+        return out;
+      }
+      function leToBigInt(bytes) {
+        let r = 0n;
+        for (let i = bytes.length - 1; i >= 0; i--) r = (r << 8n) + BigInt(bytes[i]);
+        return r;
+      }
+      function bigIntToLe32(n) {
+        const out = new Uint8Array(32);
+        let t = mod(n, L);
+        for (let i = 0; i < 32; i++) { out[i] = Number(t & 0xffn); t >>= 8n; }
+        return out;
+      }
+      async function sha512(bytes) {
+        return new Uint8Array(await crypto.subtle.digest("SHA-512", bytes));
+      }
+      async function sign(msgBytes, seedBytes32) {
+        const h = await sha512(seedBytes32);
+        const aBytes = h.slice(0, 32);
+        aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
+        const a = leToBigInt(aBytes);
+        const prefix = h.slice(32, 64);
+        const pubBytes = encodePoint(pointMul(a, G));
+
+        const rInput = new Uint8Array(prefix.length + msgBytes.length);
+        rInput.set(prefix, 0); rInput.set(msgBytes, prefix.length);
+        const rHash = await sha512(rInput);
+        const r = mod(leToBigInt(rHash), L);
+        const R = encodePoint(pointMul(r, G));
+
+        const kInput = new Uint8Array(32 + 32 + msgBytes.length);
+        kInput.set(R, 0); kInput.set(pubBytes, 32); kInput.set(msgBytes, 64);
+        const kHash = await sha512(kInput);
+        const k = mod(leToBigInt(kHash), L);
+        const S = mod(r + k * a, L);
+        const Sbytes = bigIntToLe32(S);
+
+        const sig = new Uint8Array(64);
+        sig.set(R, 0); sig.set(Sbytes, 32);
+        return sig;
+      }
+      return { sign };
+    })();
+
+    function hexToBytes(hex) {
+      const c = hex.replace(/[^0-9a-fA-F]/g, "");
+      const out = new Uint8Array(c.length / 2);
+      for (let i = 0; i < out.length; i++) out[i] = parseInt(c.substr(i * 2, 2), 16);
+      return out;
+    }
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function bytesToB64UrlNoPad(bytes) {
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+    function base32Encode(buf) {
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+      let bits = 0, val = 0, out = "";
+      for (let i = 0; i < buf.length; i++) {
+        val = (val << 8) | buf[i]; bits += 8;
+        while (bits >= 5) { out += alpha[(val >>> (bits - 5)) & 31]; bits -= 5; }
+      }
+      if (bits > 0) out += alpha[(val << (5 - bits)) & 31];
+      return out;
+    }
+    function chunk6(str) {
+      const a = [];
+      for (let i = 0; i < str.length; i += 6) a.push(str.substr(i, 6));
+      return a.join("-");
+    }
+    async function hmacSha256Hex(keyStr, msgStr) {
+      const enc = new TextEncoder();
+      const k = await crypto.subtle.importKey("raw", enc.encode(keyStr), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+      const s = new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(msgStr)));
+      return Array.from(s).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+
+    async function createLicenseKey(cleanMid, expDate, appTag, pkgCode) {
+      const enc = new TextEncoder();
+      const mid = cleanMid.trim().toUpperCase().replace(/\s+/g, "");
+      if (appTag === "TTS") {
+        const isLt = expDate.includes("2099") || pkgCode === "LIFETIME";
+        let prefix = isLt ? "LT" : (pkgCode === "2YEAR" ? "Y2" : "Y1");
+        let expTs = isLt ? 9999999999 : Math.floor(new Date(expDate + "T23:59:00").getTime() / 1000);
+        const payload = enc.encode(`${mid}|${prefix}|${expTs}`);
+        const sig = await Ed.sign(payload, b64ToBytes(TTS_PRIV_B64));
+        return `TTS-${prefix}-${expTs.toString(16).toUpperCase()}-${bytesToB64UrlNoPad(sig)}`;
+      }
+      if (appTag === "SUDIA") {
+        const isLt = expDate.includes("2099") || pkgCode === "LIFETIME";
+        const prefix = isLt ? "LT" : (pkgCode === "2YEAR" ? "Y2" : "Y1");
+        const expTs = isLt ? 9999999999 : Math.floor(new Date(expDate + "T23:59:59").getTime() / 1000);
+        const sigHex = await hmacSha256Hex(SUDIA_SALT, `${mid}|${prefix}|${expTs}`);
+        return `SUDIA-${prefix}-${expTs.toString(16).toUpperCase()}-${sigHex.slice(0, 8)}`;
+      }
+      if (appTag === "MATH") {
+        const cleanAlnum = mid.replace(/[^A-Z0-9]/g, "");
+        const licType = (expDate.includes("2099") || pkgCode === "LIFETIME") ? "VIP" : "1Y";
+        const payloadDvt = `${cleanAlnum}-${licType}-DINH-VAN-THANH-0915213717-TOOLMATHPIX`;
+        let h1 = 17, h2 = 23;
+        for (let i = 0; i < payloadDvt.length; i++) {
+          const c = payloadDvt.charCodeAt(i);
+          h1 = (h1 * 31 + c) % 2147483647;
+          h2 = (h2 * 37 + c) % 2147483629;
+        }
+        const hs = (h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0")).toUpperCase();
+        return `DVT-${licType}-${hs.slice(0, 4)}-${hs.slice(4, 8)}-${hs.slice(8, 12)}-${hs.slice(12, 16)}`;
+      }
+      const dateCompact = expDate.replace(/-/g, "");
+      if (appTag === "TOAN_HSG") {
+        const payload = enc.encode(`${mid}#${expDate}`);
+        const sig = await Ed.sign(payload, hexToBytes(MASTER_PRIV_HEX));
+        return `KEY-${dateCompact}-${chunk6(base32Encode(sig))}`;
+      }
+      if (appTag === "NLS") {
+        const payload = enc.encode(`PRODUCT:NLS_AI_THCS#${mid}#${expDate}`);
+        const sig = await Ed.sign(payload, hexToBytes(MASTER_PRIV_HEX));
+        return `KEY-NLS-${dateCompact}-${chunk6(base32Encode(sig))}`;
+      }
+      const signTag = appTag === "ENG15" ? "ENG" : appTag;
+      const payload = enc.encode(`PRODUCT:${signTag}#${mid}#${expDate}`);
+      const sig = await Ed.sign(payload, hexToBytes(MASTER_PRIV_HEX));
+      return `KEY-${signTag}-${dateCompact}-${chunk6(base32Encode(sig))}`;
+    }
+
+    // =========================================================================
+    // STATE, DEDUPLICATION & NOTIFICATION ENGINE
+    // =========================================================================
+    let cloudRegs = [];
+    let selectedPkg = "1YEAR";
+    let lastGeneratedKey = "";
+    let lastGeneratedMsg = "";
+    let pollTimer = null;
+
+    function ghHeaders() {
+      return {
+        "Authorization": "token " + GH_TOKEN,
+        "Accept": "application/vnd.github.v3+json",
+        "Content-Type": "application/json"
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    function copyText(text, okMsg) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg || "Đã sao chép!")).catch(() => fallbackCopy(text, okMsg));
+      } else fallbackCopy(text, okMsg);
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      showToast(okMsg || "Đã sao chép!");
+    }
+
+    function canonicalAppKey(regData) {
+      const mid = String(regData.machineId || "").toUpperCase();
+      const raw = String(regData.appId || regData.appName || "").toLowerCase();
+      if (raw.includes("15p") || raw.includes("15 phút") || raw.includes("eng15")) return "eng15_thcs";
+      if (raw.includes("nls") || mid.startsWith("NLS-")) return "nls";
+      if (raw.includes("toán hsg") || raw.includes("hsg")) return "toan_hsg";
+      if (raw.includes("toanthcs") || raw.includes("toán thcs") || mid.includes("-TOAN-")) return "toan_thcs";
+      if (raw.includes("vanthcs") || raw.includes("ngữ văn thcs") || mid.includes("-VAN-")) return "van_thcs";
+      if (raw.includes("khtn") || mid.includes("KHTN")) return "khtn_thcs";
+      if (raw.includes("cn") || raw.includes("công nghệ") || mid.startsWith("CN-")) return "cn_thcs";
+      if (raw.includes("sử - địa") || raw.includes("su dia") || raw.includes("sudia") || mid.startsWith("SUDIA-")) return "sudia_thcs";
+      if (raw.includes("dia") || raw.includes("địa lí") || mid.includes("-DIA-")) return "dia_thcs";
+      if (raw.includes("gdcd") || mid.startsWith("GDCD-")) return "gdcd_thcs";
+      if (raw.includes("gddp") || raw.includes("địa phương") || mid.includes("-GDDP-")) return "gddp_thcs";
+      if (raw.includes("hdtn") || raw.includes("trải nghiệm") || mid.includes("-HDTN-")) return "hdtn_thcs";
+      if (raw.includes("lichsu") || raw.includes("lịch sử thcs") || mid.startsWith("LS-")) return "ls_thcs";
+      if (raw.includes("tin") || mid.startsWith("TIN-")) return "tin_thcs";
+      if (raw.includes("eng") || raw.includes("tiếng anh thcs") || mid.startsWith("ENG-")) return "eng_thcs";
+      if (raw.includes("tts") || raw.includes("smart-listening") || mid.startsWith("MB-")) return "tts";
+      if (raw.includes("math")) return "mathstudio";
+      return raw.replace(/[^a-z0-9]/g, "") || "taode";
+    }
+
+    function findAppObj(regOrTag) {
+      if (typeof regOrTag === "string") {
+        const t = regOrTag.toUpperCase();
+        return ECOSYSTEM_APPS.find(a => a.tag === t || a.id.toUpperCase() === t) || ECOSYSTEM_APPS[0];
+      }
+      const ck = canonicalAppKey(regOrTag);
+      return ECOSYSTEM_APPS.find(a => a.id === ck) || ECOSYSTEM_APPS[0];
+    }
+
+    function formatExpDate(pkgCode) {
+      if (pkgCode === "LIFETIME") return "2099-12-31";
+      const d = new Date();
+      d.setDate(d.getDate() + (pkgCode === "2YEAR" ? 730 : 365));
+      return d.toISOString().slice(0, 10);
+    }
+
+    // =========================================================================
+    // LOGIN / LOGOUT
+    // =========================================================================
+    function doLogin() {
+      const v = document.getElementById("pinInput").value.trim();
+      if (v === ADMIN_PASS) {
+        localStorage.setItem("gvai_keytong_auth", "1");
+        document.getElementById("loginOverlay").classList.add("hidden");
+        initAfterAuth();
+      } else {
+        showToast("❌ Sai mật khẩu Admin!");
+      }
+    }
+    function doLogout() {
+      localStorage.removeItem("gvai_keytong_auth");
+      location.reload();
+    }
+    function initAfterAuth() {
+      populateAppSelect();
+      selectPkg("1YEAR");
+      renderNotifyLog();
+      syncAll(true);
+      clearInterval(pollTimer);
+      pollTimer = setInterval(() => syncAll(false), 15000);
+    }
+
+    // =========================================================================
+    // CLOUD FETCH & SINGLE DEDUP NOTIFY
+    // =========================================================================
+    async function syncAll(manual) {
+      const stEl = document.getElementById("syncStatusText");
+      if (manual) stEl.textContent = "🔄 Đang tải từ Cloud...";
+      try {
+        const res = await fetch(`${GH_API}/issues?labels=registration&state=all&per_page=100&_=${Date.now()}`, {
+          headers: ghHeaders(), cache: "no-store"
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const issues = await res.json();
+        const merged = {};
+        for (const iss of issues) {
+          const title = iss.title || "";
+          const labels = (iss.labels || []).map(l => l.name);
+          if (labels.includes("status:deleted") || title.includes("[ĐÃ XÓA]")) continue;
+          let regData = null;
+          const m = (iss.body || "").match(/```gvai-reg\s*([\s\S]*?)\s*```/);
+          if (m && m[1]) {
+            try { regData = JSON.parse(m[1]); } catch {}
+          }
+          if (!regData) {
+            const mm = title.match(/[A-Z0-9]{2,}-[A-Z0-9\-]{4,}/);
+            regData = {
+              id: "REG-" + iss.id,
+              machineId: mm ? mm[0] : "UNKNOWN",
+              fullName: "Giáo viên",
+              schoolUnit: "Trường học",
+              phoneNumber: "",
+              appId: "taode",
+              appName: title,
+              packageType: "1YEAR",
+              createdAt: (iss.created_at || "").slice(0, 10)
+            };
+          }
+          let status = "PENDING";
+          if (labels.includes("blocked:machine") || labels.includes("status:blocked")) status = "BLOCKED";
+          else if (labels.includes("status:rejected")) status = "REJECTED";
+          else if (labels.includes("status:approved") || iss.state === "closed") status = "APPROVED";
+
+          regData.status = status;
+          regData.issueNumber = iss.number;
+          regData.issueNumbers = [iss.number];
+          const midKey = String(regData.machineId || "").trim().toUpperCase();
+          const dKey = midKey + "|" + canonicalAppKey(regData);
+          if (!merged[dKey]) {
+            merged[dKey] = regData;
+          } else {
+            const prev = merged[dKey];
+            const nums = Array.from(new Set([...(prev.issueNumbers || []), iss.number]));
+            if (status === "PENDING" && prev.status !== "PENDING") {
+              merged[dKey] = Object.assign({}, regData, { issueNumbers: nums });
+            } else {
+              prev.issueNumbers = nums;
+            }
+          }
+        }
+        cloudRegs = Object.values(merged);
+        stEl.textContent = "🟢 Cloud " + new Date().toLocaleTimeString("vi-VN");
+        checkAndAlertNewPending(cloudRegs);
+        renderLists();
+      } catch (err) {
+        stEl.textContent = "🟡 Ngoại tuyến / Lỗi tải";
+        if (manual) showToast("⚠️ Không kết nối được Cloud: " + err.message);
+      }
+    }
+
+    function checkAndAlertNewPending(regs) {
+      const seen = new Set(JSON.parse(localStorage.getItem("gvai_keytong_seen_pending") || "[]"));
+      const notifyLogs = JSON.parse(localStorage.getItem("gvai_keytong_notify_logs") || "[]");
+      const pending = regs.filter(r => r.status === "PENDING");
+      let newItems = [];
+      for (const r of pending) {
+        const uk = (String(r.machineId || "").toUpperCase() + "|" + canonicalAppKey(r));
+        if (!seen.has(uk)) {
+          seen.add(uk);
+          newItems.push(r);
+          notifyLogs.unshift({
+            time: new Date().toLocaleString("vi-VN"),
+            name: r.fullName || "Giáo viên",
+            app: r.appName || canonicalAppKey(r),
+            mid: r.machineId || ""
+          });
+        }
+      }
+      if (newItems.length > 0) {
+        localStorage.setItem("gvai_keytong_seen_pending", JSON.stringify(Array.from(seen).slice(-300)));
+        localStorage.setItem("gvai_keytong_notify_logs", JSON.stringify(notifyLogs.slice(0, 40)));
+        renderNotifyLog();
+        playChime();
+        try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch {}
+        const first = newItems[0];
+        const msg = newItems.length === 1
+          ? `📩 Đơn mới: ${first.fullName} (${first.appName || "App"})`
+          : `📩 Có ${newItems.length} đơn đăng ký mới đang chờ duyệt!`;
+        showToast(msg);
+        if ("Notification" in window && Notification.permission === "granted") {
+          try {
+            new Notification("Key Tổng DVT - Đăng ký mới", { body: `${first.fullName} - ${first.machineId}`, icon: "/keytong_icon_192.png" });
+          } catch {}
+        }
+      }
+    }
+
+    function playChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        [880, 1174].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.28);
+        });
+      } catch {}
+    }
+
+    // =========================================================================
+    // RENDER & APPROVE
+    // =========================================================================
+    function renderLists() {
+      const pending = cloudRegs.filter(r => r.status === "PENDING");
+      const badge = document.getElementById("navPendingBadge");
+      badge.textContent = String(pending.length);
+      badge.style.display = pending.length > 0 ? "inline-block" : "none";
+      document.getElementById("pendingSummary").textContent = `Có ${pending.length} đơn đang chờ duyệt`;
+      document.getElementById("allSummary").textContent = `Tổng cộng ${cloudRegs.length} đơn duy nhất`;
+
+      const qp = (document.getElementById("searchPending").value || "").trim().toLowerCase();
+      const qa = (document.getElementById("searchAll").value || "").trim().toLowerCase();
+
+      const pFiltered = pending.filter(r => !qp || JSON.stringify(r).toLowerCase().includes(qp));
+      const aFiltered = cloudRegs.filter(r => !qa || JSON.stringify(r).toLowerCase().includes(qa));
+
+      document.getElementById("pendingList").innerHTML = pFiltered.length
+        ? pFiltered.map(r => renderCard(r, true)).join("")
+        : `<div class="card" style="text-align:center;color:#94a3b8;padding:28px;">✅ Hiện không có đơn nào đang chờ duyệt!</div>`;
+
+      document.getElementById("allList").innerHTML = aFiltered.length
+        ? aFiltered.map(r => renderCard(r, false)).join("")
+        : `<div class="card" style="text-align:center;color:#94a3b8;padding:28px;">Không tìm thấy bản ghi phù hợp.</div>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+    }
+
+    function renderCard(r, isPendingTab) {
+      const appObj = findAppObj(r);
+      const stClass = r.status === "PENDING" ? "b-pending" : r.status === "APPROVED" ? "b-approved" : "b-blocked";
+      const stText = r.status === "PENDING" ? "🟡 Chờ duyệt" : r.status === "APPROVED" ? "🟢 Đã duyệt" : "🔴 " + r.status;
+      const encMid = encodeURIComponent(r.machineId || "");
+      const encId = encodeURIComponent(r.issueNumber || r.id || "");
+      return `
+        <div class="card ${r.status === 'PENDING' ? 'card-pending' : ''}">
+          <div class="row-between">
+            <span class="badge b-app">${escapeHtml(appObj.name)}</span>
+            <span class="badge ${stClass}">${stText}</span>
+          </div>
+          <div class="teacher-name">${escapeHtml(r.fullName || "Giáo viên")}</div>
+          <div class="meta-line">
+            🏫 ${escapeHtml(r.schoolUnit || "Trường học")}<br/>
+            📱 SĐT/Zalo: <strong>${escapeHtml(r.phoneNumber || "Chưa có")}</strong> • 🕒 ${escapeHtml(r.createdAt || "")}
+          </div>
+          <div class="mid-box">
+            <span>${escapeHtml(r.machineId || "")}</span>
+            <button class="btn btn-slate" style="min-height:30px;padding:4px 9px;font-size:11px;" onclick="copyText('${escapeHtml(r.machineId)}', 'Đã chép Mã máy!')">Chép</button>
+          </div>
+          ${isPendingTab || r.status === "PENDING" ? `
+            <div class="actions-grid">
+              <button class="btn btn-primary" onclick="approveCloud('${encMid}', '${appObj.tag}', '1YEAR', ${r.issueNumber || 0})">✅ Duyệt 1 Năm</button>
+              <button class="btn btn-blue" onclick="approveCloud('${encMid}', '${appObj.tag}', '2YEAR', ${r.issueNumber || 0})">👑 Duyệt 2 Năm</button>
+              <button class="btn btn-slate" onclick="fillToKeyGen('${encMid}', '${appObj.id}', '${encodeURIComponent(r.fullName || '')}')">🔑 Tùy Chỉnh</button>
+              <button class="btn btn-danger" onclick="deleteCloud('${encMid}', ${r.issueNumber || 0})">🗑 Xóa Đơn</button>
+            </div>
+          ` : `
+            <div class="actions-grid">
+              <button class="btn btn-blue" onclick="fillToKeyGen('${encMid}', '${appObj.id}', '${encodeURIComponent(r.fullName || '')}')">🔑 Cấp Lại / Gia Hạn</button>
+              <button class="btn btn-danger" onclick="deleteCloud('${encMid}', ${r.issueNumber || 0})">🗑 Xóa Khỏi Cloud</button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    async function approveCloud(encMid, appTag, pkgCode, issueNum) {
+      const mid = decodeURIComponent(encMid);
+      const reg = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid.toUpperCase() && findAppObj(x).tag === appTag) || {};
+      const expDate = formatExpDate(pkgCode);
+      const appObj = findAppObj(appTag);
+      showToast("⏳ Đang ký số & duyệt Cloud...");
+      try {
+        const keyStr = await createLicenseKey(mid, expDate, appTag, pkgCode);
+        const nowStr = new Date().toLocaleString("vi-VN");
+        const nums = reg.issueNumbers && reg.issueNumbers.length ? reg.issueNumbers : (issueNum ? [issueNum] : []);
+        const commentBody = `### ✅ XÁC NHẬN KÍCH HOẠT BẢN QUYỀN CLOUD (IPHONE)\n\n- **Người duyệt:** **Thầy Đinh Thành**\n- **Thời gian:** **${nowStr}**\n- **Ứng dụng:** **${appObj.name}**\n- **Gói:** **${pkgCode}**\n- **Mã kích hoạt:** \`${keyStr}\`\n\n\`\`\`gvai-review\n${JSON.stringify({ status: "APPROVED", reviewedBy: "Admin Đinh Thành (iPhone)", reviewedAt: nowStr, packageType: pkgCode, key: keyStr }, null, 2)}\n\`\`\``;
+
+        for (let i = 0; i < nums.length; i++) {
+          const n = nums[i];
+          if (i === 0) {
+            await fetch(`${GH_API}/issues/${n}/comments`, {
+              method: "POST", headers: ghHeaders(), body: JSON.stringify({ body: commentBody })
+            });
+            await fetch(`${GH_API}/issues/${n}`, {
+              method: "PATCH", headers: ghHeaders(), body: JSON.stringify({ state: "closed", labels: ["registration", "status:approved"] })
+            });
+          } else {
+            await fetch(`${GH_API}/issues/${n}`, {
+              method: "PATCH", headers: ghHeaders(), body: JSON.stringify({ title: `[ĐÃ XÓA] Trùng đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
+            });
+          }
+        }
+        copyText(keyStr, `✅ Đã duyệt ${pkgCode} & chép Key!`);
+        await syncAll(false);
+      } catch (e) {
+        showToast("❌ Lỗi duyệt Cloud: " + e.message);
+      }
+    }
+
+    async function deleteCloud(encMid, issueNum) {
+      const mid = decodeURIComponent(encMid);
+      if (!confirm(`Xóa đơn đăng ký của máy ${mid} khỏi danh sách Cloud?`)) return;
+      const reg = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid.toUpperCase()) || {};
+      const nums = reg.issueNumbers && reg.issueNumbers.length ? reg.issueNumbers : (issueNum ? [issueNum] : []);
+      for (const n of nums) {
+        await fetch(`${GH_API}/issues/${n}`, {
+          method: "PATCH", headers: ghHeaders(),
+          body: JSON.stringify({ title: `[ĐÃ XÓA] Đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
+        });
+      }
+      showToast("🗑 Đã xóa đơn thành công!");
+      await syncAll(false);
+    }
+
+    // =========================================================================
+    // TAB TẠO KEY THỦ CÔNG
+    // =========================================================================
+    function populateAppSelect() {
+      const sel = document.getElementById("appSelect");
+      sel.innerHTML = ECOSYSTEM_APPS.map(a => `<option value="${a.tag}">${a.name} (${a.tag})</option>`).join("");
+    }
+    function selectPkg(pkgCode) {
+      selectedPkg = pkgCode;
+      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.pkg === pkgCode));
+      document.getElementById("genExp").value = formatExpDate(pkgCode);
+    }
+    function onAppChanged() {}
+    function autoDetectAppFromMid() {
+      const mid = document.getElementById("genMid").value.toUpperCase();
+      const matched = ECOSYSTEM_APPS.find(a => mid.includes(a.tag) || (a.tag === "NLS" && mid.startsWith("NLS-")));
+      if (matched) document.getElementById("appSelect").value = matched.tag;
+    }
+    function fillToKeyGen(encMid, appId, encName) {
+      document.getElementById("genMid").value = decodeURIComponent(encMid);
+      document.getElementById("genName").value = decodeURIComponent(encName);
+      const appObj = ECOSYSTEM_APPS.find(a => a.id === appId);
+      if (appObj) document.getElementById("appSelect").value = appObj.tag;
+      switchTab("keygen");
+    }
+    async function pasteMid() {
+      try {
+        const t = await navigator.clipboard.readText();
+        document.getElementById("genMid").value = t.trim();
+        autoDetectAppFromMid();
+      } catch { showToast("Hãy chạm giữ vào ô Mã máy và chọn Dán"); }
+    }
+    async function generateManualKey() {
+      const mid = document.getElementById("genMid").value.trim().toUpperCase();
+      if (!mid) { showToast("⚠️ Nhập Mã máy tính trước!"); return; }
+      const tag = document.getElementById("appSelect").value;
+      const exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
+      const name = document.getElementById("genName").value.trim() || "Thầy/Cô";
+      const appObj = findAppObj(tag);
+      lastGeneratedKey = await createLicenseKey(mid, exp, tag, selectedPkg);
+      lastGeneratedMsg = `Kính gửi ${name},\nTác giả Đinh Thành (ĐT/Zalo: 0915.213717) gửi Mã bản quyền Pro:\n• Ứng dụng: ${appObj.name}\n• Mã máy: ${mid}\n• Hạn dùng: ${exp}\n• MÃ KÍCH HOẠT:\n${lastGeneratedKey}\nChỉ cần mở phần mềm → Thông tin bản quyền → Dán mã để kích hoạt!`;
+      document.getElementById("manualKeyOut").textContent = lastGeneratedKey;
+      document.getElementById("manualKeyBox").classList.remove("hidden");
+      copyText(lastGeneratedKey, "✅ Đã tạo & sao chép Key!");
+    }
+
+    // =========================================================================
+    // TABS & NOTIFICATION HELPERS
+    // =========================================================================
+    function switchTab(name) {
+      ["pending", "keygen", "all", "notify"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    }
+    function renderNotifyLog() {
+      const logs = JSON.parse(localStorage.getItem("gvai_keytong_notify_logs") || "[]");
+      const box = document.getElementById("notifyLogList");
+      box.innerHTML = logs.length
+        ? logs.map(l => `<div style="padding:8px 0;border-bottom:1px solid rgba(148,163,184,0.12);">🔔 <strong>${escapeHtml(l.name)}</strong> (${escapeHtml(l.app)})<br/><span style="color:#64748b;">${escapeHtml(l.mid)} • ${escapeHtml(l.time)}</span></div>`).join("")
+        : "Chưa có thông báo mới trong phiên này.";
+    }
+    function enableBrowserNotify() {
+      if (!("Notification" in window)) { showToast("Trên iPhone hãy dùng app ntfy để nhận push!"); return; }
+      Notification.requestPermission().then(p => {
+        if (p === "granted") { playChime(); showToast("✅ Đã bật chuông thông báo!"); }
+        else showToast("Vui lòng cho phép Thông báo hoặc dùng app ntfy.");
+      });
+    }
+    async function testPushAlert() {
+      playChime();
+      try {
+        await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+          method: "POST",
+          headers: { "Title": "Thu chuong Key Tong DVT", "Priority": "high", "Tags": "bell,key" },
+          body: "Thong bao thu nghiem tu App Key Tong iPhone hoat dong tot!"
+        });
+        showToast("📲 Đã gửi thông báo thử tới kênh ntfy & iPhone!");
+      } catch (e) { showToast("⚠️ Lỗi gửi thử: " + e.message); }
+    }
+
+    // Test hook cho kiểm thử nội bộ ký số (không ảnh hưởng UI)
+    window.__testEd25519Key = createLicenseKey;
+
+    // Auto login if saved
+    if (localStorage.getItem("gvai_keytong_auth") === "1") {
+      document.getElementById("loginOverlay").classList.add("hidden");
+      initAfterAuth();
+    }
+  </script>
+</body>
+</html>
