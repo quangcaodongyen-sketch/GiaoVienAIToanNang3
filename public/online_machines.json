@@ -10,13 +10,13 @@
     "last_seen": "14:58:52 10/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://photographic-subtle-downloading-abc.trycloudflare.com",
+    "url": "http://192.168.1.16:8888",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796889783.161483,
-    "last_seen": "15:03:03 10/12/2026"
+    "timestamp": 1796889844.5241134,
+    "last_seen": "15:04:04 10/12/2026"
   }
 }
