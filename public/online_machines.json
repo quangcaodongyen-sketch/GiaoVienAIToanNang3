@@ -10,13 +10,13 @@
     "last_seen": "15:49:02 10/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://stripes-seq-thoughts-declared.trycloudflare.com",
+    "url": "https://patch-die-lambda-integral.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796892755.7250166,
-    "last_seen": "15:52:35 10/12/2026"
+    "timestamp": 1796892790.3053203,
+    "last_seen": "15:53:10 10/12/2026"
   }
 }
