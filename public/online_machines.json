@@ -10,13 +10,13 @@
     "last_seen": "16:29:55 10/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.16:8888",
+    "url": "https://wiley-wishing-photographic-county.trycloudflare.com",
     "local_ip": "192.168.1.16",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796916576.733366,
-    "last_seen": "22:29:36 10/12/2026"
+    "timestamp": 1796916589.6618931,
+    "last_seen": "22:29:49 10/12/2026"
   }
 }
