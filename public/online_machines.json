@@ -11,12 +11,12 @@
   },
   "DVT-0EE2-9995": {
     "url": "https://detective-exchange-cheap-oakland.trycloudflare.com",
-    "local_ip": "192.168.1.16",
+    "local_ip": "10.7.0.132",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796915429.2060895,
-    "last_seen": "22:10:29 10/12/2026"
+    "timestamp": 1796915557.2136674,
+    "last_seen": "22:12:37 10/12/2026"
   }
 }
