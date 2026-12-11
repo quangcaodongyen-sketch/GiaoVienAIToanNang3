@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://texture-tulsa-structural-favors.trycloudflare.com",
+    "url": "http://192.168.100.27:8888",
     "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796953399.887178,
-    "last_seen": "08:43:19 11/12/2026"
+    "timestamp": 1796955194.763812,
+    "last_seen": "09:13:14 11/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://wiley-wishing-photographic-county.trycloudflare.com",
