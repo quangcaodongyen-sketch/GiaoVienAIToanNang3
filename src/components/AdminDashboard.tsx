@@ -169,6 +169,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
   const [isDirectApproving, setIsDirectApproving] = useState(false);
   const [showDirectForm, setShowDirectForm] = useState(true);
   const [showKeyGenDropdown, setShowKeyGenDropdown] = useState(false);
+  const [showIphoneQrModal, setShowIphoneQrModal] = useState(false);
 
   // Tự động nhận diện ứng dụng từ tiền tố mã máy tính khi nhập hoặc dán
   const handleDirectMidChange = (val: string) => {
@@ -2245,15 +2246,15 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
           </div>
 
           <div className="flex items-center gap-2">
-            <a
-              href="/keytong.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white border border-sky-300/60 transition-all flex items-center gap-1.5 text-xs font-black shadow-md"
-              title="Mở App Tạo Key Tổng độc lập cho iPhone (PWA - Cài ra màn hình chính & nhận thông báo)"
+            <button
+              type="button"
+              onClick={() => setShowIphoneQrModal(true)}
+              className="px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white border border-sky-300/60 transition-all flex items-center gap-1.5 text-xs font-black shadow-md cursor-pointer"
+              title="Quét QR & lấy link cài App Key Tổng lên màn hình chính iPhone (Safari)"
             >
-              <span>📱 App Key iPhone</span>
-            </a>
+              <Smartphone className="w-4 h-4" />
+              <span>📱 QR App Key iPhone</span>
+            </button>
 
             {/* NÚT KHÓA / MỞ KHÓA WEB (NÂNG CẤP BẢO TRÌ) */}
             <button
@@ -8209,6 +8210,88 @@ Tác quyền: Tác giả Đinh Thành, ĐT: 0915.213717 - Hotline/Zalo: 0915.213
                 >
                   Đóng Cửa Sổ
                 </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL QR CODE & LINK CÀI APP KEY TỔNG TRÊN IPHONE SAFARI */}
+        {showIphoneQrModal && (
+          <div
+            className="fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setShowIphoneQrModal(false)}
+          >
+            <div
+              className="w-full max-w-md bg-slate-900 border border-sky-500/40 rounded-2xl shadow-2xl p-5 text-slate-100"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <Smartphone className="w-5 h-5 text-sky-400" />
+                  <h3 className="text-base font-black text-amber-300">
+                    APP KEY TỔNG TRÊN IPHONE (SAFARI)
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowIphoneQrModal(false)}
+                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <p className="text-xs text-slate-300 mb-3 text-center">
+                Dùng Camera iPhone quét mã QR dưới đây để mở bằng <strong>Safari</strong> và thêm vào màn hình chính:
+              </p>
+
+              <div className="bg-white p-3 rounded-2xl w-52 h-52 mx-auto mb-3 shadow-lg flex items-center justify-center">
+                <img
+                  src="/qr_keytong_iphone.png"
+                  alt="QR App Key Tổng DVT iPhone"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="bg-slate-950 border border-slate-700 rounded-xl p-2.5 flex items-center justify-between gap-2 mb-3">
+                <code className="text-xs text-emerald-400 truncate select-all">
+                  https://www.dekiemtraso.com/keytong.html
+                </code>
+                <button
+                  type="button"
+                  onClick={() => handleCopyTextWithNotice('https://www.dekiemtraso.com/keytong.html', 'Đã chép Link App Key Tổng!')}
+                  className="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Chép Link</span>
+                </button>
+              </div>
+
+              <div className="bg-slate-950/70 border border-sky-500/25 rounded-xl p-3 text-xs text-slate-300 space-y-1 mb-4">
+                <p className="font-bold text-sky-300">📲 Hướng dẫn cài App ra Màn hình chính iPhone:</p>
+                <p>1. Mở Camera iPhone quét mã QR → bấm mở bằng <strong>Safari</strong>.</p>
+                <p>2. Bấm biểu tượng <strong>Chia sẻ (⎋)</strong> ở thanh dưới màn hình Safari.</p>
+                <p>3. Chọn <strong>Thêm vào MH chính</strong> (Add to Home Screen) → bấm <strong>Thêm</strong>.</p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <a
+                  href="/keytong.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black text-center flex items-center justify-center gap-1.5"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Mở App Key Tổng</span>
+                </a>
+                <a
+                  href="/qr_keytong_iphone.png"
+                  download="QR_Key_Tong_DVT_iPhone.png"
+                  className="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold text-center flex items-center justify-center gap-1.5 border border-slate-700"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Tải Ảnh QR</span>
+                </a>
               </div>
             </div>
           </div>

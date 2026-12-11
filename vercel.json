@@ -256,6 +256,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/keytong",
+      "destination": "/keytong.html"
+    },
+    {
+      "source": "/keytong/",
+      "destination": "/keytong.html"
+    },
+    {
       "source": "/admin",
       "destination": "/index.html"
     },
