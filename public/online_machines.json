@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "http://192.168.100.27:8888",
+    "url": "https://quality-mas-equipment-define.trycloudflare.com",
     "local_ip": "192.168.100.27",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796955194.763812,
-    "last_seen": "09:13:14 11/12/2026"
+    "timestamp": 1796955211.3843784,
+    "last_seen": "09:13:31 11/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://wiley-wishing-photographic-county.trycloudflare.com",
