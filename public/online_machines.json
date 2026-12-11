@@ -1,13 +1,13 @@
 {
   "DVT-23A9-CB7E": {
-    "url": "https://sierra-buffalo-pale-mas.trycloudflare.com",
-    "local_ip": "192.168.100.27",
+    "url": "https://api.trycloudflare.com",
+    "local_ip": "127.0.0.1",
     "port": 8888,
     "computer_name": "Thanh",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1796950722.2967787,
-    "last_seen": "07:58:42 11/12/2026"
+    "timestamp": 1796951990.7688534,
+    "last_seen": "08:19:50 11/12/2026"
   },
   "DVT-0EE2-9995": {
     "url": "https://wiley-wishing-photographic-county.trycloudflare.com",
