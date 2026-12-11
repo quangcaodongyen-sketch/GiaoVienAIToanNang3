@@ -189,6 +189,27 @@
       display: inline-block; margin: 10px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
     .qr-box img { width: 210px; height: 210px; display: block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .stat-box {
+      background: #111c33; border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 4px; text-align: center;
+    }
+    .stat-num { font-size: 17px; font-weight: 900; color: #f8fafc; line-height: 1.1; }
+    .stat-lbl { font-size: 10px; color: #94a3b8; font-weight: 700; margin-top: 2px; }
+    .online-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 999px;
+      background: #10b981; box-shadow: 0 0 8px #10b981; margin-right: 4px;
+    }
+    .app-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #0b1326; border: 1px solid rgba(56,189,248,0.2); border-radius: 10px;
+      padding: 6px 9px; margin-top: 6px; font-size: 12px;
+    }
+    .update-banner {
+      background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(2,132,199,0.28));
+      border: 1px solid #34d399; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #ecfdf5;
+    }
   </style>
 </head>
 <body>
@@ -272,6 +293,12 @@
   </header>
 
   <main class="container">
+    <!-- BANNER TỰ CẬP NHẬT PHIÊN BẢN MỚI -->
+    <div id="updateBanner" class="update-banner hidden">
+      <span id="updateBannerText">✨ Đang có bản cập nhật mới cho App Key Tổng...</span>
+      <button class="btn btn-primary" style="min-height:32px;padding:5px 10px;font-size:11px;" onclick="applyAppUpdate()">🔄 Cập nhật</button>
+    </div>
+
     <!-- BANNER HƯỚNG DẪN CÀI TRÊN SAFARI (CHỈ HIỆN KHI CHƯA ADD TO HOME SCREEN) -->
     <div id="iosInstallBanner" class="ios-banner hidden">
       <div>
@@ -370,19 +397,28 @@
       </div>
     </section>
 
-    <!-- TAB 3: TẤT CẢ CLOUD -->
+    <!-- TAB 3: QUẢN LÝ MÁY ĐÃ CÀI (TỰ ĐỘNG ĐỒNG BỘ TẤT CẢ NGUỒN CLOUD) -->
     <section id="tab-all" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num" id="statTotalMachines">0</div><div class="stat-lbl">Tổng máy</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#34d399;" id="statProMachines">0</div><div class="stat-lbl">Đã Pro</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#38bdf8;" id="statOnlineMachines">0</div><div class="stat-lbl">Online/Thử</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#fb7185;" id="statBlockedMachines">0</div><div class="stat-lbl">Đã khóa</div></div>
+      </div>
       <div class="search-bar">
-        <input id="searchAll" class="inp" type="search" placeholder="🔍 Tìm trong tất cả đơn trên Cloud..." oninput="renderLists()" />
+        <input id="searchAll" class="inp" type="search" placeholder="🔍 Tìm mã máy, tên GV, trường, SĐT, app..." oninput="renderLists()" />
       </div>
       <div class="filter-chips">
         <button class="chip active" data-filter="ALL" onclick="setCloudFilter('ALL')">Tất cả</button>
+        <button class="chip" data-filter="ONLINE" onclick="setCloudFilter('ONLINE')">🟢 Online</button>
+        <button class="chip" data-filter="APPROVED" onclick="setCloudFilter('APPROVED')">💎 Đã Pro</button>
         <button class="chip" data-filter="PENDING" onclick="setCloudFilter('PENDING')">🟡 Chờ duyệt</button>
-        <button class="chip" data-filter="APPROVED" onclick="setCloudFilter('APPROVED')">🟢 Đã duyệt</button>
-        <button class="chip" data-filter="BLOCKED" onclick="setCloudFilter('BLOCKED')">🔴 Khóa/Từ chối</button>
+        <button class="chip" data-filter="TRIAL" onclick="setCloudFilter('TRIAL')">⏳ Dùng thử</button>
+        <button class="chip" data-filter="BLOCKED" onclick="setCloudFilter('BLOCKED')">⛔ Đã khóa</button>
       </div>
       <div class="status-strip">
-        <span id="allSummary">Tất cả đơn trên Cloud</span>
+        <span id="allSummary">Đang tải danh sách máy đã cài...</span>
+        <span style="color:#38bdf8;font-weight:700;">🔄 Tự cập nhật 12s</span>
       </div>
       <div id="allList"></div>
     </section>
@@ -444,8 +480,9 @@
       <span>Tạo Key</span>
     </button>
     <button class="nav-btn" data-tab="all" onclick="switchTab('all')">
-      <span class="nav-icon">🌐</span>
-      <span>Cloud</span>
+      <span class="nav-badge" id="navMachinesBadge" style="background:#0284c7;">0</span>
+      <span class="nav-icon">🖥️</span>
+      <span>Máy đã cài</span>
     </button>
     <button class="nav-btn" data-tab="notify" onclick="switchTab('notify')">
       <span class="nav-icon">🔔</span>
@@ -836,7 +873,12 @@
     // =========================================================================
     // STATE, DEDUPLICATION & NOTIFICATION ENGINE
     // =========================================================================
+    const APP_VERSION = "2026.12.11.2";
     let cloudRegs = [];
+    let installedMachines = [];
+    let onlineMap = {};
+    let blockedMap = {};
+    let trialAnchorsMap = {};
     let selectedPkg = "1YEAR";
     let cloudStatusFilter = "ALL";
     let lastGeneratedKey = "";
@@ -844,6 +886,8 @@
     let lastModalKey = "";
     let lastModalMsg = "";
     let pollTimer = null;
+    let updateTimer = null;
+    let pendingUpdateVersion = null;
 
     function ghHeaders() {
       return {
@@ -982,24 +1026,205 @@
       renderNotifyLog();
       checkIosInstallBanner();
       syncAll(true);
+      checkAppAutoUpdate();
       clearInterval(pollTimer);
-      pollTimer = setInterval(() => syncAll(false), 15000);
+      clearInterval(updateTimer);
+      pollTimer = setInterval(() => syncAll(false), 12000);
+      updateTimer = setInterval(() => checkAppAutoUpdate(), 45000);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && localStorage.getItem("gvai_keytong_auth") === "1") {
+        syncAll(false);
+        checkAppAutoUpdate();
+      }
+    });
+
+    async function checkAppAutoUpdate() {
+      try {
+        const res = await fetch(`/version_keytong.json?_=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const info = await res.json();
+        if (info && info.version && info.version !== APP_VERSION) {
+          pendingUpdateVersion = info.version;
+          const b = document.getElementById("updateBanner");
+          document.getElementById("updateBannerText").textContent = `✨ Đã có bản mới v${info.version} — Tự cập nhật sau 2 giây...`;
+          b.classList.remove("hidden");
+          setTimeout(() => applyAppUpdate(), 2000);
+        }
+      } catch {}
+    }
+    function applyAppUpdate() {
+      const v = pendingUpdateVersion || Date.now();
+      location.replace(`${location.pathname}?v=${encodeURIComponent(v)}`);
+    }
+
+    async function fetchRepoJson(pathName) {
+      try {
+        const ghRes = await fetch(`${GH_API}/contents/public/${pathName}?_=${Date.now()}`, {
+          headers: {
+            "Authorization": "token " + GH_TOKEN,
+            "Accept": "application/vnd.github.v3.raw"
+          },
+          cache: "no-store"
+        });
+        if (ghRes.ok) return await ghRes.json();
+      } catch {}
+      try {
+        const webRes = await fetch(`/${pathName}?_=${Date.now()}`, { cache: "no-store" });
+        if (webRes.ok) return await webRes.json();
+      } catch {}
+      return null;
+    }
+
+    async function fetchIssuesByLabel(label, state, maxPages) {
+      const all = [];
+      for (let page = 1; page <= (maxPages || 2); page++) {
+        const qLabel = label ? `labels=${encodeURIComponent(label)}&` : "";
+        const res = await fetch(`${GH_API}/issues?${qLabel}state=${state || "all"}&per_page=100&page=${page}&_=${Date.now()}`, {
+          headers: ghHeaders(), cache: "no-store"
+        });
+        if (!res.ok) break;
+        const arr = await res.json();
+        if (!Array.isArray(arr) || arr.length === 0) break;
+        all.push(...arr);
+        if (arr.length < 100) break;
+      }
+      return all;
     }
 
     // =========================================================================
-    // CLOUD FETCH, UPSERT & SINGLE DEDUP NOTIFY
+    // CLOUD FETCH, INSTALLED MACHINES AGGREGATOR & SINGLE DEDUP NOTIFY
     // =========================================================================
     async function syncAll(manual) {
       const stEl = document.getElementById("syncStatusText");
-      if (manual) stEl.textContent = "🔄 Đang tải từ Cloud...";
+      if (manual) stEl.textContent = "🔄 Đang tải toàn bộ máy & Cloud...";
       try {
-        const res = await fetch(`${GH_API}/issues?labels=registration&state=all&per_page=100&_=${Date.now()}`, {
-          headers: ghHeaders(), cache: "no-store"
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const issues = await res.json();
+        const [regIssues, blockedIssues, netIssues, onlineJson, cloudJson, trialJson, approvedJson, kidoJson] = await Promise.all([
+          fetchIssuesByLabel("registration", "all", 3),
+          fetchIssuesByLabel("blocked:machine", "open", 1),
+          fetchIssuesByLabel("netdvt-online", "all", 1),
+          fetchRepoJson("online_machines.json"),
+          fetchRepoJson("cloud_registrations.json"),
+          fetchRepoJson("trial_anchors.json"),
+          fetchRepoJson("approved_licenses.json"),
+          fetchRepoJson("kidodesk_registrations.json")
+        ]);
+
+        // 1. Bản đồ máy bị khóa
+        blockedMap = {};
+        for (const bIss of (blockedIssues || [])) {
+          const m = (bIss.body || "").match(/```gvai-blocked\s*([\s\S]*?)\s*```/);
+          let bMid = "";
+          let bReason = "Khóa bởi Admin";
+          let bAt = (bIss.created_at || "").slice(0, 10);
+          if (m && m[1]) {
+            try {
+              const obj = JSON.parse(m[1]);
+              bMid = (obj.machineId || "").toUpperCase().trim();
+              bReason = obj.reason || bReason;
+              bAt = obj.blockedAt || bAt;
+            } catch {}
+          }
+          if (!bMid) {
+            const mm = (bIss.title || "").match(/[A-Z0-9]{2,}-[A-Z0-9\-]{4,}/);
+            if (mm) bMid = mm[0].toUpperCase();
+          }
+          if (bMid) {
+            blockedMap[bMid] = { machineId: bMid, reason: bReason, blockedAt: bAt, issueNumber: bIss.number };
+          }
+        }
+
+        // 2. Bản đồ máy Online trực tiếp
+        onlineMap = {};
+        if (onlineJson && typeof onlineJson === "object" && !Array.isArray(onlineJson)) {
+          for (const [midKeyRaw, info] of Object.entries(onlineJson)) {
+            const mk = midKeyRaw.toUpperCase().trim();
+            const tsMs = (info.timestamp || 0) * 1000;
+            const isRecent = tsMs > 0 && (Date.now() - tsMs) < 20 * 60 * 1000;
+            onlineMap[mk] = {
+              machineId: mk,
+              computerName: info.computer_name || "PC",
+              localIp: info.local_ip || "",
+              appVersion: info.app_version || "",
+              lastSeen: info.last_seen || "",
+              isOnline: info.status === "ONLINE" && isRecent,
+              url: info.url || ""
+            };
+          }
+        }
+        for (const nIss of (netIssues || [])) {
+          const cleanTitle = (nIss.title || "").replace(/^\[[^\]]+\]\s*/, "");
+          const mm = cleanTitle.match(/[A-Z0-9]{2,}-[A-Z0-9\-]{4,}/);
+          if (mm) {
+            const mk = mm[0].toUpperCase();
+            if (!onlineMap[mk]) {
+              onlineMap[mk] = {
+                machineId: mk,
+                computerName: cleanTitle.split(" - ").slice(1).join(" - ") || "Windows PC",
+                localIp: "",
+                appVersion: "",
+                lastSeen: (nIss.updated_at || nIss.created_at || "").slice(0, 16).replace("T", " "),
+                isOnline: nIss.state === "open",
+                url: ""
+              };
+            }
+          }
+        }
+
+        // 3. Bản đồ Trial Anchors
+        trialAnchorsMap = {};
+        if (trialJson && typeof trialJson === "object" && !Array.isArray(trialJson)) {
+          for (const [mkRaw, info] of Object.entries(trialJson)) {
+            trialAnchorsMap[mkRaw.toUpperCase().trim()] = info;
+          }
+        }
+
+        // 4. Tổng hợp đơn đăng ký từ Issues + cloud_registrations.json + approved_licenses.json + kidodesk_registrations.json
         const merged = {};
-        for (const iss of issues) {
+        const addRegRecord = (regData, status, issNum, approvedTimeMs) => {
+          const midKey = String(regData.machineId || "").trim().toUpperCase();
+          if (!midKey || midKey === "UNKNOWN") return;
+          regData.machineId = midKey;
+          regData.status = blockedMap[midKey] ? "BLOCKED" : status;
+          if (issNum) {
+            regData.issueNumber = issNum;
+            regData.issueNumbers = [issNum];
+          }
+          if (regData.status === "APPROVED" && approvedTimeMs) {
+            const pkg = String(regData.packageType || "1YEAR").toUpperCase();
+            if (pkg === "LIFETIME") {
+              regData.expiryDateStr = "Vĩnh viễn";
+              regData.daysRemaining = 99999;
+            } else {
+              const dur = pkg === "3YEAR" ? 1095 : (pkg === "2YEAR" ? 730 : 365);
+              const expMs = approvedTimeMs + dur * 86400 * 1000;
+              regData.daysRemaining = Math.max(0, Math.ceil((expMs - Date.now()) / (86400 * 1000)));
+              if (!regData.expiryDateStr) {
+                regData.expiryDateStr = new Date(expMs).toISOString().slice(0, 10);
+              }
+            }
+          }
+
+          const dKey = midKey + "|" + canonicalAppKey(regData);
+          if (!merged[dKey]) {
+            merged[dKey] = regData;
+          } else {
+            const prev = merged[dKey];
+            const nums = Array.from(new Set([...(prev.issueNumbers || []), ...(regData.issueNumbers || [])]));
+            if (regData.status === "PENDING" && prev.status !== "PENDING") {
+              merged[dKey] = Object.assign({}, regData, { issueNumbers: nums });
+            } else if (prev.status !== "APPROVED" && regData.status === "APPROVED") {
+              merged[dKey] = Object.assign({}, prev, regData, { issueNumbers: nums });
+            } else {
+              prev.issueNumbers = nums;
+              if (!prev.licenseKey && regData.licenseKey) prev.licenseKey = regData.licenseKey;
+              if (!prev.phoneNumber && regData.phoneNumber) prev.phoneNumber = regData.phoneNumber;
+            }
+          }
+        };
+
+        for (const iss of (regIssues || [])) {
           const title = iss.title || "";
           const labels = (iss.labels || []).map(l => l.name);
           if (labels.includes("status:deleted") || title.includes("[ĐÃ XÓA]")) continue;
@@ -1024,28 +1249,109 @@
           }
           let status = "PENDING";
           if (labels.includes("blocked:machine") || labels.includes("status:blocked")) status = "BLOCKED";
-          else if (labels.includes("status:rejected")) status = "REJECTED";
+          else if (labels.includes("status:rejected") || labels.includes("status:revoked")) status = "REJECTED";
           else if (labels.includes("status:approved") || iss.state === "closed") status = "APPROVED";
 
-          regData.status = status;
-          regData.issueNumber = iss.number;
-          regData.issueNumbers = [iss.number];
-          const midKey = String(regData.machineId || "").trim().toUpperCase();
-          const dKey = midKey + "|" + canonicalAppKey(regData);
-          if (!merged[dKey]) {
-            merged[dKey] = regData;
-          } else {
-            const prev = merged[dKey];
-            const nums = Array.from(new Set([...(prev.issueNumbers || []), iss.number]));
-            if (status === "PENDING" && prev.status !== "PENDING") {
-              merged[dKey] = Object.assign({}, regData, { issueNumbers: nums });
-            } else {
-              prev.issueNumbers = nums;
-            }
+          const appTime = new Date(iss.closed_at || iss.updated_at || iss.created_at).getTime();
+          addRegRecord(regData, status, iss.number, appTime);
+        }
+
+        if (Array.isArray(cloudJson)) {
+          for (const item of cloudJson) {
+            const st = item.status === "APPROVED" ? "APPROVED" : (item.status === "REJECTED" ? "REJECTED" : "PENDING");
+            addRegRecord(Object.assign({}, item, { licenseKey: item.licenseKey || item.key || "" }), st, null, Date.now() - 86400000);
           }
         }
+        if (Array.isArray(approvedJson)) {
+          for (const item of approvedJson) {
+            addRegRecord({
+              machineId: item.machine_id,
+              fullName: item.fullname || "Người dùng KidoDesk",
+              phoneNumber: item.phone || "",
+              schoolUnit: "KidoDesk Pro",
+              appId: "kidodesk",
+              appName: item.tier_name || "DT KidoDesk Pro",
+              packageType: item.tier === "YEAR3" ? "3YEAR" : (item.tier === "YEAR2" ? "2YEAR" : "1YEAR"),
+              licenseKey: item.license_key || "",
+              createdAt: item.approved_at || ""
+            }, item.revoked ? "BLOCKED" : "APPROVED", null, Date.now());
+          }
+        }
+        if (Array.isArray(kidoJson)) {
+          for (const item of kidoJson) {
+            addRegRecord({
+              machineId: item.machine_id,
+              fullName: item.fullname || "Người dùng KidoDesk",
+              phoneNumber: item.phone || "",
+              schoolUnit: "KidoDesk Pro",
+              appId: "kidodesk",
+              appName: item.tier_name || "DT KidoDesk Pro",
+              packageType: item.tier === "YEAR3" ? "3YEAR" : "1YEAR",
+              licenseKey: item.license_key || "",
+              createdAt: item.createdAt || ""
+            }, item.status === "APPROVED" ? "APPROVED" : "PENDING", null, Date.now());
+          }
+        }
+
         cloudRegs = Object.values(merged);
-        stEl.textContent = "🟢 Cloud " + new Date().toLocaleTimeString("vi-VN");
+
+        // 5. Gộp thành Danh sách Máy Đã Cài (gom theo từng Mã máy duy nhất)
+        const machMap = {};
+        const ensureMachine = (mid) => {
+          const mk = mid.toUpperCase().trim();
+          if (!machMap[mk]) {
+            const on = onlineMap[mk];
+            const tr = trialAnchorsMap[mk];
+            const bl = blockedMap[mk];
+            machMap[mk] = {
+              machineId: mk,
+              fullName: (on && on.computerName) || "Giáo viên",
+              schoolUnit: "",
+              phoneNumber: "",
+              lastSeen: (on && on.lastSeen) || (tr && tr.recorded_at) || "",
+              isOnline: Boolean(on && on.isOnline),
+              localIp: (on && on.localIp) || "",
+              appVersion: (on && on.appVersion) || "",
+              isBlocked: Boolean(bl),
+              blockedInfo: bl || null,
+              trialInfo: tr || null,
+              apps: []
+            };
+          }
+          return machMap[mk];
+        };
+
+        for (const r of cloudRegs) {
+          const mObj = ensureMachine(r.machineId);
+          if (r.fullName && r.fullName !== "Giáo viên") mObj.fullName = r.fullName;
+          if (r.schoolUnit && (!mObj.schoolUnit || mObj.schoolUnit === "Trường học")) mObj.schoolUnit = r.schoolUnit;
+          if (r.phoneNumber && !mObj.phoneNumber) mObj.phoneNumber = r.phoneNumber;
+          if (!mObj.lastSeen && r.createdAt) mObj.lastSeen = r.createdAt;
+          if (r.status === "BLOCKED") mObj.isBlocked = true;
+          const appObj = findAppObj(r);
+          mObj.apps.push({
+            appId: appObj.id,
+            appTag: appObj.tag,
+            appName: r.appName || appObj.name,
+            status: r.status,
+            packageType: r.packageType,
+            daysRemaining: r.daysRemaining,
+            expiryDateStr: r.expiryDateStr,
+            licenseKey: r.licenseKey || r.key || "",
+            issueNumber: r.issueNumber || 0,
+            issueNumbers: r.issueNumbers || []
+          });
+        }
+        for (const mk of Object.keys(onlineMap)) ensureMachine(mk);
+        for (const mk of Object.keys(trialAnchorsMap)) ensureMachine(mk);
+        for (const mk of Object.keys(blockedMap)) ensureMachine(mk);
+
+        installedMachines = Object.values(machMap).sort((a, b) => {
+          const score = (m) => (m.apps.some(x => x.status === "PENDING") ? 4 : m.isOnline ? 3 : m.apps.some(x => x.status === "APPROVED") ? 2 : 1);
+          return score(b) - score(a);
+        });
+
+        stEl.textContent = `🟢 ${installedMachines.length} máy • ${new Date().toLocaleTimeString("vi-VN")}`;
         checkAndAlertNewPending(cloudRegs);
         renderLists();
       } catch (err) {
@@ -1077,7 +1383,7 @@
         localStorage.setItem("gvai_keytong_notify_logs", JSON.stringify(notifyLogs.slice(0, 40)));
         renderNotifyLog();
         playChime();
-        try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch {}
+        try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([120, 80, 120]); } catch {}
         const first = newItems[0];
         const msg = newItems.length === 1
           ? `📩 Đơn mới: ${first.fullName} (${first.appName || "App"})`
@@ -1125,24 +1431,137 @@
       badge.style.display = pending.length > 0 ? "inline-block" : "none";
       document.getElementById("pendingSummary").textContent = `Có ${pending.length} đơn đang chờ duyệt`;
 
+      const mBadge = document.getElementById("navMachinesBadge");
+      mBadge.textContent = String(installedMachines.length);
+      mBadge.style.display = installedMachines.length > 0 ? "inline-block" : "none";
+
+      // Thống kê Tab Máy đã cài
+      const proCount = installedMachines.filter(m => !m.isBlocked && m.apps.some(a => a.status === "APPROVED")).length;
+      const onlineOrTrialCount = installedMachines.filter(m => !m.isBlocked && (m.isOnline || m.trialInfo || m.apps.length === 0)).length;
+      const blockedCount = installedMachines.filter(m => m.isBlocked).length;
+      document.getElementById("statTotalMachines").textContent = String(installedMachines.length);
+      document.getElementById("statProMachines").textContent = String(proCount);
+      document.getElementById("statOnlineMachines").textContent = String(onlineOrTrialCount);
+      document.getElementById("statBlockedMachines").textContent = String(blockedCount);
+
       const qp = (document.getElementById("searchPending").value || "").trim().toLowerCase();
       const qa = (document.getElementById("searchAll").value || "").trim().toLowerCase();
 
       const pFiltered = pending.filter(r => !qp || JSON.stringify(r).toLowerCase().includes(qp));
-      const aFiltered = cloudRegs.filter(r => {
-        const stOk = cloudStatusFilter === "ALL" || r.status === cloudStatusFilter || (cloudStatusFilter === "BLOCKED" && (r.status === "BLOCKED" || r.status === "REJECTED"));
-        const qOk = !qa || JSON.stringify(r).toLowerCase().includes(qa);
+      const mFiltered = installedMachines.filter(m => {
+        const hasAppStatus = (st) => m.apps.some(a => a.status === st);
+        let stOk = true;
+        if (cloudStatusFilter === "ONLINE") stOk = m.isOnline;
+        else if (cloudStatusFilter === "APPROVED") stOk = !m.isBlocked && hasAppStatus("APPROVED");
+        else if (cloudStatusFilter === "PENDING") stOk = hasAppStatus("PENDING");
+        else if (cloudStatusFilter === "TRIAL") stOk = !m.isBlocked && (Boolean(m.trialInfo) || (!hasAppStatus("APPROVED") && !hasAppStatus("PENDING")));
+        else if (cloudStatusFilter === "BLOCKED") stOk = m.isBlocked || hasAppStatus("REJECTED");
+        const qOk = !qa || JSON.stringify(m).toLowerCase().includes(qa);
         return stOk && qOk;
       });
-      document.getElementById("allSummary").textContent = `Hiển thị ${aFiltered.length} / ${cloudRegs.length} đơn trên Cloud`;
+      document.getElementById("allSummary").textContent = `Hiển thị ${mFiltered.length} / ${installedMachines.length} máy đã cài`;
 
       document.getElementById("pendingList").innerHTML = pFiltered.length
         ? pFiltered.map(r => renderCard(r, true)).join("")
         : `<div class="card" style="text-align:center;color:#94a3b8;padding:28px;">✅ Hiện không có đơn nào đang chờ duyệt!</div>`;
 
-      document.getElementById("allList").innerHTML = aFiltered.length
-        ? aFiltered.map(r => renderCard(r, false)).join("")
-        : `<div class="card" style="text-align:center;color:#94a3b8;padding:28px;">Không tìm thấy bản ghi phù hợp.</div>`;
+      document.getElementById("allList").innerHTML = mFiltered.length
+        ? mFiltered.map(m => renderMachineCard(m)).join("")
+        : `<div class="card" style="text-align:center;color:#94a3b8;padding:28px;">Không tìm thấy máy tính nào phù hợp.</div>`;
+    }
+
+    function renderMachineCard(m) {
+      const encMid = encodeURIComponent(m.machineId);
+      const digits = cleanPhoneDigits(m.phoneNumber || "");
+      const phoneHtml = digits
+        ? `<a href="https://zalo.me/${digits}" target="_blank" rel="noopener">${escapeHtml(m.phoneNumber)} (Mở Zalo)</a>`
+        : "Chưa có";
+      const hasPending = m.apps.some(a => a.status === "PENDING");
+      const hasPro = m.apps.some(a => a.status === "APPROVED");
+      const topBadge = m.isBlocked
+        ? `<span class="badge b-blocked">⛔ ĐÃ KHÓA</span>`
+        : m.isOnline
+          ? `<span class="badge b-approved"><span class="online-dot"></span>ĐANG ONLINE</span>`
+          : hasPending
+            ? `<span class="badge b-pending">🟡 CHỜ DUYỆT</span>`
+            : hasPro
+              ? `<span class="badge b-approved">💎 ĐÃ KÍCH HOẠT PRO</span>`
+              : `<span class="badge b-app">⏳ DÙNG THỬ</span>`;
+
+      const appsHtml = m.apps.length
+        ? m.apps.map(a => {
+            const stIcon = a.status === "APPROVED"
+              ? (a.daysRemaining >= 90000 ? "💎 Trọn Đời" : `🟢 Pro (${a.daysRemaining ?? "?"} ngày)`)
+              : a.status === "PENDING"
+                ? "🟡 Chờ duyệt"
+                : "🔴 " + a.status;
+            return `
+              <div class="app-pill">
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(a.appName)}</div>
+                  <div style="font-size:11px;color:#94a3b8;">${stIcon}${a.expiryDateStr ? ` • Hạn: ${escapeHtml(a.expiryDateStr)}` : ""}</div>
+                </div>
+                ${a.status === "PENDING"
+                  ? `<button class="btn btn-primary" style="min-height:32px;padding:4px 9px;font-size:11px;" onclick="approveCloud('${encMid}', '${a.appTag}', '1YEAR', ${a.issueNumber || 0})">✅ Duyệt</button>`
+                  : `<button class="btn btn-slate" style="min-height:32px;padding:4px 9px;font-size:11px;" onclick="fillToKeyGen('${encMid}', '${a.appId}', '${encodeURIComponent(m.fullName || '')}', '${encodeURIComponent(m.phoneNumber || '')}', '${encodeURIComponent(m.schoolUnit || '')}')">🔑 Gia hạn</button>`
+                }
+              </div>
+            `;
+          }).join("")
+        : `<div class="app-pill"><span style="color:#94a3b8;">${m.trialInfo ? `⏳ Dùng thử (${m.trialInfo.trial_days || 15} ngày • Cài: ${escapeHtml(m.trialInfo.recorded_at || "")})` : "🖥️ Đang kết nối hệ thống"}</span></div>`;
+
+      const firstAppId = (m.apps[0] && m.apps[0].appId) || "";
+      return `
+        <div class="card ${hasPending ? 'card-pending' : ''}">
+          <div class="row-between">
+            <span class="badge b-app">💻 ${escapeHtml(m.machineId)}</span>
+            ${topBadge}
+          </div>
+          <div class="teacher-name">${escapeHtml(m.fullName || "Giáo viên")}</div>
+          <div class="meta-line">
+            ${m.schoolUnit ? `🏫 ${escapeHtml(m.schoolUnit)}<br/>` : ""}
+            📱 Zalo/ĐT: ${phoneHtml}
+            ${m.lastSeen ? ` • 🕒 ${escapeHtml(m.lastSeen)}` : ""}
+            ${m.localIp ? ` • 🌐 IP: ${escapeHtml(m.localIp)}` : ""}
+          </div>
+          <div class="mid-box">
+            <span>${escapeHtml(m.machineId)}</span>
+            <button class="btn btn-slate" style="min-height:30px;padding:4px 9px;font-size:11px;" onclick="copyText('${escapeHtml(m.machineId)}', '✅ Đã chép Mã máy!')">Chép</button>
+          </div>
+          ${appsHtml}
+          <div class="actions-grid" style="margin-top:10px;">
+            <button class="btn btn-blue" onclick="fillToKeyGen('${encMid}', '${firstAppId}', '${encodeURIComponent(m.fullName || '')}', '${encodeURIComponent(m.phoneNumber || '')}', '${encodeURIComponent(m.schoolUnit || '')}')">⚡ Kích Hoạt / Cấp Key</button>
+            ${m.isBlocked
+              ? `<button class="btn btn-primary" onclick="toggleBlockMachine('${encMid}', false)">🔓 Mở Khóa Máy</button>`
+              : `<button class="btn btn-danger" onclick="toggleBlockMachine('${encMid}', true)">⛔ Khóa Máy</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    async function toggleBlockMachine(encMid, shouldBlock) {
+      const mid = decodeURIComponent(encMid);
+      const reviewer = getReviewerName();
+      if (shouldBlock) {
+        if (!confirm(`Tạm khóa bản quyền máy ${mid} trên toàn hệ thống Cloud?`)) return;
+        const bodyText = `### ⛔ KHÓA VÀ VÔ HIỆU HÓA THIẾT BỊ\n\n- **Mã thiết bị:** \`${mid}\`\n- **Người thực hiện:** **${reviewer}**\n- **Thời gian:** **${new Date().toLocaleString("vi-VN")}**\n\n\`\`\`gvai-blocked\n${JSON.stringify({ machineId: mid, blockedAt: new Date().toLocaleString("vi-VN"), reason: "Khóa từ App Key Tổng iPhone", blockedBy: reviewer }, null, 2)}\n\`\`\``;
+        await fetch(`${GH_API}/issues`, {
+          method: "POST", headers: ghHeaders(),
+          body: JSON.stringify({ title: `[GHI CHÚ QUẢN TRỊ] Khóa bản quyền ${mid}`, body: bodyText, labels: ["blocked:machine"] })
+        });
+        showToast(`⛔ Đã khóa máy ${mid} trên Cloud!`);
+      } else {
+        const bInfo = blockedMap[mid];
+        if (bInfo && bInfo.issueNumber) {
+          await fetch(`${GH_API}/issues/${bInfo.issueNumber}`, {
+            method: "PATCH", headers: ghHeaders(),
+            body: JSON.stringify({ state: "closed", title: `[ĐÃ MỞ KHÓA] ${mid}`, labels: ["status:deleted"] })
+          });
+        }
+        showToast(`🔓 Đã mở khóa cho máy ${mid}!`);
+      }
+      await syncAll(false);
     }
 
     function escapeHtml(s) {
@@ -1357,6 +1776,8 @@
       if (appObj) {
         document.getElementById("appSelect").value = appObj.tag;
         onAppChanged();
+      } else {
+        autoDetectAppFromMid();
       }
       switchTab("keygen");
     }
