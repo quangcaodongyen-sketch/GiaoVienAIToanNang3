@@ -10,13 +10,13 @@
     "last_seen": "11:42:56 12/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "https://various-mods-candles-drawn.trycloudflare.com",
+    "url": "http://192.168.1.5:8888",
     "local_ip": "192.168.1.5",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1797050517.6653876,
-    "last_seen": "11:41:57 12/12/2026"
+    "timestamp": 1797050700.375313,
+    "last_seen": "11:45:00 12/12/2026"
   }
 }
