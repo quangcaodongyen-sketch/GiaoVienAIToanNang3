@@ -10,13 +10,13 @@
     "last_seen": "11:45:02 12/12/2026"
   },
   "DVT-0EE2-9995": {
-    "url": "http://192.168.1.5:8888",
+    "url": "https://recreation-round-jewellery-deposits.trycloudflare.com",
     "local_ip": "192.168.1.5",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1797050700.375313,
-    "last_seen": "11:45:00 12/12/2026"
+    "timestamp": 1797050711.1741765,
+    "last_seen": "11:45:11 12/12/2026"
   }
 }
