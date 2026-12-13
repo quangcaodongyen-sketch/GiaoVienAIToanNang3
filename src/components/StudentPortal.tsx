@@ -1991,9 +1991,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       try {
 
-        allStus = await studentGradebookService.syncFromCloud();
+        const cloudRes = await studentGradebookService.loginStudentWithCloudFallback(inputVal, loginPassInput.trim());
 
-        found = allStus.find(matchStudent);
+        if (cloudRes.ok && cloudRes.student) {
+
+          found = cloudRes.student;
+
+        } else {
+
+          allStus = await studentGradebookService.syncFromCloud();
+
+          found = allStus.find(matchStudent);
+
+        }
 
       } catch (err) {
 
@@ -2363,6 +2373,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
         password: pass,
 
+        recoverablePassword: pass,
+
+        isSelfRegistered: true,
+
+        profileUpdatedAt: Date.now(),
+
         name: finalName,
 
         classId: 'cls-' + cleanCls.toLowerCase().replace(/\s+/g, ''),
@@ -2391,9 +2407,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
-      // Đồng bộ ngay lên Cloud để điện thoại có thể đăng nhập ngay tức thì
+      // Đồng bộ ngay lên Cloud để điện thoại và laptop có thể đăng nhập ngay tức thì
 
-      studentGradebookService.syncToCloud().catch(() => {});
+      await studentGradebookService.syncToCloud(true).catch(() => {});
 
 
 

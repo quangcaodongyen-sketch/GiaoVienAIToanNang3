@@ -1,5 +1,6 @@
 import { systemMaintenanceService } from './systemMaintenanceService';
 import { StudentProfile } from './studentGradebookService';
+import { studentCloudClient } from './studentCloudClient';
 
 export type HsgRegistrationStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 
@@ -23,7 +24,6 @@ export interface HsgRegistrationRecord {
 
 const STORAGE_KEY = 'gvai_hsg_registrations_v1';
 const MY_REG_ID_KEY = 'gvai_my_hsg_reg_id_v1';
-const CLOUD_ENDPOINT = '/api/students';
 
 function emitRegistrationsUpdated(): void {
   if (typeof window !== 'undefined') {
@@ -202,24 +202,14 @@ class HsgRegistrationService {
 
     let cloudSynced = false;
     try {
-      const resp = await fetch(`${CLOUD_ENDPOINT}?_t=${Date.now()}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' },
-        body: JSON.stringify({
-          action: 'hsg_register',
-          registration: record
-        })
-      });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json?.ok && json.registration) {
-          cloudSynced = true;
-          const merged = mergeRegistrationLists(readLocalRegistrations(), [json.registration]);
-          writeLocalRegistrations(merged);
-          record = json.registration;
-          this.setMyRegistrationId(record.id);
-          emitRegistrationsUpdated();
-        }
+      const json = await studentCloudClient.postHsgRegister(record);
+      if (json?.ok && json.registration) {
+        cloudSynced = true;
+        const merged = mergeRegistrationLists(readLocalRegistrations(), [json.registration]);
+        writeLocalRegistrations(merged);
+        record = json.registration;
+        this.setMyRegistrationId(record.id);
+        emitRegistrationsUpdated();
       }
     } catch {
       // Offline / dev fallback: keep local registration
@@ -240,24 +230,18 @@ class HsgRegistrationService {
     if (!regId && !stuId && !stuCode) return null;
 
     try {
-      const qs = new URLSearchParams({
-        action: 'hsg_status',
+      const json = await studentCloudClient.getHsgStatus({
         registrationId: regId,
         studentId: stuId,
-        studentCode: stuCode,
-        _t: String(Date.now())
+        studentCode: stuCode
       });
-      const resp = await fetch(`${CLOUD_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json?.ok && json.registration) {
-          const cloudReg: HsgRegistrationRecord = json.registration;
-          const merged = mergeRegistrationLists(readLocalRegistrations(), [cloudReg]);
-          writeLocalRegistrations(merged);
-          this.setMyRegistrationId(cloudReg.id);
-          emitRegistrationsUpdated();
-          return cloudReg;
-        }
+      if (json?.ok && json.registration) {
+        const cloudReg: HsgRegistrationRecord = json.registration;
+        const merged = mergeRegistrationLists(readLocalRegistrations(), [cloudReg]);
+        writeLocalRegistrations(merged);
+        this.setMyRegistrationId(cloudReg.id);
+        emitRegistrationsUpdated();
+        return cloudReg;
       }
     } catch {
       // fallback to local
@@ -276,21 +260,12 @@ class HsgRegistrationService {
     }
 
     try {
-      const resp = await fetch(`${CLOUD_ENDPOINT}?action=hsg_list&_t=${Date.now()}`, {
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache',
-          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
-        }
-      });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json?.ok && Array.isArray(json.registrations)) {
-          const merged = mergeRegistrationLists(localList, json.registrations);
-          writeLocalRegistrations(merged);
-          emitRegistrationsUpdated();
-          return merged;
-        }
+      const json = await studentCloudClient.listHsgRegistrations(systemMaintenanceService.getAdminAuthToken());
+      if (json?.ok && Array.isArray(json.registrations)) {
+        const merged = mergeRegistrationLists(localList, json.registrations);
+        writeLocalRegistrations(merged);
+        emitRegistrationsUpdated();
+        return merged;
       }
     } catch {
       // fallback to local
@@ -339,33 +314,20 @@ class HsgRegistrationService {
     emitRegistrationsUpdated();
 
     try {
-      const resp = await fetch(`${CLOUD_ENDPOINT}?_t=${Date.now()}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': 'no-cache',
-          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
-        },
-        body: JSON.stringify({
-          action: 'hsg_review',
-          adminAuth: systemMaintenanceService.getAdminAuthToken(),
-          registrationId,
-          decision,
-          reviewerName,
-          reviewNote,
-          registration: targetReg
-        })
+      const json = await studentCloudClient.reviewHsgRegistration(systemMaintenanceService.getAdminAuthToken(), {
+        registrationId,
+        decision,
+        reviewerName,
+        reviewNote,
+        registration: targetReg
       });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json?.ok && Array.isArray(json.registrations)) {
-          const finalMerged = decision === 'DELETE'
-            ? sortRegistrations(json.registrations)
-            : mergeRegistrationLists(list, json.registrations);
-          writeLocalRegistrations(finalMerged);
-          emitRegistrationsUpdated();
-          list = finalMerged;
-        }
+      if (json?.ok && Array.isArray(json.registrations)) {
+        const finalMerged = decision === 'DELETE'
+          ? sortRegistrations(json.registrations)
+          : mergeRegistrationLists(list, json.registrations);
+        writeLocalRegistrations(finalMerged);
+        emitRegistrationsUpdated();
+        list = finalMerged;
       }
     } catch {
       // Offline / local dev fallback already persisted in localStorage

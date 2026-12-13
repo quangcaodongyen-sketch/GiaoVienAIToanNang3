@@ -65,7 +65,14 @@ function isLikelyRealFullName(raw) {
 }
 
 function isSelfRegisteredStudent(s) {
-  return Boolean(s && (s.isSelfRegistered === true || String(s.id || '').startsWith('stu-anon-')));
+  if (!s || typeof s !== 'object') return false;
+  if (s.isSelfRegistered === true) return true;
+  const id = String(s.id || '');
+  if (id.startsWith('stu-anon-')) return true;
+  if (id && !/^stu-[6789]a\d+-/i.test(id) && id !== 'HS_GUEST' && (s.username || s.password || s.recoverablePassword || s.parentPhone || s.phone)) {
+    return true;
+  }
+  return false;
 }
 
 function isAdminRequest(req, body) {
@@ -209,8 +216,8 @@ export default async function handler(req, res) {
               className: m.className,
               grade: m.grade || 8,
               username: m.username || m.studentCode || '',
-              password: m.recoverablePassword || '',
-              hasHashedOnly: Boolean(!m.recoverablePassword && m.password),
+              password: m.recoverablePassword || (m.password && !String(m.password).startsWith('pin_') ? m.password : ''),
+              hasHashedOnly: Boolean(!m.recoverablePassword && m.password && String(m.password).startsWith('pin_')),
               avatar: m.avatar || '',
               dob: m.dob || ''
             }))
@@ -230,25 +237,42 @@ export default async function handler(req, res) {
         }
         try {
           const data = await fetchCloudBinData();
-          const allStus = Array.isArray(data?.students) ? data.students.filter(isSelfRegisteredStudent) : [];
+          const allRaw = Array.isArray(data?.students) ? data.students : [];
+          const selfStus = allRaw.filter(isSelfRegisteredStudent);
+          const pool = selfStus.length > 0 ? [...selfStus, ...allRaw.filter(s => !isSelfRegisteredStudent(s))] : allRaw;
           const normTarget = normalizeVietnamese(rawId);
           const phoneTarget = normalizePhoneDigits(rawId);
-          const matched = allStus.find(s =>
-            String(s.studentCode || '').toLowerCase() === rawId ||
-            String(s.username || '').toLowerCase() === rawId ||
-            (phoneTarget.length >= 8 && (normalizePhoneDigits(s.parentPhone) === phoneTarget || normalizePhoneDigits(s.phone) === phoneTarget)) ||
-            normalizeVietnamese(s.name || '') === normTarget
-          );
-          if (!matched) {
+
+          const scoreMatch = (s) => {
+            if (!s) return 0;
+            if (String(s.username || '').trim().toLowerCase() === rawId) return 4;
+            if (String(s.studentCode || '').trim().toLowerCase() === rawId) return 3;
+            if (phoneTarget.length >= 8 && (normalizePhoneDigits(s.parentPhone) === phoneTarget || normalizePhoneDigits(s.phone) === phoneTarget)) return 2;
+            if (normTarget && normalizeVietnamese(s.name || '') === normTarget) return 1;
+            return 0;
+          };
+
+          const candidates = pool
+            .map(s => ({ s, priority: scoreMatch(s) }))
+            .filter(item => item.priority > 0)
+            .sort((a, b) => b.priority - a.priority);
+
+          if (candidates.length === 0) {
             return res.status(200).json({ ok: false, student: null });
           }
-          const hasPass = Boolean(matched.recoverablePassword || matched.password);
-          const passOk =
-            !hasPass ||
-            (plainPin && matched.recoverablePassword && matched.recoverablePassword === plainPin) ||
-            (pinHash && matched.password && matched.password === pinHash) ||
-            (plainPin && matched.password && matched.password === plainPin);
-          if (!passOk) {
+
+          const checkPass = (stu) => {
+            const hasPass = Boolean(stu.recoverablePassword || stu.password);
+            if (!hasPass) return true;
+            return Boolean(
+              (plainPin && stu.recoverablePassword && stu.recoverablePassword === plainPin) ||
+              (pinHash && stu.password && stu.password === pinHash) ||
+              (plainPin && stu.password && stu.password === plainPin)
+            );
+          };
+
+          const matched = candidates.find(item => checkPass(item.s))?.s;
+          if (!matched) {
             return res.status(200).json({ ok: false, wrongPin: true, student: null });
           }
           const mySubs = Array.isArray(data?.submissions)
@@ -601,7 +625,7 @@ export default async function handler(req, res) {
         const incomingStudents = (Array.isArray(body?.students) ? body.students : []).filter(isSelfRegisteredStudent);
         const incomingSubmissions = Array.isArray(body?.submissions) ? body.submissions : [];
 
-        // 1. Lay du lieu hien tai tren Cloud (chi giu tai khoan tu dang ky, tu dong loai bo du lieu hoc sinh cu)
+        // 1. Lay du lieu hien tai tren Cloud (bao toan tat ca du lieu hien co, khong lam mat ho so cu)
         let existingStudents = [];
         let existingSubmissions = [];
         let existingHsgRegistrations = [];
@@ -609,11 +633,10 @@ export default async function handler(req, res) {
           const currentCloudData = await fetchCloudBinData();
           if (currentCloudData) {
             if (Array.isArray(currentCloudData?.students)) {
-              existingStudents = currentCloudData.students.filter(isSelfRegisteredStudent);
+              existingStudents = currentCloudData.students.filter(Boolean);
             }
             if (Array.isArray(currentCloudData?.submissions)) {
-              const validExistingIds = new Set(existingStudents.map(s => s.id));
-              existingSubmissions = currentCloudData.submissions.filter(sub => sub && validExistingIds.has(sub.studentId));
+              existingSubmissions = currentCloudData.submissions.filter(Boolean);
             }
             if (Array.isArray(currentCloudData?.hsgRegistrations)) {
               existingHsgRegistrations = currentCloudData.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean);
@@ -804,8 +827,11 @@ export default async function handler(req, res) {
         existingSubmissions.forEach(sub => { if (sub?.id) subMap.set(sub.id, sub); });
         incomingSubmissions.forEach(sub => { if (sub?.id && !subMap.has(sub.id)) subMap.set(sub.id, sub); });
 
-        // Dinh dang toi uu gon nhe cho hoc sinh tu dang ky (chi Admin moi duoc xem danh sach nay)
+        // Dinh dang toi uu gon nhe cho hoc sinh tu dang ky, giu nguyen ho so danh sach cu
         const mergedStudents = Array.from(studentMap.values()).map(s => {
+          if (!isSelfRegisteredStudent(s)) {
+            return s;
+          }
           const hasActivity = Boolean(
             (s.vocabPoints || 0) > 0 ||
             (s.practicePoints || 0) > 0 ||

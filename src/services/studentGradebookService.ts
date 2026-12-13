@@ -3,6 +3,7 @@ import officialRosterData from '../data/officialStudentRoster.json';
 import { midtermMissionService } from './midtermMissionService';
 import { systemMaintenanceService } from './systemMaintenanceService';
 import { maskStudentPublicName, generateAnonymousStudentCode, hashStudentPin } from '../utils/privacyUtils';
+import { studentCloudClient, isSelfRegisteredRecord } from './studentCloudClient';
 import type {
   HsgStudentSnapshot,
   HsgTopicProgressRecord,
@@ -1550,10 +1551,6 @@ export interface ClassComparisonStats {
 
 
 
-const CLOUD_SYNC_ENDPOINT = '/api/students';
-
-
-
 const STORAGE_KEYS = {
 
   CLASSES: 'gvai_gradebook_classes_v4_clean',
@@ -1999,6 +1996,10 @@ class StudentGradebookService {
   private isSyncingToCloud = false;
 
   private lastCloudUploadTimestamp = 0;
+
+  private activeSyncToCloudPromise: Promise<void> | null = null;
+
+  private pendingForcedCloudSync = false;
 
 
 
@@ -5462,32 +5463,14 @@ class StudentGradebookService {
 
       try {
 
-        const resp = await fetch(CLOUD_SYNC_ENDPOINT + '?' + bust, {
+        const json = await studentCloudClient.fetchAdminStudents(systemMaintenanceService.getAdminAuthToken());
 
-          cache: 'no-store',
+        if (json) {
 
-          headers: {
-
-            'Cache-Control': 'no-cache',
-
-            'Pragma': 'no-cache',
-
-            'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
-
-          }
-
-        });
-
-        if (resp.ok) {
-
-          const json = await resp.json();
-
-          if (json && Array.isArray(json.students)) {
+          if (Array.isArray(json.students)) {
 
             cloudStudents = json.students.filter(
-
-              (s: StudentProfile) => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-'))
-
+              (s: StudentProfile) => isSelfRegisteredRecord(s)
             );
 
           }
@@ -5639,7 +5622,12 @@ class StudentGradebookService {
 
   public async syncToCloud(force: boolean = false): Promise<void> {
 
-    if (this.isSyncingToCloud) return;
+    if (this.isSyncingToCloud && this.activeSyncToCloudPromise) {
+      if (force) {
+        this.pendingForcedCloudSync = true;
+      }
+      return this.activeSyncToCloudPromise;
+    }
 
     const now = Date.now();
 
@@ -5651,63 +5639,41 @@ class StudentGradebookService {
 
     this.isSyncingToCloud = true;
 
-    try {
+    const runSync = async () => {
+      try {
+        do {
+          this.pendingForcedCloudSync = false;
 
-      const selfRegisteredStudents = this.students.filter(
+          const selfRegisteredStudents = this.students.filter(
+            s => isSelfRegisteredRecord(s)
+          );
 
-        s => s && (s.isSelfRegistered || String(s.id || '').startsWith('stu-anon-'))
+          const selfIds = new Set(selfRegisteredStudents.map(s => s.id));
 
-      );
+          const selfSubmissions = this.submissions.filter(sub => sub && selfIds.has(sub.studentId));
 
-      const selfIds = new Set(selfRegisteredStudents.map(s => s.id));
+          if (selfRegisteredStudents.length > 0 || selfSubmissions.length > 0) {
+            await studentCloudClient.pushStudentsAndSubmissions(selfRegisteredStudents, selfSubmissions);
+          }
+        } while (this.pendingForcedCloudSync);
 
-      const selfSubmissions = this.submissions.filter(sub => sub && selfIds.has(sub.studentId));
+      } catch (e) {
 
-      if (selfRegisteredStudents.length === 0 && selfSubmissions.length === 0) {
+        console.warn('Lỗi syncToCloud:', e);
 
-        return;
+      } finally {
+
+        this.isSyncingToCloud = false;
+
+        this.lastCloudUploadTimestamp = Date.now();
+
+        this.activeSyncToCloudPromise = null;
 
       }
+    };
 
-      const payload = JSON.stringify({
-
-        school: 'HocSinhTuDangKy',
-
-        updatedAt: Date.now(),
-
-        students: selfRegisteredStudents,
-
-        submissions: selfSubmissions
-
-      });
-
-      await fetch(CLOUD_SYNC_ENDPOINT + '?_t=' + Date.now(), {
-
-        method: 'POST',
-
-        headers: {
-
-          'Content-Type': 'application/json',
-
-          'Cache-Control': 'no-cache'
-
-        },
-
-        body: payload
-
-      });
-
-    } catch (e) {
-
-      console.warn('Lỗi syncToCloud:', e);
-
-    } finally {
-
-      this.isSyncingToCloud = false;
-
-      this.lastCloudUploadTimestamp = Date.now();
-
-    }
+    this.activeSyncToCloudPromise = runSync();
+    return this.activeSyncToCloudPromise;
 
   }
 
@@ -5723,23 +5689,9 @@ class StudentGradebookService {
 
     try {
 
-      const resp = await fetch(CLOUD_SYNC_ENDPOINT + '?_t=' + Date.now(), {
+      const ok = await studentCloudClient.purgeAll(systemMaintenanceService.getAdminAuthToken());
 
-        method: 'POST',
-
-        headers: {
-
-          'Content-Type': 'application/json',
-
-          'Cache-Control': 'no-cache',
-
-          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
-        },
-        body: JSON.stringify({ action: 'purge_all' })
-
-      });
-
-      if (resp.ok) {
+      if (ok) {
 
         this.students = [];
 
@@ -7192,17 +7144,9 @@ class StudentGradebookService {
   public async fetchCloudPublicPraiseStats() {
     const localReport = this.getLocalPublicPraiseReport();
     try {
-      const host = typeof window !== 'undefined' ? (window.location.hostname || '').toLowerCase() : '';
-      const isStaticHost = host.includes('github.io') || host === 'dekiemtraso.com' || host.endsWith('.dekiemtraso.com');
-      if (!isStaticHost) {
-        const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?action=public_stats&_t=${Date.now()}`, { cache: 'no-store' });
-        const ct = resp.headers.get('content-type') || '';
-        if (resp.ok && ct.includes('application/json')) {
-          const json = await resp.json();
-          if (json && json.ok && Number(json.totalStudentsActive || 0) >= localReport.totalStudentsActive) {
-            return json;
-          }
-        }
+      const json = await studentCloudClient.fetchPublicStats();
+      if (json && json.ok && Number(json.totalStudentsActive || 0) >= localReport.totalStudentsActive) {
+        return json;
       }
     } catch {}
     return localReport;
@@ -7739,6 +7683,28 @@ class StudentGradebookService {
       return { ok: false, msg: 'Số điện thoại không hợp lệ (cần tối thiểu 8 chữ số) để khôi phục khi quên mật khẩu!' };
     }
 
+    // Kiểm tra trên Cloud xem tên đăng nhập hoặc học sinh này đã đăng ký từ thiết bị khác chưa
+    try {
+      const cloudMatch = await studentCloudClient.findAccountForRegistration(officialName, officialClass, cleanUsername);
+      if (cloudMatch?.byUsername) {
+        const u = cloudMatch.byUsername;
+        if (normalizeVietnameseName(u.name) !== normalizeVietnameseName(officialName)) {
+          return {
+            ok: false,
+            msg: `Tên đăng nhập "${cleanUsername}" đã có bạn khác sử dụng trên hệ thống. Em hãy chọn tên đăng nhập khác!`
+          };
+        }
+      }
+      if (cloudMatch?.byPerson) {
+        const cp = cloudMatch.byPerson;
+        const idx = this.students.findIndex(s => s.id === cp.id);
+        const restored: StudentProfile = { ...cp, isSelfRegistered: true };
+        if (idx !== -1) this.students[idx] = restored;
+        else this.students.push(restored);
+        this.saveStudents();
+      }
+    } catch {}
+
     if (cleanUsername) {
       const dupUser = this.students.find(
         s =>
@@ -7761,10 +7727,13 @@ class StudentGradebookService {
     const pinHash = cleanPass ? hashStudentPin(cleanPass) : '';
 
     if (existing) {
-      if (existing.password && pinHash && existing.password !== pinHash && existing.recoverablePassword !== cleanPass) {
+      const existingMatchesPass =
+        !existing.password ||
+        (cleanPass && (existing.password === pinHash || existing.password === cleanPass || existing.recoverablePassword === cleanPass));
+      if (existing.password && cleanPass && !existingMatchesPass) {
         return {
           ok: false,
-          msg: `Học sinh "${officialName}" lớp ${officialClass} đã có tài khoản với mật khẩu khác. Em hãy sang tab Đăng Nhập hoặc dùng Quên Mật Khẩu!`
+          msg: `Học sinh "${officialName}" lớp ${officialClass} đã đăng ký tài khoản (tên đăng nhập: "${existing.username || existing.studentCode}"). Em hãy sang tab Đăng Nhập hoặc dùng Quên Mật Khẩu!`
         };
       }
       if (studyTrack && existing.studyTrack !== studyTrack) existing.studyTrack = studyTrack;
@@ -7776,9 +7745,11 @@ class StudentGradebookService {
       if (phoneDigits && !existing.parentPhone) existing.parentPhone = phoneDigits;
       if (official.dob && !existing.dob) existing.dob = official.dob;
       if (official.studentCode && !existing.studentCode) existing.studentCode = official.studentCode;
+      existing.isSelfRegistered = true;
+      existing.profileUpdatedAt = Date.now();
       this.saveStudents();
       this.setActiveStudent(existing);
-      this.syncToCloud(true).catch(() => {});
+      await this.syncToCloud(true).catch(() => {});
       return { ok: true, student: existing, msg: `Chào mừng ${existing.name} (Lớp ${officialClass}) quay lại học tập!` };
     }
 
@@ -7824,7 +7795,7 @@ class StudentGradebookService {
       'Đăng ký học tập chính thức',
       `Tài khoản: ${finalUsername} • Lớp ${officialClass} • Lộ trình: ${studyTrack === 'hsg' ? 'Bồi dưỡng HSG' : 'Chương trình Phổ thông'} (Điểm khởi đầu: 0đ)`
     );
-    this.syncToCloud(true).catch(() => {});
+    await this.syncToCloud(true).catch(() => {});
     return {
       ok: true,
       student: newStu,
@@ -7972,43 +7943,34 @@ class StudentGradebookService {
     try {
       const cleanPin = (pin || '').trim();
       const pinHash = cleanPin ? hashStudentPin(cleanPin) : '';
-      const qs = new URLSearchParams({
-        action: 'student_lookup',
-        identifier: cleanId,
-        pinHash,
-        plainPin: cleanPin,
-        _t: String(Date.now())
-      });
-      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (json?.wrongPin) {
-          return { ok: false, msg: 'Tên đăng nhập hoặc mật khẩu chưa đúng! Nếu quên mật khẩu, em hãy bấm "Quên mật khẩu?" và nhập Số điện thoại.' };
-        }
-        if (json?.ok && json.student) {
-          const cloudStu: StudentProfile = { ...json.student, isSelfRegistered: true };
-          const idx = this.students.findIndex(s => s.id === cloudStu.id);
-          if (idx !== -1) this.students[idx] = cloudStu;
-          else this.students.push(cloudStu);
+      const json = await studentCloudClient.lookupStudent(cleanId, pinHash, cleanPin);
+      if (json?.wrongPin) {
+        return { ok: false, msg: 'Tên đăng nhập hoặc mật khẩu chưa đúng! Nếu quên mật khẩu, em hãy bấm "Quên mật khẩu?" và nhập Số điện thoại.' };
+      }
+      if (json?.ok && json.student) {
+        const cloudStu: StudentProfile = { ...json.student, isSelfRegistered: true };
+        const idx = this.students.findIndex(s => s.id === cloudStu.id);
+        if (idx !== -1) this.students[idx] = cloudStu;
+        else this.students.push(cloudStu);
 
-          if (Array.isArray(json.submissions) && json.submissions.length > 0) {
-            const subIds = new Set(this.submissions.map(s => s.id));
-            for (const sub of json.submissions) {
-              if (sub?.id && !subIds.has(sub.id)) {
-                this.submissions.push(sub);
-              }
+        if (Array.isArray(json.submissions) && json.submissions.length > 0) {
+          const subIds = new Set(this.submissions.map(s => s.id));
+          for (const sub of json.submissions) {
+            if (sub?.id && !subIds.has(sub.id)) {
+              this.submissions.push(sub);
             }
-            this.saveSubmissions(false);
           }
-
-          this.saveStudents();
-          this.setActiveStudent(cloudStu);
-          return {
-            ok: true,
-            student: cloudStu,
-            msg: `Đã khôi phục tài khoản & điểm số từ Cloud! Chào mừng ${cloudStu.name}.`
-          };
+          this.saveSubmissions(false);
         }
+
+        this.saveStudents();
+        this.setActiveStudent(cloudStu);
+        this.recordDailyLogin(cloudStu.id);
+        return {
+          ok: true,
+          student: cloudStu,
+          msg: `Đã khôi phục tài khoản & điểm số từ Cloud! Chào mừng ${cloudStu.name}.`
+        };
       }
     } catch {}
 
@@ -8024,28 +7986,43 @@ class StudentGradebookService {
       return { ok: false, msg: 'Vui lòng nhập Tên đăng nhập, Số điện thoại hoặc Họ tên!' };
     }
     const phoneDigits = this.normalizePhoneDigits(identifier);
-    const found = this.students.find(s =>
-      (s.username || '').toLowerCase() === cleanId ||
-      (s.studentCode || '').toLowerCase() === cleanId ||
-      (phoneDigits.length >= 8 && this.normalizePhoneDigits(s.parentPhone) === phoneDigits) ||
-      normalizeVietnameseName(s.name) === normalizeVietnameseName(cleanId)
-    );
-    if (!found) {
+    const normInputName = normalizeVietnameseName(cleanId);
+
+    const scoreMatch = (s: StudentProfile): number => {
+      if ((s.username || '').trim().toLowerCase() === cleanId) return 4;
+      if ((s.studentCode || '').trim().toLowerCase() === cleanId) return 3;
+      if (phoneDigits.length >= 8 && this.normalizePhoneDigits(s.parentPhone) === phoneDigits) return 2;
+      if (normInputName && normalizeVietnameseName(s.name) === normInputName) return 1;
+      return 0;
+    };
+
+    const candidates = this.students
+      .map(s => ({ s, priority: scoreMatch(s) }))
+      .filter(item => item.priority > 0)
+      .sort((a, b) => b.priority - a.priority);
+
+    if (candidates.length === 0) {
       return { ok: false, msg: 'Không tìm thấy tài khoản trên thiết bị này. Nếu mới học, em hãy chọn "Đăng Ký Mới" nhé!' };
     }
+
     const cleanPin = (pin || '').trim();
-    if (found.recoverablePassword || found.password) {
-      const pinHash = hashStudentPin(cleanPin);
-      const okPass =
-        (found.recoverablePassword && cleanPin === found.recoverablePassword) ||
-        (found.password && (pinHash === found.password || cleanPin === found.password));
-      if (!cleanPin || !okPass) {
-        return { ok: false, msg: 'Mật khẩu chưa đúng! Nếu quên, em hãy dùng chức năng "Quên mật khẩu" bằng Số điện thoại.' };
-      }
+    const pinHash = hashStudentPin(cleanPin);
+    const checkPass = (stu: StudentProfile): boolean => {
+      if (!stu.recoverablePassword && !stu.password) return true;
+      if (!cleanPin) return false;
+      return Boolean(
+        (stu.recoverablePassword && cleanPin === stu.recoverablePassword) ||
+        (stu.password && (pinHash === stu.password || cleanPin === stu.password))
+      );
+    };
+
+    const matched = candidates.find(item => checkPass(item.s))?.s;
+    if (!matched) {
+      return { ok: false, msg: 'Mật khẩu chưa đúng! Nếu quên, em hãy dùng chức năng "Quên mật khẩu" bằng Số điện thoại.' };
     }
-    this.setActiveStudent(found);
-    this.recordDailyLogin(found.id);
-    return { ok: true, student: found, msg: `Đăng nhập thành công! Chào ${found.name}.` };
+    this.setActiveStudent(matched);
+    this.recordDailyLogin(matched.id);
+    return { ok: true, student: matched, msg: `Đăng nhập thành công! Chào ${matched.name}.` };
   }
 
   /**
@@ -8087,14 +8064,15 @@ class StudentGradebookService {
     this.students.forEach(s => {
       if (this.normalizePhoneDigits(s.parentPhone) === targetDigits) {
         const key = s.id || s.username || s.studentCode;
+        const plainOrLegacy = s.recoverablePassword || (s.password && !String(s.password).startsWith('pin_') ? s.password : '');
         resultMap.set(key, {
           id: s.id,
           name: s.name,
           className: s.className,
           grade: s.grade,
           username: s.username || s.studentCode,
-          password: s.recoverablePassword || '',
-          hasHashedOnly: Boolean(!s.recoverablePassword && s.password),
+          password: plainOrLegacy,
+          hasHashedOnly: Boolean(!plainOrLegacy && s.password && String(s.password).startsWith('pin_')),
           avatar: s.avatar || '',
           dob: s.dob || ''
         });
@@ -8103,32 +8081,24 @@ class StudentGradebookService {
 
     // 2. Tra cứu thêm trên Cloud
     try {
-      const qs = new URLSearchParams({
-        action: 'recover_by_phone',
-        phone: targetDigits,
-        _t: String(Date.now())
-      });
-      const resp = await fetch(`${CLOUD_SYNC_ENDPOINT}?${qs.toString()}`, { cache: 'no-store' });
-      if (resp.ok) {
-        const json = await resp.json();
-        if (Array.isArray(json?.accounts)) {
-          json.accounts.forEach((acc: any) => {
-            if (!acc) return;
-            const key = acc.id || acc.username;
-            const prev = resultMap.get(key);
-            resultMap.set(key, {
-              id: acc.id || prev?.id || key,
-              name: acc.name || prev?.name || '',
-              className: acc.className || prev?.className || '',
-              grade: acc.grade || prev?.grade || 8,
-              username: acc.username || prev?.username || '',
-              password: acc.password || prev?.password || '',
-              hasHashedOnly: Boolean(!(acc.password || prev?.password) && (acc.hasHashedOnly || prev?.hasHashedOnly)),
-              avatar: acc.avatar || prev?.avatar || '',
-              dob: acc.dob || prev?.dob || ''
-            });
+      const json = await studentCloudClient.recoverByPhone(targetDigits);
+      if (Array.isArray(json?.accounts)) {
+        json.accounts.forEach((acc: any) => {
+          if (!acc) return;
+          const key = acc.id || acc.username;
+          const prev = resultMap.get(key);
+          resultMap.set(key, {
+            id: acc.id || prev?.id || key,
+            name: acc.name || prev?.name || '',
+            className: acc.className || prev?.className || '',
+            grade: acc.grade || prev?.grade || 8,
+            username: acc.username || prev?.username || '',
+            password: acc.password || prev?.password || '',
+            hasHashedOnly: Boolean(!(acc.password || prev?.password) && (acc.hasHashedOnly || prev?.hasHashedOnly)),
+            avatar: acc.avatar || prev?.avatar || '',
+            dob: acc.dob || prev?.dob || ''
           });
-        }
+        });
       }
     } catch {}
 
@@ -8439,19 +8409,7 @@ class StudentGradebookService {
     );
 
     try {
-      await fetch(`${CLOUD_SYNC_ENDPOINT}?_t=${Date.now()}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Cache-Control': 'no-cache',
-          'X-Admin-Auth': systemMaintenanceService.getAdminAuthToken()
-        },
-        body: JSON.stringify({
-          action: 'admin_student_score_override',
-          adminAuth: systemMaintenanceService.getAdminAuthToken(),
-          student: stu
-        })
-      });
+      await studentCloudClient.overrideStudentScore(systemMaintenanceService.getAdminAuthToken(), stu);
     } catch {}
 
     return {
