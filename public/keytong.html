@@ -920,7 +920,7 @@
     // =========================================================================
     // STATE, DEDUPLICATION & NOTIFICATION ENGINE
     // =========================================================================
-    const APP_VERSION = "2026.12.11.2";
+    const APP_VERSION = "2026.12.14.2";
     let cloudRegs = [];
     let installedMachines = [];
     let onlineMap = {};
@@ -1099,10 +1099,13 @@
         if (!res.ok) return;
         const info = await res.json();
         if (info && info.version && info.version !== APP_VERSION) {
+          const reloadedKey = "gvai_kt_reloaded_" + info.version;
+          if (sessionStorage.getItem(reloadedKey) === "1") return;
           pendingUpdateVersion = info.version;
           const b = document.getElementById("updateBanner");
           document.getElementById("updateBannerText").textContent = `✨ Đã có bản mới v${info.version} — Tự cập nhật sau 2 giây...`;
           b.classList.remove("hidden");
+          sessionStorage.setItem(reloadedKey, "1");
           setTimeout(() => applyAppUpdate(), 2000);
         }
       } catch {}
