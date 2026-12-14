@@ -1728,7 +1728,7 @@
       const apiBase = repoName === GH_LEGACY_REPO ? GH_LEGACY_API : GH_CLOUD_API;
       const nowStr = new Date().toLocaleString("vi-VN");
       const pkgLabel = pkgToLabel(pkgCode);
-      const commentBody = `### ✅ XÁC NHẬN DUYỆT BẢN QUYỀN CLOUD (IPHONE)\n\n- **Người kích hoạt duyệt:** **${reviewer}**\n- **Thời gian kích hoạt:** **${nowStr}**\n- **Ứng dụng:** **${appObj.name}**\n- **Gói bản quyền được cấp:** **${pkgLabel}**\n- **Mã kích hoạt:** \`${keyStr}\`\n- **Hạn dùng:** **${expDate}**\n- **Trạng thái:** HOẠT ĐỘNG (ACTIVE)\n\n\`\`\`gvai-review\n${JSON.stringify({ status: "APPROVED", reviewedBy: reviewer, reviewedAt: nowStr, packageType: pkgCode, key: keyStr, expDate }, null, 2)}\n\`\`\``;
+      const commentBody = `### ✅ XÁC NHẬN DUYỆT BẢN QUYỀN CLOUD (IPHONE)\n\n- **Người kích hoạt duyệt:** **${reviewer}**\n- **Thời gian kích hoạt:** **${nowStr}**\n- **Ứng dụng:** **${appObj.name}**\n- **Gói bản quyền được cấp:** **${pkgLabel}**\n- **Mã kích hoạt:** \`${keyStr}\`\n- **Hạn dùng:** **${expDate}**\n- **Trạng thái:** HOẠT ĐỘNG (ACTIVE)\n\n\`\`\`gvai-review\n${JSON.stringify({ status: "APPROVED", reviewedBy: reviewer, reviewedAt: nowStr, issuerDevice: "IPHONE", packageType: pkgCode, key: keyStr, expDate }, null, 2)}\n\`\`\``;
 
       const cRes = await fetch(`${apiBase}/issues/${issueNum}/comments`, {
         method: "POST", headers: ghHeaders(), body: JSON.stringify({ body: commentBody })
@@ -1750,6 +1750,7 @@
             regJson.expiryDateStr = expDate;
             regJson.reviewedBy = reviewer;
             regJson.reviewedAt = nowStr;
+            regJson.issuerDevice = "IPHONE";
             updatedBody = curBody.replace(/```gvai-reg\s*[\s\S]*?\s*```/, "```gvai-reg\n" + JSON.stringify(regJson, null, 2) + "\n```");
           }
         }
@@ -1812,8 +1813,8 @@
       }
       const mid = decodeURIComponent(encMid);
       const appObj = findAppObj(appTag);
-      if (appObj.tag === "CN" && (pkgCode === "LIFETIME" || pkgCode === "3YEAR")) {
-        showToast("⚠️ Công Nghệ THCS chỉ hỗ trợ Gói 1 Năm hoặc 2 Năm (tối đa 735 ngày)!");
+      if (appObj.tag === "CN" && pkgCode === "LIFETIME") {
+        showToast("⚠️ Công Nghệ THCS chỉ hỗ trợ Gói 1, 2 hoặc 3 Năm, không hỗ trợ Trọn Đời!");
         return;
       }
       const reg = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid.toUpperCase() && findAppObj(x).tag === appObj.tag) || {};
@@ -2008,8 +2009,8 @@
       const tag = document.getElementById("appSelect").value;
       const scopeOpt = document.getElementById("th8mScopeSelect").value;
       let exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
-      if (tag === "CN" && (selectedPkg === "LIFETIME" || selectedPkg === "3YEAR" || exp.includes("2099"))) {
-        showToast("⚠️ Công Nghệ THCS chỉ nhận Gói 1 Năm hoặc 2 Năm! Đã chuyển về Gói 1 Năm.");
+      if (tag === "CN" && (selectedPkg === "LIFETIME" || exp.includes("2099"))) {
+        showToast("⚠️ Công Nghệ THCS hỗ trợ tối đa 3 Năm, không hỗ trợ Trọn Đời! Đã chuyển về Gói 1 Năm.");
         selectPkg("1YEAR");
         exp = formatExpDate("1YEAR");
       }
@@ -2034,8 +2035,8 @@
       const tag = document.getElementById("appSelect").value;
       const scopeOpt = document.getElementById("th8mScopeSelect").value;
       let exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
-      if (tag === "CN" && (selectedPkg === "LIFETIME" || selectedPkg === "3YEAR" || exp.includes("2099"))) {
-        showToast("⚠️ Công Nghệ THCS chỉ nhận Gói 1 Năm hoặc 2 Năm! Đã chuyển về Gói 1 Năm.");
+      if (tag === "CN" && (selectedPkg === "LIFETIME" || exp.includes("2099"))) {
+        showToast("⚠️ Công Nghệ THCS hỗ trợ tối đa 3 Năm, không hỗ trợ Trọn Đời! Đã chuyển về Gói 1 Năm.");
         selectPkg("1YEAR");
         exp = formatExpDate("1YEAR");
       }
