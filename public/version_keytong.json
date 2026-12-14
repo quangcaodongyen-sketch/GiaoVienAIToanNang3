@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.11.2",
-  "updatedAt": "2026-12-11T13:36:00+07:00",
-  "notes": "Bo sung tab May da cai tong hop Cloud + tu dong cap nhat real-time vao App Key Tong iPhone"
+  "version": "2026.12.14.1",
+  "updatedAt": "2026-12-14T12:40:00+07:00",
+  "notes": "Ho tro kho Private GiaoVienAI-License-Cloud + doc legacy >100 don, bao mat Token localStorage, chong cap nham goi CN THCS"
 }

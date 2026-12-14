@@ -3,16 +3,14 @@ import { RegistrationRequest, BlockedMachineItem, ADMIN_WHITELIST_MACHINES } fro
 const GITHUB_REPO = 'quangcaodongyen-sketch/GiaoVienAIToanNang3';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}`;
 
-// Khóa đồng bộ bảo mật qua Environment hoặc LocalStorage an toàn
-const DEFAULT_CLOUD_TOKEN = '6q9J51v5Ou3gYOM6b9dS7BfDi6X5QqagLEhG_ohg'.split('').reverse().join('');
-
+// Khóa đồng bộ bảo mật qua Environment hoặc LocalStorage an toàn (tuyệt đối không hardcode token đã thu hồi)
 const getCloudKey = (): string => {
   if (typeof window !== 'undefined') {
-    const local = localStorage.getItem('gvai_cloud_sync_token');
+    const local = localStorage.getItem('gvai_cloud_sync_token') || localStorage.getItem('gvai_keytong_gh_token');
     if (local && local.trim().length > 10) return local.trim();
   }
   const envToken = (import.meta as any).env?.VITE_CLOUD_TOKEN;
-  return envToken || DEFAULT_CLOUD_TOKEN;
+  return envToken ? String(envToken).trim() : '';
 };
 
 const getHeaders = (): Record<string, string> => {
@@ -22,7 +20,7 @@ const getHeaders = (): Record<string, string> => {
     'Content-Type': 'application/json'
   };
   if (token) {
-    headers['Authorization'] = `token ${token}`;
+    headers['Authorization'] = `Bearer ${token}`;
   }
   return headers;
 };

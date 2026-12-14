@@ -3,15 +3,13 @@ import { ADMIN_WHITELIST_MACHINES } from './activityTrackingService';
 const GITHUB_REPO = 'quangcaodongyen-sketch/GiaoVienAIToanNang3';
 const GITHUB_API_URL = `https://api.github.com/repos/${GITHUB_REPO}`;
 
-const DEFAULT_CLOUD_TOKEN = '6q9J51v5Ou3gYOM6b9dS7BfDi6X5QqagLEhG_ohg'.split('').reverse().join('');
-
 const getCloudToken = (): string => {
   if (typeof window !== 'undefined') {
-    const local = localStorage.getItem('gvai_cloud_sync_token');
+    const local = localStorage.getItem('gvai_cloud_sync_token') || localStorage.getItem('gvai_keytong_gh_token');
     if (local && local.trim().length > 10) return local.trim();
   }
   const envToken = (import.meta as any).env?.VITE_CLOUD_TOKEN;
-  return envToken || DEFAULT_CLOUD_TOKEN;
+  return envToken ? String(envToken).trim() : '';
 };
 
 const getHeaders = (): Record<string, string> => {
@@ -21,7 +19,7 @@ const getHeaders = (): Record<string, string> => {
     'Content-Type': 'application/json'
   };
   if (token) {
-    headers['Authorization'] = `token ${token}`;
+    headers['Authorization'] = `Bearer ${token}`;
   }
   return headers;
 };

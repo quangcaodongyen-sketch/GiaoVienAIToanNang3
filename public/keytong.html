@@ -425,6 +425,19 @@
 
     <!-- TAB 4: THÔNG BÁO & CÀI ĐẶT IPHONE -->
     <section id="tab-notify" class="hidden">
+      <div class="card" id="tokenSetupCard" style="border:1.5px solid rgba(56,189,248,0.45);">
+        <h2 style="font-size:16px;font-weight:800;color:#38bdf8;margin-bottom:6px;">🔐 Kết Nối Token GitHub Cloud (Bắt Buộc)</h2>
+        <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:8px;">
+          Token <strong>NLS-Admin</strong> được lưu bảo mật ngay trong máy này (không gắn vào mã nguồn web). Dán 1 lần để duyệt đơn &amp; đồng bộ 2 chiều trên <code>GiaoVienAI-License-Cloud</code>:
+        </p>
+        <div id="ghTokenStatus" style="font-size:12px;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="ghTokenInput" class="inp" type="password" placeholder="Dán github_pat_... (NLS-Admin)" style="flex:1;" />
+          <button class="btn btn-primary" style="min-height:42px;padding:8px 14px;white-space:nowrap;" onclick="saveGhTokenInput()">💾 Lưu</button>
+          <button class="btn btn-slate" style="min-height:42px;padding:8px 10px;" onclick="clearGhToken()" title="Xóa token">🗑</button>
+        </div>
+      </div>
+
       <div class="card" style="text-align:center;">
         <h2 style="font-size:16px;font-weight:800;color:#38bdf8;margin-bottom:6px;">📱 Mã QR & Link Mở Bằng Safari (iPhone)</h2>
         <p style="font-size:12px;color:#cbd5e1;line-height:1.5;margin-bottom:8px;">
@@ -496,10 +509,44 @@
     // =========================================================================
     const ADMIN_PASS = "Thaythanh2026@";
     const SUB_ADMIN_PASS = "Maitinh2026@";
-    const GH_REPO = "quangcaodongyen-sketch/GiaoVienAIToanNang3";
-    const GH_API = "https://api.github.com/repos/" + GH_REPO;
-    const GH_TOKEN = "6q9J51v5Ou3gYOM6b9dS7BfDi6X5QqagLEhG_ohg".split("").reverse().join("");
+    const GH_CLOUD_REPO = "quangcaodongyen-sketch/GiaoVienAI-License-Cloud";
+    const GH_CLOUD_API = "https://api.github.com/repos/" + GH_CLOUD_REPO;
+    const GH_LEGACY_REPO = "quangcaodongyen-sketch/GiaoVienAIToanNang3";
+    const GH_LEGACY_API = "https://api.github.com/repos/" + GH_LEGACY_REPO;
+    const GH_REPO = GH_CLOUD_REPO;
+    const GH_API = GH_CLOUD_API;
     const NTFY_TOPIC = "gvai-dvt-keytong-0915213717-alerts";
+
+    function getGhToken() {
+      return (localStorage.getItem("gvai_keytong_gh_token") || localStorage.getItem("gvai_cloud_sync_token") || "").trim();
+    }
+    function saveGhTokenInput() {
+      const inp = document.getElementById("ghTokenInput");
+      const tok = (inp ? inp.value : "").trim();
+      if (!tok || tok.length < 15) { showToast("⚠️ Hãy dán đúng Token GitHub Admin (github_pat_...)!"); return; }
+      localStorage.setItem("gvai_keytong_gh_token", tok);
+      updateTokenStatusUi();
+      showToast("✅ Đã lưu Token Cloud vào thiết bị!");
+      syncAll(true);
+    }
+    function clearGhToken() {
+      localStorage.removeItem("gvai_keytong_gh_token");
+      const inp = document.getElementById("ghTokenInput");
+      if (inp) inp.value = "";
+      updateTokenStatusUi();
+      showToast("🗑 Đã xóa Token khỏi thiết bị.");
+    }
+    function updateTokenStatusUi() {
+      const tok = getGhToken();
+      const el = document.getElementById("ghTokenStatus");
+      const inp = document.getElementById("ghTokenInput");
+      if (inp && tok && !inp.value) inp.value = tok;
+      if (el) {
+        el.innerHTML = tok
+          ? `<span style="color:#34d399;font-weight:700;">🟢 Đã kết nối Token (${escapeHtml(tok.slice(0, 11))}••••${escapeHtml(tok.slice(-4))})</span>`
+          : `<span style="color:#fb7185;font-weight:700;">🔴 Chưa nhập Token NLS-Admin — Vào mục Cài & Báo để dán Token!</span>`;
+      }
+    }
 
     const MASTER_PRIV_HEX = "B3B24950EE7A4E041FF4C1AA1256E46261DA965C2378EC5D916CADA7DAE0B90A";
     const TTS_PRIV_B64 = "gHId5QjVOWD8Z2bzPI0vQnfm6nziHZwJJNzCOJ3UIuc=";
@@ -889,12 +936,14 @@
     let updateTimer = null;
     let pendingUpdateVersion = null;
 
-    function ghHeaders() {
-      return {
-        "Authorization": "token " + GH_TOKEN,
+    function ghHeaders(useAuth = true) {
+      const headers = {
         "Accept": "application/vnd.github.v3+json",
         "Content-Type": "application/json"
       };
+      const tok = useAuth ? getGhToken() : "";
+      if (tok) headers["Authorization"] = "Bearer " + tok;
+      return headers;
     }
 
     function showToast(msg) {
@@ -1023,6 +1072,7 @@
     function initAfterAuth() {
       populateAppSelect();
       selectPkg("1YEAR");
+      updateTokenStatusUi();
       renderNotifyLog();
       checkIosInstallBanner();
       syncAll(true);
@@ -1031,6 +1081,9 @@
       clearInterval(updateTimer);
       pollTimer = setInterval(() => syncAll(false), 12000);
       updateTimer = setInterval(() => checkAppAutoUpdate(), 45000);
+      if (!getGhToken()) {
+        showToast("🔑 Cần dán Token NLS-Admin tại tab Cài & Báo để duyệt Cloud!");
+      }
     }
 
     document.addEventListener("visibilitychange", () => {
@@ -1061,36 +1114,56 @@
 
     async function fetchRepoJson(pathName) {
       try {
-        const ghRes = await fetch(`${GH_API}/contents/public/${pathName}?_=${Date.now()}`, {
-          headers: {
-            "Authorization": "token " + GH_TOKEN,
-            "Accept": "application/vnd.github.v3.raw"
-          },
+        const webRes = await fetch(`/${pathName}?_=${Date.now()}`, { cache: "no-store" });
+        if (webRes.ok) return await webRes.json();
+      } catch {}
+      try {
+        const tok = getGhToken();
+        const hdrs = { "Accept": "application/vnd.github.v3.raw" };
+        if (tok) hdrs["Authorization"] = "Bearer " + tok;
+        const ghRes = await fetch(`${GH_LEGACY_API}/contents/public/${pathName}?_=${Date.now()}`, {
+          headers: hdrs,
           cache: "no-store"
         });
         if (ghRes.ok) return await ghRes.json();
       } catch {}
-      try {
-        const webRes = await fetch(`/${pathName}?_=${Date.now()}`, { cache: "no-store" });
-        if (webRes.ok) return await webRes.json();
-      } catch {}
       return null;
     }
 
-    async function fetchIssuesByLabel(label, state, maxPages) {
+    async function fetchIssuesFromRepo(apiBase, repoName, label, state, maxPages, useAuth) {
       const all = [];
-      for (let page = 1; page <= (maxPages || 2); page++) {
+      const hdrs = ghHeaders(useAuth);
+      for (let page = 1; page <= (maxPages || 5); page++) {
         const qLabel = label ? `labels=${encodeURIComponent(label)}&` : "";
-        const res = await fetch(`${GH_API}/issues?${qLabel}state=${state || "all"}&per_page=100&page=${page}&_=${Date.now()}`, {
-          headers: ghHeaders(), cache: "no-store"
+        const res = await fetch(`${apiBase}/issues?${qLabel}state=${state || "all"}&per_page=100&page=${page}&_=${Date.now()}`, {
+          headers: hdrs, cache: "no-store"
         });
-        if (!res.ok) break;
+        if (!res.ok) {
+          if (useAuth && page === 1 && repoName === GH_LEGACY_REPO) {
+            return await fetchIssuesFromRepo(apiBase, repoName, label, state, maxPages, false);
+          }
+          break;
+        }
         const arr = await res.json();
         if (!Array.isArray(arr) || arr.length === 0) break;
-        all.push(...arr);
+        for (const item of arr) {
+          item._sourceRepo = repoName;
+          all.push(item);
+        }
         if (arr.length < 100) break;
       }
       return all;
+    }
+
+    async function fetchIssuesByLabel(label, state, maxPages) {
+      const tok = getGhToken();
+      const tasks = [];
+      if (tok) {
+        tasks.push(fetchIssuesFromRepo(GH_CLOUD_API, GH_CLOUD_REPO, label, state, maxPages || 5, true));
+      }
+      tasks.push(fetchIssuesFromRepo(GH_LEGACY_API, GH_LEGACY_REPO, label, state, maxPages || 5, Boolean(tok)));
+      const parts = await Promise.all(tasks);
+      return parts.flat();
     }
 
     // =========================================================================
@@ -1101,8 +1174,8 @@
       if (manual) stEl.textContent = "🔄 Đang tải toàn bộ máy & Cloud...";
       try {
         const [regIssues, blockedIssues, netIssues, onlineJson, cloudJson, trialJson, approvedJson, kidoJson] = await Promise.all([
-          fetchIssuesByLabel("registration", "all", 3),
-          fetchIssuesByLabel("blocked:machine", "open", 1),
+          fetchIssuesByLabel("registration", "all", 5),
+          fetchIssuesByLabel("blocked:machine", "open", 2),
           fetchIssuesByLabel("netdvt-online", "all", 1),
           fetchRepoJson("online_machines.json"),
           fetchRepoJson("cloud_registrations.json"),
@@ -1180,16 +1253,38 @@
           }
         }
 
+        const deletedCloudSet = new Set(JSON.parse(localStorage.getItem("gvai_keytong_deleted_legacy") || "[]"));
+        for (const iss of (regIssues || [])) {
+          const title = iss.title || "";
+          const labels = (iss.labels || []).map(l => l.name);
+          if (labels.includes("status:deleted") || title.includes("[ĐÃ XÓA]")) {
+            const mDel = (iss.body || "").match(/```gvai-reg\s*([\s\S]*?)\s*```/);
+            if (mDel && mDel[1] && iss._sourceRepo === GH_CLOUD_REPO) {
+              try {
+                const delObj = JSON.parse(mDel[1]);
+                if (delObj.machineId) deletedCloudSet.add(String(delObj.machineId).toUpperCase().trim() + "|" + canonicalAppKey(delObj));
+              } catch {}
+            }
+            continue;
+          }
+        }
+
         // 4. Tổng hợp đơn đăng ký từ Issues + cloud_registrations.json + approved_licenses.json + kidodesk_registrations.json
         const merged = {};
-        const addRegRecord = (regData, status, issNum, approvedTimeMs) => {
+        const addRegRecord = (regData, status, issNum, approvedTimeMs, srcRepo) => {
           const midKey = String(regData.machineId || "").trim().toUpperCase();
           if (!midKey || midKey === "UNKNOWN") return;
+          const canonApp = canonicalAppKey(regData);
+          if (srcRepo === GH_LEGACY_REPO && deletedCloudSet.has(midKey + "|" + canonApp)) return;
           regData.machineId = midKey;
           regData.status = blockedMap[midKey] ? "BLOCKED" : status;
+          regData.sourceRepo = srcRepo || GH_CLOUD_REPO;
           if (issNum) {
             regData.issueNumber = issNum;
             regData.issueNumbers = [issNum];
+            regData.issuePairs = [{ repo: regData.sourceRepo, num: issNum }];
+          } else {
+            regData.issuePairs = regData.issuePairs || [];
           }
           if (regData.status === "APPROVED" && approvedTimeMs) {
             const pkg = String(regData.packageType || "1YEAR").toUpperCase();
@@ -1206,18 +1301,25 @@
             }
           }
 
-          const dKey = midKey + "|" + canonicalAppKey(regData);
+          const dKey = midKey + "|" + canonApp;
           if (!merged[dKey]) {
             merged[dKey] = regData;
           } else {
             const prev = merged[dKey];
             const nums = Array.from(new Set([...(prev.issueNumbers || []), ...(regData.issueNumbers || [])]));
+            const pairs = [...(prev.issuePairs || [])];
+            for (const p of (regData.issuePairs || [])) {
+              if (!pairs.some(x => x.repo === p.repo && x.num === p.num)) pairs.push(p);
+            }
             if (regData.status === "PENDING" && prev.status !== "PENDING") {
-              merged[dKey] = Object.assign({}, regData, { issueNumbers: nums });
+              merged[dKey] = Object.assign({}, regData, { issueNumbers: nums, issuePairs: pairs });
+            } else if (srcRepo === GH_CLOUD_REPO && prev.sourceRepo !== GH_CLOUD_REPO) {
+              merged[dKey] = Object.assign({}, prev, regData, { issueNumbers: nums, issuePairs: pairs });
             } else if (prev.status !== "APPROVED" && regData.status === "APPROVED") {
-              merged[dKey] = Object.assign({}, prev, regData, { issueNumbers: nums });
+              merged[dKey] = Object.assign({}, prev, regData, { issueNumbers: nums, issuePairs: pairs });
             } else {
               prev.issueNumbers = nums;
+              prev.issuePairs = pairs;
               if (!prev.licenseKey && regData.licenseKey) prev.licenseKey = regData.licenseKey;
               if (!prev.phoneNumber && regData.phoneNumber) prev.phoneNumber = regData.phoneNumber;
             }
@@ -1253,7 +1355,7 @@
           else if (labels.includes("status:approved") || iss.state === "closed") status = "APPROVED";
 
           const appTime = new Date(iss.closed_at || iss.updated_at || iss.created_at).getTime();
-          addRegRecord(regData, status, iss.number, appTime);
+          addRegRecord(regData, status, iss.number, appTime, iss._sourceRepo || GH_LEGACY_REPO);
         }
 
         if (Array.isArray(cloudJson)) {
@@ -1541,12 +1643,17 @@
     }
 
     async function toggleBlockMachine(encMid, shouldBlock) {
+      if (!getGhToken()) {
+        showToast("🔑 Chưa dán Token NLS-Admin! Chuyển sang tab Cài & Báo.");
+        switchTab("notify");
+        return;
+      }
       const mid = decodeURIComponent(encMid);
       const reviewer = getReviewerName();
       if (shouldBlock) {
         if (!confirm(`Tạm khóa bản quyền máy ${mid} trên toàn hệ thống Cloud?`)) return;
         const bodyText = `### ⛔ KHÓA VÀ VÔ HIỆU HÓA THIẾT BỊ\n\n- **Mã thiết bị:** \`${mid}\`\n- **Người thực hiện:** **${reviewer}**\n- **Thời gian:** **${new Date().toLocaleString("vi-VN")}**\n\n\`\`\`gvai-blocked\n${JSON.stringify({ machineId: mid, blockedAt: new Date().toLocaleString("vi-VN"), reason: "Khóa từ App Key Tổng iPhone", blockedBy: reviewer }, null, 2)}\n\`\`\``;
-        await fetch(`${GH_API}/issues`, {
+        await fetch(`${GH_CLOUD_API}/issues`, {
           method: "POST", headers: ghHeaders(),
           body: JSON.stringify({ title: `[GHI CHÚ QUẢN TRỊ] Khóa bản quyền ${mid}`, body: bodyText, labels: ["blocked:machine"] })
         });
@@ -1554,7 +1661,7 @@
       } else {
         const bInfo = blockedMap[mid];
         if (bInfo && bInfo.issueNumber) {
-          await fetch(`${GH_API}/issues/${bInfo.issueNumber}`, {
+          await fetch(`${GH_CLOUD_API}/issues/${bInfo.issueNumber}`, {
             method: "PATCH", headers: ghHeaders(),
             body: JSON.stringify({ state: "closed", title: `[ĐÃ MỞ KHÓA] ${mid}`, labels: ["status:deleted"] })
           });
@@ -1617,18 +1724,20 @@
       `;
     }
 
-    async function patchApproveIssue(issueNum, reviewer, pkgCode, appObj, keyStr, expDate, mid, fullName) {
+    async function patchApproveIssue(issueNum, reviewer, pkgCode, appObj, keyStr, expDate, mid, fullName, repoName) {
+      const apiBase = repoName === GH_LEGACY_REPO ? GH_LEGACY_API : GH_CLOUD_API;
       const nowStr = new Date().toLocaleString("vi-VN");
       const pkgLabel = pkgToLabel(pkgCode);
       const commentBody = `### ✅ XÁC NHẬN DUYỆT BẢN QUYỀN CLOUD (IPHONE)\n\n- **Người kích hoạt duyệt:** **${reviewer}**\n- **Thời gian kích hoạt:** **${nowStr}**\n- **Ứng dụng:** **${appObj.name}**\n- **Gói bản quyền được cấp:** **${pkgLabel}**\n- **Mã kích hoạt:** \`${keyStr}\`\n- **Hạn dùng:** **${expDate}**\n- **Trạng thái:** HOẠT ĐỘNG (ACTIVE)\n\n\`\`\`gvai-review\n${JSON.stringify({ status: "APPROVED", reviewedBy: reviewer, reviewedAt: nowStr, packageType: pkgCode, key: keyStr, expDate }, null, 2)}\n\`\`\``;
 
-      await fetch(`${GH_API}/issues/${issueNum}/comments`, {
+      const cRes = await fetch(`${apiBase}/issues/${issueNum}/comments`, {
         method: "POST", headers: ghHeaders(), body: JSON.stringify({ body: commentBody })
       });
+      if (!cRes.ok) throw new Error(`HTTP ${cRes.status}`);
 
       let updatedBody;
       try {
-        const gRes = await fetch(`${GH_API}/issues/${issueNum}`, { headers: ghHeaders(), cache: "no-store" });
+        const gRes = await fetch(`${apiBase}/issues/${issueNum}`, { headers: ghHeaders(), cache: "no-store" });
         if (gRes.ok) {
           const issData = await gRes.json();
           const curBody = issData.body || "";
@@ -1653,29 +1762,98 @@
       };
       if (updatedBody) patchPayload.body = updatedBody;
 
-      await fetch(`${GH_API}/issues/${issueNum}`, {
+      const pRes = await fetch(`${apiBase}/issues/${issueNum}`, {
         method: "PATCH", headers: ghHeaders(), body: JSON.stringify(patchPayload)
       });
+      if (!pRes.ok) throw new Error(`HTTP ${pRes.status}`);
+    }
+
+    async function mirrorApprovedToPrivateCloud(reg, reviewer, pkgCode, appObj, keyStr, expDate, mid) {
+      const nowStr = new Date().toLocaleString("vi-VN");
+      const payloadData = {
+        id: reg.id || `REG-${Date.now()}`,
+        machineId: mid,
+        fullName: reg.fullName || "Giáo viên",
+        schoolUnit: reg.schoolUnit || "Trường học",
+        phoneNumber: reg.phoneNumber || "",
+        appId: appObj.cloudId,
+        appName: appObj.name,
+        packageType: pkgCode,
+        status: "APPROVED",
+        licenseKey: keyStr,
+        expiryDateStr: expDate,
+        reviewedBy: reviewer,
+        reviewedAt: nowStr,
+        createdAt: reg.createdAt || nowStr
+      };
+      const createBody = `### 📋 ĐƠN ĐĂNG KÝ BẢN QUYỀN (ĐỒNG BỘ PRO TỪ IPHONE)\n\n\`\`\`gvai-reg\n${JSON.stringify(payloadData, null, 2)}\n\`\`\``;
+      const createRes = await fetch(`${GH_CLOUD_API}/issues`, {
+        method: "POST",
+        headers: ghHeaders(),
+        body: JSON.stringify({
+          title: `[ĐÃ DUYỆT - ${pkgCode}] ${mid} - ${payloadData.fullName} (${appObj.name})`,
+          body: createBody,
+          labels: ["registration", "status:approved", `package:${pkgCode.toLowerCase()}`]
+        })
+      });
+      if (!createRes.ok) {
+        const errTxt = await createRes.text().catch(() => "");
+        throw new Error(`HTTP ${createRes.status} ${errTxt.slice(0, 80)}`);
+      }
+      const createdIss = await createRes.json();
+      await patchApproveIssue(createdIss.number, reviewer, pkgCode, appObj, keyStr, expDate, mid, payloadData.fullName, GH_CLOUD_REPO);
     }
 
     async function approveCloud(encMid, appTag, pkgCode, issueNum) {
+      if (!getGhToken()) {
+        showToast("🔑 Chưa dán Token NLS-Admin! Chuyển sang tab Cài & Báo.");
+        switchTab("notify");
+        return;
+      }
       const mid = decodeURIComponent(encMid);
       const appObj = findAppObj(appTag);
+      if (appObj.tag === "CN" && (pkgCode === "LIFETIME" || pkgCode === "3YEAR")) {
+        showToast("⚠️ Công Nghệ THCS chỉ hỗ trợ Gói 1 Năm hoặc 2 Năm (tối đa 735 ngày)!");
+        return;
+      }
       const reg = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid.toUpperCase() && findAppObj(x).tag === appObj.tag) || {};
       const expDate = formatExpDate(pkgCode);
       const reviewer = getReviewerName();
       showToast("⏳ Đang ký số & duyệt lên Cloud...");
       try {
         const keyStr = await createLicenseKey(mid, expDate, appObj.tag, pkgCode);
-        const nums = reg.issueNumbers && reg.issueNumbers.length ? reg.issueNumbers : (issueNum ? [issueNum] : []);
-        for (let i = 0; i < nums.length; i++) {
-          const n = nums[i];
-          if (i === 0) {
-            await patchApproveIssue(n, reviewer, pkgCode, appObj, keyStr, expDate, mid, reg.fullName);
-          } else {
-            await fetch(`${GH_API}/issues/${n}`, {
-              method: "PATCH", headers: ghHeaders(), body: JSON.stringify({ title: `[ĐÃ XÓA] Trùng đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
-            });
+        const pairs = (reg.issuePairs && reg.issuePairs.length)
+          ? reg.issuePairs
+          : (issueNum ? [{ repo: reg.sourceRepo || GH_CLOUD_REPO, num: issueNum }] : []);
+        const cloudPairs = pairs.filter(p => p.repo === GH_CLOUD_REPO);
+        const legacyPairs = pairs.filter(p => p.repo === GH_LEGACY_REPO);
+
+        if (cloudPairs.length > 0) {
+          for (let i = 0; i < cloudPairs.length; i++) {
+            const p = cloudPairs[i];
+            if (i === 0) {
+              await patchApproveIssue(p.num, reviewer, pkgCode, appObj, keyStr, expDate, mid, reg.fullName, GH_CLOUD_REPO);
+            } else {
+              await fetch(`${GH_CLOUD_API}/issues/${p.num}`, {
+                method: "PATCH", headers: ghHeaders(), body: JSON.stringify({ title: `[ĐÃ XÓA] Trùng đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
+              });
+            }
+          }
+        } else {
+          let legacyOk = false;
+          for (let i = 0; i < legacyPairs.length; i++) {
+            try {
+              if (i === 0) {
+                await patchApproveIssue(legacyPairs[i].num, reviewer, pkgCode, appObj, keyStr, expDate, mid, reg.fullName, GH_LEGACY_REPO);
+                legacyOk = true;
+              }
+            } catch {}
+          }
+          await mirrorApprovedToPrivateCloud(reg, reviewer, pkgCode, appObj, keyStr, expDate, mid);
+          if (!legacyOk && legacyPairs.length > 0) {
+            const delSet = new Set(JSON.parse(localStorage.getItem("gvai_keytong_deleted_legacy") || "[]"));
+            delSet.add(mid.toUpperCase() + "|" + canonicalAppKey(Object.assign({}, reg, { machineId: mid, appId: appObj.id, appName: appObj.name })));
+            localStorage.setItem("gvai_keytong_deleted_legacy", JSON.stringify(Array.from(delSet).slice(-500)));
           }
         }
         const msg = buildZaloMsg(reg.fullName, appObj.name, mid, expDate, keyStr);
@@ -1687,15 +1865,50 @@
     }
 
     async function deleteCloud(encMid, issueNum) {
+      if (!getGhToken()) {
+        showToast("🔑 Chưa dán Token NLS-Admin! Chuyển sang tab Cài & Báo.");
+        switchTab("notify");
+        return;
+      }
       const mid = decodeURIComponent(encMid);
       if (!confirm(`Xóa đơn đăng ký của máy ${mid} khỏi danh sách Cloud?`)) return;
       const reg = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid.toUpperCase()) || {};
-      const nums = reg.issueNumbers && reg.issueNumbers.length ? reg.issueNumbers : (issueNum ? [issueNum] : []);
-      for (const n of nums) {
-        await fetch(`${GH_API}/issues/${n}`, {
-          method: "PATCH", headers: ghHeaders(),
-          body: JSON.stringify({ title: `[ĐÃ XÓA] Đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
-        });
+      const pairs = (reg.issuePairs && reg.issuePairs.length)
+        ? reg.issuePairs
+        : (issueNum ? [{ repo: reg.sourceRepo || GH_CLOUD_REPO, num: issueNum }] : []);
+      for (const p of pairs) {
+        const apiBase = p.repo === GH_LEGACY_REPO ? GH_LEGACY_API : GH_CLOUD_API;
+        try {
+          await fetch(`${apiBase}/issues/${p.num}`, {
+            method: "PATCH", headers: ghHeaders(),
+            body: JSON.stringify({ title: `[ĐÃ XÓA] Đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
+          });
+        } catch {}
+      }
+      if (pairs.some(p => p.repo === GH_LEGACY_REPO)) {
+        const delKey = mid.toUpperCase() + "|" + canonicalAppKey(reg);
+        const delSet = new Set(JSON.parse(localStorage.getItem("gvai_keytong_deleted_legacy") || "[]"));
+        delSet.add(delKey);
+        localStorage.setItem("gvai_keytong_deleted_legacy", JSON.stringify(Array.from(delSet).slice(-500)));
+        try {
+          const delRes = await fetch(`${GH_CLOUD_API}/issues`, {
+            method: "POST",
+            headers: ghHeaders(),
+            body: JSON.stringify({
+              title: `[ĐÃ XÓA] Đơn ${mid} - ${reg.fullName || ""}`,
+              body: `Đã xóa từ App Key Tổng iPhone.\n\n\`\`\`gvai-reg\n${JSON.stringify({ machineId: mid, appId: reg.appId || "", appName: reg.appName || "", status: "DELETED" })}\n\`\`\``,
+              labels: ["registration", "status:deleted"]
+            })
+          });
+          if (delRes.ok) {
+            const delIss = await delRes.json();
+            await fetch(`${GH_CLOUD_API}/issues/${delIss.number}`, {
+              method: "PATCH",
+              headers: ghHeaders(),
+              body: JSON.stringify({ state: "closed", labels: ["registration", "status:deleted"] })
+            });
+          }
+        } catch {}
       }
       showToast("🗑 Đã xóa đơn thành công!");
       await syncAll(false);
@@ -1794,7 +2007,12 @@
       if (!mid) { showToast("⚠️ Nhập Mã máy tính trước!"); return; }
       const tag = document.getElementById("appSelect").value;
       const scopeOpt = document.getElementById("th8mScopeSelect").value;
-      const exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
+      let exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
+      if (tag === "CN" && (selectedPkg === "LIFETIME" || selectedPkg === "3YEAR" || exp.includes("2099"))) {
+        showToast("⚠️ Công Nghệ THCS chỉ nhận Gói 1 Năm hoặc 2 Năm! Đã chuyển về Gói 1 Năm.");
+        selectPkg("1YEAR");
+        exp = formatExpDate("1YEAR");
+      }
       const name = document.getElementById("genName").value.trim() || "Quý Thầy/Cô";
       const phone = document.getElementById("genPhone").value.trim();
       const appObj = findAppObj(tag);
@@ -1806,11 +2024,21 @@
     }
 
     async function activateDirectProCloud() {
+      if (!getGhToken()) {
+        showToast("🔑 Chưa dán Token NLS-Admin! Chuyển sang tab Cài & Báo.");
+        switchTab("notify");
+        return;
+      }
       const mid = document.getElementById("genMid").value.trim().toUpperCase();
       if (!mid) { showToast("⚠️ Nhập Mã máy tính khách hàng trước!"); return; }
       const tag = document.getElementById("appSelect").value;
       const scopeOpt = document.getElementById("th8mScopeSelect").value;
-      const exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
+      let exp = document.getElementById("genExp").value.trim() || formatExpDate(selectedPkg);
+      if (tag === "CN" && (selectedPkg === "LIFETIME" || selectedPkg === "3YEAR" || exp.includes("2099"))) {
+        showToast("⚠️ Công Nghệ THCS chỉ nhận Gói 1 Năm hoặc 2 Năm! Đã chuyển về Gói 1 Năm.");
+        selectPkg("1YEAR");
+        exp = formatExpDate("1YEAR");
+      }
       const name = document.getElementById("genName").value.trim() || "Thầy/Cô Giáo viên";
       const phone = document.getElementById("genPhone").value.trim() || "0915213717";
       const school = document.getElementById("genSchool").value.trim() || "Trường học";
@@ -1827,14 +2055,15 @@
         document.getElementById("manualKeyOut").textContent = keyStr;
         document.getElementById("manualKeyBox").classList.remove("hidden");
 
-        // Tìm đơn hiện có khớp (machineId + app) hoặc tạo Issue mới rồi duyệt ngay
+        // Tìm đơn hiện có khớp (machineId + app) trên Private Cloud hoặc tạo mới trên Private Cloud
         const existing = cloudRegs.find(x => (x.machineId || "").toUpperCase() === mid && findAppObj(x).tag === appObj.tag);
-        if (existing && existing.issueNumbers && existing.issueNumbers.length) {
-          for (let i = 0; i < existing.issueNumbers.length; i++) {
+        const cloudPairs = ((existing && existing.issuePairs) || []).filter(p => p.repo === GH_CLOUD_REPO);
+        if (cloudPairs.length > 0) {
+          for (let i = 0; i < cloudPairs.length; i++) {
             if (i === 0) {
-              await patchApproveIssue(existing.issueNumbers[i], reviewer, selectedPkg, appObj, keyStr, exp, mid, name);
+              await patchApproveIssue(cloudPairs[i].num, reviewer, selectedPkg, appObj, keyStr, exp, mid, name, GH_CLOUD_REPO);
             } else {
-              await fetch(`${GH_API}/issues/${existing.issueNumbers[i]}`, {
+              await fetch(`${GH_CLOUD_API}/issues/${cloudPairs[i].num}`, {
                 method: "PATCH", headers: ghHeaders(), body: JSON.stringify({ title: `[ĐÃ XÓA] Trùng đơn ${mid}`, state: "closed", labels: ["registration", "status:deleted"] })
               });
             }
@@ -1857,7 +2086,7 @@
             createdAt: new Date().toLocaleString("vi-VN")
           };
           const createBody = `### 📋 ĐƠN ĐĂNG KÝ BẢN QUYỀN (CẤP PRO TỪ IPHONE)\n\n\`\`\`gvai-reg\n${JSON.stringify(payloadData, null, 2)}\n\`\`\``;
-          const createRes = await fetch(`${GH_API}/issues`, {
+          const createRes = await fetch(`${GH_CLOUD_API}/issues`, {
             method: "POST",
             headers: ghHeaders(),
             body: JSON.stringify({
@@ -1866,10 +2095,12 @@
               labels: ["registration", "status:approved", `package:${selectedPkg.toLowerCase()}`]
             })
           });
-          if (createRes.ok) {
-            const createdIss = await createRes.json();
-            await patchApproveIssue(createdIss.number, reviewer, selectedPkg, appObj, keyStr, exp, mid, name);
+          if (!createRes.ok) {
+            const errTxt = await createRes.text().catch(() => "");
+            throw new Error(`HTTP ${createRes.status} ${errTxt.slice(0, 80)}`);
           }
+          const createdIss = await createRes.json();
+          await patchApproveIssue(createdIss.number, reviewer, selectedPkg, appObj, keyStr, exp, mid, name, GH_CLOUD_REPO);
         }
 
         openResultModal(name, phone, appObj.name, mid, exp, keyStr, lastGeneratedMsg);
