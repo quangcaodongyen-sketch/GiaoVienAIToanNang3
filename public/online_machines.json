@@ -1,22 +1,12 @@
 {
-  "DVT-23A9-CB7E": {
-    "url": "https://sticky-vaccine-lit-rick.trycloudflare.com",
-    "local_ip": "192.168.1.5",
-    "port": 8888,
-    "computer_name": "Thanh",
-    "app_version": "2027.1.0",
-    "status": "ONLINE",
-    "timestamp": 1797214688.1087754,
-    "last_seen": "09:18:08 14/12/2026"
-  },
   "DVT-0EE2-9995": {
-    "url": "https://roots-rent-excuse-recommend.trycloudflare.com",
+    "url": "https://now-dramatically-null-occupations.trycloudflare.com",
     "local_ip": "192.168.1.5",
     "port": 8888,
     "computer_name": "Admin",
     "app_version": "2027.1.0",
     "status": "ONLINE",
-    "timestamp": 1797214684.8367136,
-    "last_seen": "09:18:04 14/12/2026"
+    "timestamp": 1797228977.8305914,
+    "last_seen": "13:16:17 14/12/2026"
   }
 }

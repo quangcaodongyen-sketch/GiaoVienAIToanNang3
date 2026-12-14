@@ -1,32 +1,5 @@
 [
   {
-    "id": "REG-TTS-1795240998912",
-    "machineId": "MB-E10D-BE85",
-    "fullName": "Đinh Thành - Test PC 21-11",
-    "schoolUnit": "THCS Đồng Yên",
-    "phoneNumber": "0915213717",
-    "appId": "smart-listening",
-    "appName": "Smart Listening Pro (Tạo Bài Nghe SGK)",
-    "packageType": "2YEAR",
-    "price": "Ưu đãi sư phạm",
-    "status": "PENDING",
-    "createdAt": "21/11/2026 13:03:18"
-  },
-  {
-    "id": "RENEW-1793117531881",
-    "machineId": "DVT-GDDP-0B1D-A6A7-5A14",
-    "fullName": "Đ Thành",
-    "schoolUnit": "ABC",
-    "phoneNumber": "717",
-    "appId": "taode-tikhtnanh",
-    "appName": "Tạo Đề Giáo dục địa phương THCS Pro Kết nối tri thức",
-    "packageType": "1YEAR",
-    "price": "Gia hạn bản quyền",
-    "status": "PENDING",
-    "createdAt": "27/10/2026 23:12:11",
-    "note": "Xin gia hạn: Gói 1 Năm. Lời nhắn: Kính nhờ Thầy Thành hỗ trợ gia hạn thêm bản quyền phần mềm Tạo Đề Giáo dục địa phương THCS Pro Kết nối tri thức cho em."
-  },
-  {
     "id": "RENEW-1792534055785",
     "machineId": "NLS-DVT-0B1D-A6A7-5A14",
     "fullName": "Đinh Văn Thành - PC",
@@ -86,32 +59,6 @@
     "reviewedBy": "Admin Thầy Thành (0915.213717)",
     "reviewedAt": "2026-10-14 12:04:55",
     "createdAt": "2026-10-14 12:04:55"
-  },
-  {
-    "id": "REG-1791173514467",
-    "machineId": "DVT-MATHPT-0B1D-A6A7",
-    "fullName": "Đinh Thành - Test",
-    "schoolUnit": "THCS",
-    "phoneNumber": "0915213717",
-    "appId": "taode-tienganh-thpt-thpt",
-    "appName": "Tạo Đề Toán THPT (Kết nối tri thức với cuộc sống)",
-    "packageType": "1YEAR",
-    "price": "Bản quyền theo năm",
-    "status": "PENDING",
-    "createdAt": "05/10/2026 11:11:54"
-  },
-  {
-    "id": "REG-1791125144502",
-    "machineId": "DVT-ENGPT-0B1D-A6A7",
-    "fullName": "Đinh Thành - Test",
-    "schoolUnit": "THCS",
-    "phoneNumber": "0915213717",
-    "appId": "taode-tienganh-thpt-thpt",
-    "appName": "Tạo Đề Tiếng Anh THPT Global Success",
-    "packageType": "1YEAR",
-    "price": "Bản quyền theo năm",
-    "status": "PENDING",
-    "createdAt": "04/10/2026 21:45:44"
   },
   {
     "id": "RENEW-1790958446270",

@@ -1257,17 +1257,20 @@
         }
 
         const deletedCloudSet = new Set(JSON.parse(localStorage.getItem("gvai_keytong_deleted_legacy") || "[]"));
+        const deletedFallbackMids = new Set();
         for (const iss of (regIssues || [])) {
           const title = iss.title || "";
           const labels = (iss.labels || []).map(l => l.name);
           if (labels.includes("status:deleted") || title.includes("[ĐÃ XÓA]")) {
             const mDel = (iss.body || "").match(/```gvai-reg\s*([\s\S]*?)\s*```/);
-            if (mDel && mDel[1] && iss._sourceRepo === GH_CLOUD_REPO) {
+            if (mDel && mDel[1]) {
               try {
                 const delObj = JSON.parse(mDel[1]);
                 if (delObj.machineId) deletedCloudSet.add(String(delObj.machineId).toUpperCase().trim() + "|" + canonicalAppKey(delObj));
               } catch {}
             }
+            const mmDel = title.match(/[A-Z0-9]{2,}-[A-Z0-9\-]{4,}/);
+            if (mmDel) deletedFallbackMids.add(mmDel[0].toUpperCase());
             continue;
           }
         }
@@ -1279,6 +1282,7 @@
           if (!midKey || midKey === "UNKNOWN") return;
           const canonApp = canonicalAppKey(regData);
           if (srcRepo === GH_LEGACY_REPO && deletedCloudSet.has(midKey + "|" + canonApp)) return;
+          if (!srcRepo && (deletedCloudSet.has(midKey + "|" + canonApp) || deletedFallbackMids.has(midKey))) return;
           regData.machineId = midKey;
           regData.status = blockedMap[midKey] ? "BLOCKED" : status;
           regData.sourceRepo = srcRepo || GH_CLOUD_REPO;
