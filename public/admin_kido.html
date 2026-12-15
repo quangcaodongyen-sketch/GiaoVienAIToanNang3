@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kido Admin – Quản lý khách hàng</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kido Admin">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="apple-touch-icon" href="https://dekiemtraso.com/kidodesk_icon_192.png">
+  <link id="mf" rel="manifest" href="">
+  <style>
+    :root { --bg:#0b1220; --card:#121c30; --card2:#17243d; --line:rgba(148,163,184,.16); --text:#eef3fb; --muted:#93a4bd;
+      --blue:#38bdf8; --blue2:#0284c7; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --violet:#a78bfa; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; }
+    .wrap { max-width:640px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 14px 40px; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    header h1 { font-size:1.1rem; margin:0; } header small { color:var(--muted); display:block; font-size:.75rem; }
+    .iconbtn { background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:9px 11px; font-size:1rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; cursor:pointer; }
+    .stat b { font-size:1.3rem; display:block; } .stat span { font-size:.72rem; color:var(--muted); }
+    .stat.on { outline:2px solid var(--blue); }
+    .search { width:100%; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; margin-bottom:10px; }
+    .card { background:linear-gradient(160deg,var(--card2),var(--card)); border:1px solid var(--line); border-radius:18px; padding:13px; margin-bottom:10px; }
+    .card.pending { border-color:rgba(245,158,11,.7); box-shadow:0 0 0 1px rgba(245,158,11,.25) inset; }
+    .top { display:flex; gap:10px; align-items:flex-start; }
+    .av { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:rgba(56,189,248,.12); font-size:1.25rem; flex:none; position:relative; }
+    .av i { position:absolute; right:-3px; bottom:-3px; width:12px; height:12px; border-radius:50%; border:2px solid var(--card); background:#64748b; }
+    .av i.on { background:var(--green); }
+    .nm { font-weight:700; } .sub { color:var(--muted); font-size:.78rem; margin-top:2px; word-break:break-all; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .tag { font-size:.74rem; font-weight:700; padding:4px 8px; border-radius:999px; background:rgba(148,163,184,.14); }
+    .t-green { background:rgba(34,197,94,.15); color:#4ade80; } .t-amber { background:rgba(245,158,11,.16); color:#fbbf24; }
+    .t-red { background:rgba(239,68,68,.16); color:#f87171; } .t-blue { background:rgba(56,189,248,.15); color:#7dd3fc; } .t-violet { background:rgba(167,139,250,.16); color:#c4b5fd; }
+    .bar { height:6px; background:rgba(148,163,184,.15); border-radius:9px; margin-top:9px; overflow:hidden; }
+    .bar > div { height:100%; border-radius:9px; }
+    .acts { display:flex; gap:7px; margin-top:11px; flex-wrap:wrap; }
+    button { font:inherit; border:0; border-radius:11px; padding:10px 12px; font-weight:700; color:#fff; cursor:pointer; }
+    .b-main { background:var(--blue2); flex:1; } .b-zalo { background:#0068ff; flex:1; } .b-g { background:rgba(148,163,184,.14); color:var(--text); }
+    .b-red { background:rgba(239,68,68,.18); color:#fca5a5; }
+    .sheet-bg { position:fixed; inset:0; background:rgba(2,6,15,.8); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+    .sheet-bg.show { display:flex; }
+    .sheet { width:100%; max-width:640px; background:var(--card); border-radius:22px 22px 0 0; padding:18px 16px calc(18px + env(safe-area-inset-bottom)); max-height:90vh; overflow:auto; }
+    .sheet h3 { margin:0 0 4px; } .sheet p { color:var(--muted); margin:0 0 12px; font-size:.85rem; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .opt { background:var(--card2); border:1px solid var(--line); color:var(--text); padding:13px 10px; border-radius:13px; text-align:left; }
+    .opt b { display:block; } .opt span { color:var(--muted); font-size:.75rem; font-weight:500; }
+    .opt.sel { border-color:var(--blue); background:rgba(56,189,248,.12); }
+    label { display:block; font-size:.8rem; color:var(--muted); margin:10px 0 4px; }
+    input, textarea { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:#0b1628; color:var(--text); font:inherit; }
+    textarea { min-height:120px; resize:vertical; }
+    .key { font-family:Consolas,monospace; font-size:.75rem; background:#0b1628; border:1px dashed var(--blue); padding:10px; border-radius:10px; word-break:break-all; margin:8px 0; }
+    .toast { position:fixed; top:calc(12px + env(safe-area-inset-top)); left:50%; transform:translate(-50%,-150%); background:#0c4a6e; border:1px solid var(--blue); padding:10px 16px; border-radius:12px; z-index:99; transition:transform .25s; max-width:92vw; }
+    .toast.show { transform:translate(-50%,0); }
+    .empty { text-align:center; color:var(--muted); padding:30px 10px; }
+    .live { font-size:.72rem; color:var(--muted); text-align:right; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>🛡️ Kido Admin</h1><small>Quản lý khách hàng & bản quyền</small></div>
+    <div style="display:flex;gap:6px">
+      <button class="iconbtn" onclick="openManual()" title="Cấp key theo Mã máy">🔑</button>
+      <button class="iconbtn" onclick="openSetup()" title="Cài đặt">⚙️</button>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <input class="search" id="q" placeholder="🔎 Tìm tên, SĐT, Mã máy..." oninput="render()">
+  <div class="live" id="live">Đang tải...</div>
+  <div id="list"></div>
+</div>
+
+<!-- Bảng thao tác -->
+<div class="sheet-bg" id="sheet" onclick="if(event.target===this) closeSheet()"><div class="sheet" id="sheetBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl-fast.min.js"></script>
+<script>
+"use strict";
+const LS = k => localStorage.getItem(k) || "";
+let CFG = { cloud: LS("kido_admin_cloud"), token: LS("kido_admin_token"), key: LS("kido_admin_master_key") };
+let customers = [], filter = "ALL", knownPending = new Set(JSON.parse(LS("kido_known_pending") || "[]"));
+const PUB_HEX = "463334ba84b2a47b236b361806eef514f85867ae199e1c7124f15180175d78cb";
+const TIERS = [
+  { t:"YEAR1", label:"1 năm", days:365, price:"" }, { t:"YEAR2", label:"2 năm", days:730, price:"" },
+  { t:"YEAR3", label:"3 năm", days:1095, price:"" }, { t:"LIFETIME", label:"Vĩnh viễn", days:0, price:"" },
+  { t:"TRIAL7", label:"Dùng thử +7 ngày", days:7, price:"" }, { t:"TRIAL15", label:"Dùng thử +15 ngày", days:15, price:"" },
+];
+const TIER_NAME = { YEAR1:"Pro 1 năm", YEAR2:"Pro 2 năm", YEAR3:"Pro 3 năm", YEAR5:"Pro 5 năm", LIFETIME:"Pro vĩnh viễn", TRIAL7:"Dùng thử 7 ngày", TRIAL15:"Dùng thử 15 ngày" };
+
+(function () {
+  const mf = { name:"Kido Admin", short_name:"Kido Admin", start_url:location.pathname, display:"standalone", background_color:"#0b1220", theme_color:"#0b1220",
+    icons:[{ src:"https://dekiemtraso.com/kidodesk_icon_192.png", sizes:"192x192", type:"image/png" }] };
+  document.getElementById("mf").href = "data:application/manifest+json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
+})();
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3000); }
+function closeSheet() { document.getElementById("sheet").classList.remove("show"); }
+function showSheet(html) { document.getElementById("sheetBody").innerHTML = html; document.getElementById("sheet").classList.add("show"); }
+function fmtDate(ms) { return ms ? new Date(ms).toLocaleDateString("vi-VN") : "—"; }
+function ago(ms) {
+  if (!ms) return "chưa thấy"; const m = Math.round((Date.now() - ms) / 60000);
+  if (m < 1) return "vừa xong"; if (m < 60) return m + " phút trước"; const h = Math.round(m / 60);
+  if (h < 24) return h + " giờ trước"; return Math.round(h / 24) + " ngày trước";
+}
+
+async function api(method, path, body) {
+  if (!CFG.cloud || !CFG.token) { openSetup(); throw new Error("Chưa cài đặt"); }
+  const r = await fetch(CFG.cloud + path, { method, cache:"no-store", headers:{ "Authorization":"Bearer " + CFG.token, "Content-Type":"application/json" }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 403) { toast("❌ Sai ADMIN_TOKEN"); openSetup(); throw new Error("403"); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+// ---------- Ký mã bản quyền: dùng khóa trên điện thoại (nếu đã nhập) hoặc nhờ Cloud ký ----------
+function hex2b(h) { return new Uint8Array(h.match(/.{2}/g).map(x => parseInt(x, 16))); }
+function b64u(b) { let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function ymdVN(ms) { return new Date(ms + 7 * 3600000).toISOString().slice(0, 10).replace(/-/g, ""); }
+async function signKey(mid, tier, days) {
+  if (CFG.key && window.nacl) {
+    const exp = tier === "LIFETIME" ? "20991231" : ymdVN(Date.now() + days * 86400000);
+    const sk = new Uint8Array(64); sk.set(hex2b(CFG.key), 0); sk.set(nacl.sign.keyPair.fromSeed(hex2b(CFG.key)).publicKey, 32);
+    const sig = nacl.sign.detached(new TextEncoder().encode(`${mid}|${exp}|${tier}`), sk);
+    return { key: `DVT-${tier}-${exp}-${b64u(sig)}`, exp };
+  }
+  const r = await api("POST", "/v1/admin/sign", { machine_id: mid, tier, days });
+  return { key: r.license_key, exp: r.expire };
+}
+async function rescueCode(mid) {
+  if (CFG.key && window.nacl) {
+    const d = ymdVN(Date.now());
+    const sk = new Uint8Array(64); sk.set(hex2b(CFG.key), 0); sk.set(nacl.sign.keyPair.fromSeed(hex2b(CFG.key)).publicKey, 32);
+    return `RESCUE-${d}-` + b64u(nacl.sign.detached(new TextEncoder().encode(`${mid}|${d}|RESCUE`), sk));
+  }
+  return (await api("POST", "/v1/admin/sign", { machine_id: mid, kind: "rescue" })).code;
+}
+
+// ---------- Dữ liệu ----------
+async function load(silent) {
+  try {
+    const j = await api("GET", "/v1/admin/customers");
+    customers = j.customers || [];
+    const pend = customers.filter(c => c.pending).map(c => c.pending.id);
+    const fresh = pend.filter(id => !knownPending.has(id));
+    if (fresh.length && knownPending.size) {
+      if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+      ding(); toast(`🔔 Có ${fresh.length} khách mới đăng ký Pro!`);
+    }
+    pend.forEach(id => knownPending.add(id)); localStorage.setItem("kido_known_pending", JSON.stringify([...knownPending].slice(-300)));
+    document.getElementById("live").textContent = "Cập nhật lúc " + new Date().toLocaleTimeString("vi-VN") + " · tự làm mới 20 giây";
+    render();
+  } catch (e) { if (!silent) document.getElementById("live").textContent = "⚠️ Không tải được dữ liệu: " + e.message; }
+}
+function ding() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [880, 660].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime + i * .25); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + i * .25 + .4); o.start(a.currentTime + i * .25); o.stop(a.currentTime + i * .25 + .45); }); } catch (e) {} }
+
+function stateInfo(c) {
+  const d = c.days_left;
+  switch (c.state) {
+    case "PRO": return { cls: "t-green", txt: (d >= 9999 ? "Pro vĩnh viễn" : `Pro · còn ${d} ngày`), pct: d >= 9999 ? 100 : Math.min(100, d / 3.65), color: "var(--green)" };
+    case "EXPIRING": return { cls: "t-amber", txt: `Sắp hết hạn · còn ${d} ngày`, pct: Math.max(4, d / 7 * 100), color: "var(--amber)" };
+    case "EXPIRED": return { cls: "t-red", txt: `Hết hạn Pro ${-d} ngày`, pct: 0, color: "var(--red)" };
+    case "TRIAL": return { cls: "t-blue", txt: `Dùng thử · còn ${d} ngày`, pct: Math.max(4, d / 15 * 100), color: "var(--blue)" };
+    case "TRIAL_ENDED": return { cls: "t-red", txt: `Hết dùng thử ${-d} ngày`, pct: 0, color: "var(--red)" };
+    case "REVOKED": return { cls: "t-red", txt: "Đã thu hồi", pct: 0, color: "var(--red)" };
+    default: return { cls: "", txt: "Chưa rõ", pct: 0, color: "#64748b" };
+  }
+}
+const FILTERS = [
+  { k:"ALL", label:"Tất cả", f:() => true },
+  { k:"ONLINE", label:"Đang dùng app", f:c => c.online },
+  { k:"PENDING", label:"Chờ duyệt", f:c => !!c.pending },
+  { k:"PRO", label:"Đang Pro", f:c => c.state === "PRO" },
+  { k:"SOON", label:"Sắp hết hạn", f:c => c.state === "EXPIRING" || (c.state === "TRIAL" && c.days_left <= 3) },
+  { k:"LOST", label:"Hết hạn / hết thử", f:c => ["EXPIRED", "TRIAL_ENDED"].includes(c.state) },
+];
+function render() {
+  document.getElementById("stats").innerHTML = FILTERS.map(F => `<div class="stat ${filter === F.k ? "on" : ""}" onclick="filter='${F.k}';render()"><b>${customers.filter(F.f).length}</b><span>${F.label}</span></div>`).join("");
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const F = FILTERS.find(x => x.k === filter) || FILTERS[0];
+  const rows = customers.filter(F.f).filter(c => !q || `${c.fullname} ${c.phone} ${c.machine_id} ${c.computer_name} ${c.note}`.toLowerCase().includes(q));
+  const el = document.getElementById("list");
+  if (!rows.length) { el.innerHTML = `<div class="empty">Không có khách hàng nào trong mục này.</div>`; return; }
+  el.innerHTML = rows.map(c => {
+    const s = stateInfo(c);
+    const name = c.fullname || "Khách chưa đặt tên";
+    const laptop = String(c.device_type || "").toUpperCase() === "LAPTOP";
+    return `<div class="card ${c.pending ? "pending" : ""}">
+      <div class="top">
+        <div class="av">${laptop ? "💻" : "🖥️"}<i class="${c.online ? "on" : ""}"></i></div>
+        <div style="flex:1;min-width:0">
+          <div class="nm">${esc(name)}</div>
+          <div class="sub">${c.phone ? "📞 " + esc(c.phone) + " · " : ""}${esc(c.machine_id)}${c.computer_name ? " · " + esc(c.computer_name) : ""}</div>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag ${c.online ? "t-green" : ""}">${c.online ? "● Đang mở app" : "○ Tắt · " + ago(c.last_seen)}</span>
+        <span class="tag ${s.cls}">${esc(s.txt)}</span>
+        ${c.pending ? `<span class="tag t-amber">🔔 Xin ${esc(TIER_NAME[c.pending.tier] || c.pending.tier)}</span>` : ""}
+        ${c.role === "PARENT" ? `<span class="tag t-violet">Máy bố mẹ</span>` : ""}
+        <span class="tag">Cài ${fmtDate(c.installed_at)}</span>
+      </div>
+      <div class="bar"><div style="width:${s.pct}%;background:${s.color}"></div></div>
+      ${c.note ? `<div class="sub" style="margin-top:8px">📝 ${esc(c.note)}</div>` : ""}
+      <div class="acts">
+        <button class="b-main" onclick="openActivate('${esc(c.machine_id)}')">⚡ ${c.pending ? "Duyệt & kích hoạt" : (c.state === "PRO" ? "Gia hạn" : "Kích hoạt Pro")}</button>
+        <button class="b-zalo" onclick="openZalo('${esc(c.machine_id)}')">💬 Zalo</button>
+        <button class="b-g" onclick="openMore('${esc(c.machine_id)}')">⋯</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ---------- Kích hoạt / Gia hạn ----------
+let selTier = "YEAR1";
+function openActivate(mid) {
+  const c = customers.find(x => x.machine_id === mid) || { machine_id: mid };
+  selTier = (c.pending && c.pending.tier) || "YEAR1";
+  showSheet(`<h3>⚡ Kích hoạt cho ${esc(c.fullname || mid)}</h3><p>${esc(mid)} · Máy khách sẽ tự nhận bản quyền trong vòng 1–2 phút (khi đang mở app).</p>
+    <div class="grid2" id="tiers">${TIERS.map(t => `<button class="opt ${t.t === selTier ? "sel" : ""}" onclick="selTier='${t.t}';document.querySelectorAll('#tiers .opt').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')"><b>${t.label}</b><span>${TIER_NAME[t.t]}</span></button>`).join("")}</div>
+    <label>Họ tên khách</label><input id="fName" value="${esc(c.fullname || "")}">
+    <label>SĐT / Zalo</label><input id="fPhone" inputmode="tel" value="${esc(c.phone || "")}">
+    <div class="acts"><button class="b-g" onclick="closeSheet()">Hủy</button><button class="b-main" id="btnDo" onclick="doActivate('${esc(mid)}')">Xác nhận cấp key</button></div>`);
+}
+async function doActivate(mid) {
+  const btn = document.getElementById("btnDo"); btn.disabled = true; btn.textContent = "Đang ký số...";
+  try {
+    const t = TIERS.find(x => x.t === selTier);
+    const fullname = document.getElementById("fName").value.trim(), phone = document.getElementById("fPhone").value.trim();
+    const { key, exp } = await signKey(mid, t.t, t.days);
+    await api("POST", "/v1/admin/license", { machine_id: mid, license_key: key, tier: t.t, tier_name: TIER_NAME[t.t], fullname, phone, status: "APPROVED" });
+    await api("POST", "/v1/admin/customer", { machine_id: mid, fullname, phone, note: (customers.find(x => x.machine_id === mid) || {}).note || "" });
+    const expTxt = t.t === "LIFETIME" ? "Vĩnh viễn" : `${exp.slice(6, 8)}/${exp.slice(4, 6)}/${exp.slice(0, 4)}`;
+    const msg = zaloText("ACTIVATED", { fullname, machine_id: mid }, { tier: TIER_NAME[t.t], exp: expTxt, key });
+    showSheet(`<h3>✅ Đã kích hoạt ${esc(TIER_NAME[t.t])}</h3><p>Hạn dùng: <b>${expTxt}</b>. Máy khách tự nhận trong 1–2 phút.</p>
+      <div class="key">${esc(key)}</div>
+      <label>Tin nhắn gửi khách</label><textarea id="zMsg">${esc(msg)}</textarea>
+      <div class="acts"><button class="b-g" onclick="copyText(document.getElementById('zMsg').value)">📋 Chép</button>
+      <button class="b-zalo" onclick="sendZalo('${esc(phone)}', document.getElementById('zMsg').value)">💬 Chép & mở Zalo</button></div>`);
+    load(true);
+  } catch (e) { toast("❌ " + e.message); btn.disabled = false; btn.textContent = "Xác nhận cấp key"; }
+}
+
+// ---------- Zalo ----------
+function zaloText(kind, c, x = {}) {
+  const hi = `Chào ${c.fullname || "anh/chị"},`;
+  const sign = `\n\nCảm ơn anh/chị đã tin dùng Kido-Desk!\nThầy Đinh Thành – Zalo 0915.213717 – dekiemtraso.com`;
+  if (kind === "ACTIVATED") return `${hi}\nKido-Desk đã kích hoạt ${x.tier} cho máy ${c.machine_id}.\n• Hạn sử dụng: ${x.exp}\n• Máy đang mở app sẽ tự nhận trong 1–2 phút (không cần làm gì).\n• Nếu chưa nhận, vào mục Bản quyền và dán mã:\n${x.key}${sign}`;
+  if (kind === "EXPIRING") return `${hi}\nBản quyền Kido-Desk của máy ${c.machine_id} còn ${c.days_left} ngày. Anh/chị muốn gia hạn gói 1 năm / 2 năm / 3 năm để con tiếp tục được bảo vệ không ạ? Chỉ cần nhắn lại gói muốn chọn, Thầy kích hoạt ngay từ xa.${sign}`;
+  if (kind === "EXPIRED") return `${hi}\nBản quyền Kido-Desk của máy ${c.machine_id} đã hết hạn nên tính năng xem màn hình, lọc web, khoá máy từ xa đang tạm dừng. Anh/chị nhắn gói muốn gia hạn để Thầy mở lại ngay ạ.${sign}`;
+  if (kind === "TRIAL") return `${hi}\nCảm ơn anh/chị đã cài Kido-Desk cho con (máy ${c.machine_id}). Thời gian dùng thử còn ${Math.max(0, c.days_left)} ngày. Anh/chị cần hướng dẫn quét QR quản lý bằng điện thoại hay đăng ký Pro, cứ nhắn Thầy nhé.${sign}`;
+  if (kind === "TRIAL_ENDED") return `${hi}\nThời gian dùng thử Kido-Desk trên máy ${c.machine_id} đã hết. Anh/chị đăng ký Pro (1, 2 hoặc 3 năm) để tiếp tục quản lý máy của con từ điện thoại nhé. Nhắn gói muốn chọn, Thầy kích hoạt từ xa ngay.${sign}`;
+  if (kind === "RESCUE") return `${hi}\nMã cứu hộ mở khoá máy ${c.machine_id} (chỉ dùng trong hôm nay):\n${x.code}\nDán mã này vào ô Mật khẩu, sau đó vào Cài đặt đổi mật khẩu mới ạ.${sign}`;
+  return `${hi}\n`;
+}
+function openZalo(mid) {
+  const c = customers.find(x => x.machine_id === mid); if (!c) return;
+  const kind = c.state === "EXPIRING" ? "EXPIRING" : c.state === "EXPIRED" ? "EXPIRED" : c.state === "TRIAL_ENDED" ? "TRIAL_ENDED" : c.state === "TRIAL" ? "TRIAL" : "EXPIRING";
+  showSheet(`<h3>💬 Nhắn Zalo cho ${esc(c.fullname || mid)}</h3><p>${c.phone ? "SĐT: " + esc(c.phone) : "⚠️ Chưa có SĐT – bấm ⋯ → Sửa thông tin để thêm."}</p>
+    <div class="acts" style="margin-top:0">${["TRIAL", "EXPIRING", "EXPIRED", "TRIAL_ENDED"].map(k => `<button class="b-g" onclick="document.getElementById('zMsg').value=zaloText('${k}', customers.find(x=>x.machine_id==='${esc(mid)}'))">${{ TRIAL: "Chăm sóc", EXPIRING: "Nhắc gia hạn", EXPIRED: "Đã hết hạn", TRIAL_ENDED: "Hết dùng thử" }[k]}</button>`).join("")}</div>
+    <textarea id="zMsg" style="margin-top:10px">${esc(zaloText(kind, c))}</textarea>
+    <div class="acts"><button class="b-g" onclick="copyText(document.getElementById('zMsg').value)">📋 Chép</button>
+    <button class="b-zalo" onclick="sendZalo('${esc(c.phone || "")}', document.getElementById('zMsg').value)">Chép & mở Zalo</button></div>`);
+}
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast("📋 Đã chép tin nhắn"); } catch (e) { toast("Không chép được, hãy chép thủ công"); } }
+async function sendZalo(phone, text) {
+  await copyText(text);
+  const p = String(phone || "").replace(/[^\d]/g, "");
+  if (!p) { toast("Chưa có SĐT. Đã chép tin nhắn."); return; }
+  toast("📋 Đã chép – mở Zalo, dán vào ô chat");
+  setTimeout(() => { location.href = "https://zalo.me/" + p; }, 400);
+}
+
+// ---------- Thêm thao tác ----------
+function openMore(mid) {
+  const c = customers.find(x => x.machine_id === mid) || { machine_id: mid };
+  showSheet(`<h3>${esc(c.fullname || mid)}</h3><p>${esc(mid)}${c.license && c.license.license_key ? "<br>Key hiện tại: <span style='font-family:monospace;font-size:.7rem'>" + esc(c.license.license_key.slice(0, 28)) + "…</span>" : ""}</p>
+    <label>Họ tên</label><input id="eName" value="${esc(c.fullname || "")}">
+    <label>SĐT / Zalo</label><input id="ePhone" inputmode="tel" value="${esc(c.phone || "")}">
+    <label>Ghi chú (đã thu tiền, gói đã chọn, ...)</label><input id="eNote" value="${esc(c.note || "")}">
+    <div class="acts"><button class="b-main" onclick="saveInfo('${esc(mid)}')">💾 Lưu thông tin</button></div>
+    <div class="acts">
+      <button class="b-g" onclick="doRescue('${esc(mid)}')">🔑 Mã cứu hộ</button>
+      ${c.license && c.license.license_key ? `<button class="b-g" onclick="copyText('${esc(c.license.license_key)}')">📋 Chép key</button>` : ""}
+      <button class="b-red" onclick="doRevoke('${esc(mid)}')">⛔ Thu hồi Pro</button>
+    </div>`);
+}
+async function saveInfo(mid) {
+  try { await api("POST", "/v1/admin/customer", { machine_id: mid, fullname: eName.value.trim(), phone: ePhone.value.trim(), note: eNote.value.trim() }); toast("✅ Đã lưu"); closeSheet(); load(true); }
+  catch (e) { toast("❌ " + e.message); }
+}
+async function doRevoke(mid) {
+  const reason = prompt("Lý do thu hồi (khách sẽ thấy):", "Chưa hoàn tất thanh toán"); if (reason === null) return;
+  try { await api("POST", "/v1/admin/license", { machine_id: mid, status: "REVOKED", revoke_reason: reason }); toast("⛔ Đã thu hồi"); closeSheet(); load(true); }
+  catch (e) { toast("❌ " + e.message); }
+}
+async function doRescue(mid) {
+  try {
+    const code = await rescueCode(mid); const c = customers.find(x => x.machine_id === mid) || { machine_id: mid };
+    showSheet(`<h3>🔑 Mã cứu hộ (dùng trong hôm nay)</h3><div class="key">${esc(code)}</div><textarea id="zMsg">${esc(zaloText("RESCUE", c, { code }))}</textarea>
+      <div class="acts"><button class="b-g" onclick="copyText(document.getElementById('zMsg').value)">📋 Chép</button><button class="b-zalo" onclick="sendZalo('${esc(c.phone || "")}', document.getElementById('zMsg').value)">Chép & mở Zalo</button></div>`);
+  } catch (e) { toast("❌ " + e.message + " (cần khóa ký trên điện thoại hoặc MASTER_PRIVATE_KEY_HEX trên Cloud)"); }
+}
+function openManual() {
+  showSheet(`<h3>🔑 Cấp key theo Mã máy</h3><p>Dùng khi khách gửi Mã máy qua Zalo nhưng chưa hiện trong danh sách.</p>
+    <input id="mMid" placeholder="DVT-XXXX-XXXX" style="text-transform:uppercase">
+    <div class="acts"><button class="b-main" onclick="const v=mMid.value.trim().toUpperCase(); if(v.length>5) openActivate(v)">Tiếp tục</button></div>`);
+}
+
+// ---------- Cài đặt (chỉ lưu trên điện thoại của Thầy) ----------
+function openSetup() {
+  showSheet(`<h3>⚙️ Cài đặt Kido Admin</h3><p>Thông tin chỉ lưu trên điện thoại này. Không chia sẻ màn hình này cho người khác.</p>
+    <label>Địa chỉ Cloud Kido</label><input id="sCloud" value="${esc(CFG.cloud || "https://kido-cloud.dekiemtraso.workers.dev")}">
+    <label>ADMIN_TOKEN</label><input id="sTok" type="password" value="${esc(CFG.token)}">
+    <label>Khóa ký bản quyền (không bắt buộc – để trống thì Cloud ký)</label><input id="sKey" type="password" value="${esc(CFG.key)}" placeholder="64 ký tự hex">
+    <div class="acts"><button class="b-main" onclick="saveSetup()">Lưu & tải dữ liệu</button><button class="b-red" onclick="localStorage.clear();location.reload()">Đăng xuất</button></div>`);
+}
+function saveSetup() {
+  const key = sKey.value.trim();
+  if (key && !/^[0-9a-f]{64}$/i.test(key)) { toast("Khóa ký phải là 64 ký tự hex"); return; }
+  if (key && window.nacl) {
+    const pub = [...nacl.sign.keyPair.fromSeed(hex2b(key)).publicKey].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (pub !== PUB_HEX && !confirm("Khóa ký này KHÔNG khớp khóa công khai đang dùng trong app (" + PUB_HEX.slice(0, 8) + "…). Vẫn lưu?")) return;
+  }
+  CFG = { cloud: sCloud.value.trim().replace(/\/+$/, ""), token: sTok.value.trim(), key };
+  localStorage.setItem("kido_admin_cloud", CFG.cloud); localStorage.setItem("kido_admin_token", CFG.token);
+  key ? localStorage.setItem("kido_admin_master_key", key) : localStorage.removeItem("kido_admin_master_key");
+  closeSheet(); load();
+}
+
+if (!CFG.cloud || !CFG.token) openSetup(); else load();
+setInterval(() => { if (document.visibilityState === "visible") load(true); }, 20000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(true); });
+</script>
+</body>
+</html>

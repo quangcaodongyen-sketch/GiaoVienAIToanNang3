@@ -2,792 +2,400 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kido-Desk - Bàn học số an toàn – Đồng hành cùng con từ xa (Đinh Thành 0915.213717)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kido-Desk – Quản lý máy tính của con</title>
   <meta name="apple-mobile-web-app-title" content="Kido-Desk">
   <meta name="application-name" content="Kido-Desk">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0284c7">
-  <meta property="og:title" content="Kido-Desk - Bàn học số an toàn">
-  <meta property="og:site_name" content="Kido-Desk">
-  <meta name="description" content="Kido-Desk - Bàn học số an toàn – Đồng hành cùng con từ xa - Đinh Thành 0915.213717">
+  <meta name="theme-color" content="#071426">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Kido-Desk – Bàn học số an toàn – Đồng hành cùng con từ xa. Đinh Thành 0915.213717">
   <link rel="icon" type="image/png" sizes="192x192" href="https://dekiemtraso.com/kidodesk_icon_192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="https://dekiemtraso.com/kidodesk_icon_512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="https://dekiemtraso.com/kidodesk_icon_192.png">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://dekiemtraso.com/kidodesk_icon_192.png">
-  <link rel="apple-touch-icon" href="https://dekiemtraso.com/kidodesk_icon.png">
-  <link id="dynamicManifest" rel="manifest" href="https://dekiemtraso.com/manifest.json">
+  <link id="dynamicManifest" rel="manifest" href="">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background: radial-gradient(circle at 50% 20%, #0c1836, #050a17 80%);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 16px;
+    :root {
+      --bg: #071426; --panel: #0d2140; --panel2: #102a52; --line: rgba(148,197,255,.16);
+      --text: #f1f6ff; --muted: #9fb3cf; --accent: #38bdf8; --accent2: #0284c7;
+      --ok: #22c55e; --off: #64748b; --warn: #f59e0b; --bad: #ef4444;
     }
-    .card {
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(20px);
-      border: 2px solid rgba(56, 189, 248, 0.4);
-      border-radius: 24px;
-      padding: 28px 22px;
-      max-width: 480px;
-      width: 100%;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
-      text-align: center;
-    }
-    .badge-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 18px;
-      border-radius: 9999px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-    }
-    .badge-online {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1.5px solid #10b981;
-      color: #34d399;
-    }
-    .badge-offline {
-      background: rgba(239, 68, 68, 0.2);
-      border: 1.5px solid #ef4444;
-      color: #f87171;
-    }
-    .badge-checking {
-      background: rgba(56, 189, 248, 0.2);
-      border: 1.5px solid #38bdf8;
-      color: #38bdf8;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: currentColor;
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
-    h1 { font-size: 1.85rem; color: #38bdf8; font-weight: 900; margin-bottom: 4px; }
-    .author { font-size: 0.92rem; color: #f59e0b; font-weight: 700; margin-bottom: 18px; }
-    .machine-tag {
-      background: #020617;
-      border: 1px solid #1e293b;
-      padding: 8px 16px;
-      border-radius: 12px;
-      display: inline-block;
-      margin-bottom: 18px;
-      color: #94a3b8;
-      font-size: 0.92rem;
-    }
-    .machine-tag b { color: #38bdf8; font-family: monospace; font-size: 1.05rem; }
-    .action-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      width: 100%;
-      padding: 15px 14px;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      margin-bottom: 12px;
-      transition: all 0.2s;
-    }
-    .btn-sub {
-      font-size: 0.78rem;
-      font-weight: 500;
-      opacity: 0.85;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.45);
-    }
-    .btn-primary:active { transform: scale(0.98); }
-    .btn-secondary {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1.5px solid rgba(56, 189, 248, 0.35);
-      color: #38bdf8;
-    }
-    .btn-secondary:active { transform: scale(0.98); }
-    .btn-retry {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid #475569;
-      color: #94a3b8;
-      font-size: 0.88rem;
-      padding: 10px;
-      margin-top: 4px;
-    }
-    .btn-retry:hover { color: #f8fafc; border-color: #94a3b8; }
-    .info-box {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: left;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-top: 14px;
-    }
-    .info-box b { color: #ffffff; }
-    .manual-toggle {
-      color: #38bdf8;
-      font-size: 0.82rem;
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 10px;
-      display: inline-block;
-    }
-    .manual-box {
-      display: none;
-      margin-top: 10px;
-      background: #020617;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #334155;
-      text-align: left;
-    }
-    .manual-box input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: #0f172a;
-      border: 1px solid #0284c7;
-      color: #38bdf8;
-      font-size: 0.95rem;
-      font-weight: 600;
-      outline: none;
-      margin-bottom: 8px;
-    }
-    .manual-box button {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      background: #0284c7;
-      color: #fff;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-    }
-    .footer { margin-top: 18px; font-size: 0.82rem; color: #64748b; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    body { min-height: 100vh; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 110px; }
+    header { display: flex; align-items: center; gap: 12px; margin: 6px 0 18px; }
+    header img { width: 44px; height: 44px; border-radius: 12px; }
+    header h1 { font-size: 1.15rem; margin: 0; letter-spacing: .2px; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+    .summary { display: flex; gap: 10px; margin-bottom: 14px; }
+    .pill { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .pill b { display: block; font-size: 1.35rem; }
+    .pill span { color: var(--muted); font-size: .78rem; }
+    .card { background: linear-gradient(160deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .ico { width: 46px; height: 46px; border-radius: 12px; background: rgba(56,189,248,.12); display: grid; place-items: center; font-size: 1.4rem; flex: none; }
+    .name { font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta { color: var(--muted); font-size: .78rem; margin-top: 2px; }
+    .status { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .st-on { background: rgba(34,197,94,.14); color: #4ade80; } .st-on i { background: var(--ok); box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+    .st-off { background: rgba(100,116,139,.18); color: #cbd5e1; } .st-off i { background: var(--off); }
+    .st-unk { background: rgba(245,158,11,.14); color: #fbbf24; } .st-unk i { background: var(--warn); }
+    .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button { font: inherit; border: 0; border-radius: 12px; padding: 11px 14px; font-weight: 700; cursor: pointer; color: #fff; }
+    .btn-main { background: var(--accent2); flex: 1; }
+    .btn-main:disabled { background: #334155; color: #94a3b8; }
+    .btn-ghost { background: rgba(148,197,255,.1); color: var(--text); }
+    .btn-icon { background: rgba(148,197,255,.1); padding: 11px 12px; }
+    .quick button { flex: 1; padding: 10px 6px; font-size: .86rem; white-space: nowrap; }
+    .empty { text-align: center; padding: 34px 18px; color: var(--muted); }
+    .empty .big { font-size: 2.6rem; }
+    .fab { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); width: min(528px, calc(100% - 32px)); background: linear-gradient(90deg, #0ea5e9, #0284c7); box-shadow: 0 10px 30px rgba(2,132,199,.45); padding: 15px; font-size: 1rem; z-index: 50; }
+    .note { color: var(--muted); font-size: .78rem; line-height: 1.5; margin-top: 18px; }
+    .modal { position: fixed; inset: 0; background: rgba(3,8,18,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
+    .modal.show { display: flex; }
+    .sheet { width: 100%; max-width: 560px; background: var(--panel); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+    .sheet h3 { margin: 0 0 10px; }
+    video, canvas { width: 100%; border-radius: 14px; background: #000; max-height: 46vh; object-fit: cover; }
+    input[type=text] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: #071a33; color: #fff; font: inherit; }
+    .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%) translateY(-120%); background: #0c4a6e; border: 1px solid var(--accent); color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 300; transition: transform .25s; font-size: .9rem; max-width: 92vw; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    #appFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); z-index: 200; display: none; }
+    #frameBar { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 12px; z-index: 210; display: none; padding: 9px 13px; font-size: .82rem; background: rgba(7,20,38,.88); border: 1px solid rgba(56,189,248,.55); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div id="statusBadge" class="badge-status badge-checking">
-      <div class="dot"></div>
-      <span id="statusText">ĐANG TÌM MÁY TÍNH CON...</span>
-    </div>
-
-    <h1>🖥️ Kido-Desk</h1>
-    <div style="font-size: 0.95rem; color: #bae6fd; font-style: italic; margin-top: 2px; margin-bottom: 6px;">Bàn học số an toàn – Đồng hành cùng con từ xa</div>
-    <div class="author">Thầy giáo Đinh Văn Thành • Hotline/Zalo: 0915.213717</div>
-
-    <div class="machine-tag">Mã máy tính: <b id="displayMachineId">--</b> <span id="displayDeviceBadge" style="margin-left: 6px; color: #fef08a; font-weight: 700;"></span></div>
-
-    <div id="missingMachineBox" style="display: none; background: rgba(15, 23, 42, 0.95); border: 1.5px solid #38bdf8; border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
-      <div style="font-size: 0.88rem; font-weight: 700; color: #38bdf8; margin-bottom: 8px;">🔗 Nhập hoặc chọn Mã Máy Tính của con:</div>
-      <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-        <input type="text" id="manualMachineIdInput" placeholder="VD: DVT-XXXX-XXXX" style="flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-weight: 700; text-transform: uppercase;">
-        <button type="button" onclick="applyManualMachineId()" style="padding: 10px 14px; border-radius: 10px; border: none; background: #0284c7; color: #fff; font-weight: 800; cursor: pointer;">Kết Nối</button>
+  <div class="wrap">
+    <header>
+      <img src="https://dekiemtraso.com/kidodesk_icon_192.png" alt="">
+      <div>
+        <h1>Kido-Desk</h1>
+        <p>Bàn học số an toàn – Đồng hành cùng con từ xa</p>
       </div>
-      <div id="onlineMachinesQuickList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+    </header>
+
+    <div class="summary">
+      <div class="pill"><b id="cntOn">0</b><span>Đang online</span></div>
+      <div class="pill"><b id="cntOff">0</b><span>Đang tắt</span></div>
+      <div class="pill"><b id="cntAll">0</b><span>Tổng số máy</span></div>
     </div>
 
-    <!-- Nút Vào Bảng Điều Khiển Chính -->
-    <a id="btnConnectLive" href="#" class="action-btn btn-primary" style="display: none;">
-      <span>🚀 VÀO BẢNG ĐIỀU KHIỂN NGAY</span>
-      <span id="btnLiveSub" class="btn-sub">Kết nối từ xa qua 4G / 5G / Internet</span>
-    </a>
+    <div id="list"></div>
 
-    <!-- Nút Vào Qua Wi-Fi Nội Bộ -->
-    <a id="btnConnectLan" href="#" class="action-btn btn-secondary" style="display: none;">
-      <span>🏠 DÙNG MẠNG WI-FI NỘI BỘ (Ở NHÀ)</span>
-      <span id="btnLanSub" class="btn-sub">http://192.168.1.5:8888 (Tốc độ cao nhất)</span>
-    </a>
-
-    <!-- Nút Bật Máy Từ Xa (Wake-on-LAN) Khi Máy Tắt -->
-    <button id="btnWolTrigger" class="action-btn" style="background: linear-gradient(135deg, #059669, #047857); color: #ffffff; display: none; box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);" onclick="triggerWolFromPortal()">
-      <span>⚡ BẬT MÁY TÍNH TỪ XA (WOL)</span>
-      <span id="btnWolSub" class="btn-sub">Gửi tín hiệu Magic Packet mở máy</span>
-    </button>
-
-    <!-- Nút Thử Lại -->
-    <button id="btnRetry" class="action-btn btn-retry" onclick="triggerCheck(true)">
-      🔄 Làm Mới / Quét Lại Trạng Thái Máy Con
-    </button>
-
-    <span class="manual-toggle" onclick="toggleManual()">🔧 Nhập địa chỉ IP / Link kết nối trực tiếp</span>
-    <div id="manualBox" class="manual-box">
-      <input type="text" id="manualInput" placeholder="https://... hoặc http://192.168.1.5:8888">
-      <button onclick="goToManual()">Vào Địa Chỉ Này</button>
-    </div>
-
-    <div class="info-box">
-      <b>⚡ CỔNG KẾT NỐI TRỰC TUYẾN:</b><br>
-      • Bố Mẹ quét mã QR hoặc truy cập đường link để kết nối trực tiếp với máy tính.<br>
-      • Bố Mẹ hãy bấm <span style="color:#38bdf8;font-weight:700;">"Thêm vào Màn hình chính"</span> để mở 1 chạm như app thật.
-    </div>
-
-    <div class="footer">
-      Bản quyền © 2027 Thầy giáo Đinh Văn Thành • Hotline/Zalo: 0915.213717
+    <div class="note">
+      🔒 Danh sách máy chỉ lưu trên điện thoại này. Trạng thái online/offline được tra cứu bảo mật qua Cloud Kido bằng khóa riêng trong mã QR — người khác biết Mã máy cũng không xem được.<br>
+      📞 Hỗ trợ: Thầy Đinh Thành – Zalo <b>0915.213717</b> – dekiemtraso.com
     </div>
   </div>
 
+  <button class="fab" onclick="openAdd()">➕ Thêm máy tính (quét mã QR)</button>
+
+  <div class="modal" id="addModal" onclick="if(event.target===this) closeAdd()">
+    <div class="sheet">
+      <h3>Thêm máy tính</h3>
+      <div class="meta" style="margin-bottom:10px">Trên máy tính: mở Kido-Desk → tab <b>"📱 Quản Lý Qua Điện Thoại"</b> → đưa camera vào mã QR.</div>
+      <video id="cam" playsinline muted></video>
+      <canvas id="camCanvas" style="display:none"></canvas>
+      <div class="actions">
+        <button class="btn-ghost" onclick="document.getElementById('qrFile').click()">🖼️ Chọn ảnh QR</button>
+        <button class="btn-ghost" onclick="closeAdd()">Đóng</button>
+      </div>
+      <input type="file" id="qrFile" accept="image/*" style="display:none" onchange="readQrFile(this)">
+      <div style="margin-top:12px">
+        <input type="text" id="pasteLink" placeholder="Hoặc dán link ghép đôi nhận qua Zalo...">
+        <div class="actions"><button class="btn-main" onclick="addFromText(document.getElementById('pasteLink').value)">Thêm máy</button></div>
+      </div>
+    </div>
+  </div>
+
+  <button id="frameBar" onclick="closeFrame()">☰ Tất cả máy</button>
+  <iframe id="appFrame" allow="clipboard-write; clipboard-read; camera; fullscreen" referrerpolicy="no-referrer"></iframe>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    let machineId = (params.get("id") || "").trim();
-    if (!machineId) {
-      try {
-        machineId = (localStorage.getItem("netdvt_active_machine_id") || "").trim();
-      } catch(e) {
-        machineId = "";
-      }
-    } else {
-      try {
-        localStorage.setItem("netdvt_active_machine_id", machineId);
-      } catch(e) {}
-    }
-    document.getElementById("displayMachineId").innerText = machineId || "Chưa xác định";
+  "use strict";
+  const CLOUD = "https://kido-cloud.dekiemtraso.workers.dev";
+  const LS_DEV = "kido_portal_devices", LS_TOK = "kido_tokens";
+  let devices = load(LS_DEV, []);
+  let statusMap = {};
+  let frameOrigin = "";
 
-    let deviceParamName = (params.get("name") || "").trim();
-    let deviceParamType = (params.get("dtype") || "").trim();
-    if (deviceParamName) {
-      const devBadge = document.getElementById("displayDeviceBadge");
-      if (devBadge) devBadge.innerText = "• " + deviceParamName;
-    }
+  function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200); }
+  function tokens() { return load(LS_TOK, {}); }
+  function setToken(mid, tok) { const m = tokens(); if (tok) m[mid] = tok; else delete m[mid]; save(LS_TOK, m); }
 
-    let hubTopic = machineId ? ("dvt_hub_" + machineId.replace(/-/g, "_")) : "";
-    let cacheKey = "netdvt_cache_" + machineId;
+  // Manifest PWA để "Thêm vào Màn hình chính" mở thẳng danh sách máy
+  (function manifest() {
+    const mf = { name: "Kido-Desk", short_name: "Kido-Desk", start_url: location.pathname, display: "standalone",
+      background_color: "#071426", theme_color: "#071426",
+      icons: [{ src: "https://dekiemtraso.com/kidodesk_icon_192.png", sizes: "192x192", type: "image/png" },
+              { src: "https://dekiemtraso.com/kidodesk_icon_512.png", sizes: "512x512", type: "image/png" }] };
+    document.getElementById("dynamicManifest").href = "data:application/manifest+json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
+  })();
 
-    // Tạo manifest động giữ nguyên ?id=DVT-XXXX khi Thêm vào Màn hình chính trên iPhone/Android
-    function updateDynamicManifest(mid) {
-      try {
-        const startUrl = mid ? (`/netdvt.html?id=${encodeURIComponent(mid)}`) : "/netdvt.html";
-        const mf = {
-          name: "Kido-Desk",
-          short_name: "Kido-Desk",
-          start_url: startUrl,
-          display: "standalone",
-          background_color: "#050a17",
-          theme_color: "#0284c7",
-          icons: [
-            { src: "https://dekiemtraso.com/kidodesk_icon_192.png", sizes: "192x192", type: "image/png" },
-            { src: "https://dekiemtraso.com/kidodesk_icon_512.png", sizes: "512x512", type: "image/png" }
-          ]
-        };
-        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
-        const el = document.getElementById("dynamicManifest");
-        if (el) el.href = "data:application/manifest+json;base64," + b64;
-      } catch(e) {}
-    }
-    updateDynamicManifest(machineId);
-
-    function selectMachineId(mid) {
-      const clean = (mid || "").trim().toUpperCase();
-      if (!clean) return;
-      machineId = clean;
-      try { localStorage.setItem("netdvt_active_machine_id", machineId); } catch(e) {}
-      document.getElementById("displayMachineId").innerText = machineId;
-      hubTopic = "dvt_hub_" + machineId.replace(/-/g, "_");
-      cacheKey = "netdvt_cache_" + machineId;
-      updateDynamicManifest(machineId);
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set("id", machineId);
-        history.replaceState(null, "", u.toString());
-      } catch(e) {}
-      const box = document.getElementById("missingMachineBox");
-      if (box) box.style.display = "none";
-      hasRedirected = false;
-      triggerCheck(true);
-    }
-
-    function applyManualMachineId() {
-      const inp = document.getElementById("manualMachineIdInput");
-      if (inp && inp.value.trim()) selectMachineId(inp.value);
-    }
-
-    async function loadOnlineMachinesForPicker() {
-      const box = document.getElementById("missingMachineBox");
-      const listEl = document.getElementById("onlineMachinesQuickList");
-      if (box) box.style.display = "block";
-      if (!listEl) return;
-      try {
-        const res = await fetch("https://raw.githubusercontent.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/main/public/online_machines.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const keys = Object.keys(data || {});
-        if (keys.length === 1) {
-          // Nếu chỉ có duy nhất 1 máy đang online -> tự động chọn luôn cho bố mẹ khỏi nhập!
-          selectMachineId(keys[0]);
-          return;
-        }
-        if (keys.length > 0) {
-          listEl.innerHTML = keys.map(k => `<button type="button" onclick="selectMachineId('${k}')" style="padding:6px 10px;border-radius:8px;border:1px solid #10b981;background:rgba(16,185,129,0.18);color:#34d399;font-size:0.82rem;font-weight:700;cursor:pointer;">🖥️ ${k}</button>`).join("");
-        }
-      } catch(e) {}
-    }
-
-    if (!machineId) {
-      loadOnlineMachinesForPicker();
-    }
-    let autoRedirectTimer = null;
-    let pollCount = 0;
-    let activePayload = null;
-    let hasRedirected = false;
-
-    // Hàm kiểm tra sinh tồn URL trước khi redirect - TUYỆT ĐỐI CHỐNG LỖI ERROR 1033 CLOUDFLARE
-    async function probeAndRedirect(targetCandidateUrl, sourceLabel = "Kênh Dò Tìm") {
-      if (hasRedirected || !targetCandidateUrl || params.get("noredirect")) return false;
-      const cleanUrl = targetCandidateUrl.replace(/\/+$/, "");
-
-      try {
-        const probeCtrl = new AbortController();
-        const pTid = setTimeout(() => probeCtrl.abort(), 5000);
-        const pRes = await fetch(cleanUrl + "/api/status", {
-          method: "GET",
-          cache: "no-store",
-          signal: probeCtrl.signal
-        });
-        clearTimeout(pTid);
-
-        if (pRes.ok) {
-          const data = await pRes.json();
-          // Bảo vệ chống nhầm máy
-          if (machineId && data.machine_id && data.machine_id.toUpperCase() !== machineId.toUpperCase()) {
-            console.warn(`[Portal] ${cleanUrl} là máy ${data.machine_id}, không khớp máy đang tìm ${machineId}`);
-            return false;
-          }
-
-          // URL HOÀN TOÀN SỐNG & SẴN SÀNG!
-          hasRedirected = true;
-          const badge = document.getElementById("statusBadge");
-          const stText = document.getElementById("statusText");
-          if (badge) badge.className = "badge-status badge-online";
-          if (stText) stText.innerText = "ĐANG VÀO BẢNG ĐIỀU KHIỂN...";
-
-          let redirectUrl = cleanUrl;
-          redirectUrl += (redirectUrl.includes("#") ? "&" : "#") + "target_mid=" + encodeURIComponent(machineId);
-          if (deviceParamName) redirectUrl += "&target_name=" + encodeURIComponent(deviceParamName);
-          if (deviceParamType) redirectUrl += "&target_dtype=" + encodeURIComponent(deviceParamType);
-          let savedDevs = "";
-          let savedAuth = "";
-          try {
-            savedDevs = localStorage.getItem("netdvt_managed_devices") || "";
-            if (savedDevs && !redirectUrl.includes("&devices=")) {
-              redirectUrl += "&devices=" + encodeURIComponent(savedDevs);
-            }
-            savedAuth = localStorage.getItem("netdvt_saved_auth_" + (machineId || "DEFAULT").toUpperCase())
-              || localStorage.getItem("netdvt_saved_auth_DEFAULT") || "";
-            if (savedAuth) {
-              redirectUrl += "&saved_auth=" + encodeURIComponent(savedAuth);
-            }
-          } catch(e) {}
-
-          // Nếu URL đích là HTTPS (Cloudflare Tunnel): nhúng Iframe toàn màn hình để GIỮ NGUYÊN CỔNG CỐ ĐỊNH dekiemtraso.com
-          // Nhờ vậy: không bao giờ mất mật khẩu, không bao giờ hỏng shortcut Màn hình chính, không cần quét lại QR!
-          if (cleanUrl.startsWith("https://")) {
-            console.log(`[Portal] URL sống hợp lệ (${sourceLabel}): ${cleanUrl} -> Mở trong khung cố định!`);
-            let frame = document.getElementById("kidoAppFrame");
-            if (!frame) {
-              frame = document.createElement("iframe");
-              frame.id = "kidoAppFrame";
-              frame.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:none;z-index:99999;background:#071426;";
-              frame.setAttribute("allow", "clipboard-write; clipboard-read; camera");
-              document.body.appendChild(frame);
-            }
-            frame.onload = () => {
-              try {
-                frame.contentWindow.postMessage({
-                  type: "NETDVT_RESTORE_STATE",
-                  devices: savedDevs,
-                  savedAuth: savedAuth
-                }, "*");
-              } catch(e) {}
-            };
-            frame.src = redirectUrl;
-            return true;
-          }
-
-          console.log(`[Portal] URL sống hợp lệ (${sourceLabel}): ${cleanUrl} -> Chuyển hướng ngay!`);
-          window.location.href = redirectUrl;
-          return true;
-        } else {
-          console.warn(`[Portal] ${cleanUrl} trả về status ${pRes.status} (Cloudflare Tunnel cũ hoặc đã đóng)`);
-        }
-      } catch (e) {
-        console.warn(`[Portal] Kiểm tra ${cleanUrl} thất bại:`, e);
-      }
-      return false;
-    }
-
-    // 1. Phục hồi dữ liệu kết nối đã lưu trước đó nếu có
+  function decodePair(text) {
+    const m = String(text || "").match(/[#&]pair=([A-Za-z0-9_\-]+)/);
+    if (!m) return null;
     try {
-      const cachedStr = localStorage.getItem(cacheKey);
-      if (cachedStr) {
-        const c = JSON.parse(cachedStr);
-        if (c && (c.url || c.local_ip)) {
-          applyPayload(c, false);
-        }
-      }
-    } catch(e) {}
+      let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+      const o = JSON.parse(decodeURIComponent(escape(atob(b))));
+      return o && o.mid ? o : null;
+    } catch (e) { return null; }
+  }
 
-    // 2. Bóc tách ngay tham số nếu link QR có chứa URL và LAN trực tiếp
-    const urlFromParam = params.get("url") || params.get("live");
-    const lanFromParam = params.get("lan") || params.get("ip");
-    if (urlFromParam || lanFromParam) {
-      const directPayload = {
-        url: urlFromParam || (lanFromParam ? `http://${lanFromParam}:8888` : ""),
-        local_ip: lanFromParam || "",
-        machine_id: machineId
-      };
-      applyPayload(directPayload, true);
-    }
-
-    function applyPayload(payload, isOnline = true) {
-      if (!payload) return;
-      if (payload.machine_id && machineId && payload.machine_id.toUpperCase() !== machineId.toUpperCase()) {
-        console.warn("Bỏ qua payload của máy khác:", payload.machine_id, "khi đang tìm máy:", machineId);
-        return;
-      }
-      activePayload = payload;
+  async function addPair(p) {
+    const mid = String(p.mid).toUpperCase();
+    let d = devices.find(x => x.mid === mid);
+    if (!d) { d = { mid, name: p.n || mid, k: "", added: Date.now() }; devices.push(d); }
+    if (p.k) d.k = p.k;
+    if (p.n && (!d.name || d.name === mid)) d.name = p.n;
+    if (p.u) d.url = String(p.u).replace(/\/+$/, "");
+    save(LS_DEV, devices);
+    let paired = false;
+    if (p.c && p.u) {
       try {
-        localStorage.setItem(cacheKey, JSON.stringify(payload));
-        if (payload.mac_address) {
-          localStorage.setItem("netdvt_mac_" + machineId, payload.mac_address);
-        }
-      } catch(e) {}
-
-      const badge = document.getElementById("statusBadge");
-      const stText = document.getElementById("statusText");
-      if (isOnline) {
-        badge.className = "badge-status badge-online";
-        stText.innerText = "MÁY TÍNH ĐANG BẬT & SẴN SÀNG";
-      }
-
-      const btnLive = document.getElementById("btnConnectLive");
-      const btnLan = document.getElementById("btnConnectLan");
-      const wolBtn = document.getElementById("btnWolTrigger");
-
-      if (isOnline && wolBtn) {
-        wolBtn.style.display = "none";
-      }
-
-      if (payload.url) {
-        btnLive.style.display = "flex";
-        btnLive.href = payload.url;
-        document.getElementById("btnLiveSub").innerText = payload.url.replace(/^https?:\/\//, '');
-      }
-
-      const localIp = payload.local_ip || lanFromParam;
-      if (localIp && localIp !== "127.0.0.1") {
-        btnLan.style.display = "flex";
-        btnLan.href = `http://${localIp}:8888`;
-        document.getElementById("btnLanSub").innerText = `http://${localIp}:8888 (Ở cùng nhà)`;
-      }
-
-      // THĂM DÒ TRƯỚC KHI CHUYỂN HƯỚNG: Tuyệt đối không chuyển hướng mù quáng để tránh Error 1033
-      if (isOnline && payload.url && !hasRedirected && !params.get("noredirect")) {
-        probeAndRedirect(payload.url, "Payload Trực Tiếp");
-      }
+        const r = await fetch(d.url + "/api/auth/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: p.c }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.token) { setToken(mid, j.token); paired = true; if (j.lookup_key) d.k = j.lookup_key; save(LS_DEV, devices); }
+        else if (j.detail) toast("⚠️ " + j.detail);
+      } catch (e) {}
     }
+    toast(paired ? `✅ Đã ghép đôi an toàn: ${d.name}` : `✅ Đã thêm: ${d.name} (khi mở sẽ cần nhập mật khẩu)`);
+    render(); refresh();
+    return { d, paired };
+  }
 
-    // 3. Thử kiểm tra nội mạng trực tiếp siêu tốc (localhost & LAN IP)
-    async function probeLocalNetwork() {
-      const candidates = ["http://localhost:8888", "http://127.0.0.1:8888"];
-      if (activePayload && activePayload.local_ip && activePayload.local_ip !== "127.0.0.1") {
-        candidates.push(`http://${activePayload.local_ip}:8888`);
-      }
-      if (lanFromParam && lanFromParam !== "127.0.0.1" && !candidates.includes(`http://${lanFromParam}:8888`)) {
-        candidates.push(`http://${lanFromParam}:8888`);
-      }
+  async function addFromText(text) {
+    const p = decodePair(text);
+    if (!p) { toast("⚠️ Không đúng mã QR / link ghép đôi Kido-Desk. Hãy dùng mã QR mới trên máy tính."); return; }
+    closeAdd();
+    const res = await addPair(p);
+    if (res.paired && res.d.url) openDevice(res.d.mid, true);
+  }
 
+  async function refresh() {
+    const q = devices.filter(d => d.k).map(d => ({ mid: d.mid, k: d.k }));
+    if (!q.length) { render(); return; }
+    try {
+      const r = await fetch(CLOUD + "/v1/lookup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ devices: q }), cache: "no-store" });
+      const j = await r.json();
+      statusMap = {};
+      (j.devices || []).forEach(x => { if (x.found) statusMap[x.mid] = x; });
+      devices.forEach(d => { const s = statusMap[d.mid]; if (s) { if (s.online && s.url) d.url = s.url.replace(/\/+$/, ""); if (s.mac) d.mac = s.mac; if (s.local_ip) d.ip = s.local_ip; } });
+      save(LS_DEV, devices);
+    } catch (e) {}
+    render();
+    await loadLive();
+  }
+
+  // Thông tin nhanh từ máy đang online (cần đã đăng nhập máy đó): thời gian dùng hôm nay, đang khóa hay không
+  let liveMap = {};
+  async function devApi(d, path, body) {
+    const tok = tokens()[d.mid];
+    if (!tok || !d.url) throw new Error("NO_TOKEN");
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const r = await fetch(d.url + path, { method: body ? "POST" : "GET", signal: ctrl.signal, cache: "no-store",
+        headers: { "Content-Type": "application/json", "X-Kido-Token": tok }, body: body ? JSON.stringify(body) : undefined });
+      if (r.status === 401) { setToken(d.mid, ""); throw new Error("NO_TOKEN"); }
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || ("Lỗi " + r.status));
+      return j;
+    } finally { clearTimeout(t); }
+  }
+  async function loadLive() {
+    const on = devices.filter(d => statusMap[d.mid] && statusMap[d.mid].online && tokens()[d.mid]);
+    await Promise.all(on.map(async d => {
       try {
-        const fetches = candidates.map(async (base) => {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 900);
-          try {
-            const res = await fetch(`${base}/api/status`, { signal: controller.signal, cache: "no-store" });
-            clearTimeout(tid);
-            if (res.ok) {
-              const data = await res.json();
-              // Chống nhầm máy: chỉ chấp nhận khi trùng machine_id
-              if (data && data.machine_id && machineId && data.machine_id.toUpperCase() !== machineId.toUpperCase()) {
-                console.warn("[Local Probe] Máy tại", base, "là", data.machine_id, "không phải máy đang tìm:", machineId);
-                return false;
-              }
-              const p = {
-                url: data.public_url || base,
-                local_ip: data.local_ip || base.replace(/https?:\/\//, '').split(':')[0],
-                machine_id: data.machine_id || machineId
-              };
-              applyPayload(p, true);
-              return true;
-            }
-          } catch(e) {}
-          return false;
-        });
-        const results = await Promise.all(fetches);
-        return results.some(Boolean);
-      } catch(e) {
-        return false;
+        const st = await devApi(d, "/api/status");
+        liveMap[d.mid] = { used: (st.screen_time || {}).used_formatted || "", locked: !!(st.screen_time || {}).is_locked,
+                           lic: (st.license || {}).status || "", days: (st.license || {}).days_left, cpu: st.cpu_percent };
+      } catch (e) { delete liveMap[d.mid]; }
+    }));
+    render();
+  }
+  async function quick(mid, action) {
+    const d = devices.find(x => x.mid === mid); if (!d) return;
+    try {
+      let r;
+      if (action === "lock") { if (!confirm(`Khóa màn hình "${d.name}" ngay?`)) return; r = await devApi(d, "/api/power/lock", { message: "Bố mẹ tạm khóa máy. Con nghỉ ngơi nhé!" }); }
+      else if (action === "unlock") r = await devApi(d, "/api/power/unlock", {});
+      else if (action === "extra") r = await devApi(d, "/api/power/extra_time", { minutes: 30 });
+      else if (action === "msg") { const m = prompt(`Nhắn cho con (hiện trên màn hình "${d.name}"):`); if (!m) return; r = await devApi(d, "/api/message", { message: m.slice(0, 500) }); }
+      toast("✅ " + ((r && r.message) || "Đã gửi lệnh"));
+      setTimeout(loadLive, 1200);
+    } catch (e) {
+      toast(e.message === "NO_TOKEN" ? "Cần đăng nhập máy này: bấm \"Mở bảng điều khiển\" và nhập mật khẩu." : "⚠️ " + e.message);
+      render();
+    }
+  }
+
+  function fmtAgo(ts) {
+    if (!ts) return "chưa rõ";
+    const m = Math.round((Date.now() - ts) / 60000);
+    if (m < 1) return "vừa xong"; if (m < 60) return m + " phút trước";
+    const h = Math.round(m / 60); if (h < 24) return h + " giờ trước";
+    return new Date(ts).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+  }
+
+  function render() {
+    const el = document.getElementById("list");
+    let on = 0, off = 0;
+    if (!devices.length) {
+      el.innerHTML = `<div class="card empty"><div class="big">🖥️</div><p><b>Chưa có máy tính nào</b></p><p>Bấm nút <b>➕ Thêm máy tính</b> rồi quét mã QR hiển thị trên máy tính của con.</p></div>`;
+    } else {
+      // Máy đang online lên đầu danh sách
+      const order = devices.map((d, i) => i).sort((a, b) => (!!(statusMap[devices[b].mid] || {}).online) - (!!(statusMap[devices[a].mid] || {}).online));
+      el.innerHTML = order.map(i => devices[i]).map((d, _j, _arr) => { const i = devices.indexOf(d);
+        const s = statusMap[d.mid];
+        let cls = "st-unk", txt = "Cần quét lại QR mới";
+        if (s) { if (s.online) { cls = "st-on"; txt = "Đang online"; on++; } else { cls = "st-off"; txt = "Đang tắt · " + fmtAgo(s.last_seen); off++; } }
+        else if (d.k) { txt = "Chưa thấy kết nối"; off++; }
+        const isLaptop = (s && s.device_type || "").toUpperCase() === "LAPTOP";
+        const online = s && s.online;
+        const relay = !online && d.mac && devices.some(o => o.mid !== d.mid && statusMap[o.mid] && statusMap[o.mid].online && tokens()[o.mid]);
+        return `<div class="card">
+          <div class="row">
+            <div class="ico">${isLaptop ? "💻" : "🖥️"}</div>
+            <div style="flex:1;min-width:0">
+              <div class="name">${esc(d.name)}</div>
+              <div class="meta">${esc(d.mid)}${s && s.role === "PARENT" ? " · Máy bố mẹ" : ""}</div>
+              <span class="status ${cls}" style="margin-top:6px"><i></i>${esc(txt)}</span>
+            </div>
+          </div>
+          ${online ? (() => {
+            const L = liveMap[d.mid];
+            if (!tokens()[d.mid]) return `<div class="meta" style="margin-top:10px">🔐 Mở bảng điều khiển 1 lần để bật điều khiển nhanh.</div>`;
+            if (!L) return "";
+            return `<div class="meta" style="margin-top:10px">⏱ Hôm nay: <b style="color:#e2e8f0">${esc(L.used || "0 phút")}</b>${L.locked ? ' · <b style="color:#fbbf24">🔒 Đang khóa</b>' : ""}${L.lic === "TRIAL" && L.days != null ? " · Dùng thử còn " + esc(L.days) + " ngày" : ""}${L.lic === "EXPIRED" ? ' · <b style="color:#f87171">Hết hạn – liên hệ 0915.213717</b>' : ""}</div>
+              <div class="actions quick" style="margin-top:8px">
+                ${L.locked ? `<button class="btn-ghost" onclick="quick('${esc(d.mid)}','unlock')">🔓 Mở khóa</button>` : `<button class="btn-ghost" onclick="quick('${esc(d.mid)}','lock')">🔒 Khóa</button>`}
+                <button class="btn-ghost" onclick="quick('${esc(d.mid)}','extra')">⏱ +30 phút</button>
+                <button class="btn-ghost" onclick="quick('${esc(d.mid)}','msg')">📩 Nhắn</button>
+              </div>`;
+          })() : ""}
+          <div class="actions">
+            ${relay ? `<button class="btn-main" style="min-width:52%;background:#059669" onclick="wake('${esc(d.mid)}')">⚡ Bật máy từ xa</button>`
+              : `<button class="btn-main" style="min-width:52%" ${online || (!s && d.url) ? "" : "disabled"} onclick="openDevice('${esc(d.mid)}')">${online ? "Mở bảng điều khiển" : (!s && d.url ? "Thử kết nối" : "Máy đang tắt")}</button>`}
+            <button class="btn-icon" title="Đổi tên" onclick="renameDev(${i})">✏️</button>
+            <button class="btn-icon" title="Xóa khỏi điện thoại" onclick="removeDev(${i})">🗑️</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    document.getElementById("cntOn").textContent = on;
+    document.getElementById("cntOff").textContent = off;
+    document.getElementById("cntAll").textContent = devices.length;
+  }
+
+  function openDevice(mid, fresh) {
+    const d = devices.find(x => x.mid === mid);
+    if (!d || !d.url) { toast("Máy chưa có đường kết nối. Hãy bật máy tính và chờ 1 phút."); return; }
+    const h = new URLSearchParams({ target_mid: d.mid, target_name: d.name || "" });
+    if (d.k) h.set("k", d.k);
+    const tok = tokens()[d.mid];
+    if (tok) h.set("kt", tok);
+    if (fresh) h.set("fresh", "1");
+    const f = document.getElementById("appFrame");
+    frameOrigin = new URL(d.url).origin;
+    f.src = d.url + "/#" + h.toString();
+    f.style.display = "block";
+    document.getElementById("frameBar").style.display = "block";
+  }
+  function closeFrame() {
+    const f = document.getElementById("appFrame");
+    f.src = "about:blank"; f.style.display = "none"; frameOrigin = "";
+    document.getElementById("frameBar").style.display = "none";
+    refresh();
+  }
+
+  async function wake(mid) {
+    const d = devices.find(x => x.mid === mid);
+    const relay = devices.find(o => o.mid !== mid && statusMap[o.mid] && statusMap[o.mid].online && tokens()[o.mid]);
+    if (!d || !relay) return;
+    try {
+      const r = await fetch(relay.url + "/api/power/wol", { method: "POST", headers: { "Content-Type": "application/json", "X-Kido-Token": tokens()[relay.mid] }, body: JSON.stringify({ mac: d.mac }) });
+      toast(r.ok ? `⚡ Đã gửi lệnh bật máy qua "${relay.name}". Chờ 1-2 phút.` : "⚠️ Không gửi được lệnh bật máy.");
+    } catch (e) { toast("⚠️ Không gửi được lệnh bật máy."); }
+  }
+  function renameDev(i) { const n = prompt("Tên gợi nhớ cho máy này:", devices[i].name); if (n && n.trim()) { devices[i].name = n.trim().slice(0, 40); save(LS_DEV, devices); render(); } }
+  function removeDev(i) { if (confirm(`Xóa "${devices[i].name}" khỏi điện thoại này?`)) { setToken(devices[i].mid, ""); devices.splice(i, 1); save(LS_DEV, devices); render(); } }
+
+  // ---------- Quét QR ----------
+  let stream = null, raf = 0;
+  async function openAdd() {
+    document.getElementById("addModal").classList.add("show");
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      const v = document.getElementById("cam"); v.srcObject = stream; await v.play(); scanLoop();
+    } catch (e) { document.getElementById("cam").style.display = "none"; }
+  }
+  function closeAdd() {
+    document.getElementById("addModal").classList.remove("show");
+    cancelAnimationFrame(raf);
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  }
+  function decodeImage(src) {
+    const c = document.getElementById("camCanvas"); const ctx = c.getContext("2d", { willReadFrequently: true });
+    const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height;
+    if (!w || !h || !window.jsQR) return null;
+    const scale = Math.min(1, 900 / Math.max(w, h));
+    c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+    ctx.drawImage(src, 0, 0, c.width, c.height);
+    const r = window.jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+    return r ? r.data : null;
+  }
+  let lastScan = 0;
+  function scanLoop() {
+    raf = requestAnimationFrame(scanLoop);
+    const now = performance.now(); if (now - lastScan < 200) return; lastScan = now;   // ~5 lần/giây: mượt, đỡ tốn pin
+    const v = document.getElementById("cam"); if (v.readyState < 2) return;
+    const data = decodeImage(v); if (data) { if (navigator.vibrate) navigator.vibrate(80); addFromText(data); }
+  }
+  function readQrFile(input) {
+    const f = input.files && input.files[0]; if (!f) return;
+    const img = new Image(); img.onload = () => { const d = decodeImage(img); d ? addFromText(d) : toast("⚠️ Không đọc được mã QR trong ảnh."); URL.revokeObjectURL(img.src); };
+    img.src = URL.createObjectURL(f); input.value = "";
+  }
+
+  // Tin nhắn từ bảng điều khiển trong khung (chỉ chấp nhận từ đúng máy đang mở)
+  window.addEventListener("message", ev => {
+    if (!frameOrigin || ev.origin !== frameOrigin) return;
+    const m = ev.data || {};
+    if (m.type === "NETDVT_EXIT_APP" || m.type === "NETDVT_RECONNECT") closeFrame();
+  });
+
+  // Khởi động: nhận link ghép đôi (#pair=...) nếu mở từ QR / Zalo
+  async function consumePairHash() {
+    const p = decodePair(location.hash);
+    if (!p) return false;
+    history.replaceState(null, document.title, location.pathname);
+    const res = await addPair(p);
+    if (res.paired && res.d.url) openDevice(res.d.mid, true);
+    return true;
+  }
+  window.addEventListener("hashchange", consumePairHash);
+
+  (async function init() {
+    if (await consumePairHash()) {
+      // đã xử lý link ghép đôi
+    } else {
+      const legacy = new URLSearchParams(location.search).get("id");
+      if (legacy && !devices.some(d => d.mid === legacy.toUpperCase())) {
+        toast("Bản cập nhật bảo mật: vui lòng quét lại mã QR MỚI trên máy tính để thêm máy.");
       }
     }
-
-    // 4. Kiểm tra qua GitHub API Raw (0ms cache - luôn mới nhất) + fallback Raw CDN
-    async function checkGitHubRawJsonOnline() {
-      if (hasRedirected) return true;
-      const endpoints = [
-        {
-          url: `https://api.github.com/repos/quangcaodongyen-sketch/GiaoVienAIToanNang3/contents/public/online_machines.json?t=${Date.now()}`,
-          headers: { "Accept": "application/vnd.github.v3.raw" }
-        },
-        {
-          url: `https://raw.githubusercontent.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/main/public/online_machines.json?t=${Date.now()}`,
-          headers: {}
-        }
-      ];
-      for (const ep of endpoints) {
-        try {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 4000);
-          const res = await fetch(ep.url, {
-            signal: controller.signal,
-            headers: ep.headers,
-            cache: "no-store"
-          });
-          clearTimeout(tid);
-          if (!res.ok) continue;
-          const data = await res.json();
-        // Lấy đúng máy, không bao giờ fallback bừa bãi
-        const targetMid = (machineId || "").toUpperCase();
-        let item = data[machineId];
-        if (!item && targetMid) {
-          const entry = Object.entries(data).find(([k]) => k.toUpperCase() === targetMid);
-          if (entry) item = entry[1];
-        }
-        if (item && item.url) {
-          applyPayload({
-            url: item.url,
-            local_ip: item.local_ip || "192.168.1.3",
-            machine_id: machineId,
-            status: item.status || "ONLINE"
-          }, true);
-            const ok = await probeAndRedirect(item.url, "GitHub Cloud JSON");
-            if (ok) return true;
-          }
-        } catch(e) {}
-      }
-      return false;
-    }
-
-    // 5. Kiểm tra qua GitHub Cloud Issues API (Kênh sao lưu đám mây chính thức)
-    async function checkGitHubCloudOnline() {
-      if (hasRedirected) return true;
-      try {
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 3000);
-        const ghUrl = `https://api.github.com/repos/quangcaodongyen-sketch/GiaoVienAIToanNang3/issues?state=open&labels=netdvt-online&per_page=10&t=${Date.now()}`;
-        const res = await fetch(ghUrl, {
-          signal: controller.signal,
-          headers: { "Accept": "application/vnd.github.v3+json" },
-          cache: "no-store"
-        });
-        clearTimeout(tid);
-        if (!res.ok) return false;
-        const issues = await res.json();
-        for (const iss of issues) {
-          const title = (iss.title || "").toUpperCase();
-          const targetMid = (machineId || "").toUpperCase();
-          // Tuyệt đối chỉ nhận Issue chứa đúng mã máy đang quét
-          if (targetMid && title.includes(targetMid)) {
-            const m = (iss.body || "").match(/```netdvt-online\s*([\s\S]*?)\s*```/);
-            if (m && m[1]) {
-              const p = JSON.parse(m[1]);
-              if (p && (p.url || p.public_url)) {
-                if (!p.machine_id || p.machine_id.toUpperCase() === targetMid) {
-                  p.machine_id = machineId;
-                  applyPayload(p, true);
-                  return await probeAndRedirect(p.url || p.public_url, "GitHub Issues");
-                }
-              }
-            }
-          }
-        }
-      } catch (err) {
-        console.warn("GitHub Cloud check warning:", err);
-      }
-      return false;
-    }
-
-    // 6. Kiểm tra qua Hub trực tuyến ntfy.sh (Kênh thời gian thực)
-    async function checkHubOnline() {
-      if (hasRedirected) return true;
-      try {
-        const controller = new AbortController();
-        const tid = setTimeout(() => controller.abort(), 2500);
-        const res = await fetch(`https://ntfy.sh/${hubTopic}/json?poll=1`, {
-          signal: controller.signal,
-          cache: "no-store"
-        });
-        clearTimeout(tid);
-
-        if (!res.ok) throw new Error("Status " + res.status);
-        const text = await res.text();
-        const lines = text.trim().split("\n");
-        let latestPayload = null;
-
-        for (let i = lines.length - 1; i >= 0; i--) {
-          if (!lines[i]) continue;
-          try {
-            const eventObj = JSON.parse(lines[i]);
-            if (eventObj.event === "message" && eventObj.message) {
-              const p = JSON.parse(eventObj.message);
-              if (p && p.url) {
-                if (!p.machine_id || p.machine_id.toUpperCase() === (machineId || "").toUpperCase()) {
-                  latestPayload = p;
-                  break;
-                }
-              }
-            }
-          } catch(e) {}
-        }
-
-        if (latestPayload && latestPayload.url) {
-          latestPayload.machine_id = machineId;
-          applyPayload(latestPayload, true);
-          return await probeAndRedirect(latestPayload.url, "Hub ntfy");
-        }
-      } catch(err) {
-        console.warn("Hub check warning:", err);
-      }
-      return false;
-    }
-
-    async function triggerCheck(manual = false) {
-      if (manual) {
-        document.getElementById("statusText").innerText = "ĐANG TÌM MÁY TÍNH CON...";
-        document.getElementById("statusBadge").className = "badge-status badge-checking";
-      }
-
-      // Khởi động song song cả 4 kênh kết nối để máy online ngay trong 0.2 giây!
-      const pJson = checkGitHubRawJsonOnline();
-      const pGh = checkGitHubCloudOnline();
-      const pHub = checkHubOnline();
-      const pLan = probeLocalNetwork();
-
-      const raceWinner = await Promise.race([
-        pJson.then(ok => ok ? "json" : Promise.reject()),
-        pGh.then(ok => ok ? "github" : Promise.reject()),
-        pHub.then(ok => ok ? "hub" : Promise.reject()),
-        pLan.then(ok => ok ? "lan" : Promise.reject()),
-        new Promise((_, reject) => setTimeout(reject, 6000))
-      ]).catch(() => null);
-
-      if (raceWinner) return;
-
-      // Chờ các kênh còn lại giải quyết xong
-      const results = await Promise.allSettled([pJson, pGh, pHub, pLan]);
-      const anySuccess = results.some(r => r.status === "fulfilled" && r.value === true);
-      if (anySuccess) return;
-
-      // Nếu tất cả kênh đều chưa nhận tín hiệu
-      const wolBtn = document.getElementById("btnWolTrigger");
-      if (!activePayload || !activePayload.url) {
-        document.getElementById("statusBadge").className = "badge-status badge-offline";
-        document.getElementById("statusText").innerText = "MÁY TÍNH HIỆN ĐANG TẮT";
-        if (wolBtn) wolBtn.style.display = "flex";
-      } else {
-        // Vẫn giữ nút kết nối để phụ huynh bấm thử
-        document.getElementById("statusBadge").className = "badge-status badge-checking";
-        document.getElementById("statusText").innerText = "CHỜ TÍN HIỆU TỪ MÁY CON...";
-        if (wolBtn) wolBtn.style.display = "flex";
-      }
-    }
-
-    function triggerWolFromPortal() {
-      const mac = (activePayload && activePayload.mac_address) || localStorage.getItem("netdvt_mac_" + machineId) || "";
-      if (!mac) {
-        alert(`⚡ BẬT MÁY TÍNH TỪ XA (WAKE-ON-LAN)\n\n• Mã máy: ${machineId}\n• Khi máy tính mở lần đầu, địa chỉ MAC sẽ được lưu tự động.\n• Bố mẹ hãy bật máy tính lên để đồng bộ mã MAC 1 lần duy nhất!`);
-        return;
-      }
-      alert(
-        `⚡ ĐÃ KÍCH HOẠT LỆNH BẬT MÁY (WAKE-ON-LAN)!\n\n` +
-        `• Địa chỉ MAC: ${mac}\n` +
-        `• Nếu điện thoại đang kết nối cùng mạng Wi-Fi với máy tính con, gói tin Magic Packet đã được gửi tới bo mạch chủ.\n\n` +
-        `💡 Mẹo: Khi máy tính khởi động xong, trang này sẽ TỰ ĐỘNG CHUYỂN NGAY vào Bảng Điều Khiển!`
-      );
-      triggerCheck(true);
-    }
-
-    function toggleManual() {
-      const b = document.getElementById("manualBox");
-      b.style.display = b.style.display === "block" ? "none" : "block";
-    }
-
-    function goToManual() {
-      let val = document.getElementById("manualInput").value.trim();
-      if (!val) return;
-      if (!val.startsWith("http://") && !val.startsWith("https://")) {
-        val = "https://" + val;
-      }
-      window.location.href = val;
-    }
-
-    // Lắng nghe đồng bộ mật khẩu & danh sách máy từ Iframe để lưu vĩnh viễn trên cổng cố định
-    window.addEventListener("message", (ev) => {
-      const msg = ev && ev.data;
-      if (!msg || typeof msg !== "object") return;
-      try {
-        if (msg.type === "NETDVT_SAVE_AUTH" && msg.cred) {
-          const midKey = "netdvt_saved_auth_" + (msg.machineId || machineId || "DEFAULT").toUpperCase();
-          localStorage.setItem(midKey, msg.cred);
-          localStorage.setItem("netdvt_saved_auth_DEFAULT", msg.cred);
-        } else if (msg.type === "NETDVT_CLEAR_AUTH") {
-          const midKey = "netdvt_saved_auth_" + (msg.machineId || machineId || "DEFAULT").toUpperCase();
-          localStorage.removeItem(midKey);
-          localStorage.removeItem("netdvt_saved_auth_DEFAULT");
-        } else if (msg.type === "NETDVT_SAVE_DEVICES" && msg.devices) {
-          localStorage.setItem("netdvt_managed_devices", msg.devices);
-        } else if (msg.type === "NETDVT_RECONNECT") {
-          const f = document.getElementById("kidoAppFrame");
-          if (f) f.remove();
-          hasRedirected = false;
-          triggerCheck(true);
-        } else if (msg.type === "NETDVT_EXIT_APP") {
-          const f = document.getElementById("kidoAppFrame");
-          if (f) f.remove();
-          try { window.open("", "_self"); window.close(); } catch(e) {}
-          try { window.location.replace("about:blank"); } catch(e) {}
-        }
-      } catch(e) {}
-    });
-
-    // Bắt đầu kiểm tra ngay khi mở trang
-    triggerCheck();
-    // Tự động dò nhanh mỗi 3 giây khi chưa kết nối được (đến khi vào bảng điều khiển)
-    setInterval(() => {
-      if (hasRedirected) return;
-      pollCount++;
-      if (pollCount <= 20 || pollCount % 2 === 0) {
-        triggerCheck();
-      }
-    }, 3000);
+    render(); refresh();
+    setInterval(() => { if (document.visibilityState === "visible" && !frameOrigin) refresh(); }, 20000);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !frameOrigin) refresh(); });
+  })();
   </script>
 </body>
 </html>
