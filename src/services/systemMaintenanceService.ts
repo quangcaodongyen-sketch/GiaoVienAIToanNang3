@@ -31,25 +31,20 @@ const ADMIN_TOKEN_STORAGE_KEY = 'gvai_admin_token_v1';
 
 // SHA-256 chuẩn cho xác thực phía Client (tuyệt đối không lưu mật khẩu Admin dạng chữ rõ)
 const ADMIN_USER_SHA256 = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
-const ADMIN_PRIMARY_CLOUD_TOKEN = '8cad6dcaf96f9fed804396b2d3a2a913fec72e692f4c0ed79d4b3057d77c87a6';
-const ADMIN_PASS_SHA256_SET = new Set([
-  ADMIN_PRIMARY_CLOUD_TOKEN,
-  '1502199c246eed6361bef493caa49eade3a9f97f96e48bd7c63fcd5f9a16e1b3',
-  'db4f914831d647a98c2ac79f13e52fdd5e338e26fa05fc8e0ac0b9ed131606d8',
-  'c09e4231ac8f1af0845e173424d790395fc79847ce85799590ff258563430644',
-  '0be273b3abe4c02b030b58ae7a9d2cefd7f49c7545c622ac83d9cd0601cf3e7c',
-  '59a87fee76755f17495ea42a26016ccab53523dcb74bf1f46d2253df3a61f354',
-  '8969811e7c18385d4b2fc31e1cd7344b98795c8dce448bd33667e5d431f090b6',
-  '428039673621e83c420815771b9b29589e773b5a43ecaef150f68735010b1cb3',
-  'cf9f6a5965ad529624e22aae1a5af83e0099f6c5469d9ce8798ff6f8a5f3b655',
-]);
-const SUB_ADMIN_PASS_SHA256_SET = new Set([
-  '8c9e5504c28277e89bf9aa5b294b1ed41a4b25661e372edcb6d2e139dfa562c8',
-  'a71c1c5515bc9711826cf5edae8d6aeb307a160bbdb8424b4c99f705396257cd',
-  '094b1681c50a13043af6486fd7586a33e3405f3e688345d831ea8597b12ed0de',
-  'ba9bcbbe40658910c58b409db659f7f53dc61d7eab99d9a31a4a8032906e5b6f',
-  '970c885647ec765471149056e7d1f9b4ed978aaaf61f794c4e6d822219a039f7',
-]);
+// [BẢO MẬT 14/12/2026] Không còn mã băm mật khẩu / token Admin cố định trong mã nguồn.
+// Đặt trong Vercel > Settings > Environment Variables (tạo bằng scripts/tao-ma-bam-mat-khau.html):
+//   VITE_ADMIN_PASS_SHA256    = mã băm mật khẩu Admin (nhiều mã cách nhau dấu phẩy)
+//   VITE_SUBADMIN_PASS_SHA256 = mã băm mật khẩu Phó quản trị
+// Token gọi API Admin được tính từ mật khẩu lúc đăng nhập, máy chủ so với ADMIN_API_SECRET.
+const VITE_ENV: Record<string, any> = ((import.meta as any).env || {}) as Record<string, any>;
+const parseHashList = (v: unknown): string[] =>
+  String(v || '')
+    .split(',')
+    .map(s => s.trim().toLowerCase())
+    .filter(s => /^[0-9a-f]{64}$/.test(s));
+const ADMIN_PASS_SHA256_SET = new Set(parseHashList(VITE_ENV.VITE_ADMIN_PASS_SHA256));
+const SUB_ADMIN_PASS_SHA256_SET = new Set(parseHashList(VITE_ENV.VITE_SUBADMIN_PASS_SHA256));
+const deriveAdminApiToken = (pass: string): string => sha256Utf8('gvai-admin-api|' + pass);
 
 function sha256Utf8(input: string): string {
   const bytes = Array.from(new TextEncoder().encode(input));
@@ -135,12 +130,15 @@ class SystemMaintenanceService {
     const normPass = cleanPass.toLowerCase();
 
     const isUserValid = sha256Utf8(cleanUser) === ADMIN_USER_SHA256;
-    const isPassValid =
-      ADMIN_PASS_SHA256_SET.has(sha256Utf8(cleanPass)) ||
-      ADMIN_PASS_SHA256_SET.has(sha256Utf8(normPass));
+    const matchedPass = ADMIN_PASS_SHA256_SET.has(sha256Utf8(cleanPass))
+      ? cleanPass
+      : ADMIN_PASS_SHA256_SET.has(sha256Utf8(normPass))
+        ? normPass
+        : '';
+    const isPassValid = Boolean(matchedPass);
 
     if (isUserValid && isPassValid) {
-      this.saveAdminSession(ADMIN_PRIMARY_CLOUD_TOKEN);
+      this.saveAdminSession(deriveAdminApiToken(matchedPass));
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('gvai_admin_auth_changed', { detail: { isAuthenticated: true } }));
       }
@@ -156,12 +154,14 @@ class SystemMaintenanceService {
     const clean = (password || '').trim();
     const normalized = clean.toLowerCase();
 
-    const isValid =
-      ADMIN_PASS_SHA256_SET.has(sha256Utf8(clean)) ||
-      ADMIN_PASS_SHA256_SET.has(sha256Utf8(normalized));
+    const matchedPass = ADMIN_PASS_SHA256_SET.has(sha256Utf8(clean))
+      ? clean
+      : ADMIN_PASS_SHA256_SET.has(sha256Utf8(normalized))
+        ? normalized
+        : '';
 
-    if (isValid) {
-      this.saveAdminSession(ADMIN_PRIMARY_CLOUD_TOKEN);
+    if (matchedPass) {
+      this.saveAdminSession(deriveAdminApiToken(matchedPass));
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('gvai_admin_auth_changed', { detail: { isAuthenticated: true } }));
       }
@@ -184,7 +184,6 @@ class SystemMaintenanceService {
     try {
       const saved = sessionStorage.getItem(ADMIN_TOKEN_STORAGE_KEY);
       if (saved) return saved;
-      if (this.isAdminSession()) return ADMIN_PRIMARY_CLOUD_TOKEN;
     } catch {}
     return '';
   }
@@ -192,12 +191,13 @@ class SystemMaintenanceService {
   /**
    * Lưu phiên đăng nhập Admin an toàn vào sessionStorage
    */
-  public saveAdminSession(token: string = ADMIN_PRIMARY_CLOUD_TOKEN): void {
+  public saveAdminSession(token: string = ''): void {
     try {
       if (typeof window !== 'undefined') {
         sessionStorage.setItem(ADMIN_SESSION_TEMP_KEY, 'true');
         sessionStorage.setItem('gvai_admin_logged_in', 'true');
-        sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
+        // Chỉ ghi token khi có token thật (tính từ mật khẩu); lời gọi không tham số giữ token đã lưu
+        if (token) sessionStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, token);
         localStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
       }
     } catch (e) {}

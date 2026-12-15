@@ -136,8 +136,68 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
     <div className={`grid gap-4 text-white ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
       {/* ==================== CỘT CHÍNH TRUNG TÂM (8 CỘT) ==================== */}
       <div className={`${isMobileLayout ? '' : 'lg:col-span-8'} space-y-4`}>
+        {/* 0. SPOTLIGHT NỔI BẬT: TRỌNG TÂM ÔN TẬP CUỐI KỲ 1 (CK1) — DỊU MẮT & 1-CLICK */}
+        <div className="rounded-3xl bg-gradient-to-br from-[#F7FAF7] via-[#FFFCF5] to-[#EDF5EF] border-2 border-emerald-400 p-4 sm:p-5 shadow-md text-slate-900 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-black uppercase tracking-wider">
+                🎯 Trọng Tâm Ôn Tập Cuối Kỳ 1 (CK1)
+              </span>
+              <h2 className="text-lg sm:text-xl font-black text-emerald-950 mt-1.5">
+                Vào Nhanh Bộ Đề &amp; Đề Cương Cuối Kỳ 1 Tiếng Anh {grade}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 font-medium">
+                Làm đề thi thử trực tuyến (có đáp án &amp; lời giải chi tiết ngay, tự lưu điểm) hoặc tải bản Word (.docx).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onGoExam}
+              className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0 flex items-center justify-center gap-1.5"
+            >
+              <span>📝 Làm Đề CK1 Ngay</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button
+              type="button"
+              onClick={onGoExam}
+              className="p-3 rounded-2xl bg-white hover:bg-amber-50 border border-amber-300 text-left transition cursor-pointer shadow-2xs"
+            >
+              <div className="text-xs font-black text-amber-900">📝 Đề Thi Thử CK1</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">Chấm điểm &amp; lời giải ngay</div>
+            </button>
+            <button
+              type="button"
+              onClick={onGoDecuong}
+              className="p-3 rounded-2xl bg-white hover:bg-emerald-50 border border-emerald-300 text-left transition cursor-pointer shadow-2xs"
+            >
+              <div className="text-xs font-black text-emerald-900">📖 Đề Cương CK1</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">Trọng tâm Units 1–6</div>
+            </button>
+            <button
+              type="button"
+              onClick={onGoVocab}
+              className="p-3 rounded-2xl bg-white hover:bg-teal-50 border border-teal-300 text-left transition cursor-pointer shadow-2xs"
+            >
+              <div className="text-xs font-black text-teal-900">🧠 Từ Vựng U4–U6</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">Phát âm &amp; thẻ ghi nhớ</div>
+            </button>
+            <button
+              type="button"
+              onClick={onGoDownloads}
+              className="p-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-left transition cursor-pointer shadow-2xs"
+            >
+              <div className="text-xs font-black text-slate-900">📥 Tải Đề Word</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">File .docx &amp; Tranh Nói</div>
+            </button>
+          </div>
+        </div>
+
         {/* 1. WELCOME BANNER CARD */}
-        <div className={`rounded-3xl bg-gradient-to-r from-[#1D63DC] via-[#2678F0] to-[#3A95FF] border border-sky-300/45 p-5 sm:p-6 shadow-xl flex gap-4 relative overflow-hidden ${isMobileLayout ? 'flex-col items-stretch' : 'flex-col sm:flex-row sm:items-center justify-between'}`}>
+        <div className={`rounded-3xl bg-gradient-to-r from-[#1F5673] via-[#276B8C] to-[#2F7E9C] border border-teal-300/40 p-5 sm:p-6 shadow-md flex gap-4 relative overflow-hidden ${isMobileLayout ? 'flex-col items-stretch' : 'flex-col sm:flex-row sm:items-center justify-between'}`}>
           <div className="absolute -right-8 -top-8 w-44 h-44 bg-sky-300/15 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-1.5 relative z-10">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 text-xs font-bold">

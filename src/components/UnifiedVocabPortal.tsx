@@ -64,6 +64,9 @@ interface UnifiedVocabPortalProps {
   isMobileLayout?: boolean;
   onRewardMerit?: (reason: string, points: number) => void;
   onOpenIpaModal?: () => void;
+  onGoToExam?: () => void;
+  onGoToDecuong?: () => void;
+  onGoToResults?: () => void;
 }
 
 
@@ -274,7 +277,10 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
   initialUnitNumber,
   isMobileLayout = false,
   onRewardMerit,
-  onOpenIpaModal
+  onOpenIpaModal,
+  onGoToExam,
+  onGoToDecuong,
+  onGoToResults
 }) => {
 
   // State hiệu ứng điểm bay lên & Chính sách khuyến mại
@@ -1512,131 +1518,142 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       </div>
 
-      {/* THÔNG BÁO MỚI NHẤT TỪ THẦY ĐINH THÀNH: LỊCH KIỂM TRA GK1 & KẾ HOẠCH ÔN TẬP BỨT PHÁ */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#123A72] via-[#154587] to-[#0E2F5E] border-2 border-sky-400/50 shadow-xl text-white relative overflow-hidden">
-        {/* Đường viền trang trí đại dương */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400"></div>
+      {/* TRỌNG TÂM ÔN TẬP CUỐI HỌC KỲ 1 (CK1) - DỊU MẮT & BẤM MỞ TRỰC TIẾP */}
+      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#F7FAF7] via-[#FFFCF5] to-[#EDF5EF] border-2 border-emerald-400/80 shadow-md text-slate-900 relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500"></div>
 
         {/* Header thông báo */}
-        <div className={`flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-3 pb-3.5 border-b border-sky-300/25`}>
+        <div className={`flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-3 pb-3.5 border-b border-emerald-200`}>
           <div className="flex items-center gap-3">
-            <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center font-black text-2xl shadow-md shrink-0">
-              📢
+            <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center font-black text-2xl shadow-sm shrink-0">
+              🎯
             </span>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-[#2563EB] text-white text-xs font-black uppercase tracking-wider shadow-xs border border-sky-300">
-                  🚀 LỘ TRÌNH HỌC MỚI: HỌC KỲ 1
+                <span className="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-black uppercase tracking-wider shadow-2xs">
+                  🎯 TRỌNG TÂM CUỐI KỲ 1 (CK1)
                 </span>
-                <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 border border-amber-200 text-xs font-black shadow-xs">
+                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-black">
                   👨‍🏫 Thầy Đinh Thành
                 </span>
-                <span className="px-3 py-1 rounded-full bg-sky-500/25 text-sky-100 border border-sky-300/45 text-xs font-black shadow-xs">
-                  🎯 Trọng Tâm Unit 4, 5, 6
+                <span className="px-3 py-1 rounded-full bg-teal-50 text-teal-900 border border-teal-300 text-xs font-black">
+                  Units 4, 5, 6 • Bấm vào thẻ để học ngay
                 </span>
               </div>
-              <h3 className="text-base sm:text-lg md:text-xl font-black text-white uppercase tracking-tight mt-1.5">
-                LỘ TRÌNH HỌC MỚI: TIẾP TỤC HỌC TẬP UNIT 4, 5, 6 - CHUẨN BỊ CHO KIỂM TRA CUỐI HỌC KỲ 1 (CK1)!
+              <h3 className="text-base sm:text-lg md:text-xl font-black text-emerald-950 uppercase tracking-tight mt-1.5">
+                TRỌNG TÂM ÔN TẬP CUỐI HỌC KỲ 1 (CK1) — LỚP {selectedGrade}
               </h3>
             </div>
           </div>
-          <div className="shrink-0 bg-[#1D63DC] px-4 py-2 rounded-2xl border border-sky-300/60 text-white text-xs sm:text-sm font-black text-center shadow-md">
-            🚀 Đã kích hoạt lộ trình mới • Sẵn sàng bứt phá
-          </div>
+          {onGoToExam && (
+            <button
+              type="button"
+              onClick={onGoToExam}
+              className="shrink-0 bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-black text-center shadow-sm transition cursor-pointer flex items-center gap-1.5"
+            >
+              <span>📝 Vào Làm Đề Thi CK1 Ngay →</span>
+            </button>
+          )}
         </div>
 
         {/* Lời dặn dò chuẩn sư phạm */}
-        <div className="mt-3.5 p-4 rounded-2xl bg-[#0D2B57] border border-sky-300/40 text-sm sm:text-base text-blue-50 shadow-sm leading-relaxed font-semibold">
-          <strong className="text-amber-300 font-black">Các em học sinh thân mến !</strong> Toàn khối chính thức bước vào <strong className="text-sky-300 font-black">LỘ TRÌNH HỌC TẬP MỚI</strong>: Tiến hành học tập và làm chủ toàn diện từ vựng, ngữ pháp các <strong className="text-sky-300 font-black">Unit 4, Unit 5, Unit 6</strong> để tự tin đạt điểm 9, điểm 10 rực rỡ trong bài kiểm tra Cuối học kỳ 1 (CK1) sắp tới! Thầy Thành yêu cầu tất cả các em tiếp tục tập trung cao độ, hoàn thành từng dạng bài tập, làm kỹ đề cương và tích lũy điểm thi đua nhé!
+        <div className="mt-3.5 p-3.5 rounded-2xl bg-white/90 border border-emerald-200 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed font-medium">
+          <strong className="text-emerald-900 font-black">Các em học sinh thân mến !</strong> Bấm trực tiếp vào 1 trong 4 thẻ nhiệm vụ bên dưới để vào đúng phần ôn tập Cuối học kỳ 1 (<strong className="text-emerald-800">Từ vựng Unit 4–6</strong>, <strong className="text-emerald-800">Đề cương CK1</strong> hoặc <strong className="text-amber-800">Làm đề thi thử có chấm điểm &amp; lời giải ngay</strong>).
         </div>
 
-        {/* 4 Khối nhiệm vụ trọng tâm Lộ trình mới Unit 4, 5, 6 */}
-        <div className={`grid gap-3.5 mt-3.5 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
+        {/* 4 Khối nhiệm vụ trọng tâm CK1 — Bấm vào là chuyển trang thực sự */}
+        <div className={`grid gap-3 mt-3.5 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
           {/* Nhiệm vụ 1: Ôn luyện từ vựng Unit 4, 5, 6 */}
-          <div className="p-4 rounded-2xl bg-[#0D2B57] border border-sky-400/40 flex flex-col justify-between gap-3 shadow-sm text-white">
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedUnit(4);
+              const el = document.getElementById('vocab-lesson-workspace');
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="p-4 rounded-2xl bg-white hover:bg-emerald-50/70 border-2 border-emerald-200 hover:border-emerald-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
+          >
             <div>
-              <div className="font-black text-sky-200 flex items-center gap-1.5 text-sm sm:text-base">
+              <div className="font-black text-emerald-900 flex items-center gap-1.5 text-sm sm:text-base">
                 <span>🧠 1. Từ Vựng Unit 4, 5, 6</span>
               </div>
-              <p className="text-blue-100 font-medium leading-relaxed text-xs sm:text-sm mt-1.5">
-                Học kỹ toàn bộ từ vựng mới <strong className="text-white">Unit 4, Unit 5, Unit 6</strong> (trọng tâm đề thi Cuối kỳ 1). Luyện thẻ 3D, Luyện gõ từ và Xếp chữ phản xạ.
+              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
+                Học bộ từ vựng <strong className="text-slate-900">Unit 4, 5, 6</strong> (trọng tâm đề thi CK1), luyện nghe phát âm &amp; thẻ ghi nhớ.
               </p>
             </div>
-            <div className="pt-2 border-t border-sky-300/20 flex items-center">
-              <span className="w-full text-center px-3 py-1.5 rounded-xl bg-[#2563EB] text-white font-black text-xs sm:text-sm shadow-xs border border-sky-300/50">
-                ✓ U4 - U6 Trọng Tâm CK1
-              </span>
-            </div>
-          </div>
+            <span className="w-full text-center px-3 py-2 rounded-xl bg-emerald-700 group-hover:bg-emerald-800 text-white font-black text-xs shadow-2xs transition">
+              Bắt đầu Unit 4–6 →
+            </span>
+          </button>
 
-          {/* Nhiệm vụ 2: Làm kỹ đề cương Cuối kỳ 1 */}
-          <div className="p-4 rounded-2xl bg-[#0D2B57] border border-sky-400/40 flex flex-col justify-between gap-3 shadow-sm text-white">
+          {/* Nhiệm vụ 2: Đề cương Cuối kỳ 1 */}
+          <button
+            type="button"
+            onClick={() => {
+              if (onGoToDecuong) onGoToDecuong();
+            }}
+            className="p-4 rounded-2xl bg-white hover:bg-teal-50/70 border-2 border-teal-200 hover:border-teal-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
+          >
             <div>
-              <div className="font-black text-cyan-200 flex items-center gap-1.5 text-sm sm:text-base">
+              <div className="font-black text-teal-900 flex items-center gap-1.5 text-sm sm:text-base">
                 <span>📑 2. Đề Cương Cuối Kỳ 1</span>
               </div>
-              <p className="text-blue-100 font-medium leading-relaxed text-xs sm:text-sm mt-1.5">
-                Nắm vững các chủ điểm ngữ pháp Unit 4 - 6, hoàn thành toàn bộ câu hỏi trắc nghiệm, phát âm và bài đọc hiểu trong đề cương Cuối kỳ 1.
+              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
+                Tổng hợp trọng tâm Ngữ pháp, Từ vựng, Viết đoạn văn &amp; Speaking 2.0đ kèm file Word tải về.
               </p>
             </div>
-            <div className="pt-2 border-t border-sky-300/20 flex items-center">
-              <span className="w-full text-center px-3 py-1.5 rounded-xl bg-[#0284C7] text-white font-black text-xs sm:text-sm shadow-xs border border-sky-300/50">
-                ✓ Đề Cương Cuối Kỳ 1
-              </span>
-            </div>
-          </div>
+            <span className="w-full text-center px-3 py-2 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white font-black text-xs shadow-2xs transition">
+              Mở Đề Cương CK1 →
+            </span>
+          </button>
 
-          {/* Nhiệm vụ 3: Làm bài Cuối kỳ 1 (thi thử) */}
-          <div className="p-4 rounded-2xl bg-[#0D2B57] border border-amber-400/45 flex flex-col justify-between gap-3 shadow-sm text-white">
+          {/* Nhiệm vụ 3: Làm đề thi thử Cuối kỳ 1 */}
+          <button
+            type="button"
+            onClick={() => {
+              if (onGoToExam) onGoToExam();
+            }}
+            className="p-4 rounded-2xl bg-amber-50/60 hover:bg-amber-100/70 border-2 border-amber-300 hover:border-amber-500 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
+          >
             <div>
-              <div className="font-black text-amber-300 flex items-center gap-1.5 text-sm sm:text-base">
+              <div className="font-black text-amber-950 flex items-center gap-1.5 text-sm sm:text-base">
                 <span>📝 3. Luyện Đề Cuối Kỳ 1</span>
               </div>
-              <p className="text-blue-100 font-medium leading-relaxed text-xs sm:text-sm mt-1.5">
-                Vào mục <strong className="text-amber-300">"Kiểm Tra Thử"</strong> làm các đề minh họa Cuối học kỳ 1 bấm giờ chuẩn ma trận 40 câu hỏi Bộ GD&ĐT để rèn phản xạ và tránh bẫy đề thi.
+              <p className="text-slate-700 font-medium leading-relaxed text-xs mt-1.5">
+                Làm trực tuyến 12 mã đề chuẩn Bộ GD&amp;ĐT (chấm điểm ngay, giải thích chi tiết từng câu, nghe Audio).
               </p>
             </div>
-            <div className="pt-2 border-t border-sky-300/20 flex items-center">
-              <span className="w-full text-center px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xs">
-                ⭐ +30đ Thi Đua CK1
-              </span>
-            </div>
-          </div>
+            <span className="w-full text-center px-3 py-2 rounded-xl bg-amber-500 group-hover:bg-amber-600 text-slate-950 font-black text-xs shadow-2xs transition">
+              Làm Đề Thi Thử CK1 →
+            </span>
+          </button>
 
-          {/* Nhiệm vụ 4: Giữ vững tinh thần bứt phá */}
-          <div className="p-4 rounded-2xl bg-[#0D2B57] border border-emerald-400/45 flex flex-col justify-between gap-3 shadow-sm text-white">
+          {/* Nhiệm vụ 4: Xem kết quả & Bứt phá */}
+          <button
+            type="button"
+            onClick={() => {
+              if (onGoToResults) onGoToResults();
+            }}
+            className="p-4 rounded-2xl bg-white hover:bg-emerald-50/70 border-2 border-slate-200 hover:border-emerald-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
+          >
             <div>
-              <div className="font-black text-emerald-300 flex items-center gap-1.5 text-sm sm:text-base">
-                <span>🎯 4. Bứt Phá Điểm 10 CK1</span>
+              <div className="font-black text-slate-900 flex items-center gap-1.5 text-sm sm:text-base">
+                <span>🎯 4. Kết Quả &amp; Lưu Điểm</span>
               </div>
-              <p className="text-blue-100 font-medium leading-relaxed text-xs sm:text-sm mt-1.5">
-                Duy trì việc vào học mỗi ngày, tích lũy điểm thi đua chuyên cần, hoàn thành nhiệm vụ từng bài và giúp đỡ các bạn trong tổ cùng tiến bộ.
+              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
+                Hệ thống tự ghi nhớ kết quả điểm thi của em để theo dõi tiến bộ qua từng mã đề ôn luyện.
               </p>
             </div>
-            <div className="pt-2 border-t border-sky-300/20 flex items-center">
-              <span className="w-full text-center px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm shadow-xs">
-                🏆 Bứt Phá Điểm 10
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Chân thông báo & Lời chúc */}
-        <div className="mt-4 pt-3 border-t border-sky-300/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm">
-          <span className="text-sky-100 font-black flex items-center gap-1.5">
-            <span>⭐</span>
-            <span>Lời chúc từ Thầy Đinh Thành: "Kiên trì mỗi ngày - Chăm chỉ ôn luyện - Làm chủ Unit 4, 5, 6 để đạt điểm 9, 10 Cuối Kỳ 1 rực rỡ!"</span>
-          </span>
-          <span className="text-amber-200 font-black bg-[#0D2B57] px-3 py-1.5 rounded-xl border border-amber-400/40 shadow-xs flex items-center gap-1.5 shrink-0">
-            <span>🛡️</span>
-            <span>Tổ Trưởng &amp; Tổ Phó: Đôn đốc các bạn trong tổ ôn tập và mang đủ dụng cụ đi thi!</span>
-          </span>
+            <span className="w-full text-center px-3 py-2 rounded-xl bg-slate-800 group-hover:bg-slate-900 text-white font-black text-xs shadow-2xs transition">
+              Xem Bảng Điểm →
+            </span>
+          </button>
         </div>
       </div>
 
-      {/* ==================== 1. THANH TIÊU ĐỀ & KHÓA KHỐI LỚP (OCEAN BLUE LMS) ==================== */}
+      {/* ==================== 1. THANH TIÊU ĐỀ & KHÓA KHỐI LỚP ==================== */}
 
-      <div className={`bg-[#123A72] p-4 sm:p-5 rounded-3xl border border-sky-400/45 shadow-lg flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-4 text-white`}>
+      <div id="vocab-lesson-workspace" className={`bg-[#1B4965] p-4 sm:p-5 rounded-3xl border border-teal-300/40 shadow-md flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-4 text-white`}>
 
         <div className="flex items-center gap-3">
 

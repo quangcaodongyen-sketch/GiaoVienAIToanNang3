@@ -71,10 +71,12 @@ import { BRAND } from '../config/brand';
 import { OnlineExamPortal } from './OnlineExamPortal';
 import { StudentLmsOverview } from './StudentLmsOverview';
 import { StudentStudyReminder } from './StudentStudyReminder';
+import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
 
 import { English8RevisionPortal } from './English8RevisionPortal';
 
 import { English6RevisionPortal } from './English6RevisionPortal';
+import { EnglishSmartPractice } from './EnglishSmartPractice';
 import { English7RevisionPortal } from './English7RevisionPortal';
 import { English9RevisionPortal } from './English9RevisionPortal';
 
@@ -3053,7 +3055,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh'>(() => {
 
     try {
 
@@ -3775,8 +3777,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           )}
         </div>
       ) : (
-        /* THẺ TÀI KHOẢN HỌC SINH GỌN GÀNG SAU KHI ĐĂNG NHẬP */
-        <div className="bg-gradient-to-r from-[#0E284F] via-[#14376D] to-[#184487] border border-sky-400/40 rounded-2xl p-3.5 sm:p-4 text-white shadow-lg mb-3">
+        /* THẺ TÀI KHOẢN HỌC SINH GỌN GÀNG SAU KHI ĐĂNG NHẬP - MÀU DỊU MẮT */
+        <div className="bg-gradient-to-r from-[#183D4E] via-[#1F4E63] to-[#23596E] border border-teal-300/35 rounded-2xl p-3.5 sm:p-4 text-white shadow-md mb-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {currentStudent.avatar && (currentStudent.avatar.startsWith('data:image') || currentStudent.avatar.startsWith('http')) ? (
@@ -3876,7 +3878,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <div className={`grid gap-4 items-start ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
             {/* Thanh Menu Dọc Bên Trái (Laptop) + Ngang Cuộn (Điện Thoại) */}
             <aside
-              className={`bg-[#0D254B] border border-sky-300/35 rounded-3xl p-2.5 sm:p-3.5 shadow-xl text-white ${
+              className={`bg-[#183A4A] border border-teal-300/30 rounded-3xl p-2.5 sm:p-3.5 shadow-md text-white ${
                 isMobileLayout ? '' : 'lg:col-span-3 xl:col-span-2 lg:sticky lg:top-20'
               }`}
             >
@@ -3952,7 +3954,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   type="button"
                   onClick={() => {
                     if (!['exam', 'quiz', 'quiz15m'].includes(activeTab)) {
-                      setActiveTab('quiz15m');
+                      setActiveTab('exam');
                     }
                   }}
                   className={`px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2.5 shrink-0 ${
@@ -3962,7 +3964,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   }`}
                 >
                   <Award className="w-4 h-4 shrink-0" />
-                  <span className="whitespace-nowrap">Kiểm Tra Thử</span>
+                  <span className="whitespace-nowrap">Kiểm Tra Thử (CK1)</span>
                 </button>
 
                 <button
@@ -4030,7 +4032,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                     else if (g === 9) setActiveTab('decuong_e9');
                     else setActiveTab('decuong_e8');
                   }}
-                  onGoExam={() => setActiveTab('quiz15m')}
+                  onGoExam={() => setActiveTab('exam')}
                   onGoHsg={() => setActiveTab('hsg')}
                   onGoResults={() => {
                     setActiveTab('leaderboard');
@@ -4040,9 +4042,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 />
               )}
 
-      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 3: VÀO HỌC (XANH DƯƠNG DỊU MẮT, CHỮ TRẮNG) */}
+      {/* THANH ĐIỀU HƯỚNG CON CHO BƯỚC 3: VÀO HỌC (XANH LAM DỊU MẮT, CHỮ RÕ NÉT) */}
       {['vocab', 'decuong_e8', 'decuong_e7', 'decuong_e6', 'decuong_e9', 'sgk', 'missions'].includes(activeTab) && (
-        <div className="flex items-center gap-1.5 p-1.5 sm:p-2 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-xs text-xs font-black text-white overflow-x-auto flex-nowrap scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1.5 sm:p-2 mb-3 rounded-2xl bg-[#183D4E] backdrop-blur-xl border border-teal-300/35 shadow-xs text-xs font-black text-white overflow-x-auto flex-nowrap scrollbar-none">
           <span className="text-sky-200 font-black px-1 text-xs shrink-0 whitespace-nowrap">Nội dung học:</span>
           
           <button
@@ -4069,6 +4071,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <span>📘 Từ Vựng SGK</span>
           </button>
 
+          <button
+            type="button"
+            onClick={() => setActiveTab('luyen_anh')}
+            className={`px-2.5 py-1.5 rounded-xl transition cursor-pointer flex items-center gap-1 text-xs shrink-0 whitespace-nowrap ${
+              activeTab === 'luyen_anh'
+                ? 'bg-amber-400 text-slate-950 font-black shadow-xs border border-amber-200'
+                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-amber-400/40'
+            }`}
+            title="Luyện Tiếng Anh thông minh: thẻ ghi nhớ, nghe, chép chính tả, luyện nói, ghép từ"
+          >
+            <span>🎧 Luyện Tiếng Anh</span>
+          </button>
+
           {(!currentStudent || currentStudent.grade === 6) && (
             <button
               type="button"
@@ -4079,7 +4094,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
-              <span>📖 Đề Cương GK1</span>
+              <span>📖 Đề Cương CK1</span>
             </button>
           )}
 
@@ -4107,7 +4122,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30'
               }`}
             >
-              <span>📖 Đề Cương GK1</span>
+              <span>📖 Đề Cương CK1</span>
             </button>
           )}
 
@@ -4151,19 +4166,32 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       {/* THANH ĐIỀU HƯỚNG CON CHO KIỂM TRA THỬ */}
       {['exam', 'quiz', 'quiz15m'].includes(activeTab) && (
-        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-[#102B54] backdrop-blur-xl border border-blue-400/35 shadow-sm text-xs sm:text-sm md:text-base font-black text-white">
-          <span className="text-sky-200 font-black px-1.5 hidden sm:inline text-sm">Chế độ kiểm tra:</span>
+        <div className="flex flex-wrap items-center gap-2.5 p-2 sm:p-2.5 mb-3 rounded-2xl bg-[#183D4E] backdrop-blur-xl border border-teal-300/35 shadow-sm text-xs sm:text-sm md:text-base font-black text-white">
+          <span className="text-teal-200 font-black px-1.5 hidden sm:inline text-sm">Chế độ kiểm tra:</span>
+          <button
+            type="button"
+            onClick={() => setActiveTab('exam')}
+            className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
+              activeTab === 'exam'
+                ? 'bg-amber-400 text-slate-950 font-black shadow-md border border-amber-200 text-xs sm:text-sm md:text-base'
+                : 'bg-[#1D4B5F] hover:bg-[#245D75] text-teal-50 font-bold border border-teal-300/30 text-xs sm:text-sm md:text-base'
+            }`}
+          >
+            <Award className="w-4 h-4" />
+            <span>📝 1. Đề Thi Thử Cuối Kỳ 1 &amp; GK1 (Chuẩn BGD)</span>
+          </button>
+
           <button
             type="button"
             onClick={() => setActiveTab('quiz15m')}
             className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'quiz15m'
-                ? 'bg-amber-400 text-slate-950 font-black shadow-md border border-amber-200 text-xs sm:text-sm md:text-base'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
+                ? 'bg-emerald-500 text-slate-950 font-black shadow-md border border-emerald-200 text-xs sm:text-sm md:text-base'
+                : 'bg-[#1D4B5F] hover:bg-[#245D75] text-teal-50 font-bold border border-teal-300/30 text-xs sm:text-sm md:text-base'
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            <span>⚡ 1. Kiểm Tra 15 Phút (50 Mã Đề/Unit)</span>
+            <span>⚡ 2. Kiểm Tra 15 Phút</span>
           </button>
 
           <button
@@ -4171,25 +4199,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             onClick={() => setActiveTab('quiz')}
             className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
               activeTab === 'quiz'
-                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
+                ? 'bg-teal-500 text-white font-black shadow-md border border-teal-300 text-xs sm:text-sm md:text-base'
+                : 'bg-[#1D4B5F] hover:bg-[#245D75] text-teal-50 font-bold border border-teal-300/30 text-xs sm:text-sm md:text-base'
             }`}
           >
-            <Clock className="w-4 h-4 text-sky-200" />
-            <span>⏱️ 2. Luyện Nhanh Theo Bài (Lớp 6–12)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('exam')}
-            className={`px-3.5 py-2 rounded-xl transition cursor-pointer flex items-center gap-2 ${
-              activeTab === 'exam'
-                ? 'bg-blue-500 text-white font-black shadow-md border border-sky-300 text-xs sm:text-sm md:text-base'
-                : 'bg-[#16386B] hover:bg-[#1C4583] text-blue-100 font-bold border border-blue-400/30 text-xs sm:text-sm md:text-base'
-            }`}
-          >
-            <Award className="w-4 h-4 text-sky-200" />
-            <span>📝 3. Đề Thi Thử Giữa &amp; Cuối Kỳ (Audio)</span>
+            <Clock className="w-4 h-4 text-teal-200" />
+            <span>⏱️ 3. Luyện Nhanh Theo Bài (Lớp 6–12)</span>
           </button>
         </div>
       )}
@@ -4270,10 +4285,26 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           }}
 
           onOpenIpaModal={() => setIsIpaModalOpen(true)}
+          onGoToExam={() => setActiveTab('exam')}
+          onGoToDecuong={() => {
+            const g = currentStudent?.grade || 8;
+            if (g === 6) setActiveTab('decuong_e6');
+            else if (g === 7) setActiveTab('decuong_e7');
+            else if (g === 9) setActiveTab('decuong_e9');
+            else setActiveTab('decuong_e8');
+          }}
+          onGoToResults={() => {
+            setActiveTab('leaderboard');
+            setCompetitionSubTab('all');
+          }}
 
         />
 
       )}
+      {activeTab === 'luyen_anh' && (
+        <EnglishSmartPractice currentStudent={currentStudent as any} />
+      )}
+
 
 
 
@@ -4404,9 +4435,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
         <div className="space-y-4">
 
-          {(!currentStudent || currentStudent.grade === 8) && (
+          {(!currentStudent || currentStudent.grade === 6 || currentStudent.grade === 8) && (
 
-            <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 p-4 sm:p-5 rounded-3xl text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-2 border-emerald-400/40">
+            <div className="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 p-4 sm:p-5 rounded-3xl text-white shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-2 border-emerald-400/40">
 
               <div className="flex items-center gap-3">
 
@@ -4418,21 +4449,21 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
                 <div>
 
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-100 text-[10px] font-black uppercase tracking-wider border border-emerald-300/30">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black uppercase tracking-wider">
 
-                    Khuyên Dùng Trước Khi Làm Đề Kiểm Tra
+                    🎯 Trọng Tâm Ôn Tập Cuối Kỳ 1 (CK1)
 
                   </div>
 
-                  <h4 className="text-base sm:text-lg font-black text-white">
+                  <h4 className="text-base sm:text-lg font-black text-white mt-0.5">
 
-                    Đề Cương Ôn Tập Giữa Kỳ 1 Tiếng Anh 8 (Kèm Audio & Tự Chấm Điểm)
+                    Đề Cương &amp; Bộ Đề Cuối Kỳ 1 Tiếng Anh {currentStudent?.grade === 6 ? '6' : '8'} (Có Đáp Án &amp; Giải Thích Chi Tiết)
 
                   </h4>
 
                   <p className="text-xs text-emerald-100/90">
 
-                    42 câu hỏi trọng tâm bám sát ma trận & đặc tả, kèm file nghe Part 1 & Part 2 và giải thích chi tiết.
+                    12 mã đề chuẩn Bộ GD&amp;ĐT (Bộ 1 &amp; Bộ 2), chấm điểm ngay, giải thích từng câu, kèm thẻ Tranh Speaking &amp; file Word (.docx) tải về.
 
                   </p>
 
@@ -4455,7 +4486,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
                 <Sparkles className="w-4 h-4 text-slate-900" />
 
-                <span>Vào Ôn Đề Cương Ngay</span>
+                <span>Mở Đề Cương CK1</span>
 
               </button>
 
@@ -4692,6 +4723,14 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           )}
 
 
+
+          {/* Bộ Đề Kiểm Tra & Đề Cương Cuối Kỳ 1 (.docx & Tranh Speaking) */}
+          {(!currentStudent || currentStudent.grade === 6) && (
+            <Ck1StudyGuidePanel grade={6} onGoToExam={() => setActiveTab('exam')} />
+          )}
+          {(!currentStudent || currentStudent.grade === 8) && (
+            <Ck1StudyGuidePanel grade={8} onGoToExam={() => setActiveTab('exam')} />
+          )}
 
           {/* Danh sách tệp tin */}
 

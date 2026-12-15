@@ -1,8 +1,13 @@
 // Vercel Serverless Function: Dong bo tai khoan hoc sinh xuyen thiet bi (PC <-> Smartphone)
 // Ho tro day du khong luu cache, an toan cao, MERGE DU LIEU THONG MINH CHONG GHI DE MAT HOC SINH
 // NGUYEN TAC THAY DINH THANH: Bao toan diem so don dieu bat bien, khong ha diem, khong lam mat tai khoan!
-const CLOUD_STORAGE_URL = 'https://json.extendsclass.com/bin/bbfdeba';
-const CLOUD_SECURITY_KEY = '6886e8ea-13b7-11f1-a1b7-0242ac120005';
+// [BAO MAT 14/12/2026] Khoa kho du lieu KHONG con ghi trong ma nguon.
+// Dat trong Vercel > Project > Settings > Environment Variables:
+//   CLOUD_SECURITY_KEY = (Security key MOI cua bin tren extendsclass)
+//   ADMIN_API_SECRET   = (ma bam SHA-256 tao bang scripts/tao-ma-bam-mat-khau.html, muc "Token API Admin")
+//   CLOUD_STORAGE_URL  = (tuy chon) dia chi bin, mac dinh nhu duoi
+const CLOUD_STORAGE_URL = process.env.CLOUD_STORAGE_URL ? String(process.env.CLOUD_STORAGE_URL).trim() : 'https://json.extendsclass.com/bin/bbfdeba';
+const CLOUD_SECURITY_KEY = process.env.CLOUD_SECURITY_KEY ? String(process.env.CLOUD_SECURITY_KEY).trim() : '';
 
 function normalizeVietnamese(s) {
   if (!s) return '';
@@ -80,12 +85,57 @@ function isAdminRequest(req, body) {
   const bodyVal = body && typeof body === 'object' ? (body.adminAuth || '') : '';
   const candidate = String(headerVal || bodyVal || '').trim();
   const envSecret = process.env.ADMIN_API_SECRET ? String(process.env.ADMIN_API_SECRET).trim() : '';
-  const ADMIN_SHA256 = '8cad6dcaf96f9fed804396b2d3a2a913fec72e692f4c0ed79d4b3057d77c87a6';
-  return (
-    candidate === ADMIN_SHA256 ||
-    candidate === 'Thaythanh2026@' ||
-    (envSecret && candidate === envSecret)
-  );
+  // [BAO MAT] Chi chap nhan token khop bien moi truong ADMIN_API_SECRET (khong con mat khau/ma bam co dinh trong ma)
+  if (!envSecret || !candidate || candidate.length !== envSecret.length) return false;
+  let diff = 0;
+  for (let i = 0; i < envSecret.length; i++) diff |= candidate.charCodeAt(i) ^ envSecret.charCodeAt(i);
+  return diff === 0;
+}
+
+// [BAO MAT] Khong bao gio tra mat khau (dang chu ro) ve trinh duyet
+function stripStudentSecrets(s) {
+  if (!s || typeof s !== 'object') return s;
+  const copy = { ...s };
+  delete copy.recoverablePassword;
+  if (copy.password && !String(copy.password).startsWith('pin_')) delete copy.password;
+  return copy;
+}
+
+// Ham bam PIN giong het hashStudentPin() o src/utils/privacyUtils.ts (de dang nhap tuong thich)
+function hashPinCompat(pin) {
+  const clean = String(pin || '').trim();
+  if (!clean) return '';
+  let h = 2166136261;
+  for (let i = 0; i < clean.length; i++) {
+    h ^= clean.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'pin_' + (h >>> 0).toString(16);
+}
+
+// [BAO MAT] Luu tru: khong giu mat khau chu ro; chuyen sang ma bam pin_
+function hardenStoredPassword(rec) {
+  if (!rec || typeof rec !== 'object') return rec;
+  const plain = rec.recoverablePassword ? String(rec.recoverablePassword).trim() : '';
+  if (rec.password && !String(rec.password).startsWith('pin_')) {
+    rec.password = hashPinCompat(rec.password);
+  } else if (!rec.password && plain) {
+    rec.password = hashPinCompat(plain);
+  }
+  delete rec.recoverablePassword;
+  delete rec.passwordPrev;
+  return rec;
+}
+
+// [BAO MAT] Chi chu tai khoan (biet mat khau hien tai) moi duoc doi thong tin nhay cam
+function provesOwnership(existing, incoming) {
+  if (!existing) return true;
+  const current = existing.password ? String(existing.password) : '';
+  const currentHash = current ? (current.startsWith('pin_') ? current : hashPinCompat(current)) : '';
+  const recoverHash = existing.recoverablePassword ? hashPinCompat(existing.recoverablePassword) : '';
+  if (!currentHash && !recoverHash) return true;
+  const proofs = [incoming.password, incoming.passwordPrev].filter(Boolean).map(String);
+  return proofs.some(p => p === currentHash || p === recoverHash || hashPinCompat(p) === currentHash);
 }
 
 function sanitizeStudentAdminRecord(s) {
@@ -216,10 +266,11 @@ export default async function handler(req, res) {
               className: m.className,
               grade: m.grade || 8,
               username: m.username || m.studentCode || '',
-              password: m.recoverablePassword || (m.password && !String(m.password).startsWith('pin_') ? m.password : ''),
-              hasHashedOnly: Boolean(!m.recoverablePassword && m.password && String(m.password).startsWith('pin_')),
+              // [BAO MAT] Khong tra mat khau va ngay sinh cho nguoi chi biet so dien thoai
+              password: '',
+              hasHashedOnly: true,
               avatar: m.avatar || '',
-              dob: m.dob || ''
+              dob: ''
             }))
           });
         } catch (err) {
@@ -275,10 +326,21 @@ export default async function handler(req, res) {
           if (!matched) {
             return res.status(200).json({ ok: false, wrongPin: true, student: null });
           }
+          // [BAO MAT] Tai khoan chua dat mat khau: khong tra SDT / ngay sinh cho nguoi chi biet ten
+          if (!matched.password && !matched.recoverablePassword) {
+            const safe = stripStudentSecrets(matched);
+            delete safe.parentPhone;
+            delete safe.phone;
+            delete safe.dob;
+            const mySubsNoPass = Array.isArray(data?.submissions)
+              ? data.submissions.filter(sub => sub && sub.studentId === matched.id)
+              : [];
+            return res.status(200).json({ ok: true, student: safe, submissions: mySubsNoPass });
+          }
           const mySubs = Array.isArray(data?.submissions)
             ? data.submissions.filter(sub => sub && sub.studentId === matched.id)
             : [];
-          return res.status(200).json({ ok: true, student: matched, submissions: mySubs });
+          return res.status(200).json({ ok: true, student: stripStudentSecrets(matched), submissions: mySubs });
         } catch (err) {
           return res.status(200).json({ ok: false, student: null, isCloudOffline: true });
         }
@@ -725,7 +787,8 @@ export default async function handler(req, res) {
 
             const incomingUpdated = Number(incoming.profileUpdatedAt || 0);
             const existingUpdated = Number(existing.profileUpdatedAt || 0);
-            if (incomingUpdated > existingUpdated) {
+            const isOwner = provesOwnership(existing, incoming);
+            if (incomingUpdated > existingUpdated && isOwner) {
               if (incoming.name) existing.name = incoming.name;
               if (incoming.className) existing.className = incoming.className;
               if (incoming.grade) existing.grade = incoming.grade;
@@ -733,10 +796,10 @@ export default async function handler(req, res) {
               if (incoming.dob !== undefined) existing.dob = incoming.dob;
               if (incoming.avatar !== undefined) existing.avatar = incoming.avatar;
               if (incoming.parentPhone !== undefined) existing.parentPhone = incoming.parentPhone;
-              if (incoming.password !== undefined) existing.password = incoming.password;
+              if (incoming.password) existing.password = incoming.password;
               if (incoming.recoverablePassword !== undefined) existing.recoverablePassword = incoming.recoverablePassword;
               existing.profileUpdatedAt = incomingUpdated;
-            } else {
+            } else if (isOwner) {
               if (incoming.password && !existing.password) existing.password = incoming.password;
               if (incoming.recoverablePassword && !existing.recoverablePassword) existing.recoverablePassword = incoming.recoverablePassword;
               if (incoming.username && !existing.username) existing.username = incoming.username;
@@ -830,7 +893,7 @@ export default async function handler(req, res) {
         // Dinh dang toi uu gon nhe cho hoc sinh tu dang ky, giu nguyen ho so danh sach cu
         const mergedStudents = Array.from(studentMap.values()).map(s => {
           if (!isSelfRegisteredStudent(s)) {
-            return s;
+            return hardenStoredPassword({ ...s });
           }
           const hasActivity = Boolean(
             (s.vocabPoints || 0) > 0 ||
@@ -852,6 +915,7 @@ export default async function handler(req, res) {
           if (s.username) c.username = s.username;
           if (s.password) c.password = s.password;
           if (s.recoverablePassword) c.recoverablePassword = s.recoverablePassword;
+          hardenStoredPassword(c);
           if (s.parentPhone || s.phone) c.parentPhone = s.parentPhone || s.phone;
           if (s.dob) c.dob = s.dob;
           if (s.avatar) c.avatar = s.avatar;
