@@ -86,6 +86,19 @@
 <script>
 "use strict";
 const LS = k => localStorage.getItem(k) || "";
+// Cài đặt nhanh bằng QR từ công cụ Admin trên máy tính: #setup=<base64url JSON {c,t,k}> (phần # không gửi lên máy chủ)
+(function () {
+  const m = location.hash.match(/[#&]setup=([A-Za-z0-9_-]+)/);
+  if (!m) return;
+  try {
+    const j = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")))));
+    if (j.c) localStorage.setItem("kido_admin_cloud", String(j.c).replace(/\/+$/, ""));
+    if (j.t) localStorage.setItem("kido_admin_token", String(j.t));
+    if (/^[0-9a-f]{64}$/i.test(j.k || "")) localStorage.setItem("kido_admin_master_key", j.k);
+    window.__kidoSetupDone = true;
+  } catch (e) {}
+  history.replaceState(null, "", location.pathname);
+})();
 let CFG = { cloud: LS("kido_admin_cloud"), token: LS("kido_admin_token"), key: LS("kido_admin_master_key") };
 let customers = [], filter = "ALL", knownPending = new Set(JSON.parse(LS("kido_known_pending") || "[]"));
 const PUB_HEX = "463334ba84b2a47b236b361806eef514f85867ae199e1c7124f15180175d78cb";
@@ -319,7 +332,7 @@ function openManual() {
 // ---------- Cài đặt (chỉ lưu trên điện thoại của Thầy) ----------
 function openSetup() {
   showSheet(`<h3>⚙️ Cài đặt Kido Admin</h3><p>Thông tin chỉ lưu trên điện thoại này. Không chia sẻ màn hình này cho người khác.</p>
-    <label>Địa chỉ Cloud Kido</label><input id="sCloud" value="${esc(CFG.cloud || "https://kido-cloud.dekiemtraso.workers.dev")}">
+    <label>Địa chỉ Cloud Kido</label><input id="sCloud" value="${esc(CFG.cloud || "https://kido-cloud.quangcaodongyen.workers.dev")}">
     <label>ADMIN_TOKEN</label><input id="sTok" type="password" value="${esc(CFG.token)}">
     <label>Khóa ký bản quyền (không bắt buộc – để trống thì Cloud ký)</label><input id="sKey" type="password" value="${esc(CFG.key)}" placeholder="64 ký tự hex">
     <div class="acts"><button class="b-main" onclick="saveSetup()">Lưu & tải dữ liệu</button><button class="b-red" onclick="localStorage.clear();location.reload()">Đăng xuất</button></div>`);
@@ -338,6 +351,7 @@ function saveSetup() {
 }
 
 if (!CFG.cloud || !CFG.token) openSetup(); else load();
+if (window.__kidoSetupDone) setTimeout(() => toast("✅ Đã cài đặt Kido Admin trên điện thoại này"), 400);
 setInterval(() => { if (document.visibilityState === "visible") load(true); }, 20000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(true); });
 </script>
