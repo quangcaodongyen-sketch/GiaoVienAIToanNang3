@@ -295,7 +295,58 @@
     document.getElementById("cntAll").textContent = devices.length;
   }
 
-  function openDevice(mid, fresh) {
+  // Kiểm tra đường truyền còn sống trước khi mở; nếu máy vừa đổi đường truyền thì tự lấy đường mới từ Cloud và chờ
+  async function pingDev(d) {
+    if (!d || !d.url) return false;
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const r = await fetch(d.url + "/api/ping", { cache: "no-store", signal: ctrl.signal });
+      const j = await r.json();
+      return j && j.app === "kidodesk" && (!j.machine_id || j.machine_id === d.mid);
+    } catch (e) { return false; } finally { clearTimeout(t); }
+  }
+  async function lookupOne(d) {
+    if (!d.k) return null;
+    try {
+      const r = await fetch(CLOUD + "/v1/lookup", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store",
+        body: JSON.stringify({ devices: [{ mid: d.mid, k: d.k }] }) });
+      const j = await r.json(); const s = (j.devices || [])[0];
+      if (s && s.found) { statusMap[d.mid] = s; if (s.online && s.url) { d.url = s.url.replace(/\/+$/, ""); save(LS_DEV, devices); } return s; }
+    } catch (e) {}
+    return null;
+  }
+  let connecting = null;
+  function showConnecting(name, msg) {
+    let o = document.getElementById("connOverlay");
+    if (!o) {
+      o = document.createElement("div"); o.id = "connOverlay";
+      o.style.cssText = "position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#e2e8f0;text-align:center;padding:24px;font-size:15px";
+      document.body.appendChild(o);
+    }
+    o.innerHTML = '<div style="width:44px;height:44px;border:4px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 1s linear infinite"></div>'
+      + '<b style="font-size:17px">Đang kết nối ' + esc(name || "máy tính") + '…</b><div style="color:#94a3b8;max-width:320px">' + esc(msg) + '</div>'
+      + '<button class="btn-ghost" onclick="cancelConnect()">Hủy</button><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
+    o.style.display = "flex";
+  }
+  function hideConnecting() { const o = document.getElementById("connOverlay"); if (o) o.style.display = "none"; }
+  function cancelConnect() { connecting = null; hideConnecting(); }
+  async function openDevice(mid, fresh) {
+    const d = devices.find(x => x.mid === mid);
+    if (!d) return;
+    const job = connecting = {};
+    showConnecting(d.name, "Đang kiểm tra đường truyền…");
+    const t0 = Date.now();
+    while (connecting === job && Date.now() - t0 < 150000) {
+      if (d.url && await pingDev(d)) { hideConnecting(); connecting = null; openFrame(mid, fresh); return; }
+      const s = await lookupOne(d);
+      if (s && !s.online) { hideConnecting(); connecting = null; toast("Máy đang tắt hoặc mất mạng."); render(); return; }
+      if (d.url && await pingDev(d)) continue;
+      showConnecting(d.name, "Máy tính vừa làm mới đường truyền. Đang chờ sẵn sàng (thường dưới 2 phút)…");
+      await new Promise(r => setTimeout(r, 5000));
+    }
+    if (connecting === job) { hideConnecting(); connecting = null; toast("Chưa kết nối được. Kiểm tra máy tính có Internet rồi thử lại."); }
+  }
+  function openFrame(mid, fresh) {
     const d = devices.find(x => x.mid === mid);
     if (!d || !d.url) { toast("Máy chưa có đường kết nối. Hãy bật máy tính và chờ 1 phút."); return; }
     const h = new URLSearchParams({ target_mid: d.mid, target_name: d.name || "" });
