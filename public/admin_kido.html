@@ -136,6 +136,7 @@
     <img src="https://dekiemtraso.com/admin_kido_icon_192.png" alt="">
     <div><h1>KIDO ADMIN</h1><p>Cấp &amp; quản lý bản quyền DT KidoDesk Pro</p></div>
     <div class="sp"></div>
+    <button class="live" data-kido-install style="border:none;font:inherit;font-size:.72rem;font-weight:800;color:#fff">📲 Cài app</button>
     <span class="live" id="live">Đang tải…</span>
   </div>
 </div>
@@ -220,7 +221,8 @@
     </div>
     <div class="card">
       <h2>📲 Cài ra màn hình chính</h2>
-      <p class="sub">iPhone: mở trang này bằng <b>Safari</b> → nút <b>Chia sẻ</b> → <b>Thêm vào MH chính</b>. Biểu tượng khiên vàng <b>Kido Admin</b> sẽ khác hẳn biểu tượng app Kido-Desk của phụ huynh.</p>
+      <p class="sub">Biểu tượng khiên vàng <b>Kido Admin</b> khác hẳn biểu tượng app Kido-Desk của phụ huynh.</p>
+      <button class="btn b-main" style="width:100%;margin-top:10px" data-kido-install>📲 Cài Kido Admin lên điện thoại (iPhone / Android)</button>
     </div>
   </section>
 
@@ -272,7 +274,8 @@ let selTier = "YEAR1";
 (function () {
   const mf = { name:"Kido Admin", short_name:"Kido Admin", start_url:location.pathname, display:"standalone", background_color:"#4338ca", theme_color:"#4338ca",
     icons:[{ src:"https://dekiemtraso.com/admin_kido_icon_192.png", sizes:"192x192", type:"image/png" }, { src:"https://dekiemtraso.com/admin_kido_icon_512.png", sizes:"512x512", type:"image/png" }] };
-  document.getElementById("mf").href = "data:application/manifest+json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
+  document.getElementById("mf").href = /(^|\.)dekiemtraso\.com$/.test(location.hostname)
+    ? "/admin_kido.webmanifest" : "data:application/manifest+json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
 })();
 
 const $ = id => document.getElementById(id);
@@ -606,5 +609,6 @@ if (window.__kidoSetupDone) setTimeout(() => toast("✅ Đã cài đặt Kido Ad
 setInterval(() => { if (document.visibilityState === "visible" && CFG.token) load(true); }, 20000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && CFG.token) load(true); });
 </script>
+<script src="https://dekiemtraso.com/kido-install.js" data-app="Kido Admin" data-scope="/admin_kido"></script>
 </body>
 </html>
