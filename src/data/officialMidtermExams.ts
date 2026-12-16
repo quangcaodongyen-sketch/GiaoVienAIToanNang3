@@ -42,6 +42,12 @@ export interface OfficialMidtermExam {
   passageText: string;
   writingRubric: string;
   sampleWritingText: string;
+  setNumber?: number;
+  downloadUrl?: string;
+  masterDownloadUrl?: string;
+  speakingDownloadUrl?: string;
+  speakingImages?: string[];
+  speakingCard?: string;
   questions: OfficialExamQuestion[];
 }
 

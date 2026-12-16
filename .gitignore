@@ -31,3 +31,7 @@ public/HD_tich_hop_NLS_AI_Web.mp4
 
 public/*.exe
 public/*.zip
+# [BAO MAT] Sao luu ban truoc khi va loi (chua bi mat cu) - khong dua len GitHub
+_sao_luu_bao_mat_*/
+.env.*
+!.env.example

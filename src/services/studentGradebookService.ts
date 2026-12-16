@@ -1337,6 +1337,7 @@ export interface StudentProfile {
   studyTrack?: 'standard' | 'hsg';   // Lộ trình học tập: Chương trình Phổ thông (standard) hoặc Bồi dưỡng HSG (hsg)
   avatar?: string;                   // Ảnh đại diện (emoji hoặc data URL ảnh tải lên)
   recoverablePassword?: string;      // Mật khẩu đơn giản phục vụ khôi phục qua số điện thoại
+  passwordPrev?: string;            // [Bảo mật] Mã băm mật khẩu cũ, gửi kèm khi đổi mật khẩu để máy chủ xác minh chủ tài khoản
   profileUpdatedAt?: number;         // Mốc thời gian cập nhật hồ sơ cá nhân gần nhất
   lastEnteredAt?: string;            // Thời điểm vào học gần nhất (ISO timestamp)
   hsgTopicProgress?: Record<string, HsgTopicProgressRecord>; // Tiến độ + thời gian từng chuyên đề HSG
@@ -8185,6 +8186,7 @@ class StudentGradebookService {
         ? {
             password: hashStudentPin(cleanNewPass),
             recoverablePassword: cleanNewPass,
+            passwordPrev: current.password || (current.recoverablePassword ? hashStudentPin(current.recoverablePassword) : ''),
           }
         : {}),
       profileUpdatedAt: Date.now(),

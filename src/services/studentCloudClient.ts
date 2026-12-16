@@ -1,13 +1,11 @@
 /**
  * Client đồng bộ dữ liệu học sinh xuyên thiết bị (PC <-> Laptop <-> Điện thoại).
  * Tự động thử Vercel Serverless API trước; nếu tên miền đang chạy trên Static Host
- * (GitHub Pages / dekiemtraso.com trả về 404 cho /api/students) sẽ tự động fallback
- * trực tiếp sang Cloud Bin để đảm bảo đăng ký & đăng nhập luôn thành công 100%.
+ * (GitHub Pages / dekiemtraso.com trả về 404 cho /api/students) sẽ tự động thử
+ * địa chỉ API dự phòng trên Vercel. Không còn truy cập trực tiếp Cloud Bin từ trình duyệt.
  */
 
 const VERCEL_STUDENTS_API = 'https://giao-vien-ai-toan-nang3.vercel.app/api/students';
-const CLOUD_STORAGE_URL = 'https://json.extendsclass.com/bin/bbfdeba';
-const CLOUD_SECURITY_KEY = '6886e8ea-13b7-11f1-a1b7-0242ac120005';
 const REQUEST_TIMEOUT_MS = 6500;
 
 function normalizeVi(s?: string): string {
@@ -124,49 +122,14 @@ function safeParseJsonText(rawText: string): any | null {
   }
 }
 
+// [BẢO MẬT 14/12/2026] Trình duyệt KHÔNG còn truy cập trực tiếp kho dữ liệu (khóa bí mật chỉ nằm trên máy chủ Vercel).
+// Mọi đọc/ghi đi qua /api/students. Hai hàm dưới giữ nguyên chữ ký để các luồng dự phòng cũ tự bỏ qua an toàn.
 async function fetchCloudBinRaw(): Promise<any | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    const resp = await fetch(`${CLOUD_STORAGE_URL}?_t=${Date.now()}`, {
-      method: 'GET',
-      cache: 'no-store',
-      signal: controller.signal,
-      headers: {
-        'Security-key': CLOUD_SECURITY_KEY,
-        'api-key': CLOUD_SECURITY_KEY
-      }
-    });
-    if (!resp.ok) return null;
-    const text = await resp.text();
-    return safeParseJsonText(text);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+  return null;
 }
 
-async function writeCloudBinRaw(payloadObj: any): Promise<boolean> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  try {
-    const resp = await fetch(CLOUD_STORAGE_URL, {
-      method: 'PUT',
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'Security-key': CLOUD_SECURITY_KEY,
-        'api-key': CLOUD_SECURITY_KEY
-      },
-      body: JSON.stringify(payloadObj)
-    });
-    return resp.ok;
-  } catch {
-    return false;
-  } finally {
-    clearTimeout(timer);
-  }
+async function writeCloudBinRaw(_payloadObj: any): Promise<boolean> {
+  return false;
 }
 
 function getStudentMergeKey(s: any): string {

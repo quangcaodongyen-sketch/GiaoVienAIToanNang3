@@ -1,0 +1,18 @@
+{
+  "name": "Đề Kiểm Tra Số · Giáo Viên AI Toàn Năng",
+  "short_name": "DeKiemTraSo",
+  "description": "Cổng ôn tập, luyện thi, học từ vựng Tiếng Anh và công cụ tạo đề cho giáo viên và học sinh THCS–THPT.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0f4c81",
+  "icons": [
+    { "src": "/app_icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app_logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app_logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

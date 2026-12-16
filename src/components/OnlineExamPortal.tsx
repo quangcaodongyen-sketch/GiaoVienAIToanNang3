@@ -58,6 +58,11 @@ export interface GeneratedExam {
   audioScriptPart2?: string;
   sampleWriting?: string;
   writingRubric?: string;
+  downloadUrl?: string;
+  masterDownloadUrl?: string;
+  speakingDownloadUrl?: string;
+  speakingImages?: string[];
+  speakingCard?: string;
   questions: ExamQuestion[];
 }
 
@@ -95,6 +100,9 @@ interface SpeakingStudioCKProps {
   grade: number;
   examCode: string;
   isSubmitted: boolean;
+  speakingImages?: string[];
+  speakingCard?: string;
+  speakingDownloadUrl?: string;
   onSpeakingGraded?: (score: number) => void;
 }
 
@@ -199,7 +207,15 @@ const GRADE_SPEAKING_TOPICS: Record<number, {
   }
 };
 
-const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({ grade, examCode, isSubmitted, onSpeakingGraded }) => {
+const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
+  grade,
+  examCode,
+  isSubmitted,
+  speakingImages,
+  speakingCard,
+  speakingDownloadUrl,
+  onSpeakingGraded
+}) => {
   const [isRecording, setIsRecording] = useState(false);
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
@@ -424,6 +440,45 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({ grade, examCode, is
           </div>
         )}
       </div>
+
+      {/* Hình ảnh Tranh Speaking & Thẻ Đề Thi Nói CK1 (nếu có) */}
+      {((speakingImages && speakingImages.length > 0) || speakingCard || speakingDownloadUrl) && (
+        <div className="mb-5 p-4 rounded-2xl bg-white border border-purple-200 shadow-xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-black text-purple-900">
+              🖼️ Tranh &amp; Thẻ Chủ Đề Thi Nói Cuối Kì I (Lớp {grade} • {examCode})
+            </span>
+            {speakingDownloadUrl && (
+              <a
+                href={speakingDownloadUrl}
+                download
+                className="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs flex items-center gap-1.5 border border-purple-300 transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Tải Thẻ Tranh Speaking (.docx)</span>
+              </a>
+            )}
+          </div>
+          {speakingImages && speakingImages.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {speakingImages.map((imgUrl, idx) => (
+                <div key={idx} className="rounded-xl overflow-hidden border border-purple-200 bg-slate-50">
+                  <img
+                    src={imgUrl}
+                    alt={`Tranh Speaking lớp ${grade} (${idx + 1})`}
+                    className="w-full max-h-72 object-contain mx-auto"
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+          {speakingCard && (
+            <pre className="whitespace-pre-wrap text-xs sm:text-sm text-slate-800 bg-purple-50/60 p-3 rounded-xl border border-purple-100 font-sans leading-relaxed">
+              {speakingCard}
+            </pre>
+          )}
+        </div>
+      )}
 
       {/* Examiner Script & Student Tasks Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
@@ -811,7 +866,11 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
       setSelectedGrade(studentGrade);
     }
   }, [studentGrade]);
-  const [examType, setExamType] = useState<'giua-ky-1' | 'cuoi-ky-1' | 'giua-ky-2' | 'cuoi-ky-2'>('giua-ky-1');
+  const [examType, setExamType] = useState<'giua-ky-1' | 'cuoi-ky-1' | 'giua-ky-2' | 'cuoi-ky-2'>(() => {
+    // Mặc định ưu tiên Cuối HK1 cho Lớp 6 & Lớp 8 (24 mã đề CK1 chính thức); Lớp 7/9 giữ Giữa HK1 nếu CK1 chưa phát hành
+    if (studentGrade === 7 || studentGrade === 9) return 'giua-ky-1';
+    return 'cuoi-ky-1';
+  });
   const [selectedExamIndex, setSelectedExamIndex] = useState<number>(0);
   const [currentExam, setCurrentExam] = useState<GeneratedExam | null>(null);
   const [examStartTime, setExamStartTime] = useState<number>(() => Date.now());
@@ -860,16 +919,25 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   useEffect(() => {
     let isMounted = true;
     setIsLoadingExams(true);
-    loadTermExams(examType).then(data => {
-      if (isMounted) {
-        setExamDataByTerm(prev => ({ ...prev, [examType]: data }));
-        setIsLoadingExams(false);
-      }
+    Promise.all([
+      loadTermExams('cuoi-ky-1'),
+      loadTermExams('giua-ky-1'),
+      loadTermExams('giua-ky-2'),
+      loadTermExams('cuoi-ky-2')
+    ]).then(([ck1, gk1, gk2, ck2]) => {
+      if (!isMounted) return;
+      setExamDataByTerm({
+        'cuoi-ky-1': ck1,
+        'giua-ky-1': gk1,
+        'giua-ky-2': gk2,
+        'cuoi-ky-2': ck2
+      });
+      setIsLoadingExams(false);
     }).catch(() => {
       if (isMounted) setIsLoadingExams(false);
     });
     return () => { isMounted = false; };
-  }, [examType]);
+  }, []);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -990,8 +1058,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     return voices[0] || null;
   };
 
-  const playSpeechFallback = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !currentExam?.audioScript) {
+  const playSpeechFallback = (customScript?: string, partMode: 'part1' | 'part2' | 'all' = 'all') => {
+    const rawScript = customScript || currentExam?.audioScript || '';
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !rawScript) {
       setIsPlayingAudio(false);
       setCurrentLineIndex(-1);
       return;
@@ -1000,7 +1069,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     playChimeTone();
     
     // Loại bỏ triệt để 100% tên nhân vật & tiêu đề ("Part 1:", "Nam:", "Mai:", "Linda:", "Mi:", "Hi Nam!", "Hi Mai!", v.v.)
-    const cleanLines = currentExam.audioScript
+    const cleanLines = rawScript
       .split('\n')
       .map(line => {
         let clean = line
@@ -1021,6 +1090,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     
     let currentIndex = 0;
     setIsPlayingAudio(true);
+    setCurrentPlayingPart(partMode);
     setCurrentLineIndex(0);
     
     const speakNext = () => {
@@ -1104,21 +1174,29 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   
   const handlePlayPart = (part: 'part1' | 'part2') => {
     const url = part === 'part1' ? currentExam?.audioUrlPart1 : currentExam?.audioUrlPart2;
-    if (!url) return;
+    const script = part === 'part1' ? currentExam?.audioScriptPart1 : currentExam?.audioScriptPart2;
     if (isPlayingAudio && currentPlayingPart === part) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       if (audioRef.current) audioRef.current.pause();
       setIsPlayingAudio(false);
+      setCurrentLineIndex(-1);
       return;
     }
-    if (audioRef.current) {
+    if (url && audioRef.current) {
       audioRef.current.src = url;
       audioRef.current.playbackRate = playbackSpeed;
       audioRef.current.play().then(() => {
         setIsPlayingAudio(true);
         setCurrentPlayingPart(part);
-      }).catch(err => {
-        console.warn('Play error:', err);
+      }).catch(() => {
+        if (script) playSpeechFallback(script, part);
       });
+      return;
+    }
+    if (script) {
+      playSpeechFallback(script, part);
     }
   };
 
@@ -1308,8 +1386,16 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     const termData = dataForTerm || examDataByTerm[type];
     const gradeExams = termData ? termData[String(grade)] : undefined;
     
+    const sortCodesList = (codes: string[]) =>
+      [...codes].sort((a, b) => {
+        const aB2 = a.includes('-B') ? 1 : 0;
+        const bB2 = b.includes('-B') ? 1 : 0;
+        if (aB2 !== bB2) return aB2 - bB2;
+        return a.localeCompare(b, 'vi', { numeric: true });
+      });
+
     if (gradeExams) {
-      const availableCodes = Object.keys(gradeExams).sort();
+      const availableCodes = sortCodesList(Object.keys(gradeExams));
       if (availableCodes.length > 0) {
         const targetCode = availableCodes[examIdx % availableCodes.length];
         const offExam = gradeExams[targetCode];
@@ -1334,6 +1420,11 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
             audioScriptPart2: offExam.audioScriptPart2,
             writingRubric: offExam.writingRubric,
             sampleWriting: offExam.sampleWritingText,
+            downloadUrl: offExam.downloadUrl,
+            masterDownloadUrl: offExam.masterDownloadUrl,
+            speakingDownloadUrl: offExam.speakingDownloadUrl,
+            speakingImages: offExam.speakingImages,
+            speakingCard: offExam.speakingCard,
             questions: convertedQuestions
           });
           return;
@@ -1395,7 +1486,11 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
       }
     });
 
-    const scaledScore = Math.min(10.0, Math.round(earnedPoints * 10) / 10);
+    const mcqCount = currentExam.questions.filter(q => q.type !== 'essay').length;
+    const essayCount = currentExam.questions.filter(q => q.type === 'essay').length;
+    const maxRawPoints = mcqCount * 0.25 + essayCount * 1.0;
+    const rawRatio = maxRawPoints > 0 ? (earnedPoints / maxRawPoints) * 10 : earnedPoints;
+    const scaledScore = Math.min(10.0, Math.round(rawRatio * 10) / 10);
     
     // =========================================================================
     // XẾP LOẠI KẾT QUẢ ĐÁNH GIÁ CHUẨN THÔNG TƯ 22/2021/TT-BGDĐT
@@ -1526,7 +1621,14 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   // Lấy danh sách mã đề hiện có cho khối lớp và đợt thi được chọn
   const termData = examDataByTerm[examType];
   const gradeExams = termData ? termData[String(selectedGrade)] : undefined;
-  const currentAvailableCodes = gradeExams ? Object.keys(gradeExams).sort() : [];
+  const currentAvailableCodes = gradeExams
+    ? Object.keys(gradeExams).sort((a, b) => {
+        const aB2 = a.includes('-B') ? 1 : 0;
+        const bB2 = b.includes('-B') ? 1 : 0;
+        if (aB2 !== bB2) return aB2 - bB2;
+        return a.localeCompare(b, 'vi', { numeric: true });
+      })
+    : [];
   const hasOfficialForCurrent = currentAvailableCodes.length > 0;
 
   const answeredCount = Object.keys(userAnswers).length;
@@ -1574,7 +1676,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   </div>
                 </div>
                 <span className="text-xs font-bold text-amber-300 hidden sm:inline">
-                  🎯 10 Mã Đề Hoán Đổi
+                  🎯 {currentAvailableCodes.length > 0 ? `${currentAvailableCodes.length} Mã Đề Chuẩn` : 'Tự đảo câu hỏi'}
                 </span>
               </div>
             </div>
@@ -1800,10 +1902,17 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
               <>
                 <button
                   type="button"
+                  onClick={() => { setSelectedGrade(6); setExamType('cuoi-ky-1'); setSelectedExamIndex(0); }}
+                  className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>📘 Lớp 6 - CK1 Mã 601 (12 đề)</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => { setSelectedGrade(6); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📘 Lớp 6 - Mã 601 (Tự đảo 🎲)</span>
+                  <span>📘 Lớp 6 - GK1 Mã 601 (Tự đảo 🎲)</span>
                 </button>
               </>
             )}
@@ -1836,10 +1945,17 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
               <>
                 <button
                   type="button"
+                  onClick={() => { setSelectedGrade(8); setExamType('cuoi-ky-1'); setSelectedExamIndex(0); }}
+                  className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>🎓 Lớp 8 - CK1 Mã 801 (12 đề)</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => { setSelectedGrade(8); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 8 - Mã 801 (Tự đảo 🎲)</span>
+                  <span>🎓 Lớp 8 - GK1 Mã 801 (Tự đảo 🎲)</span>
                 </button>
               </>
             )}
@@ -1897,11 +2013,36 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div className="px-3.5 py-1.5 sm:py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-center shadow-2xs">
                   <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">MÃ ĐỀ KIỂM TRA</div>
                   <div className="text-base sm:text-lg font-black text-sky-900">{currentExam.examCode}</div>
                 </div>
+
+                {currentExam.downloadUrl && (
+                  <a
+                    href={currentExam.downloadUrl}
+                    download
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+                    title="Tải đề kiểm tra bản Word (.docx) để in hoặc làm trên máy"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Tải Đề (.docx)</span>
+                  </a>
+                )}
+
+                {currentExam.masterDownloadUrl && (
+                  <a
+                    href={currentExam.masterDownloadUrl}
+                    download
+                    className="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+                    title="Tải trọn bộ 6 mã đề bản Word (.docx)"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span className="hidden sm:inline">Cả 6 Mã Đề</span>
+                    <span className="sm:hidden">6 Mã Đề</span>
+                  </a>
+                )}
 
                 <button
                   type="button"
@@ -2021,7 +2162,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
                 <div className="flex items-center gap-2 flex-wrap">
                   {/* NÚT PHÁT AUDIO THEO TỪNG PART CHUẨN */}
-                  {currentExam.audioUrlPart1 && currentExam.audioUrlPart2 ? (
+                  {((currentExam.audioUrlPart1 && currentExam.audioUrlPart2) || (currentExam.audioScriptPart1 && currentExam.audioScriptPart2)) ? (
                     <>
                       <button
                         type="button"
@@ -2159,15 +2300,34 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   let pTitle: string | undefined = undefined;
 
                   const titleLower = q.partTitle.toLowerCase();
-                  // Part 4: Reading Cloze (Điền từ - Câu 23 đến 27) -> CHỈ HIỂN THỊ ĐOẠN VĂN ĐIỀN TỪ
-                  if (titleLower.includes('cloze') || titleLower.includes('part 4') || (q.qNumber >= 23 && q.qNumber <= 27)) {
+                  const isKnownNonReadingPart =
+                    titleLower.includes('part 1') ||
+                    titleLower.includes('part 2') ||
+                    titleLower.includes('part 3') ||
+                    titleLower.includes('part 6') ||
+                    titleLower.includes('part 7') ||
+                    titleLower.includes('part 8') ||
+                    titleLower.includes('transformation') ||
+                    titleLower.includes('reorder') ||
+                    titleLower.includes('writing');
+
+                  // Part 4: Reading Cloze (Điền từ) -> Ưu tiên khớp tiêu đề Part 4 trước để không nhầm câu 27 của Part 5
+                  if (titleLower.includes('cloze') || titleLower.includes('part 4')) {
                     snippet = clozePassage;
-                    pTitle = 'ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT): Đọc kỹ đoạn văn và chọn từ thích hợp điền vào các chỗ trống (23) - (27)';
+                    pTitle = 'ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4): Đọc kỹ đoạn văn và chọn từ thích hợp điền vào các chỗ trống';
                   }
-                  // Part 5: Reading Comprehension (Đọc hiểu - Câu 28 đến 32) -> CHỈ HIỂN THỊ ĐOẠN VĂN ĐỌC HIỂU
-                  else if (titleLower.includes('comprehension') || titleLower.includes('part 5') || (q.qNumber >= 28 && q.qNumber <= 32)) {
+                  // Part 5: Reading Comprehension (Đọc hiểu)
+                  else if (titleLower.includes('comprehension') || titleLower.includes('part 5')) {
                     snippet = readingPassage;
-                    pTitle = 'ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION): Đọc đoạn văn sau và chọn câu trả lời đúng cho các câu (28) - (32)';
+                    pTitle = 'ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5): Đọc đoạn văn sau và chọn câu trả lời đúng';
+                  }
+                  else if (!isKnownNonReadingPart && q.qNumber >= 23 && q.qNumber <= 27) {
+                    snippet = clozePassage;
+                    pTitle = 'ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT): Đọc kỹ đoạn văn và chọn từ thích hợp điền vào các chỗ trống';
+                  }
+                  else if (!isKnownNonReadingPart && q.qNumber >= 28 && q.qNumber <= 32) {
+                    snippet = readingPassage;
+                    pTitle = 'ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION): Đọc đoạn văn sau và chọn câu trả lời đúng';
                   }
 
                   group = {
@@ -2495,6 +2655,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                 grade={currentExam.grade}
                 examCode={currentExam.examCode}
                 isSubmitted={isSubmitted}
+                speakingImages={currentExam.speakingImages}
+                speakingCard={currentExam.speakingCard}
+                speakingDownloadUrl={currentExam.speakingDownloadUrl}
               />
             )}
           </div>

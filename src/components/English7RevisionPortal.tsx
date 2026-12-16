@@ -597,38 +597,23 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      {/* BANNER HEADER */}
-      <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-        <div className="relative z-10 space-y-2">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider backdrop-blur-md">
-                BỘ TÀI LIỆU LUYỆN TẬP BỔ TRỢ • NĂM HỌC 2026 - 2027
-              </span>
-              <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider">
-                TÀI LIỆU ÔN TẬP THAM KHẢO (MA TRẬN CV 7991)
-              </span>
-              <span className="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wider">
-                LẦN LÀM BÀI: LẦN {attemptCount}
-              </span>
+      {/* BANNER HEADER — giao diện học thuật 14/12/2026 */}
+      <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bg-[#0f4c81] text-white px-5 sm:px-7 py-5 sm:py-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="text-xs font-semibold text-sky-100/90">Ôn tập Tiếng Anh · Năm học 2026–2027 · Bám sát ma trận CV 7991 · SGK Global Success</div>
+              <h2 className="text-2xl sm:text-[32px] font-black leading-tight">Đề Cương Ôn Tập &amp; Luyện Thi Trực Tuyến — Tiếng Anh 7</h2>
+              <p className="text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">Học sinh ôn tập lý thuyết Unit 1, 2, 3, luyện nghe Audio có lời thoại, làm bài tập trắc nghiệm có nộp bài &amp; chấm chữa đầy đủ. Có thể làm lại nhiều lần để gỡ điểm và tích lũy điểm chuyên cần.</p>
             </div>
-            <div className="text-[11px] text-cyan-200/90 font-medium pt-1">
-              💡 Toàn bộ bài tập ôn luyện bám sát kiến thức SGK Global Success &amp; định hướng phát triển năng lực.
-            </div>
-
-            {/* BỘ CHUYỂN CỠ CHỮ TO RÕ TIỆN DỤNG */}
-            <div className="flex items-center gap-1.5 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 text-xs shadow-inner">
-              <span className="font-bold text-amber-300 flex items-center gap-1">
-                <Type className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Cỡ Chữ:</span>
-              </span>
+            <div className="flex items-center gap-1 bg-white/10 px-2 py-1.5 rounded-xl border border-white/20 text-xs" role="group" aria-label="Cỡ chữ">
+              <Type className="w-3.5 h-3.5 text-amber-300 mx-1" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => setFontSizeMode('normal')}
-                className={`px-2 py-0.5 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'normal'
-                    ? 'bg-white text-slate-900 shadow-sm font-black'
-                    : 'text-white/80 hover:bg-white/10'
+                aria-pressed={fontSizeMode === 'normal'}
+                className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
+                  fontSizeMode === 'normal' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
                 }`}
               >
                 A Vừa
@@ -636,62 +621,56 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
               <button
                 type="button"
                 onClick={() => setFontSizeMode('large')}
-                className={`px-2 py-0.5 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'large'
-                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
-                    : 'text-white/80 hover:bg-white/10'
+                aria-pressed={fontSizeMode === 'large'}
+                className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
+                  fontSizeMode === 'large' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
                 }`}
               >
-                A+ To Rõ
+                A+ To
               </button>
               <button
                 type="button"
                 onClick={() => setFontSizeMode('xlarge')}
-                className={`px-2 py-0.5 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'xlarge'
-                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
-                    : 'text-white/80 hover:bg-white/10'
+                aria-pressed={fontSizeMode === 'xlarge'}
+                className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
+                  fontSizeMode === 'xlarge' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
                 }`}
               >
-                A++ Cực To
+                A++ Rất to
               </button>
             </div>
           </div>
-          <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight">
-            📖 Đề Cương Ôn Tập &amp; Luyện Thi Trực Tuyến — Tiếng Anh 7
-          </h2>
-          <p className="text-sm sm:text-base text-blue-100 max-w-3xl leading-relaxed">
-            Học sinh ôn tập lý thuyết Unit 1, 2, 3, luyện nghe Audio có lời thoại, làm bài tập trắc nghiệm có nộp bài &amp; chấm chữa đầy đủ. Có thể làm lại nhiều lần để gỡ điểm và tích lũy điểm chuyên cần.
-          </p>
-
-          {/* Quick Stats Pill */}
-          <div className="pt-2 flex items-center gap-3 flex-wrap">
-            <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center gap-2 text-sm font-bold">
-              <Star className="w-4 h-4 text-amber-300" />
-              <span>Tiến độ: <strong>{answeredCount}/{allItems.length} câu</strong></span>
+        </div>
+        <div className="px-5 sm:px-7 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-sm font-bold text-slate-700 dark:text-slate-200">
+              <span className="flex items-center gap-1.5"><Star className="w-4 h-4 text-amber-500" aria-hidden="true" />Tiến độ</span>
+              <span className="tabular-nums">{answeredCount}/{allItems.length} câu</span>
             </div>
-            <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center gap-2 text-sm font-bold">
-              <Trophy className="w-4 h-4 text-emerald-300" />
-              <span>
-                {isSubmitted ? (
-                  <>Điểm đạt được: <strong className="text-amber-300 text-base">{totalScore10}</strong> / 10.0</>
-                ) : (
-                  <>Trạng thái: <strong className="text-yellow-300">Đang làm bài (Chưa nộp)</strong></>
-                )}
-              </span>
+            <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((answeredCount / Math.max(allItems.length, 1)) * 100)}>
+              <div className="h-full bg-[#0f4c81] rounded-full transition-all" style={{ width: `${Math.round((answeredCount / Math.max(allItems.length, 1)) * 100)}%` }} />
             </div>
-            {currentStudent && (
-              <div className="px-4 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-300" />
-                <span>Mỗi lần nộp bài hoàn thành: Cộng +10 điểm chuyên cần!</span>
-              </div>
-            )}
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/40 grid place-items-center shrink-0"><Trophy className="w-5 h-5 text-amber-500" aria-hidden="true" /></div>
+            <div className="text-sm">
+              <div className="text-slate-500 dark:text-slate-400 font-semibold">{isSubmitted ? 'Điểm bài làm' : 'Trạng thái'}</div>
+              {isSubmitted ? (
+                <div className="font-black text-slate-900 dark:text-white text-lg tabular-nums">{totalScore10} <span className="text-slate-400 text-sm font-bold">/ 10</span></div>
+              ) : (
+                <div className="font-black text-[#0f4c81] dark:text-sky-300">Đang làm bài · chưa nộp</div>
+              )}
+            </div>
+          </div>
+          <div className="text-sm text-slate-600 dark:text-slate-300 sm:text-right">
+            <div className="font-bold">Lần làm bài: <span className="tabular-nums">{attemptCount}</span></div>
+            {currentStudent && <div className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">Nộp bài hoàn thành: +10 điểm chuyên cần</div>}
           </div>
         </div>
       </div>
 
       {/* NAVIGATION TABS - HIỂN THỊ NGẮN GỌN XEM ĐƯỢC HẾT 100% KHÔNG BỊ TRÀN HAY CHE KHUẤT */}
-      <div className="bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="sticky top-2 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md">
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
           {/* Tab 1: Lý Thuyết */}
           <button
@@ -699,7 +678,7 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
             onClick={() => setActiveTab('theory')}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'theory'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 font-black'
+                ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
             title="Lý Thuyết Trọng Tâm Unit 1, 2, 3"
@@ -714,7 +693,7 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
             onClick={() => setActiveTab('listening')}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'listening'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 font-black'
+                ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
             title="Luyện Nghe Audio Part 1 &amp; 2"
@@ -730,7 +709,7 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
             onClick={() => setActiveTab('practice')}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'practice'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 font-black'
+                ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
             title="Bài Tập Trắc Nghiệm 26 Câu"
@@ -746,7 +725,7 @@ export const English7RevisionPortal: React.FC<English7RevisionPortalProps> = ({
             onClick={() => setActiveTab('writing')}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'writing'
-                ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25 font-black'
+                ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
             title="Luyện Viết Đoạn Văn 80-100 từ"
