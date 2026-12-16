@@ -72,7 +72,16 @@
     }
     .pill, .card { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 14px rgba(15,23,42,.05); }
     .card { background: #ffffff; border-left: 5px solid #cbd5e1; }
-    .card.on { border-left-color: #16a34a; }
+    /* Máy ĐANG ONLINE: cả thẻ màu xanh lá – nhìn là biết ngay */
+    .card.on { background: linear-gradient(160deg, #f0fdf4, #dcfce7); border: 2px solid #22c55e; border-left: 6px solid #16a34a; box-shadow: 0 6px 18px rgba(22,163,74,.18); }
+    .card.on .ico { background: #dcfce7; border-color: #86efac; }
+    .card.on .btn-main { background: #16a34a; }
+    .card.on .st-on { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .card.on .st-on i { background: #fff !important; box-shadow: 0 0 0 3px rgba(255,255,255,.35) !important; }
+    /* Máy đang tắt: xám nhạt */
+    .card:not(.on) { background: #f8fafc; }
+    .card:not(.on) .ico { filter: grayscale(1); opacity: .7; }
+    .pill:first-child b { color: #16a34a; }
     .pill b { color: #1e3a8a; }
     .ico { background: #eff6ff; border: 1px solid #bfdbfe; }
     .st-on { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
