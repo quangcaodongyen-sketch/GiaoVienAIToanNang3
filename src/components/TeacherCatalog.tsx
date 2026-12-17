@@ -890,6 +890,18 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                             </a>
                           )}
                         </div>
+
+                        {app.id === 'smart-listening-pro' && (
+                          <a
+                            href="https://nghe.dekiemtraso.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs transition flex items-center justify-center gap-1.5 shadow-2xs"
+                            title="Mở bản Web Online Smart Listening Pro trên nghe.dekiemtraso.com"
+                          >
+                            <span>🎧 Mở Smart Listening Pro</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   );

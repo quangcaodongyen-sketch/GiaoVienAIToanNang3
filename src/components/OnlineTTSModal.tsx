@@ -883,22 +883,34 @@ export const OnlineTTSModal: React.FC<OnlineTTSModalProps> = ({ isOpen, onClose 
             </div>
           </div>
 
-          {/* AUTO-DETECTED MACHINE ID BADGE WITH 1-CLICK COPY */}
-          <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-1.5 self-start sm:self-auto">
-            <Laptop className="w-4 h-4 text-cyan-400 shrink-0" />
-            <div>
-              <div className="text-[10px] text-slate-400 uppercase font-semibold">ID Máy Tính Của Bạn:</div>
-              <div className="text-xs font-mono font-bold text-cyan-300 tracking-wider">
-                {detectedMid}
-              </div>
-            </div>
-            <button
-              onClick={copyMachineIdToClipboard}
-              className="ml-1 p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
-              title="Sao chép mã máy"
+          {/* NÚT MỞ BẢN WEB ONLINE + AUTO-DETECTED MACHINE ID */}
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <a
+              href="https://nghe.dekiemtraso.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 shrink-0 cursor-pointer"
+              title="Mở ứng dụng tạo bài nghe Smart Listening Pro chạy 24/7 trên web"
             >
-              {copiedMid ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            </button>
+              <span>🎧 Mở Smart Listening Pro</span>
+            </a>
+
+            <div className="flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-1.5">
+              <Laptop className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div>
+                <div className="text-[10px] text-slate-400 uppercase font-semibold">ID Máy Tính Của Bạn:</div>
+                <div className="text-xs font-mono font-bold text-cyan-300 tracking-wider">
+                  {detectedMid}
+                </div>
+              </div>
+              <button
+                onClick={copyMachineIdToClipboard}
+                className="ml-1 p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors"
+                title="Sao chép mã máy"
+              >
+                {copiedMid ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              </button>
+            </div>
           </div>
         </div>
 
