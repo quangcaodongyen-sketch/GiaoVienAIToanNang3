@@ -62,7 +62,7 @@
     input[type=text] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: #071a33; color: #fff; font: inherit; }
     .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%) translateY(-220%); background: #0c4a6e; border: 1px solid var(--accent); color: #fff; padding: 10px 16px; border-radius: 12px; z-index: 300; transition: transform .25s; font-size: .9rem; max-width: 92vw; }
     .toast.show { transform: translateX(-50%) translateY(0); }
-    #appFrame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); z-index: 200; display: none; }
+    #appFrame { position: fixed; left: 0; right: 0; bottom: 0; top: env(safe-area-inset-top); width: 100%; height: calc(100% - env(safe-area-inset-top)); border: 0; background: var(--bg); z-index: 200; display: none; }
     #frameBar { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 12px; z-index: 210; display: none; padding: 9px 13px; font-size: .82rem; background: rgba(7,20,38,.88); border: 1px solid rgba(56,189,248,.55); box-shadow: 0 6px 18px rgba(0,0,0,.45); }
     /* Giao diện SÁNG khoa học, dễ xem (mặc định) */
     :root {
@@ -187,6 +187,9 @@
   })();
 
   function decodePair(text) {
+    // Mã QR GỌN (mới): #p=MÃ_MÁY.KHÓA_TRA_CỨU.MÃ_GHÉP_ĐÔI
+    const c = String(text || "").match(/[#&?]p=([A-Za-z0-9-]{6,40})\.([A-Za-z0-9_-]{16,64})(?:\.([A-Z0-9]{6,16}))?/);
+    if (c) return { mid: c[1].toUpperCase(), k: c[2], c: c[3] || "" };
     const m = String(text || "").match(/[#&]pair=([A-Za-z0-9_\-]+)/);
     if (!m) return null;
     try {
@@ -204,8 +207,15 @@
     if (p.n && (!d.name || d.name === mid)) d.name = p.n;
     if (p.u) d.url = String(p.u).replace(/\/+$/, "");
     save(LS_DEV, devices);
+    // Mã QR gọn không chứa tên & đường kết nối: lấy từ Cloud Kido bằng khóa tra cứu
+    if (!p.u && d.k) {
+      const st = await lookupOne(d);
+      if (st && st.name && (!d.name || d.name === mid)) d.name = st.name;
+      if (st && st.url) d.url = String(st.url).replace(/\/+$/, "");
+      save(LS_DEV, devices);
+    }
     let paired = false;
-    if (p.c && p.u) {
+    if (p.c && d.url) {
       try {
         const r = await fetch(d.url + "/api/auth/pair", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: p.c }) });
         const j = await r.json().catch(() => ({}));
@@ -233,7 +243,9 @@
       const r = await fetch(CLOUD + "/v1/lookup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ devices: q }), cache: "no-store" });
       const j = await r.json();
       statusMap = {};
-      (j.devices || []).forEach(x => { if (x.found) statusMap[x.mid] = x; });
+      // Máy chỉ được coi là ONLINE nếu vừa báo về trong 3 phút gần nhất (máy tắt đột ngột sẽ chuyển xám nhanh)
+      const nowMs = j.now || Date.now();
+      (j.devices || []).forEach(x => { if (x.found) { if (x.online && x.last_seen && nowMs - x.last_seen > 180000) { x.online = false; x.url = ""; } statusMap[x.mid] = x; } });
       devices.forEach(d => { const s = statusMap[d.mid]; if (s) { if (s.online && s.url) d.url = s.url.replace(/\/+$/, ""); if (s.mac) d.mac = s.mac; if (s.local_ip) d.ip = s.local_ip; } });
       save(LS_DEV, devices);
     } catch (e) {}
@@ -357,7 +369,7 @@
       const r = await fetch(CLOUD + "/v1/lookup", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store",
         body: JSON.stringify({ devices: [{ mid: d.mid, k: d.k }] }) });
       const j = await r.json(); const s = (j.devices || [])[0];
-      if (s && s.found) { statusMap[d.mid] = s; if (s.online && s.url) { d.url = s.url.replace(/\/+$/, ""); save(LS_DEV, devices); } return s; }
+      if (s && s.found) { if (s.online && s.last_seen && (j.now || Date.now()) - s.last_seen > 180000) { s.online = false; s.url = ""; } statusMap[d.mid] = s; if (s.online && s.url) { d.url = s.url.replace(/\/+$/, ""); save(LS_DEV, devices); } return s; }
     } catch (e) {}
     return null;
   }
@@ -484,6 +496,8 @@
     if (await consumePairHash()) {
       // đã xử lý link ghép đôi
     } else {
+      // Lần đầu mở app trên điện thoại (chưa có máy nào): tự bật camera quét QR luôn
+      if (!devices.length) setTimeout(() => { try { openAdd(); } catch (e) {} }, 600);
       const legacy = new URLSearchParams(location.search).get("id");
       if (legacy && !devices.some(d => d.mid === legacy.toUpperCase())) {
         toast("Bản cập nhật bảo mật: vui lòng quét lại mã QR MỚI trên máy tính để thêm máy.");
