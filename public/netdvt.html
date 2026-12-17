@@ -12,8 +12,8 @@
   <meta name="theme-color" content="#eef2f7">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Kido-Desk – Bàn học số an toàn – Đồng hành cùng con từ xa. Đinh Thành 0915.213717">
-  <link rel="icon" type="image/png" sizes="192x192" href="https://dekiemtraso.com/kidodesk_icon_192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://dekiemtraso.com/kidodesk_icon_192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://dekiemtraso.com/kd_icon2_192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://dekiemtraso.com/kd_icon2_180.png">
   <link id="dynamicManifest" rel="manifest" href="">
   <style>
     :root {
@@ -108,7 +108,7 @@
 <body>
   <div class="wrap">
     <header>
-      <img src="https://dekiemtraso.com/kidodesk_icon_192.png" alt="">
+      <img src="https://dekiemtraso.com/kd_icon2_192.png" alt="">
       <div style="flex:1;min-width:0">
         <h1>Kido-Desk</h1>
         <p>Bàn học số an toàn – Đồng hành cùng con từ xa</p>
@@ -180,8 +180,9 @@
   (function manifest() {
     const mf = { name: "Kido-Desk", short_name: "Kido-Desk", start_url: location.pathname, display: "standalone",
       background_color: "#071426", theme_color: "#071426",
-      icons: [{ src: "https://dekiemtraso.com/kidodesk_icon_192.png", sizes: "192x192", type: "image/png" },
-              { src: "https://dekiemtraso.com/kidodesk_icon_512.png", sizes: "512x512", type: "image/png" }] };
+      icons: [{ src: "https://dekiemtraso.com/kd_icon2_192.png", sizes: "192x192", type: "image/png" },
+              { src: "https://dekiemtraso.com/kd_icon2_512.png", sizes: "512x512", type: "image/png" },
+              { src: "https://dekiemtraso.com/kd_icon2_maskable_512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
     document.getElementById("dynamicManifest").href = /(^|\.)dekiemtraso\.com$/.test(location.hostname)
       ? "/kidodesk.webmanifest" : "data:application/manifest+json;base64," + btoa(unescape(encodeURIComponent(JSON.stringify(mf))));
   })();
