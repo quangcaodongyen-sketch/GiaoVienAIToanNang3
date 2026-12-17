@@ -268,7 +268,8 @@ const TIERS = [
   { t:"LIFETIME", label:"👑 Vĩnh viễn", sub:"Không hết hạn", days:0 },
   { t:"TRIAL7", label:"🎁 Thêm 7 ngày", sub:"Thử thêm", days:7 },
 ];
-const TIER_NAME = { YEAR1:"Pro 1 năm", YEAR2:"Pro 2 năm", YEAR3:"Pro 3 năm", YEAR5:"Pro 5 năm", LIFETIME:"Pro vĩnh viễn", TRIAL7:"Dùng thử 7 ngày", TRIAL15:"Dùng thử 15 ngày" };
+const TIER_NAME = { YEAR1:"Pro 1 năm", YEAR2:"Pro 2 năm", YEAR3:"Pro 3 năm", YEAR5:"Pro 5 năm", LIFETIME:"Pro vĩnh viễn", TRIAL7:"Dùng thử 7 ngày", TRIAL15:"Dùng thử 15 ngày", GIFT:"Pro quà giới thiệu" };
+const REF_DAYS = 30, DAY_MS = 86400000;
 let selTier = "YEAR1";
 
 (function () {
@@ -325,6 +326,10 @@ async function rescueCode(mid) {
   }
   return (await api("POST", "/v1/admin/sign", { machine_id: mid, kind: "rescue" })).code;
 }
+async function signKeyExp(mid, tier, exp) {
+  const sig = nacl.sign.detached(new TextEncoder().encode(`${mid}|${exp}|${tier}`), secretKey());
+  return `DVT-${tier}-${exp}-${b64u(sig)}`;
+}
 function expText(tier, exp) { return tier === "LIFETIME" ? "Vĩnh viễn" : `${exp.slice(6, 8)}/${exp.slice(4, 6)}/${exp.slice(0, 4)}`; }
 
 // ---------- Dữ liệu ----------
@@ -341,9 +346,64 @@ async function load(silent) {
     pend.forEach(id => knownPending.add(id)); localStorage.setItem("kido_known_pending", JSON.stringify([...knownPending].slice(-300)));
     $("live").textContent = "● " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
     renderAll();
+    processReferralRewards();
   } catch (e) { if (!silent) $("live").textContent = "⚠️ " + e.message; }
 }
 function ding() { try { const a = new (window.AudioContext || window.webkitAudioContext)(); [880, 660].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime + i * .25); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + i * .25 + .4); o.start(a.currentTime + i * .25); o.stop(a.currentTime + i * .25 + .45); }); } catch (e) {} }
+
+// ---------- Giới thiệu bạn bè: tự cộng 30 ngày cho người mời khi người được mời kích hoạt gói trả phí ----------
+let _rewarding = false, refPendingNoKey = 0;
+function rewardPlan(r) {
+  const R = r.referrer || {}, now = Date.now();
+  if (R.status === "REVOKED") return null;                      // người mời đang bị thu hồi => giữ chờ
+  if (R.status === "APPROVED" && R.tier === "LIFETIME") return { lifetime: true };
+  let base = now, tier = "GIFT";
+  if (R.status === "APPROVED" && R.expire) { base = Math.max(now, R.expire); if (/^YEAR\d+$/.test(R.tier)) tier = R.tier; }
+  else if (R.trial_start) base = Math.max(now, R.trial_start + 15 * DAY_MS);
+  return { tier, exp: ymdVN(base + REF_DAYS * DAY_MS) };
+}
+async function processReferralRewards() {
+  if (_rewarding) return; _rewarding = true;
+  try {
+    const j = await api("GET", "/v1/admin/referral/pending");
+    const list = j.rewards || [];
+    refPendingNoKey = (!CFG.key || !window.nacl) ? list.length : 0;
+    if (refPendingNoKey) { renderAll(); return; }
+    const done = [];
+    const seen = {};   // nhiều người cùng mời 1 máy trong 1 lần => cộng dồn đúng
+    for (const r of list) {
+      if (seen[r.referrer_mid]) r.referrer = seen[r.referrer_mid];
+      const plan = rewardPlan(r);
+      if (!plan) continue;
+      let key = "";
+      if (!plan.lifetime) key = await signKeyExp(r.referrer_mid, plan.tier, plan.exp);
+      await api("POST", "/v1/admin/referral/reward", { referee_mid: r.referee_mid, license_key: key, tier_name: TIER_NAME[plan.tier] || plan.tier,
+        note: plan.lifetime ? "Người mời đã có Pro vĩnh viễn" : `+${REF_DAYS} ngày đến ${expText(plan.tier, plan.exp)}` });
+      if (!plan.lifetime) seen[r.referrer_mid] = { status: "APPROVED", tier: plan.tier, expire: Date.UTC(+plan.exp.slice(0, 4), +plan.exp.slice(4, 6) - 1, +plan.exp.slice(6, 8)) };
+      done.push({ ...r, plan });
+    }
+    if (done.length) {
+      if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+      const c0 = customers;
+      const items = done.map(d => {
+        const who = d.referrer_name || (c0.find(x => x.machine_id === d.referrer_mid) || {}).fullname || d.referrer_mid;
+        const friend = d.referee_name || (c0.find(x => x.machine_id === d.referee_mid) || {}).fullname || d.referee_mid;
+        const ph = d.referrer_phone || (c0.find(x => x.machine_id === d.referrer_mid) || {}).phone || "";
+        const txt = zaloText("REF_BONUS", { fullname: d.referrer_name, machine_id: d.referrer_mid }, { friend, exp: d.plan.lifetime ? "" : expText(d.plan.tier, d.plan.exp), lifetime: d.plan.lifetime });
+        return `<div class="cust s-PRO"><div class="nm">🎁 ${esc(who)}</div>
+          <div class="sub">Giới thiệu <b>${esc(friend)}</b> kích hoạt ${esc(TIER_NAME[d.referee_tier] || d.referee_tier)} →
+          ${d.plan.lifetime ? "đã có Pro vĩnh viễn (không cần cộng)" : `<b style="color:var(--green)">+${REF_DAYS} ngày</b>, HSD mới ${expText(d.plan.tier, d.plan.exp)}`}</div>
+          <div class="c-acts"><button class="btn b-zalo" onclick="sendZalo(${esc(JSON.stringify(ph))}, ${esc(JSON.stringify(txt))})">💬 Báo tin qua Zalo</button></div></div>`;
+      }).join("");
+      showSheet(`<h3>🎁 Đã tự cộng thưởng giới thiệu</h3><p>Máy của người giới thiệu sẽ tự nhận hạn mới trong 1–2 phút.</p>${items}
+        <div class="acts"><button class="btn b-main" onclick="closeSheet()">Xong</button></div>`);
+      const jj = await api("GET", "/v1/admin/customers"); customers = jj.customers || []; renderAll();
+    }
+  } catch (e) { /* thử lại ở lần tải sau */ }
+  finally { _rewarding = false; }
+}
+function custName(mid) { const c = customers.find(x => x.machine_id === mid); return c ? (c.fullname || c.computer_name || mid) : mid; }
+const prettyCode = c => c ? String(c).slice(0, 2) + "-" + String(c).slice(2) : "";
 
 function stateInfo(c) {
   const d = c.days_left;
@@ -365,6 +425,7 @@ const FILTERS = [
   { k:"TRIAL", label:"🎁 Dùng thử", f:c => c.state === "TRIAL" },
   { k:"ONLINE", label:"🌐 Đang dùng app", f:c => c.online },
   { k:"PENDING", label:"🔔 Chờ duyệt", f:c => !!c.pending },
+  { k:"REF", label:"🎁 Giới thiệu", f:c => (c.invites && c.invites.total > 0) || !!c.referred_by },
 ];
 const cnt = k => customers.filter(FILTERS.find(F => F.k === k).f).length;
 function goFilter(k) { filter = k; showTab("cust"); renderList(); }
@@ -377,6 +438,7 @@ function renderAll() {
   if (pend) parts.push(`🔔 ${pend} khách chờ duyệt`);
   if (soon) parts.push(`⚠️ ${soon} máy sắp hết hạn`);
   if (lost) parts.push(`🔴 ${lost} máy đã hết hạn`);
+  if (refPendingNoKey) parts.push(`🎁 ${refPendingNoKey} thưởng giới thiệu chờ cấp (cần Khoá ký)`);
   $("alert").classList.toggle("show", parts.length > 0);
   $("alertTxt").textContent = parts.join(" · ");
   $("bSoon").textContent = soon + lost; $("bSoon").classList.toggle("show", soon + lost > 0);
@@ -388,7 +450,7 @@ function renderList() {
   $("chips").innerHTML = FILTERS.map(F => `<button class="chip ${filter === F.k ? "on" : ""}" onclick="filter='${F.k}';renderList()">${F.label} (${customers.filter(F.f).length})</button>`).join("");
   const q = $("q").value.trim().toLowerCase();
   const F = FILTERS.find(x => x.k === filter) || FILTERS[0];
-  const rows = customers.filter(F.f).filter(c => !q || `${c.fullname} ${c.phone} ${c.machine_id} ${c.computer_name} ${c.note}`.toLowerCase().includes(q));
+  const rows = customers.filter(F.f).filter(c => !q || `${c.fullname} ${c.phone} ${c.machine_id} ${c.computer_name} ${c.note} ${c.ref_code}`.toLowerCase().includes(q.replace(/^kd-/, "kd")));
   if (!rows.length) { $("list").innerHTML = `<div class="empty">Không có máy tính nào phù hợp với bộ lọc hiện tại.</div>`; return; }
   $("list").innerHTML = rows.map(c => {
     const s = stateInfo(c), mid = esc(c.machine_id);
@@ -410,6 +472,8 @@ function renderList() {
         ${lic.tier ? `<span class="tag t-violet">${esc(TIER_NAME[lic.tier] || lic.tier)}${exp && lic.tier !== "LIFETIME" ? " · HSD " + exp : ""}</span>` : ""}
         ${c.pending ? `<span class="tag t-amber">🔔 Xin ${esc(TIER_NAME[c.pending.tier] || c.pending.tier)}</span>` : ""}
         <span class="tag">Cài ${fmtDate(c.installed_at)}</span>
+        ${c.invites && c.invites.total ? `<span class="tag t-amber">🎁 Mời ${c.invites.total} · ${c.invites.rewarded} đã mua (+${c.invites.rewarded * REF_DAYS}N)</span>` : ""}
+        ${c.referred_by ? `<span class="tag ${c.referred_by.status === "GRANTED" ? "t-green" : "t-violet"}">👤 Được ${esc(custName(c.referred_by.mid))} giới thiệu${c.referred_by.status === "GRANTED" ? " · đã thưởng" : c.referred_by.status === "REJECTED" ? " · bỏ qua" : ""}</span>` : ""}
       </div>
       <div class="bar"><div style="width:${s.pct}%;background:${s.color}"></div></div>
       ${c.note ? `<div class="sub" style="margin-top:8px">📝 ${esc(c.note)}</div>` : ""}
@@ -540,11 +604,26 @@ function moreCust(mid) {
   showSheet(`<h3>${esc(c.fullname || mid)}</h3><p><span class="mid">${esc(mid)}</span>${c.computer_name ? " · " + esc(c.computer_name) : ""}<br>
     Cài đặt: ${fmtDate(c.installed_at)} · Lần cuối mở app: ${ago(c.last_seen)}${c.version ? " · Bản " + esc(c.version) : ""}</p>
     ${lic.license_key ? `<label>Key hiện tại</label><div class="key">${esc(lic.license_key)}</div>` : ""}
+    <label>🎁 Mã giới thiệu của máy này</label>
+    <div class="row"><input readonly class="mid" value="${esc(prettyCode(c.ref_code))}"><button class="btn b-g sm" onclick="copyText('https://dekiemtraso.com/kido-moi.html?ma=${esc(c.ref_code)}','🔗 Đã chép link giới thiệu')">🔗 Link</button></div>
+    <div class="sub" style="margin-top:4px">Đã mời ${(c.invites || {}).total || 0} người · ${(c.invites || {}).rewarded || 0} người đã mua Pro</div>
+    <label>Người giới thiệu máy này ${c.referred_by && c.referred_by.status !== "PENDING" ? "(đã chốt)" : ""}</label>
+    <div class="row"><input id="refSet" class="mid" placeholder="KD-XXXXXX" value="${esc(c.referred_by ? prettyCode(c.referred_by.code) : "")}" ${c.referred_by && c.referred_by.status !== "PENDING" ? "disabled" : ""}>
+      ${c.referred_by && c.referred_by.status !== "PENDING" ? "" : `<button class="btn b-main sm" onclick="setReferrer('${esc(mid)}')">💾 Lưu</button>`}</div>
+    ${c.referred_by ? `<div class="sub" style="margin-top:4px">👤 ${esc(custName(c.referred_by.mid))} · ${c.referred_by.source === "LINK" ? "qua link" : c.referred_by.source === "ADMIN" ? "Thầy gán" : "khách tự nhập"} · ${fmtDate(c.referred_by.at)}</div>` : ""}
     <div class="acts">
       ${lic.license_key ? `<button class="btn b-g" onclick="copyText('${esc(lic.license_key)}','📋 Đã chép key')">📋 Chép key</button>` : ""}
       <button class="btn b-g" onclick="doRescue('${esc(mid)}')">🆘 Mã cứu hộ</button>
       <button class="btn b-g" onclick="copyText('${esc(mid)}','📋 Đã chép mã máy')">📋 Chép mã máy</button>
     </div>`);
+}
+async function setReferrer(mid) {
+  const code = $("refSet").value.trim();
+  try {
+    const r = await api("POST", "/v1/admin/referral/set", { machine_id: mid, code });
+    toast(r.removed ? "Đã bỏ người giới thiệu" : "✅ Đã gán người giới thiệu: " + custName(r.referrer_mid));
+    closeSheet(); load(true);
+  } catch (e) { toast("❌ " + e.message); }
 }
 async function doRescue(mid) {
   try {
@@ -565,6 +644,9 @@ function zaloText(kind, c, x = {}) {
   if (kind === "EXPIRED") return `${hi}\nBản quyền Kido-Desk của máy ${c.machine_id} đã hết hạn nên tính năng xem màn hình, lọc web, khoá máy từ xa đang tạm dừng. Anh/chị nhắn gói muốn gia hạn để Thầy mở lại ngay ạ.${sign}`;
   if (kind === "TRIAL") return `${hi}\nCảm ơn anh/chị đã cài Kido-Desk cho con (máy ${c.machine_id}). Thời gian dùng thử còn ${Math.max(0, c.days_left || 0)} ngày. Anh/chị cần hướng dẫn quét QR quản lý bằng điện thoại hay đăng ký Pro, cứ nhắn Thầy nhé.${sign}`;
   if (kind === "TRIAL_ENDED") return `${hi}\nThời gian dùng thử Kido-Desk trên máy ${c.machine_id} đã hết. Anh/chị đăng ký Pro (1, 2 hoặc 3 năm) để tiếp tục quản lý máy của con từ điện thoại nhé. Nhắn gói muốn chọn, Thầy kích hoạt từ xa ngay.${sign}`;
+  if (kind === "REF_BONUS") return x.lifetime
+    ? `${hi}\nCảm ơn anh/chị đã giới thiệu ${x.friend} dùng Kido-Desk! Máy ${c.machine_id} của anh/chị đã là bản Pro vĩnh viễn, Thầy xin gửi lời cảm ơn chân thành ạ.${sign}`
+    : `${hi}\n🎁 Cảm ơn anh/chị đã giới thiệu ${x.friend} dùng Kido-Desk! Thầy đã cộng thêm ${REF_DAYS} ngày cho máy ${c.machine_id}.\n• Hạn sử dụng mới: ${x.exp}\n• Máy đang mở app sẽ tự cập nhật trong 1–2 phút.\nMỗi người bạn anh/chị giới thiệu kích hoạt Pro, anh/chị lại được cộng thêm ${REF_DAYS} ngày ạ.${sign}`;
   if (kind === "RESCUE") return `${hi}\nMã cứu hộ mở khoá máy ${c.machine_id} (chỉ dùng trong hôm nay):\n${x.code}\nDán mã này vào ô Mật khẩu, sau đó vào Cài đặt đổi mật khẩu mới ạ.${sign}`;
   return `${hi}\nThầy hỏi thăm anh/chị dùng Kido-Desk trên máy ${c.machine_id} có thuận tiện không ạ? Cần hỗ trợ gì cứ nhắn Thầy nhé.${sign}`;
 }
