@@ -102,6 +102,23 @@
     .kd-install-card { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px;
       border: none; background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff; font: inherit; box-shadow: 0 6px 18px rgba(29,78,216,.25); }
     .kd-install-card small { opacity: .9; }
+    .notif-card { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid #fcd34d;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #78350f; font: inherit; text-align: left; }
+    .notif-card.on { border-color: #86efac; background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #14532d; }
+    .notif-card .ic { font-size: 1.6rem; }
+    .notif-card small { display: block; opacity: .85; font-size: .78rem; margin-top: 2px; }
+    .notif-card .go { flex: 0 0 auto; border: none; border-radius: 999px; padding: 9px 14px; font: inherit; font-weight: 800; font-size: .82rem; background: #d97706; color: #fff; }
+    .notif-card.on .go { background: #16a34a; }
+    @keyframes kdRing { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-18deg) } 40% { transform: rotate(14deg) } 60% { transform: rotate(-8deg) } 80% { transform: rotate(4deg) } }
+    .notif-card.ring .ic { animation: kdRing .9s ease 2; }
+    /* Mẫu B: đầu trang navy chữ trắng, nền trời nhạt, thẻ trắng */
+    body { background: #eef4fb !important; }
+    header { background: #0c3a6b; border-radius: 18px; padding: 12px 14px; margin-bottom: 14px; }
+    header h1 { color: #ffffff !important; }
+    header p { color: #dbeafe !important; }
+    header .kd-install-mini { background: #1a5596 !important; color: #ffffff !important; border-color: #2b64a3 !important; }
+    .btn-main { background: #1667c2; }
+    .fab { background: #1667c2 !important; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -121,6 +138,8 @@
       <span style="flex:1;text-align:left"><b>Cài Kido-Desk ra màn hình chính</b><br><small>iPhone &amp; Android – lần sau mở bằng 1 chạm như app thật</small></span>
       <span style="font-weight:900">›</span>
     </button>
+
+    <div class="notif-card" id="notifCard" style="display:none"></div>
 
     <div class="summary">
       <div class="pill"><b id="cntOn">0</b><span>Đang online</span></div>
@@ -225,7 +244,8 @@
       } catch (e) {}
     }
     toast(paired ? `✅ Đã ghép đôi an toàn: ${d.name}` : `✅ Đã thêm: ${d.name} (khi mở sẽ cần nhập mật khẩu)`);
-    render(); refresh();
+    render(); refresh(); renderNotif();
+    if (pushSupported() && Notification.permission === "granted") syncPush().catch(() => {});
     return { d, paired };
   }
 
@@ -436,7 +456,7 @@
     } catch (e) { toast("⚠️ Không gửi được lệnh bật máy."); }
   }
   function renameDev(i) { const n = prompt("Tên gợi nhớ cho máy này:", devices[i].name); if (n && n.trim()) { devices[i].name = n.trim().slice(0, 40); save(LS_DEV, devices); render(); } }
-  function removeDev(i) { if (confirm(`Xóa "${devices[i].name}" khỏi điện thoại này?`)) { setToken(devices[i].mid, ""); devices.splice(i, 1); save(LS_DEV, devices); render(); } }
+  function removeDev(i) { if (confirm(`Xóa "${devices[i].name}" khỏi điện thoại này?`)) { setToken(devices[i].mid, ""); devices.splice(i, 1); save(LS_DEV, devices); render(); renderNotif(); if (pushSupported() && Notification.permission === "granted") syncPush().catch(() => {}); } }
 
   // ---------- Quét QR ----------
   let stream = null, raf = 0;
@@ -482,6 +502,105 @@
     if (m.type === "NETDVT_EXIT_APP" || m.type === "NETDVT_RECONNECT") closeFrame();
   });
 
+  // ================= THÔNG BÁO KHI CON NHẮN TIN (Web Push: âm thanh + rung kể cả khi đóng app) =================
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  const LS_PUSH = "kido_push_on";
+  async function swReg() {
+    if (!("serviceWorker" in navigator)) return null;
+    let r = await navigator.serviceWorker.getRegistration("/netdvt");
+    if (!r) r = await navigator.serviceWorker.register("/kido-sw.js", { scope: "/netdvt" });
+    await navigator.serviceWorker.ready.catch(() => {});
+    return r;
+  }
+  const b64uToU8 = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
+  async function currentSub() { try { const r = await swReg(); return r ? await r.pushManager.getSubscription() : null; } catch (e) { return null; } }
+  async function syncPush(sub) {
+    sub = sub || await currentSub();
+    if (!sub) return null;
+    const r = await fetch(CLOUD + "/v1/push/subscribe", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscription: sub.toJSON(), devices: devices.filter(d => d.k).map(d => ({ mid: d.mid, k: d.k })) }) });
+    return r.json().catch(() => null);
+  }
+  async function enablePush() {
+    if (isIOS && !isStandalone()) { const b = document.querySelector("[data-kido-install]"); if (b) b.click(); else toast("Hãy cài Kido-Desk ra màn hình chính trước (Safari → Chia sẻ → Thêm vào MH chính)."); return; }
+    if (!pushSupported()) { toast("Trình duyệt này chưa hỗ trợ thông báo. Hãy dùng Chrome (Android) hoặc cài app ra màn hình chính (iPhone)."); return; }
+    unlockAudio();
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") { renderNotif(); toast("Chưa được cấp quyền thông báo. Vào Cài đặt điện thoại → Thông báo → Kido-Desk → Cho phép."); return; }
+    try {
+      const reg = await swReg();
+      const vk = (await (await fetch(CLOUD + "/v1/push/vapid")).json()).key;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64uToU8(vk) });
+      const j = await syncPush(sub);
+      save(LS_PUSH, 1);
+      toast(j && j.ok ? `🔔 Đã bật thông báo cho ${j.machines} máy. Đang gửi thử…` : "🔔 Đã bật thông báo.");
+      fetch(CLOUD + "/v1/push/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+    } catch (e) { toast("⚠️ Không bật được thông báo: " + (e.message || e)); }
+    renderNotif();
+  }
+  async function testPush() {
+    const sub = await currentSub();
+    if (!sub) return enablePush();
+    await syncPush(sub);
+    const j = await fetch(CLOUD + "/v1/push/test", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).then(r => r.json()).catch(() => null);
+    toast(j && j.ok ? "📨 Đã gửi thông báo thử – điện thoại sẽ kêu & rung sau vài giây." : "⚠️ Gửi thử chưa được, hãy tắt rồi bật lại thông báo.");
+  }
+  async function renderNotif() {
+    const el = document.getElementById("notifCard");
+    if (!el) return;
+    if (!devices.length) { el.style.display = "none"; return; }
+    el.style.display = "flex";
+    const sub = pushSupported() && Notification.permission === "granted" ? await currentSub() : null;
+    if (sub) {
+      el.className = "notif-card on";
+      el.innerHTML = `<span class="ic">🔔</span><span style="flex:1"><b>Đã bật thông báo tin nhắn</b><small>Con nhắn tin là điện thoại kêu & rung ngay, kể cả khi đóng app.</small></span><button class="go" onclick="testPush()">Gửi thử</button>`;
+    } else if (pushSupported() && Notification.permission === "denied") {
+      el.className = "notif-card";
+      el.innerHTML = `<span class="ic">🔕</span><span style="flex:1"><b>Thông báo đang bị chặn</b><small>${isIOS ? "Cài đặt → Thông báo → Kido-Desk → bật Cho phép thông báo, Âm thanh, Biểu tượng." : "Bấm 🔒 cạnh địa chỉ trang → Quyền → Thông báo → Cho phép."}</small></span>`;
+    } else if (isIOS && !isStandalone()) {
+      el.className = "notif-card";
+      el.innerHTML = `<span class="ic">🔔</span><span style="flex:1"><b>Nhận thông báo khi con nhắn tin</b><small>iPhone: cần cài Kido-Desk ra màn hình chính, rồi mở từ biểu tượng đó.</small></span><button class="go" onclick="enablePush()">Cài app</button>`;
+    } else {
+      el.className = "notif-card";
+      el.innerHTML = `<span class="ic">🔔</span><span style="flex:1"><b>Bật thông báo khi con nhắn tin</b><small>Có âm thanh & rung như tin nhắn Zalo, kể cả khi đóng app.</small></span><button class="go" onclick="enablePush()">Bật ngay</button>`;
+    }
+  }
+  // Chuông báo trong app (khi đang mở): 3 nốt êm như chuông gió + rung
+  let _ac = null;
+  function unlockAudio() { try { _ac = _ac || new (window.AudioContext || window.webkitAudioContext)(); if (_ac.state === "suspended") _ac.resume(); } catch (e) {} }
+  document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+  document.addEventListener("click", unlockAudio, { once: true });
+  function playChime() {
+    try {
+      unlockAudio(); const ac = _ac; if (!ac) return;
+      const t0 = ac.currentTime + 0.02;
+      [[1046.5, 0], [1318.5, 0.13], [1568, 0.26], [2093, 0.42]].forEach(([f, dt], i) => {
+        const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * 2.01;
+        const g2 = ac.createGain(); g2.gain.value = 0.18;
+        o2.connect(g2); g2.connect(g); o.connect(g); g.connect(ac.destination);
+        const st = t0 + dt, peak = i === 3 ? 0.16 : 0.24;
+        g.gain.setValueAtTime(0.0001, st); g.gain.exponentialRampToValueAtTime(peak, st + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, st + (i === 3 ? 1.1 : 0.7));
+        o.start(st); o2.start(st); o.stop(st + 1.2); o2.stop(st + 1.2);
+      });
+    } catch (e) {}
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", ev => {
+    const m = ev.data || {};
+    if (m.type === "kido-push") {
+      const openMid = frameOrigin && (devices.find(d => d.url && new URL(d.url).origin === frameOrigin) || {}).mid;
+      if (openMid && openMid === m.mid) return;   // đang mở đúng máy đó: bảng điều khiển tự báo
+      playChime(); if (navigator.vibrate) navigator.vibrate([220, 90, 220, 90, 380]);
+      toast((m.title || "💬 Tin nhắn mới") + (m.body ? ": " + m.body : ""));
+      const c = document.getElementById("notifCard"); if (c) { c.classList.add("ring"); setTimeout(() => c.classList.remove("ring"), 2000); }
+    } else if (m.type === "kido-open" && m.mid) {
+      if (!frameOrigin) openDevice(m.mid);
+    }
+  });
+
   // Khởi động: nhận link ghép đôi (#pair=...) nếu mở từ QR / Zalo
   async function consumePairHash() {
     const p = decodePair(location.hash);
@@ -504,7 +623,15 @@
         toast("Bản cập nhật bảo mật: vui lòng quét lại mã QR MỚI trên máy tính để thêm máy.");
       }
     }
-    render(); refresh();
+    render(); refresh(); renderNotif();
+    // Đồng bộ danh sách máy nhận thông báo (thêm/xóa máy, đổi khóa…)
+    if (pushSupported() && Notification.permission === "granted") syncPush().catch(() => {});
+    // Bấm vào thông báo => mở thẳng máy của con đã nhắn
+    const openQ = new URLSearchParams(location.search).get("open");
+    if (openQ && devices.some(d => d.mid === openQ.toUpperCase())) {
+      history.replaceState(null, document.title, location.pathname);
+      setTimeout(() => openDevice(openQ.toUpperCase()), 300);
+    }
     setInterval(() => { if (document.visibilityState === "visible" && !frameOrigin) refresh(); }, 20000);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !frameOrigin) refresh(); });
   })();

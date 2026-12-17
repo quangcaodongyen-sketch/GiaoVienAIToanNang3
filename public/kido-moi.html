@@ -27,6 +27,9 @@
     .who { color: var(--sub); font-size: .86rem; }
     .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; border: none; border-radius: 14px; padding: 14px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; text-decoration: none; }
     .b-zalo { background: #0068ff; color: #fff; }
+    .b-dl { background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 1.08rem; padding: 16px; box-shadow: 0 8px 20px rgba(5,150,105,.3); }
+    .dl-meta { text-align: center; font-size: .8rem; color: var(--sub); margin: 6px 0 12px; }
+    .or { text-align: center; color: #94a3b8; font-size: .8rem; margin: 2px 0 10px; }
     .b-g { background: #f1f5f9; color: var(--ink); border: 1px solid #cbd5e1; }
     .row { display: flex; gap: 8px; margin-top: 12px; }
     .row .btn { flex: 1; font-size: .9rem; padding: 12px 8px; }
@@ -76,11 +79,14 @@
     <div class="card">
       <h2>Cài đặt chỉ 3 bước</h2>
       <ol>
-        <li><b>Nhắn Zalo Thầy Thành</b> để nhận bộ cài Kido-Desk (bấm nút bên dưới, tin nhắn có sẵn mã giới thiệu).</li>
-        <li><b>Cài lên máy tính của con</b>, đặt mật khẩu phụ huynh. Nên cài trong vòng 7 ngày, dùng cùng mạng Wi-Fi với điện thoại đang mở trang này để hệ thống tự ghi nhận người giới thiệu.</li>
+        <li><b>Tải bộ cài</b> bằng nút xanh bên dưới (mở trang này trên máy tính của con để tải thẳng về máy).</li>
+        <li><b>Chạy file vừa tải để cài</b>, đặt mật khẩu phụ huynh. Cài trên cùng mạng Wi-Fi với máy đã mở trang này (trong 7 ngày) thì hệ thống tự ghi nhận người giới thiệu.</li>
         <li><b>Quét mã QR</b> trên màn hình máy tính bằng điện thoại để quản lý. Khi đăng ký Pro, nhập mã giới thiệu ở mục <b>Bản quyền</b>.</li>
       </ol>
-      <a class="btn b-zalo" id="zaloBtn" href="https://zalo.me/0915213717" onclick="return zalo(event)">💬 Nhắn Zalo nhận bộ cài</a>
+      <a class="btn b-dl" id="dlBtn" href="https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/raw/main/releases/Cai_Dat_KidoDesk.exe" onclick="dl()">⬇️ Tải bộ cài Kido-Desk cho Windows</a>
+      <div class="dl-meta">Windows 10/11 · khoảng 92 MB · dùng thử miễn phí 15 ngày</div>
+      <div class="or">Cần hỗ trợ cài đặt?</div>
+      <a class="btn b-zalo" id="zaloBtn" href="https://zalo.me/0915213717" onclick="return zalo(event)">💬 Nhắn Zalo Thầy Thành</a>
       <div class="note">Hotline/Zalo: 0915.213717 – Thầy Đinh Thành · dekiemtraso.com</div>
     </div>
 
@@ -105,6 +111,11 @@ async function copy(t, m) {
   catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); toast(m); } catch (x) { toast("Hãy chép thủ công: " + t); } a.remove(); }
 }
 function copyCode() { if (valid) copy(pretty, "📋 Đã chép mã " + pretty); }
+function dl() {
+  // Ghi nhận lượt tải từ máy này (cùng mạng) để tự gắn người giới thiệu khi cài
+  if (valid) { try { navigator.sendBeacon && navigator.sendBeacon(CLOUD + "/v1/referral/click", new Blob([JSON.stringify({ code })], { type: "text/plain" })); } catch (e) {} }
+  toast("⬇️ Đang tải bộ cài… Tải xong, mở file để cài đặt");
+}
 function zaloMsg() { return `Chào Thầy Thành, em muốn cài Kido-Desk để quản lý máy tính của con.` + (valid ? ` Mã giới thiệu: ${pretty}` : ""); }
 async function zalo(ev) {
   ev.preventDefault();
