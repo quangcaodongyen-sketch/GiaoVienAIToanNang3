@@ -28,8 +28,8 @@ export const apps: AppCard[] = [
     active: true,
     featured: true,
     order: 1,
-    version: "5.0.0",
-    updatedAt: "30/10/2026"
+    version: "6.0.0",
+    updatedAt: "20/12/2026"
   },
 
   // ==================== STUDIO AI: CHỈNH SỬA & LÀM ẢNH THẺ HÀNG LOẠT ====================
