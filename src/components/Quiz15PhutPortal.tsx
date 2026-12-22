@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Nghe15 } from './Nghe15';
 import {
   Award,
   CheckCircle2,
@@ -1282,6 +1283,8 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
               </div>
             )}
           </div>
+
+          <Nghe15 key={`${selectedGrade}_${selectedUnit}`} grade={selectedGrade} unit={selectedUnit} />
 
           {/* STEP 3: 50 INDEPENDENT EXAM CODES GRID & ACTION DECK */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
