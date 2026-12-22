@@ -13,21 +13,20 @@ interface HeaderProps {
 }
 
 export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStudents, onLogin, onAdmin }) => {
-  const tab = (on: boolean) => `h-14 px-2 sm:px-3 border-b-2 text-[15px] cursor-pointer whitespace-nowrap ${on ? 'border-[#0f4c81] text-[#0f4c81] font-bold' : 'border-transparent text-slate-600 font-medium hover:text-slate-900'}`;
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2 sm:gap-6">
+    <header className="dai-navy sticky top-0 z-40">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-2 sm:gap-6">
         <button type="button" onClick={onHome} className="flex items-center gap-2 cursor-pointer shrink-0" aria-label="Trang chủ dekiemtraso.com">
-          <span className="w-8 h-8 rounded-lg bg-[#0f4c81] text-white grid place-items-center"><GraduationCap className="w-5 h-5" /></span>
-          <span className="hidden sm:block font-bold text-slate-900">Giáo Viên AI</span>
+          <span className="w-9 h-9 rounded-lg bg-white text-[#14327f] grid place-items-center"><GraduationCap className="w-6 h-6" /></span>
+          <span className="hidden sm:block font-extrabold text-lg text-white">Giáo Viên AI</span>
         </button>
-        <nav className="flex items-center" aria-label="Khu vực">
-          <button type="button" onClick={onHome} aria-current={area === 'teacher' ? 'page' : undefined} className={tab(area === 'teacher')}>Giáo viên</button>
-          <button type="button" onClick={onStudents} aria-current={area === 'student' ? 'page' : undefined} className={tab(area === 'student')}>Học sinh</button>
-          {isAdmin && <button type="button" onClick={onAdmin} aria-current={area === 'admin' ? 'page' : undefined} className={tab(area === 'admin')}>Quản trị</button>}
+        <nav className="flex items-center gap-1" aria-label="Khu vực">
+          <button type="button" onClick={onHome} aria-current={area === 'teacher' ? 'page' : undefined} className="tab-dau">Giáo viên</button>
+          <button type="button" onClick={onStudents} aria-current={area === 'student' ? 'page' : undefined} className="tab-dau">Học sinh</button>
+          {isAdmin && <button type="button" onClick={onAdmin} aria-current={area === 'admin' ? 'page' : undefined} className="tab-dau">Quản trị</button>}
         </nav>
         {area !== 'student' && !isAdmin && (
-          <button type="button" onClick={onLogin} className="ml-auto h-10 px-4 rounded-lg border border-slate-300 text-[15px] font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer whitespace-nowrap">Đăng nhập</button>
+          <button type="button" onClick={onLogin} className="ml-auto h-10 px-3 sm:px-4 rounded-full bg-white text-[15px] sm:text-[16px] font-bold text-[#10245c] hover:bg-[#eef4ff] cursor-pointer whitespace-nowrap">Đăng nhập</button>
         )}
       </div>
     </header>
@@ -43,14 +42,14 @@ interface FooterProps {
 }
 
 export const SiteFooter: React.FC<FooterProps> = ({ onStudents, onRegister, onLookup, onAdmin, student }) => {
-  const link = 'min-h-[36px] text-slate-600 hover:text-[#0f4c81] hover:underline underline-offset-4 cursor-pointer inline-flex items-center';
+  const link = 'min-h-[40px] text-white font-semibold hover:underline underline-offset-4 cursor-pointer inline-flex items-center';
   return (
-    <footer id="footer-info" className="bg-white border-t border-slate-200 text-[15px]">
+    <footer id="footer-info" className="bg-[#0d1d4f] text-white text-base mt-8">
       <div className="max-w-6xl mx-auto px-4 py-6 flex flex-wrap justify-between gap-x-10 gap-y-4 sm:pr-20">
-        <div className="text-slate-600">
-          <p className="font-semibold text-slate-900">Thầy Đinh Văn Thành</p>
-          <p>Zalo <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-[#0f4c81] font-semibold hover:underline">{BRAND.phone}</a>, <a href={BRAND.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-[#0f4c81] font-semibold hover:underline">Facebook</a></p>
-          <p className="text-sm mt-1">Công cụ hỗ trợ, tham khảo dành cho giáo viên.</p>
+        <div className="text-[#d6e2ff]">
+          <p className="font-extrabold text-lg text-white">Thầy Đinh Văn Thành</p>
+          <p>Zalo <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-[#ffd43b] font-bold hover:underline">{BRAND.phone}</a>, <a href={BRAND.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-[#ffd43b] font-bold hover:underline">Facebook</a></p>
+          <p className="mt-1">Công cụ hỗ trợ, tham khảo dành cho giáo viên.</p>
         </div>
         <nav aria-label="Liên kết cuối trang" className="flex flex-wrap items-start gap-x-6">
           {!student && <>

@@ -1,0 +1,47 @@
+/* Phối màu chung của web (22/12/2026), theo mẫu thầy gửi:
+   nền xanh rất nhạt, thẻ trắng, chữ tiêu đề xanh navy + xanh dương tươi, nhãn vàng, mỗi mục một màu.
+   Muốn đổi màu toàn web chỉ cần sửa các biến dưới đây. */
+:root { --navy: #10245c; --xanh: #1d4ed8; --vang: #ffd43b; --nen-xanh: #eef4ff; --vien-xanh: #cddcf6; }
+
+/* Thanh đầu trang và chân trang: navy đậm, chữ trắng */
+.dai-navy { background: linear-gradient(100deg, #0d1d4f 0%, #14327f 55%, #1d4ed8 100%); color: #fff; }
+.tab-dau { min-height: 42px; padding: 0 1.05em; border-radius: 999px; font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; cursor: pointer; }
+.tab-dau:hover { background: rgba(255, 255, 255, .16); }
+.tab-dau[aria-current] { background: var(--vang); color: var(--navy); font-weight: 800; }
+@media (max-width: 420px) { .tab-dau { padding: 0 .7em; font-size: 16px; } }
+
+/* Nhãn vàng (giống huy hiệu trong mẫu) */
+.nhan-vang { display: inline-block; background: var(--vang); color: var(--navy); font-weight: 800; font-size: 15px; line-height: 1.3; border-radius: 999px; padding: .35em 1em; }
+
+/* Tab có màu: đặt biến --c cho từng tab. Chưa chọn: nền nhạt chữ đậm; đang chọn: nền đặc chữ trắng */
+.tab-mau {
+  --c: var(--xanh);
+  display: inline-flex; align-items: center; justify-content: center; gap: .45em; text-align: center; cursor: pointer;
+  min-height: 50px; padding: .45em 1em; border-radius: 12px; font-size: 17px; font-weight: 800; line-height: 1.25;
+  background: #fff; background: color-mix(in srgb, var(--c) 10%, #fff);
+  color: var(--c); border: 2px solid var(--c); border-color: color-mix(in srgb, var(--c) 45%, #fff);
+}
+.tab-mau:hover { border-color: var(--c); }
+.tab-mau[aria-current], .tab-mau[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22); }
+.tab-mau:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+/* Lưới tab: điện thoại xếp ô đều nhau (không phải vuốt ngang), màn rộng xếp hàng */
+.luoi-tab { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.luoi-tab .tab-mau { padding: .4em .35em; font-size: 16px; }
+@media (min-width: 768px) { .luoi-tab { display: flex; flex-wrap: wrap; } .luoi-tab .tab-mau { padding: .45em 1em; font-size: 17px; } }
+
+/* Thanh tiêu đề mục: nền đặc, chữ trắng */
+.thanh-muc { --c: var(--xanh); background: var(--c); color: #fff; border-radius: 14px 14px 0 0; padding: .75rem 1.1rem; }
+.hop-muc { border: 1px solid var(--vien-xanh); border-top: 0; border-radius: 0 0 14px 14px; background: #fff; padding: 0 1.1rem; }
+
+/* Số thứ tự to, đậm */
+.so-to { --c: var(--xanh); flex: none; min-width: 2.1em; font-size: 24px; font-weight: 900; line-height: 1; color: var(--c); font-variant-numeric: tabular-nums; }
+
+/* Nút tải: Word xanh, PDF đỏ */
+.nut-word, .nut-pdf { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 46px; padding: 0 1em; border-radius: 10px; font-size: 16px; font-weight: 800; color: #fff; }
+.nut-word { background: #1e4fb3; }
+.nut-word:hover { background: #173f91; color: #fff; }
+.nut-pdf { background: #c62828; }
+.nut-pdf:hover { background: #a51f1f; color: #fff; }
+.nut-chinh { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-height: 48px; padding: 0 1.3em; border-radius: 10px; font-size: 17px; font-weight: 800; color: #fff; background: var(--xanh); cursor: pointer; }
+.nut-chinh:hover { background: #1740b0; }

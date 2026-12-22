@@ -25,10 +25,13 @@ export interface HsgStudyHubProps {
 }
 
 type Tab = 'dau-truong' | 'lo-trinh' | 'de-cuong' | 'chuyen-de' | 'word-form' | 'de-8' | 'de-9' | 'so-loi' | 'tai-ve';
-const TABS: [Tab, string][] = [
-  ['lo-trinh', 'Lộ trình 20 tuần'], ['de-cuong', 'Đề cương'], ['chuyen-de', 'Chuyên đề'], ['word-form', 'Word form'], ['dau-truong', 'Đấu trường'],
-  ['de-8', 'Đề HSG 8'], ['de-9', 'Đề HSG 9'], ['so-loi', 'Sổ lỗi sai'], ['tai-ve', 'Tải Word'],
+const TABS: [Tab, string, string][] = [
+  ['lo-trinh', 'Lộ trình 20 tuần', '#1d4ed8'], ['de-cuong', 'Đề cương', '#0f766e'], ['chuyen-de', 'Chuyên đề', '#6d28d9'],
+  ['de-8', 'Đề HSG 8', '#047857'], ['de-9', 'Đề HSG 9', '#b91c1c'], ['word-form', 'Word form', '#a21caf'],
+  ['dau-truong', 'Đấu trường', '#c2410c'], ['so-loi', 'Sổ lỗi sai', '#b45309'], ['tai-ve', 'Tải Word', '#334155'],
 ];
+const mauOf = (c: string) => ({ '--c': c } as React.CSSProperties);
+const LV_MAU: Record<HsgExamInfo['lv'], string> = { truong: '#047857', huyen: '#1d4ed8', tinh: '#b91c1c', luyen: '#6d28d9' };
 const LV: Record<HsgExamInfo['lv'], string> = { truong: 'Cấp trường', huyen: 'Cấp huyện, thành phố', tinh: 'Cấp tỉnh', luyen: 'Đề luyện' };
 
 const readBai = () => { try { return new URLSearchParams(window.location.search).get('bai') || ''; } catch { return ''; } };
@@ -52,9 +55,9 @@ const DIR = { cd: 'chuyen-de', np: 'ngu-phap', wf: 'word-form' } as const;
 type Kind = keyof typeof DIR;
 
 const FileLink: React.FC<{ f: HsgFile; full?: boolean }> = ({ f, full }) => (
-  <a href={f.u} download={f.n} className={`inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl border border-[#c9d6e4] bg-white font-bold text-sm text-[#0f4c81] hover:border-[#0f4c81] ${full ? 'w-full justify-between' : ''}`}>
-    <span className="inline-flex items-center gap-1.5"><Download className="w-4 h-4 shrink-0" />{f.l}</span>
-    <span className="text-[#52606d] font-medium">{f.x === 'pdf' ? 'PDF' : 'Word'}{full ? `, ${f.k > 1000 ? vn(Math.round(f.k / 100) / 10) + ' MB' : f.k + ' KB'}` : ''}</span>
+  <a href={f.u} download={f.n} className={`${f.x === 'pdf' ? 'nut-pdf' : 'nut-word'} ${full ? 'w-full !justify-between' : ''}`}>
+    <span className="inline-flex items-center gap-1.5"><Download className="w-5 h-5 shrink-0" />{f.l}</span>
+    <span className="font-semibold">{f.x === 'pdf' ? 'PDF' : 'Word'}{full ? `, ${f.k > 1000 ? vn(Math.round(f.k / 100) / 10) + ' MB' : f.k + ' KB'}` : ''}</span>
   </a>
 );
 
@@ -135,6 +138,8 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
   const unit = index && /^(cd|np|wf)-\d\d$/.test(unitKey) ? index[kind].find(u => u.id === unitKey.slice(3)) : undefined;
   const exam = index && /^de-\d-\d\d$/.test(bai) ? index.exams.find(e => `de-${e.id}` === bai) : undefined;
 
+  const lam = !!exam || (!!unit && setNo !== undefined && !!unit.s[+setNo]);
+
   let body: React.ReactNode = null;
   if (index) {
     if (exam) body = <HsgExamPlayer key={exam.id} info={exam} audio={audio} progress={progress} isTeacher={isTeacher} onBack={() => open(`de-${exam.g}`)} onResult={record('hsg_exam')} />;
@@ -152,25 +157,25 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
   }
 
   return (
-    <div ref={root} className="rounded-2xl bg-[#f6f8fb] text-[#14202e] scroll-mt-2">
-      <header className="rounded-t-2xl bg-[#0f4c81] text-white px-4 sm:px-6 pt-5">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-extrabold leading-tight">Ôn thi HSG Tiếng Anh 8–9</h1>
-            <p className="text-sm text-[#d6e6f5] mt-1">Thầy giáo Đinh Thành biên soạn. Làm bài trên web hoặc tải file Word đúng mẫu để in.</p>
-          </div>
-          {legacy && <button type="button" onClick={() => setOld(true)} className="text-sm font-bold underline underline-offset-4 min-h-[44px]">HSG lớp 6–7, viết luận và tạo đề</button>}
-        </div>
-        <nav className="flex gap-1 mt-4 -mx-4 sm:-mx-6 px-4 sm:px-6 overflow-x-auto no-scrollbar" aria-label="Các phần của bộ ôn thi HSG">
-          {TABS.map(([id, label]) => (
-            <button key={id} type="button" onClick={() => open(id)} aria-current={tab === id ? 'page' : undefined}
-              className={`shrink-0 px-3.5 min-h-[46px] rounded-t-xl font-bold text-sm sm:text-[15px] ${tab === id ? 'bg-[#f6f8fb] text-[#0f4c81]' : 'text-white hover:bg-white/10'}`}>
-              {label}{id === 'so-loi' && progress.data.err.length > 0 ? ` (${progress.data.err.length})` : ''}
-            </button>
-          ))}
-        </nav>
-      </header>
-      <div className="px-4 sm:px-6 py-5 sm:py-7">
+    <div ref={root} className="text-[#14202e] scroll-mt-16">
+      {!lam && (
+        <>
+          <header className="dai-navy rounded-2xl px-4 sm:px-6 py-4 sm:py-5">
+            <span className="nhan-vang">THẦY ĐINH THÀNH BIÊN SOẠN</span>
+            <h1 className="text-2xl sm:text-4xl font-black leading-tight mt-2">Ôn thi HSG Tiếng Anh 8–9</h1>
+            <p className="text-base sm:text-lg text-white mt-1">Làm bài ngay trên web hoặc tải file Word đúng mẫu để in.</p>
+            {legacy && <button type="button" onClick={() => setOld(true)} className="mt-1 text-base font-bold text-[#ffd43b] underline underline-offset-4 min-h-[40px]">HSG lớp 6–7, viết luận và tạo đề</button>}
+          </header>
+          <nav className="luoi-tab mt-3" aria-label="Các phần của bộ ôn thi HSG">
+            {TABS.map(([id, label, mau]) => (
+              <button key={id} type="button" onClick={() => open(id)} aria-current={tab === id ? 'page' : undefined} className="tab-mau" style={mauOf(mau)}>
+                {label}{id === 'so-loi' && progress.data.err.length > 0 ? ` (${progress.data.err.length})` : ''}
+              </button>
+            ))}
+          </nav>
+        </>
+      )}
+      <div className={lam ? '' : 'pt-5'}>
         {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được danh mục ôn thi. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white font-bold">Tải lại</button></div>}
         {!index && !error && <p className="py-12 text-center text-[#52606d]">Đang mở bộ ôn thi…</p>}
         {body}
@@ -194,23 +199,23 @@ const Plan: React.FC<{ index: HsgIndex; progress: HsgProgress; open: (v: string)
   const doneCount = index.plan.filter(weekDone).length;
   return (
     <section>
-      <div className="max-w-[70ch]">
-        <h2 className="text-lg font-extrabold">Mỗi tuần học một phần, làm hai đề</h2>
-        <p className="mt-1">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Tuần được đánh dấu xong khi em nộp đủ các đề của tuần đó.</p>
-        <p className="mt-2 font-bold">{doneCount}/20 tuần đã xong</p><Bar v={doneCount} max={20} />
+      <div className="rounded-2xl bg-white border border-[#cddcf6] p-4 sm:p-5">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#10245c]">Mỗi tuần học một phần, làm hai đề</h2>
+        <p className="mt-1 text-base sm:text-lg max-w-[70ch]">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Tuần được đánh dấu xong khi em nộp đủ các đề của tuần đó.</p>
+        <p className="mt-2 text-lg font-extrabold text-[#1d4ed8]">{doneCount}/20 tuần đã xong</p><Bar v={doneCount} max={20} />
       </div>
-      <ol className="mt-5 divide-y divide-[#dbe4ee] border-y border-[#dbe4ee]">
+      <ol className="mt-4 space-y-3">
         {index.plan.map(w => {
           const ok = weekDone(w), now = w.w === next;
           return (
-            <li key={w.w} className={`grid sm:grid-cols-[92px_minmax(0,1fr)] gap-x-4 gap-y-1 py-4 ${now ? 'bg-white -mx-4 sm:-mx-6 px-4 sm:px-6' : ''}`}>
-              <div className="font-extrabold text-[#0f4c81] flex sm:block items-center gap-2">Tuần {w.w}
-                {ok ? <span className="text-sm text-[#15803d] flex items-center gap-1"><Check className="w-4 h-4" /> Xong</span> : now ? <span className="block text-sm text-[#c2410c]">Học tiếp</span> : null}</div>
-              <div>
-                <p className="font-semibold">{w.t}</p>
+            <li key={w.w} className={`rounded-2xl bg-white p-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-5 border-2 ${now ? 'border-[#1d4ed8]' : 'border-[#dbe6fa]'}`}>
+              <span className="so-to !text-[34px]" style={mauOf(ok ? '#047857' : now ? '#c2410c' : '#1d4ed8')}>{String(w.w).padStart(2, '0')}</span>
+              <div className="min-w-0">
+                <p className="font-bold text-lg leading-snug text-[#10245c]">{w.t}</p>
+                <p className="text-base font-bold">{ok ? <span className="text-[#047857] inline-flex items-center gap-1"><Check className="w-5 h-5" /> Đã xong</span> : now ? <span className="text-[#c2410c]">Tuần {w.w}: học tiếp ở đây</span> : <span className="text-[#475569]">Tuần {w.w}</span>}</p>
                 <div className="flex flex-wrap gap-2 mt-2">
-                  {w.bt.map(b => { const u = units(b), k = b.slice(0, 2) as Kind; return <button key={b} type="button" onClick={() => open(b)} className="px-3 min-h-[44px] rounded-xl border border-[#c9d6e4] bg-white text-sm font-semibold text-left hover:border-[#0f4c81]">{k === 'np' ? `Trắc nghiệm: ${u.t}` : k === 'wf' ? `Word form ${+u.id}` : u.t}</button>; })}
-                  {w.de.map(d => { const e = progress.data.exams[d]; return <button key={d} type="button" onClick={() => open(`de-${d}`)} className={`px-3 min-h-[44px] rounded-xl text-sm font-extrabold ${e ? 'border border-[#15803d] text-[#15803d] bg-white' : 'bg-[#0f4c81] text-white'}`}>Đề {+d.slice(2)} lớp {d[0]}{e ? `: ${vn(e.best)}` : ''}</button>; })}
+                  {w.bt.map(b => { const u = units(b), k = b.slice(0, 2) as Kind; return <button key={b} type="button" onClick={() => open(b)} className="px-3 min-h-[46px] rounded-xl border-2 border-[#c7d6f5] bg-[#eef4ff] text-base font-bold text-[#10245c] text-left hover:border-[#1d4ed8]">{k === 'np' ? `Trắc nghiệm: ${u.t}` : k === 'wf' ? `Word form ${+u.id}` : u.t}</button>; })}
+                  {w.de.map(d => { const e = progress.data.exams[d]; return <button key={d} type="button" onClick={() => open(`de-${d}`)} className={`px-4 min-h-[46px] rounded-xl text-base font-extrabold ${e ? 'border-2 border-[#047857] text-[#047857] bg-white' : d[0] === '8' ? 'bg-[#047857] text-white' : 'bg-[#b91c1c] text-white'}`}>Đề {+d.slice(2)} lớp {d[0]}{e ? `: ${vn(e.best)}` : ''}</button>; })}
                 </div>
               </div>
             </li>
@@ -254,26 +259,31 @@ const Units: React.FC<{ index: HsgIndex; progress: HsgProgress; open: (v: string
     <UnitList title="Trắc nghiệm theo chủ điểm" note="15 chủ điểm, câu nào cũng có đáp án và lời giải." kind="np" units={p.index.np} progress={p.progress} open={p.open} />
   </div>
 );
-const UnitList: React.FC<{ title: string; note: string; kind: Kind; units: HsgUnit[]; progress: HsgProgress; open: (v: string) => void }> = ({ title, note, kind, units, progress, open }) => (
-  <section>
-    <h2 className="text-lg font-extrabold">{title}</h2>
-    <p className="text-sm text-[#52606d] mt-0.5 mb-3">{note}</p>
-    <ul className="divide-y divide-[#dbe4ee] border-y border-[#dbe4ee]">
-      {units.map(u => {
-        const t = unitTotals(kind, u, progress), key = u.s.some(s => s[2] > 0);
-        return (
-          <li key={u.id}>
-            <button type="button" onClick={() => open(`${kind}-${u.id}`)} className="w-full text-left py-3 grid grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 hover:bg-white rounded-lg px-1">
-              <span className="font-extrabold text-[#0f4c81] tabular-nums">{+u.id}</span>
-              <span className="min-w-0"><span className="block font-bold">{u.t}</span>{t.done > 0 && <span className="block mt-1.5 max-w-[220px]"><Bar v={t.done} max={t.total} /></span>}{!key && <span className="block text-sm text-[#92400e]">Bản gốc không kèm đáp án</span>}</span>
-              <span className="text-sm text-[#52606d] tabular-nums whitespace-nowrap">{t.done > 0 ? `${t.done}/` : ''}{t.total} câu</span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
-);
+const UnitList: React.FC<{ title: string; note: string; kind: Kind; units: HsgUnit[]; progress: HsgProgress; open: (v: string) => void }> = ({ title, note, kind, units, progress, open }) => {
+  const mau = kind === 'cd' ? '#6d28d9' : kind === 'np' ? '#1d4ed8' : '#a21caf';
+  return (
+    <section>
+      <div className="thanh-muc" style={mauOf(mau)}>
+        <h2 className="text-xl font-extrabold">{title}</h2>
+        <p className="text-base">{note}</p>
+      </div>
+      <ul className="hop-muc !px-2 sm:!px-3 divide-y divide-[#e2eaf8]">
+        {units.map(u => {
+          const t = unitTotals(kind, u, progress), key = u.s.some(s => s[2] > 0);
+          return (
+            <li key={u.id}>
+              <button type="button" onClick={() => open(`${kind}-${u.id}`)} className="w-full text-left py-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 hover:bg-[#eef4ff] rounded-lg px-1">
+                <span className="so-to" style={mauOf(mau)}>{String(+u.id).padStart(2, '0')}</span>
+                <span className="min-w-0"><span className="block font-bold text-lg leading-snug text-[#10245c]">{u.t}</span>{t.done > 0 && <span className="block mt-1.5 max-w-[220px]"><Bar v={t.done} max={t.total} /></span>}{!key && <span className="block text-base text-[#92400e]">Bản gốc không kèm đáp án</span>}</span>
+                <span className="text-base font-semibold text-[#334155] tabular-nums whitespace-nowrap">{t.done > 0 ? `${t.done}/` : ''}{t.total} câu</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+};
 
 const UnitView: React.FC<{ kind: Kind; unit: HsgUnit; progress: HsgProgress; isTeacher: boolean; open: (v: string) => void }> = ({ kind, unit, progress, isTeacher, open }) => {
   const [d, setD] = useState<HsgUnitData | null>(null);
@@ -282,19 +292,19 @@ const UnitView: React.FC<{ kind: Kind; unit: HsgUnit; progress: HsgProgress; isT
   const files = unit.f.filter(f => !f.gv || isTeacher);
   return (
     <section>
-      <button type="button" onClick={() => open(kind === 'wf' ? 'word-form' : 'chuyen-de')} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f4c81] min-h-[44px]"><ArrowLeft className="w-4 h-4" /> {kind === 'wf' ? 'Word form' : 'Tất cả chuyên đề'}</button>
+      <button type="button" onClick={() => open(kind === 'wf' ? 'word-form' : 'chuyen-de')} className="inline-flex items-center gap-1.5 text-lg font-bold text-[#1d4ed8] min-h-[44px]"><ArrowLeft className="w-4 h-4" /> {kind === 'wf' ? 'Word form' : 'Tất cả chuyên đề'}</button>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <h2 className="text-xl sm:text-2xl font-extrabold">{unitName(kind, unit)}</h2>
+        <h2 className="text-2xl sm:text-3xl font-black text-[#10245c]">{unitName(kind, unit)}</h2>
         <div className="flex flex-wrap gap-2">{files.map(f => <FileLink key={f.u} f={f} />)}</div>
       </div>
-      <h3 className="font-extrabold mt-5 mb-2">Bài tập</h3>
+      <h3 className="thanh-muc !rounded-xl text-xl font-extrabold mt-5 mb-3">Bài tập</h3>
       <ul className={`grid gap-2 ${unit.s.length > 12 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-2'}`}>
         {unit.s.map((s, i) => {
           const p = progress.setScore(`${kind}-${unit.id}-${i}`);
           return (
-            <li key={i}><button type="button" onClick={() => open(`${kind}-${unit.id}~${i}`)} className="w-full h-full text-left rounded-xl border border-[#dbe4ee] bg-white px-4 py-3 hover:border-[#0f4c81]">
-              <span className="block font-bold leading-snug">{s[0].length > 110 ? s[0].slice(0, 108) + '…' : s[0]}</span>
-              <span className="block text-sm text-[#52606d] mt-1">{p.done ? `Đã làm ${p.done}/${s[1]}${s[2] ? `, đúng ${p.ok}` : ''}` : `${s[1]} câu${s[2] ? '' : ', chưa có đáp án'}`}</span>
+            <li key={i}><button type="button" onClick={() => open(`${kind}-${unit.id}~${i}`)} className="w-full h-full text-left rounded-xl border-2 border-[#cddcf6] border-l-8 border-l-[#1d4ed8] bg-white px-4 py-3 hover:border-[#1d4ed8]">
+              <span className="block font-bold text-lg leading-snug text-[#10245c]">{s[0].length > 110 ? s[0].slice(0, 108) + '…' : s[0]}</span>
+              <span className="block text-base text-[#334155] mt-1">{p.done ? `Đã làm ${p.done}/${s[1]}${s[2] ? `, đúng ${p.ok}` : ''}` : `${s[1]} câu${s[2] ? '' : ', chưa có đáp án'}`}</span>
               {p.done > 0 && <span className="block mt-2"><Bar v={p.done} max={s[1]} /></span>}
             </button></li>
           );
@@ -302,7 +312,7 @@ const UnitView: React.FC<{ kind: Kind; unit: HsgUnit; progress: HsgProgress; isT
       </ul>
       {kind === 'cd' && unit.th === 1 && (
         <>
-          <h3 className="font-extrabold mt-8 mb-2">Lý thuyết</h3>
+          <h3 className="thanh-muc !rounded-xl text-xl font-extrabold mt-8 mb-3" style={mauOf('#0f766e')}>Lý thuyết</h3>
           {err && <p>Chưa tải được lý thuyết. Em tải file Word ở trên để đọc.</p>}
           {!d && !err && <p className="text-[#52606d]">Đang mở lý thuyết…</p>}
           {d?.theory && <article className="hsgx bg-white rounded-2xl border border-[#dbe4ee] p-4 sm:p-7 [&_table]:block [&_table]:overflow-x-auto" dangerouslySetInnerHTML={{ __html: d.theory }} />}
@@ -322,40 +332,44 @@ const Exams: React.FC<{ grade: number; list: HsgExamInfo[]; audio: HsgAudio | nu
   const rows = all.filter(e => (!lv || e.lv === lv) && (!q || plain(`de ${e.n} ${e.t}`).includes(plain(q)))
     && (!st || (st === 'da' ? !!progress.data.exams[e.id] : st === 'chua' ? !progress.data.exams[e.id] : !!audio?.files[e.id]?.length)));
   const done = all.filter(e => progress.data.exams[e.id]).length;
+  const mau = grade === 8 ? '#047857' : '#b91c1c';
+  const field = 'min-h-[50px] rounded-xl border-2 border-[#c7d6f5] bg-white text-lg';
   return (
     <section>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h2 className="text-lg font-extrabold">{all.length} đề HSG lớp {grade}</h2><p className="text-sm text-[#52606d]">Em đã làm {done} đề. Nộp bài là có điểm, câu sai tự ghi vào Sổ lỗi sai.</p></div>
-        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-          <label className="relative flex-1 sm:flex-none"><span className="sr-only">Tìm đề</span><Search className="absolute left-3 top-3.5 w-4 h-4 text-[#52606d]" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm: Nam Định, 2025…" className="w-full sm:w-56 min-h-[44px] pl-9 pr-3 rounded-xl border border-[#c9d6e4] bg-white" /></label>
-          <select aria-label="Cấp đề" value={lv} onChange={e => setLv(e.target.value)} className="min-h-[44px] rounded-xl border border-[#c9d6e4] bg-white px-3"><option value="">Mọi cấp</option>{Object.entries(LV).filter(([k]) => all.some(e => e.lv === k)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <select aria-label="Trạng thái" value={st} onChange={e => setSt(e.target.value)} className="min-h-[44px] rounded-xl border border-[#c9d6e4] bg-white px-3"><option value="">Tất cả</option><option value="chua">Chưa làm</option><option value="da">Đã làm</option>{audio && <option value="nghe">Có file nghe</option>}</select>
-        </div>
+      <div className="thanh-muc !rounded-2xl" style={mauOf(mau)}>
+        <h2 className="text-2xl font-black">{all.length} đề HSG lớp {grade}</h2>
+        <p className="text-lg">Em đã làm {done} đề. Nộp bài là có điểm, câu sai tự ghi vào Sổ lỗi sai.</p>
       </div>
-      <ul className="mt-4 divide-y divide-[#dbe4ee] border-y border-[#dbe4ee]">
+      <div className="flex flex-wrap gap-2 mt-3">
+        <label className="relative w-full sm:w-72"><span className="sr-only">Tìm đề</span><Search className="absolute left-3.5 top-3.5 w-5 h-5 text-[#1d4ed8]" /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm: Nam Định, 2025…" className={`${field} w-full pr-3`} style={{ paddingLeft: 44 }} /></label>
+        <select aria-label="Cấp đề" value={lv} onChange={e => setLv(e.target.value)} className={`${field} px-3 flex-1 sm:flex-none`}><option value="">Mọi cấp</option>{Object.entries(LV).filter(([k]) => all.some(e => e.lv === k)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <select aria-label="Trạng thái" value={st} onChange={e => setSt(e.target.value)} className={`${field} px-3 flex-1 sm:flex-none`}><option value="">Tất cả</option><option value="chua">Chưa làm</option><option value="da">Đã làm</option>{audio && <option value="nghe">Có file nghe</option>}</select>
+      </div>
+      <ul className="mt-3 space-y-3">
         {rows.map(e => {
           const p = progress.data.exams[e.id], dr = progress.data.draft[e.id];
           return (
-            <li key={e.id} className="py-3.5 grid grid-cols-[40px_minmax(0,1fr)] sm:grid-cols-[48px_minmax(0,1fr)_auto] gap-x-3 gap-y-2 items-center">
-              <span className="text-xl font-extrabold text-[#0f4c81] tabular-nums self-start sm:self-center">{e.n}</span>
+            <li key={e.id} className="rounded-2xl bg-white border-2 border-[#dbe6fa] p-3 sm:p-4 grid grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[auto_minmax(0,1fr)_auto] gap-x-3 sm:gap-x-4 gap-y-3 items-center">
+              <span className="so-to !text-[34px] self-start md:self-center" style={mauOf(mau)}>{String(e.n).padStart(2, '0')}</span>
               <div className="min-w-0">
-                <p className="font-bold leading-snug">{e.t}</p>
-                <p className="text-sm text-[#52606d] flex flex-wrap gap-x-3">
-                  <span>{LV[e.lv]}</span><span>{e.c ? `${e.q} câu` : 'Chưa có đáp án'}</span><span>{e.tm} phút</span>
-                  {(audio?.files[e.id]?.length || 0) > 0 && <span className="inline-flex items-center gap-1"><Headphones className="w-3.5 h-3.5" /> Có bài nghe</span>}
-                  {p && <span className="font-bold text-[#15803d]">Cao nhất {vn(p.best)}/10, {p.times} lần</span>}
-                  {!p && dr && <span className="font-bold text-[#c2410c]">Đang làm dở</span>}
+                <p className="font-bold text-lg sm:text-xl leading-snug text-[#10245c]">{e.t}</p>
+                <p className="text-base text-[#334155] flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                  <span className="rounded-full px-3 text-white font-bold" style={{ background: LV_MAU[e.lv] }}>{LV[e.lv]}</span>
+                  <span className="font-semibold">{e.q ? `${e.q} câu` : ''}{e.c ? '' : e.q ? ', chưa có đáp án' : 'Chưa có đáp án'}</span><span>{e.tm} phút</span>
+                  {(audio?.files[e.id]?.length || 0) > 0 && <span className="inline-flex items-center gap-1"><Headphones className="w-4 h-4" /> Có bài nghe</span>}
+                  {p && p.t > 0 && <span className="font-extrabold text-[#047857]">Cao nhất {vn(p.best)}/10, {p.times} lần</span>}
+                  {!p && dr && <span className="font-extrabold text-[#c2410c]">Đang làm dở</span>}
                 </p>
               </div>
-              <div className="col-start-2 sm:col-start-3 flex flex-wrap gap-2">
-                {e.f.de?.map((f, i) => <a key={f.u} href={f.u} download={f.n} className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[#c9d6e4] bg-white text-sm font-bold text-[#0f4c81]"><Download className="w-4 h-4" />{f.x === 'pdf' ? 'PDF' : 'Word'}{(e.f.de?.length || 0) > 1 ? ` ${i + 1}` : ''}</a>)}
-                <button type="button" onClick={() => open(`de-${e.id}`)} className="px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white text-sm font-extrabold">{e.c ? (dr ? 'Làm tiếp' : p ? 'Làm lại' : 'Làm online') : 'Xem đề'}</button>
+              <div className="col-span-2 md:col-span-1 flex flex-wrap gap-2 md:justify-end">
+                <button type="button" onClick={() => open(`de-${e.id}`)} className="nut-chinh flex-1 md:flex-none order-first md:order-last">{e.q ? (dr ? 'Làm tiếp' : p ? 'Làm lại' : 'Làm online') : 'Xem đề'}</button>
+                {e.f.de?.map((f, i) => <a key={f.u} href={f.u} download={f.n} className={f.x === 'pdf' ? 'nut-pdf' : 'nut-word'}><Download className="w-5 h-5" />{f.x === 'pdf' ? 'PDF' : 'Word'}{(e.f.de?.length || 0) > 1 ? ` ${i + 1}` : ''}</a>)}
               </div>
             </li>
           );
         })}
       </ul>
-      {!rows.length && <p className="py-8 text-center">Không có đề nào khớp. <button type="button" className="font-bold text-[#0f4c81] underline min-h-[44px]" onClick={() => { setQ(''); setLv(''); setSt(''); }}>Bỏ bộ lọc</button></p>}
+      {!rows.length && <p className="py-8 text-center text-lg">Không có đề nào khớp. <button type="button" className="font-bold text-[#1d4ed8] underline min-h-[44px]" onClick={() => { setQ(''); setLv(''); setSt(''); }}>Bỏ bộ lọc</button></p>}
     </section>
   );
 };
@@ -398,12 +412,12 @@ const Files: React.FC<{ index: HsgIndex; isTeacher: boolean }> = ({ index, isTea
   ];
   return (
     <section className="max-w-[900px]">
-      <h2 className="text-lg font-extrabold">Tải tài liệu để in</h2>
+      <h2 className="text-2xl font-black text-[#10245c]">Tải tài liệu để in</h2>
       <p className="mb-4">File giữ nguyên mẫu Word của thầy: khổ A4, Times New Roman, có số trang. {isTeacher ? 'Thầy đang mở quyền giáo viên nên thấy cả đáp án và lời nghe.' : 'Đáp án của đề nào mở ra sau khi em nộp bài đề đó.'}</p>
       {groups.map(([name, rows], gi) => (
-        <details key={name} open={gi === 0} className="border-t border-[#dbe4ee] last:border-b">
-          <summary className="cursor-pointer py-3.5 font-extrabold text-[#0f4c81]">{name} <span className="font-medium text-[#52606d]">({rows.length})</span></summary>
-          <ul className="pb-3">
+        <details key={name} open={gi === 0} className="rounded-2xl bg-white border-2 border-[#cddcf6] mb-3 overflow-hidden">
+          <summary className="cursor-pointer py-3.5 px-4 text-lg font-extrabold text-[#10245c] bg-[#eef4ff]">{name} <span className="font-semibold text-[#334155]">({rows.length})</span></summary>
+          <ul className="px-4 py-2 divide-y divide-[#e2eaf8]">
             {rows.map((r, i) => (
               <li key={i} className="flex flex-wrap items-center justify-between gap-2 py-1.5">
                 <span className="min-w-0 inline-flex items-start gap-2 font-semibold"><FileText className="w-4 h-4 mt-1 shrink-0 text-[#52606d]" />{r.t}</span>

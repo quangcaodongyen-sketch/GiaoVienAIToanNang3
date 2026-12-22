@@ -3821,19 +3821,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         <>
           <div className={`grid gap-4 items-start ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
             <aside className={isMobileLayout ? '' : 'lg:col-span-3 xl:col-span-2 lg:sticky lg:top-20'}>
-              <nav aria-label="Mục học" className={`flex gap-1 overflow-x-auto -mx-4 px-4 ${isMobileLayout ? 'border-b border-slate-200' : 'lg:mx-0 lg:px-0 lg:flex-col'}`}>
+              <nav aria-label="Mục học" className={isMobileLayout ? 'grid grid-cols-4 gap-2' : 'grid grid-cols-4 gap-2 lg:flex lg:flex-col'}>
                 {([
-                  ['Trang chủ', LayoutDashboard, ['dashboard'], () => setActiveTab('dashboard')],
+                  ['Trang chủ', LayoutDashboard, ['dashboard'], () => setActiveTab('dashboard'), '#1d4ed8'],
                   ['Học bài', BookOpen, LEARN_TABS, () => {
                     if (!LEARN_TABS.includes(activeTab)) setActiveTab('vocab');
                     setTrack('standard');
-                  }],
-                  ['Kiểm tra', Award, TEST_TABS, () => { if (!TEST_TABS.includes(activeTab)) setActiveTab('exam'); }],
-                  ['Ôn thi HSG', Trophy, ['hsg'], () => { setActiveTab('hsg'); setTrack('hsg'); }],
-                  ['Kết quả', BarChart3, ['teams', 'leaderboard', 'tracking'], () => { setActiveTab('leaderboard'); setCompetitionSubTab('all'); }],
-                  ['Tài liệu', Download, ['downloads'], () => setActiveTab('downloads')],
-                  ['Hỏi thầy', MessageSquare, ['forum', 'messages'], () => setActiveTab('forum')],
-                ] as [string, React.ElementType, string[], () => void][]).map(([label, Icon, tabs, go]) => {
+                  }, '#0f766e'],
+                  ['Kiểm tra', Award, TEST_TABS, () => { if (!TEST_TABS.includes(activeTab)) setActiveTab('exam'); }, '#c2410c'],
+                  ['Ôn thi HSG', Trophy, ['hsg'], () => { setActiveTab('hsg'); setTrack('hsg'); }, '#b91c1c'],
+                  ['Kết quả', BarChart3, ['teams', 'leaderboard', 'tracking'], () => { setActiveTab('leaderboard'); setCompetitionSubTab('all'); }, '#6d28d9'],
+                  ['Tài liệu', Download, ['downloads'], () => setActiveTab('downloads'), '#047857'],
+                  ['Hỏi thầy', MessageSquare, ['forum', 'messages'], () => setActiveTab('forum'), '#be185d'],
+                ] as [string, React.ElementType, string[], () => void, string][]).map(([label, Icon, tabs, go, mau]) => {
                   const on = tabs.includes(activeTab);
                   return (
                     <button
@@ -3841,13 +3841,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       type="button"
                       onClick={go}
                       aria-current={on ? 'page' : undefined}
-                      className={`min-h-[44px] px-3 text-[15px] text-left whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-2.5 ${
-                        isMobileLayout
-                          ? `border-b-2 ${on ? 'border-[#0f4c81] text-[#0f4c81] font-bold' : 'border-transparent text-slate-600'}`
-                          : `rounded-lg ${on ? 'bg-[#e3edf6] text-[#0b3a63] font-bold' : 'text-slate-600 hover:bg-slate-100'}`
-                      }`}
+                      style={{ '--c': mau } as React.CSSProperties}
+                      className={`tab-mau ${isMobileLayout ? '!flex-col !gap-1 !px-1 !text-[14px]' : 'max-lg:!flex-col max-lg:!gap-1 max-lg:!px-1 max-lg:!text-[14px] lg:!justify-start'}`}
                     >
-                      {!isMobileLayout && <Icon className="w-[18px] h-[18px] shrink-0" />}
+                      <Icon className="w-5 h-5 shrink-0" />
                       {label}
                     </button>
                   );
@@ -3872,7 +3869,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       {/* THANH CHỌN NỘI DUNG CỦA MỤC HỌC BÀI VÀ KIỂM TRA */}
       {(LEARN_TABS.includes(activeTab) || TEST_TABS.includes(activeTab)) && (
-        <div className="flex gap-1 overflow-x-auto mb-5 border-b border-slate-200">
+        <div className="flex flex-wrap gap-2 mb-5">
           {(LEARN_TABS.includes(activeTab)
             ? [
                 ['vocab', 'Từ vựng'],
@@ -3886,13 +3883,14 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 ['quiz15m', '15 phút'],
                 ['quiz', 'Theo từng Unit'],
               ]
-          ).map(([id, label]) => (
+          ).map(([id, label], k) => (
             <button
               key={id}
               type="button"
               onClick={() => setActiveTab(id as any)}
               aria-current={activeTab === id ? 'true' : undefined}
-              className={`min-h-[44px] px-3 text-[15px] whitespace-nowrap border-b-2 cursor-pointer ${activeTab === id ? 'border-[#0f4c81] text-[#0f4c81] font-bold' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
+              style={{ '--c': ['#1d4ed8', '#0f766e', '#6d28d9', '#c2410c', '#047857', '#be185d', '#b91c1c', '#0e7490'][k % 8] } as React.CSSProperties}
+              className="tab-mau"
             >
               {label}
             </button>

@@ -140,7 +140,7 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
   return (
     <section className="hsg-arcade text-[#14202e]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        {game ? <button type="button" onClick={back} className="inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#0f4c81]"><ArrowLeft className="w-4 h-4" /> Các trò khác</button>
+        {game ? <button type="button" onClick={back} className="inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#1d4ed8]"><ArrowLeft className="w-4 h-4" /> Các trò khác</button>
           : <div><h2 className="text-lg sm:text-xl font-extrabold">Trò chơi luyện tập</h2><p className="text-sm text-[#52606d]">Vừa chơi vừa ôn. Câu hỏi lấy từ {mode === 'hsg' ? 'bộ ôn thi HSG' : `chương trình lớp ${grade}`}, điểm vẫn được ghi cho thầy xem.</p></div>}
         <div className="flex items-center gap-4 font-extrabold tabular-nums">
           <span className="inline-flex items-center gap-1 text-[#c2410c]" title="Số ngày liên tiếp làm Thử thách hôm nay"><Flame className="w-5 h-5" /> {streak} ngày</span>
@@ -149,7 +149,7 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
         </div>
       </div>
 
-      {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được câu hỏi. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white font-bold">Tải lại</button></div>}
+      {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được câu hỏi. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">Tải lại</button></div>}
       {!pool && !error && <p className="py-12 text-center text-[#52606d]">Đang chuẩn bị câu hỏi…</p>}
 
       {pool && !game && (
@@ -224,7 +224,7 @@ const End: React.FC<{ stars: number; head: string; lines: string[]; onAgain: () 
       <button type="button" onClick={onBack} className="px-5 min-h-[48px] rounded-xl border border-[#c9d6e4] font-bold">Chọn trò khác</button>
     </div>
     {!!review?.length && (
-      <details className="mt-6 text-left"><summary className="cursor-pointer font-extrabold text-[#0f4c81] py-2">Xem lại {review.length} câu sai</summary>
+      <details className="mt-6 text-left"><summary className="cursor-pointer font-extrabold text-[#1d4ed8] py-2">Xem lại {review.length} câu sai</summary>
         <ul className="space-y-3 mt-2">{review.map(({ q, u }) => (
           <li key={q.id} className="hsgx border-t border-[#dbe4ee] pt-3"><div dangerouslySetInnerHTML={{ __html: q.q }} />
             <p>Em chọn <b className="text-[#b91c1c]">{q.o.find(o => o[0] === u)?.[1].replace(/<[^>]+>/g, '') || 'chưa kịp'}</b>, đáp án <b className="text-[#15803d]">{q.o.find(o => o[0] === q.a)?.[1].replace(/<[^>]+>/g, '')}</b></p>
@@ -269,7 +269,7 @@ const Daily: React.FC<GameProps & { seed: string }> = ({ pool, seed, onDone, onW
         <div className="mt-3 rounded-2xl bg-white border border-[#dbe4ee] p-4" aria-live="polite">
           <p className={`font-extrabold ${picked === q.a ? 'text-[#15803d]' : 'text-[#b91c1c]'}`}>{picked === q.a ? (run.current >= 3 ? `Chính xác! ${run.current} câu liền` : 'Chính xác!') : `Chưa đúng. Đáp án ${q.a}`}</p>
           {q.e && <div className="hsgx mt-1" dangerouslySetInnerHTML={{ __html: q.e }} />}
-          <button type="button" autoFocus onClick={next} className="mt-3 px-6 min-h-[46px] rounded-xl bg-[#0f4c81] text-white font-extrabold">{i === 9 ? 'Xem kết quả' : 'Câu tiếp'}</button>
+          <button type="button" autoFocus onClick={next} className="mt-3 px-6 min-h-[46px] rounded-xl bg-[#1d4ed8] text-white font-extrabold">{i === 9 ? 'Xem kết quả' : 'Câu tiếp'}</button>
         </div>
       )}
     </div>
@@ -313,7 +313,7 @@ const Race: React.FC<GameProps> = ({ pool, onDone, onWrong, onAgain, onBack }) =
   return (
     <div className="max-w-[760px]">
       <div className="flex items-center justify-between gap-4 font-extrabold tabular-nums mb-2">
-        <span className={`inline-flex items-center gap-1.5 text-2xl ${left <= 10 ? 'text-[#b91c1c] arc-beat' : 'text-[#0f4c81]'}`}><Timer className="w-6 h-6" />{left}s</span>
+        <span className={`inline-flex items-center gap-1.5 text-2xl ${left <= 10 ? 'text-[#b91c1c] arc-beat' : 'text-[#1d4ed8]'}`}><Timer className="w-6 h-6" />{left}s</span>
         {run >= 3 && <span key={run} className="arc-pop px-3 py-1 rounded-full bg-[#f59e0b] text-[#14202e]">{run} câu liền, x{Math.min(4, 1 + Math.floor(run / 3))}</span>}
         <span className="text-2xl">{pts} điểm</span>
       </div>

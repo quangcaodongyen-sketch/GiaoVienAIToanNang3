@@ -1,12 +1,15 @@
 /* Giao diện gọn cho góc học sinh (22/12/2026): một màu nhấn, thẻ phẳng, chữ thường.
    Mọi thứ nằm trong .gon nên không ảnh hưởng trang quản trị và các phần mềm của giáo viên. */
-.gon { --nhan: #0f4c81; --nhan-dam: #0b3a63; --vien: #dbe2ea; --nen: #f1f5f9; }
+.gon { --nhan: #1d4ed8; --nhan-dam: #10245c; --vien: #cddcf6; --nen: #eef4ff; font-size: 17px; }
 .gon .font-black, .gon .font-extrabold { font-weight: 700; }
 .gon .uppercase { text-transform: none; }
 .gon .tracking-wider, .gon .tracking-wide, .gon .tracking-widest, .gon .tracking-tight { letter-spacing: 0; }
-.gon [class*='text-[9px]'], .gon [class*='text-[10px]'], .gon [class*='text-[11px]'] { font-size: 13px; }
-.gon .text-xs { font-size: 14px; line-height: 1.45; }
-.gon .text-sm { font-size: 15px; line-height: 1.5; }
+/* Chữ to, dễ đọc (thầy yêu cầu 22/12/2026) */
+.gon [class*='text-[9px]'], .gon [class*='text-[10px]'], .gon [class*='text-[11px]'] { font-size: 14px; }
+.gon .text-xs { font-size: 15px; line-height: 1.45; }
+.gon .text-sm, .gon [class*='text-[13px]'], .gon [class*='text-[14px]'], .gon [class*='text-[15px]'] { font-size: 17px; line-height: 1.5; }
+.gon .text-base { font-size: 18px; }
+.gon .text-lg { font-size: 19px; }
 .gon main [class*='shadow']:not(.fixed *) { --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; }
 .gon .rounded-3xl, .gon .rounded-2xl { border-radius: 12px; }
 .gon .rounded-xl { border-radius: 8px; }
@@ -25,7 +28,7 @@
 .gon main [class*='bg-gradient-to'].text-white, .gon main [class*='bg-gradient-to'][class*='-600'], .gon main [class*='bg-gradient-to'][class*='-700'] { background-color: var(--nhan); color: #fff; }
 .gon main button.bg-blue-500, .gon main button.bg-blue-600, .gon main button[class*='bg-[#2563EB]'], .gon main [class*='bg-[#2563EB]'],
 .gon main button.bg-teal-600, .gon main button.bg-teal-700, .gon main button.bg-indigo-600 { background-color: var(--nhan); border-color: var(--nhan); color: #fff; }
-.gon main button.bg-amber-400, .gon main button.bg-amber-500, .gon main button.bg-sky-400, .gon main button.bg-emerald-400, .gon main button.bg-yellow-400 { background-color: #e3edf6; border-color: #c4d7e8; color: var(--nhan-dam); }
+.gon main button.bg-amber-400, .gon main button.bg-amber-500, .gon main button.bg-sky-400, .gon main button.bg-emerald-400, .gon main button.bg-yellow-400 { background-color: #ffd43b; border-color: #e9b90d; color: var(--nhan-dam); }
 .gon main span.bg-blue-600 { background-color: var(--nhan); }
 .gon main a.bg-blue-600, .gon main a[class*='bg-gradient-to'] { background-color: var(--nhan); color: #fff; }
 .gon main .grid[class*='space-y'] > * { margin-top: 0; }

@@ -1248,7 +1248,7 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen ${mainViewTab === 'admin' ? `${t.pageBg} ${t.textBody}` : 'bg-[#f7f9fb] text-slate-900'} ${mainViewTab === 'students' || mainViewTab === 'quiz15m' ? 'gon' : ''} flex flex-col font-sans transition-colors duration-300 relative`}>
+    <div className={`min-h-screen ${mainViewTab === 'admin' ? `${t.pageBg} ${t.textBody}` : 'bg-[#eef4ff] text-slate-900'} ${mainViewTab === 'students' || mainViewTab === 'quiz15m' ? 'gon' : ''} flex flex-col font-sans transition-colors duration-300 relative`}>
       {/* BANNER NỔI BẬT DÀNH CHO ADMIN KHI WEB ĐANG KHÓA NÂNG CẤP */}
       {isMaintenanceLocked ? (
         <div className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white px-3 sm:px-6 py-2.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2 shadow-xl z-50 sticky top-0 border-b border-red-400/40">

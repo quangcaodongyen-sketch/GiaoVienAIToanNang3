@@ -435,14 +435,15 @@ const STUDENT = ['bo-on-thi-hsg-tieng-anh-8-9', 'kho-de-15p-tienganh-online', 'h
 const PREP = ['tichhop-nls-ai-thcs', 'tron-de-kiem-tra-pro', 'sinhdebienthe'];
 const groupOf = (a: AppCard) => (STUDENT.includes(a.id) ? 'HOC_SINH' : PREP.includes(a.id) || a.levelBadge === 'CV 5512' ? 'CV 5512' : a.levelBadge || 'TIỆN ÍCH');
 
-const GROUPS: { id: string; tab: string; title: string; note?: string; rows?: boolean }[] = [
-  { id: 'CV 5512', tab: 'Giáo án, trộn đề', title: 'Giáo án và trộn đề' },
-  { id: 'THCS', tab: 'Đề THCS', title: 'Tạo đề THCS', note: 'Theo Công văn 7991, có ma trận, bản đặc tả và đáp án', rows: true },
-  { id: 'THPT', tab: 'Đề THPT', title: 'Tạo đề THPT', note: 'Theo Quyết định 764, dạng đề từ 2025', rows: true },
-  { id: 'TIỂU HỌC', tab: 'Đề tiểu học', title: 'Tạo đề tiểu học', note: 'Theo Thông tư 27', rows: true },
-  { id: 'TIỆN ÍCH', tab: 'Tiện ích', title: 'Tiện ích' },
-  { id: 'HOC_SINH', tab: 'Cho học sinh', title: 'Cho học sinh', note: 'Miễn phí, làm ngay trên web' },
+const GROUPS: { id: string; tab: string; title: string; mau: string; note?: string; rows?: boolean }[] = [
+  { id: 'CV 5512', tab: 'Giáo án, trộn đề', title: 'Giáo án và trộn đề', mau: '#1d4ed8' },
+  { id: 'THCS', tab: 'Đề THCS', title: 'Tạo đề THCS', mau: '#047857', note: 'Theo Công văn 7991, có ma trận, bản đặc tả và đáp án', rows: true },
+  { id: 'THPT', tab: 'Đề THPT', title: 'Tạo đề THPT', mau: '#6d28d9', note: 'Theo Quyết định 764, dạng đề từ 2025', rows: true },
+  { id: 'TIỂU HỌC', tab: 'Đề tiểu học', title: 'Tạo đề tiểu học', mau: '#c2410c', note: 'Theo Thông tư 27', rows: true },
+  { id: 'TIỆN ÍCH', tab: 'Tiện ích', title: 'Tiện ích', mau: '#0e7490' },
+  { id: 'HOC_SINH', tab: 'Cho học sinh', title: 'Cho học sinh', mau: '#b91c1c', note: 'Miễn phí, làm ngay trên web' },
 ];
+const color = (c: string) => ({ '--c': c } as React.CSSProperties);
 
 const plain = (v: string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const nameOf = (a: AppCard) => NAMES[a.id]?.[0] || a.title.charAt(0) + a.title.slice(1).toLowerCase();
@@ -464,60 +465,68 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
     const url = a.url.startsWith('http') ? a.url : `https://dekiemtraso.com/${a.url.replace(/^\//, '')}`;
     navigator.clipboard?.writeText(url).then(() => { setCopied(a.id); window.setTimeout(() => setCopied(''), 1800); }).catch(() => {});
   };
-  const actions = (a: AppCard) => {
+  const actions = (a: AppCard, mau: string) => {
     const file = APP_DOWNLOAD_LINKS[a.id]?.zip || APP_DOWNLOAD_LINKS[a.id]?.exe;
     return (
       <span className="flex items-center gap-1 shrink-0">
-        {isAdmin && <button type="button" onClick={() => share(a)} className="h-9 px-2 text-sm text-slate-600 hover:underline cursor-pointer">{copied === a.id ? 'Đã chép' : 'Chép link'}</button>}
-        {a.id === 'smart-listening-pro' && <a href="https://nghe.dekiemtraso.com" target="_blank" rel="noopener noreferrer" className="h-9 px-2 inline-flex items-center text-sm font-semibold text-[#0f4c81] hover:underline">Bản web</a>}
-        {file && <a href={file} aria-label={`Tải ${nameOf(a)} về máy`} title="Tải về máy" className="w-9 h-9 grid place-items-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-[#0f4c81]"><Download className="w-[18px] h-[18px]" /></a>}
-        <button type="button" onClick={() => onOpenAppModal(a)} aria-label={`Mở ${nameOf(a)}`} className="h-9 px-3.5 rounded-lg bg-[#e8f0f8] text-[#0b3a63] text-sm font-semibold hover:bg-[#d6e5f3] cursor-pointer">Mở</button>
+        {isAdmin && <button type="button" onClick={() => share(a)} className="h-11 px-2 text-[15px] text-slate-700 hover:underline cursor-pointer">{copied === a.id ? 'Đã chép' : 'Chép link'}</button>}
+        {a.id === 'smart-listening-pro' && <a href="https://nghe.dekiemtraso.com" target="_blank" rel="noopener noreferrer" className="h-11 px-2 inline-flex items-center text-[15px] font-bold text-[#1d4ed8] hover:underline">Bản web</a>}
+        {file && <a href={file} aria-label={`Tải ${nameOf(a)} về máy`} title="Tải về máy" className="w-11 h-11 grid place-items-center rounded-lg border-2 border-slate-300 bg-white text-[#10245c] hover:border-[#1d4ed8]"><Download className="w-5 h-5" /></a>}
+        <button type="button" onClick={() => onOpenAppModal(a)} aria-label={`Mở ${nameOf(a)}`} style={{ background: mau }} className="h-11 px-4 rounded-lg text-white text-base font-bold hover:brightness-110 cursor-pointer">Mở</button>
       </span>
     );
   };
 
   return (
-    <div id="kho-cong-cu-section" className="max-w-6xl mx-auto px-4 py-8 sm:py-10 text-slate-900">
-      <h1 className="text-2xl sm:text-[32px] font-bold leading-tight">Công cụ soạn đề và giáo án</h1>
-      <p className="mt-2 text-slate-600 max-w-[62ch]">Tạo đề, trộn đề và soạn giáo án rồi xuất ra Word. Dùng thử 5 lượt trên web, chưa cần cài đặt.</p>
+    <div id="kho-cong-cu-section" className="max-w-6xl mx-auto px-4 py-6 sm:py-9 text-slate-900">
+      <div className="rounded-2xl border border-[#cddcf6] bg-gradient-to-br from-white via-[#eef4ff] to-[#dbe8ff] p-5 sm:p-8">
+        <span className="nhan-vang">PHẦN MỀM CHO GIÁO VIÊN</span>
+        <h1 className="mt-3 text-[32px] sm:text-5xl font-black leading-tight"><span className="text-[#10245c]">Công cụ soạn đề</span> <span className="text-[#1d4ed8]">và giáo án</span></h1>
+        <p className="mt-2 text-lg text-[#1e293b] max-w-[62ch]">Tạo đề, trộn đề và soạn giáo án rồi xuất ra Word. Dùng thử 5 lượt trên web, chưa cần cài đặt.</p>
 
-      <label className="relative block mt-6 max-w-xl">
-        <span className="sr-only">Tìm công cụ</span>
-        <Search className="absolute left-3.5 top-3.5 w-5 h-5 text-slate-500" />
-        <input type="search" value={searchQuery} onChange={e => onSearchQueryChange(e.target.value)} placeholder="Tìm môn học hoặc công cụ" className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-300 bg-white text-base placeholder:text-slate-500" />
-      </label>
+        <label className="relative block mt-5 max-w-xl">
+          <span className="sr-only">Tìm công cụ</span>
+          <Search className="absolute left-4 top-4 w-6 h-6 text-[#1d4ed8]" />
+          <input type="search" value={searchQuery} onChange={e => onSearchQueryChange(e.target.value)} placeholder="Tìm môn học hoặc công cụ" className="w-full h-14 pl-13 pr-4 rounded-xl border-2 border-[#1d4ed8] bg-white text-lg placeholder:text-slate-500" style={{ paddingLeft: 52 }} />
+        </label>
+      </div>
 
-      <div className="mt-4 -mx-4 px-4 flex gap-1 overflow-x-auto border-b border-slate-200" role="group" aria-label="Lọc theo nhóm">
-        {[{ id: 'ALL', tab: 'Tất cả' }, ...GROUPS].map(g => (
+      <div className="luoi-tab mt-5" role="group" aria-label="Lọc theo nhóm">
+        {[{ id: 'ALL', tab: 'Tất cả', mau: '#10245c' }, ...GROUPS].map(g => (
           <button key={g.id} type="button" aria-pressed={!q && categoryFilter === g.id} onClick={() => { onSearchQueryChange(''); onCategoryFilterChange(g.id); }}
-            className={`h-11 px-3 text-[15px] whitespace-nowrap border-b-2 cursor-pointer ${!q && categoryFilter === g.id ? 'border-[#0f4c81] text-[#0f4c81] font-bold' : 'border-transparent text-slate-600 hover:text-slate-900'}`}>{g.tab}</button>
+            className="tab-mau" style={color(g.mau)}>{g.tab}</button>
         ))}
       </div>
 
       {groups.map(g => (
-        <section key={g.id} className="mt-8">
-          <h2 className="text-lg font-bold">{g.title}</h2>
-          {g.note && <p className="text-[15px] text-slate-600">{g.note}</p>}
-          <ul className={`mt-3 grid gap-x-10 sm:grid-cols-2 ${g.rows ? 'lg:grid-cols-3' : ''}`}>
-            {g.items.map(a => (
-              <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 border-b border-slate-200 min-w-0">
-                <span className="min-w-0">
-                  <span className="font-semibold">{nameOf(a)}</span>
-                  {!g.rows && isFree(a) && g.id !== 'HOC_SINH' && <span className="ml-2 text-sm text-emerald-800">Miễn phí</span>}
-                  {!g.rows && <span className="block text-sm text-slate-600">{NAMES[a.id]?.[1] || a.description}</span>}
+        <section key={g.id} className="mt-7">
+          <div className="thanh-muc" style={color(g.mau)}>
+            <h2 className="text-xl sm:text-2xl font-extrabold">{g.title}</h2>
+            {g.note && <p className="text-base text-white">{g.note}</p>}
+          </div>
+          <ul className={`hop-muc grid gap-x-10 sm:grid-cols-2 ${g.rows ? 'lg:grid-cols-3' : ''}`}>
+            {g.items.map((a, i) => (
+              <li key={a.id} className="flex items-center justify-between gap-3 py-3 border-b border-[#e2eaf8] min-w-0">
+                <span className="flex items-center gap-3 min-w-0">
+                  <span className="so-to" style={color(g.mau)} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0">
+                    <span className="font-bold text-lg leading-snug text-[#10245c]">{nameOf(a)}</span>
+                    {!g.rows && isFree(a) && g.id !== 'HOC_SINH' && <span className="ml-2 text-base font-bold text-emerald-800">Miễn phí</span>}
+                    {!g.rows && <span className="block text-base text-slate-700">{NAMES[a.id]?.[1] || a.description}</span>}
+                  </span>
                 </span>
-                {actions(a)}
+                {actions(a, g.mau)}
               </li>
             ))}
           </ul>
         </section>
       ))}
-      {!groups.length && <p className="py-12 text-slate-600">Không có công cụ nào khớp “{searchQuery}”. <button type="button" onClick={() => onSearchQueryChange('')} className="text-[#0f4c81] font-semibold underline cursor-pointer">Xem tất cả</button></p>}
+      {!groups.length && <p className="py-12 text-slate-700 text-lg">Không có công cụ nào khớp “{searchQuery}”. <button type="button" onClick={() => onSearchQueryChange('')} className="text-[#1d4ed8] font-bold underline cursor-pointer">Xem tất cả</button></p>}
 
-      <section className="mt-12 rounded-xl bg-white border border-slate-200 p-5">
-        <h2 className="text-lg font-bold">Dùng lâu dài</h2>
-        <p className="mt-1 text-slate-600 max-w-[75ch]">Tải bản cài về máy, giải nén bằng mật khẩu <b className="text-slate-900">123</b>, rồi gửi mã máy để kích hoạt. Cần giúp thì nhắn Zalo <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-[#0f4c81] font-semibold hover:underline">{BRAND.phone}</a>.</p>
-        <button type="button" onClick={() => onOpenAuthModal('teacher')} className="mt-3 h-11 px-5 rounded-lg bg-[#0f4c81] text-white font-semibold hover:bg-[#0b3a63] cursor-pointer">Đăng ký, kích hoạt</button>
+      <section className="mt-12 rounded-2xl bg-white border-2 border-[#1d4ed8] p-5">
+        <h2 className="text-xl font-extrabold text-[#10245c]">Dùng lâu dài</h2>
+        <p className="mt-1 text-lg text-slate-700 max-w-[75ch]">Tải bản cài về máy, giải nén bằng mật khẩu <b className="text-slate-900">123</b>, rồi gửi mã máy để kích hoạt. Cần giúp thì nhắn Zalo <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-[#1d4ed8] font-bold hover:underline">{BRAND.phone}</a>.</p>
+        <button type="button" onClick={() => onOpenAuthModal('teacher')} className="nut-chinh mt-3">Đăng ký, kích hoạt</button>
       </section>
     </div>
   );

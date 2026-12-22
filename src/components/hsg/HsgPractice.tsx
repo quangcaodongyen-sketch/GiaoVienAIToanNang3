@@ -71,18 +71,18 @@ export const HsgPractice: React.FC<Props> = ({ file, unitId, unitTitle, setIndex
 
   return (
     <div ref={top} className="max-w-[860px] mx-auto scroll-mt-4">
-      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0f4c81] min-h-[44px]"><ArrowLeft className="w-4 h-4" /> {unitTitle}</button>
-      {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được bài. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white font-bold">Tải lại</button></div>}
+      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-lg font-bold text-[#1d4ed8] min-h-[44px]"><ArrowLeft className="w-5 h-5" /> {unitTitle}</button>
+      {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được bài. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">Tải lại</button></div>}
       {!data && !error && <p className="py-10 text-center text-[#52606d]">Đang mở bài…</p>}
       {set && (
         <>
-          <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">{set.title}</h2>
+          <h2 className="text-2xl sm:text-3xl font-black leading-snug text-[#10245c]">{set.title}</h2>
           {set.intro && <div className="hsgx mt-2 [&_table]:block [&_table]:overflow-x-auto" dangerouslySetInnerHTML={{ __html: set.intro }} />}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 my-4 text-sm">
             {graded > 0
               ? <span className="font-bold tabular-nums">Đã làm {answered}/{graded} câu, đúng {ok}{answered > 0 && ` (${vn(score10(ok, answered))} điểm)`}</span>
               : <span className="text-[#92400e] font-semibold">Bản gốc của bài này không kèm đáp án. Em làm rồi đưa thầy chữa; câu trả lời vẫn được lưu lại.</span>}
-            {vals.length > 0 && <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 font-bold text-[#0f4c81] min-h-[40px]"><RotateCcw className="w-4 h-4" /> Làm lại từ đầu</button>}
+            {vals.length > 0 && <button type="button" onClick={reset} className="inline-flex items-center gap-1.5 font-bold text-[#1d4ed8] min-h-[40px]"><RotateCcw className="w-4 h-4" /> Làm lại từ đầu</button>}
           </div>
           <div className="space-y-4">
             {items.slice(page * PER, page * PER + PER).map((it, k) => <Item key={`${pid}-${page * PER + k}`} it={it} saved={st.d[page * PER + k]} onAnswer={(u, s) => answer(page * PER + k, u, s)} />)}
@@ -92,7 +92,7 @@ export const HsgPractice: React.FC<Props> = ({ file, unitId, unitTitle, setIndex
             {pages > 1 && <select aria-label="Chọn nhóm câu" value={page} onChange={e => go(+e.target.value)} className="min-h-[44px] rounded-xl border border-[#c9d6e4] bg-white px-3 font-bold tabular-nums">
               {Array.from({ length: pages }, (_, p) => <option key={p} value={p}>Câu {items[p * PER].n}–{items[Math.min(items.length, p * PER + PER) - 1].n}</option>)}
             </select>}
-            <button type="button" disabled={page >= pages - 1} onClick={() => go(page + 1)} className="px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white font-bold disabled:opacity-40 inline-flex items-center gap-1">Tiếp <ChevronRight className="w-4 h-4" /></button>
+            <button type="button" disabled={page >= pages - 1} onClick={() => go(page + 1)} className="px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold disabled:opacity-40 inline-flex items-center gap-1">Tiếp <ChevronRight className="w-4 h-4" /></button>
           </nav>
         </>
       )}
@@ -109,8 +109,8 @@ export const Item: React.FC<{ it: HsgItem; saved?: [string, 0 | 1 | 2]; onAnswer
   return (
     <div>
       {it.h && <div className="hsgx font-bold mt-6 mb-2" dangerouslySetInnerHTML={{ __html: it.h }} />}
-      <div className="hsgx rounded-2xl bg-white border border-[#dbe4ee] p-4 sm:p-5">
-        <div className="qs flex gap-1"><span className="qn">{it.n}.</span><div className="min-w-0" dangerouslySetInnerHTML={{ __html: it.q }} /></div>
+      <div className="hsgx rounded-2xl bg-white border-2 border-[#dbe6fa] p-4 sm:p-5">
+        <div className="qs flex gap-1"><span className="qn">{it.n}</span><div className="min-w-0" dangerouslySetInnerHTML={{ __html: it.q }} /></div>
         {it.o ? (
           <div className={`ops ${cols}`}>
             {it.o.map(([L, t]) => {
@@ -122,7 +122,7 @@ export const Item: React.FC<{ it: HsgItem; saved?: [string, 0 | 1 | 2]; onAnswer
         ) : (
           <form className="flex flex-wrap gap-2" onSubmit={e => { e.preventDefault(); if (text.trim()) onAnswer(text); }}>
             <input className={`in w flex-1 ${lock ? ['no', 'ok', 'soat'][saved![1]] : ''}`} style={{ minWidth: 200 }} value={text} disabled={lock} onChange={e => setText(e.target.value)} aria-label={`Câu ${it.n}`} autoComplete="off" autoCapitalize="off" spellCheck={false} />
-            {!lock && <button type="submit" className="px-4 min-h-[44px] rounded-xl bg-[#0f4c81] text-white font-bold">{it.a ? 'Kiểm tra' : 'Lưu'}</button>}
+            {!lock && <button type="submit" className="px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">{it.a ? 'Kiểm tra' : 'Lưu'}</button>}
           </form>
         )}
         {lock && (
@@ -131,10 +131,10 @@ export const Item: React.FC<{ it: HsgItem; saved?: [string, 0 | 1 | 2]; onAnswer
               {saved![1] === 1 ? <>✓ Đúng{!it.o && <>. Đáp án: <b>{it.a}</b></>}</> : saved![1] === 0 ? <>✗ Chưa đúng. Đáp án: <b>{it.a}</b></>
                 : <>Đáp án gợi ý: <b>{it.a}</b>. Em so với câu của mình: <button type="button" onClick={() => onAnswer(text, 1)}>Em đúng</button><button type="button" onClick={() => onAnswer(text, 0)}>Em sai</button></>}
             </div>
-            {it.e && <details className="mt-1.5" open={saved![1] !== 1}><summary className="cursor-pointer font-bold text-[#0f4c81] py-1">Lời giải</summary><div className="mt-1 text-[.95em]" dangerouslySetInnerHTML={{ __html: it.e }} /></details>}
+            {it.e && <details className="mt-1.5" open={saved![1] !== 1}><summary className="cursor-pointer font-bold text-[#1d4ed8] py-1">Lời giải</summary><div className="mt-1 text-[.95em]" dangerouslySetInnerHTML={{ __html: it.e }} /></details>}
           </div>
         )}
-        {saved && !it.a && it.e && <details className="mt-2"><summary className="cursor-pointer font-bold text-[#0f4c81] py-1">Xem lời giải để tự đối chiếu</summary><div className="mt-1 text-[.95em]" dangerouslySetInnerHTML={{ __html: it.e }} /></details>}
+        {saved && !it.a && it.e && <details className="mt-2"><summary className="cursor-pointer font-bold text-[#1d4ed8] py-1">Xem lời giải để tự đối chiếu</summary><div className="mt-1 text-[.95em]" dangerouslySetInnerHTML={{ __html: it.e }} /></details>}
       </div>
     </div>
   );

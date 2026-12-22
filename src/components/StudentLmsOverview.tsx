@@ -25,11 +25,11 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
   const done = (n: number, unit: string) => (n ? `Đã làm ${n} ${unit}` : 'Chưa làm');
 
   const work = [
-    { name: 'Từ vựng', note: 'Thẻ nhớ, nghe, gõ từ theo từng Unit', stat: student?.vocabUnitsCompletedCount ? `Đã xong ${student.vocabUnitsCompletedCount} Unit` : 'Chưa bắt đầu', go: onGoVocab },
-    { name: `Đề cương Tiếng Anh ${grade}`, note: 'Lý thuyết, nghe, trắc nghiệm, viết', stat: '', go: onGoDecuong },
-    { name: 'Làm đề kiểm tra', note: 'Chấm điểm ngay, có giải thích', stat: done(count(['gk_ck_exam', 'online_quiz']), 'bài'), go: onGoExam },
-    { name: 'Trò chơi luyện tập', note: 'Thử thách mỗi ngày, đua 60 giây, leo núi, ghép cặp', stat: '', go: onGoGames },
-    { name: 'Ôn thi học sinh giỏi', note: 'Lộ trình 20 tuần, chuyên đề và 94 đề', stat: done(count(['hsg_exam', 'hsg_practice']), 'bài'), go: onGoHsg },
+    { name: 'Từ vựng', mau: '#0f766e', note: 'Thẻ nhớ, nghe, gõ từ theo từng Unit', stat: student?.vocabUnitsCompletedCount ? `Đã xong ${student.vocabUnitsCompletedCount} Unit` : 'Chưa bắt đầu', go: onGoVocab },
+    { name: `Đề cương Tiếng Anh ${grade}`, mau: '#6d28d9', note: 'Lý thuyết, nghe, trắc nghiệm, viết', stat: '', go: onGoDecuong },
+    { name: 'Làm đề kiểm tra', mau: '#c2410c', note: 'Chấm điểm ngay, có giải thích', stat: done(count(['gk_ck_exam', 'online_quiz']), 'bài'), go: onGoExam },
+    { name: 'Trò chơi luyện tập', mau: '#be185d', note: 'Thử thách mỗi ngày, đua 60 giây, leo núi, ghép cặp', stat: '', go: onGoGames },
+    { name: 'Ôn thi học sinh giỏi', mau: '#b91c1c', note: 'Lộ trình 20 tuần, chuyên đề và 94 đề', stat: done(count(['hsg_exam', 'hsg_practice']), 'bài'), go: onGoHsg },
   ];
   const first = student?.studyTrack === 'hsg' ? 4 : 0;
   const list = [work[first], ...work.filter((_, i) => i !== first)];
@@ -37,21 +37,22 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
   return (
     <div className="space-y-8 text-slate-900">
       <div>
-        <h2 className="text-2xl font-bold">Chào {student?.name || 'thầy'}</h2>
-        <p className="text-slate-600">{student ? (today ? `Hôm nay em đã học ${today} phút.` : 'Hôm nay em chưa học. Chọn một mục để bắt đầu.') : 'Đang xem với quyền quản trị.'}</p>
+        <h2 className="text-2xl sm:text-3xl font-black text-[#10245c]">Chào {student?.name || 'thầy'}</h2>
+        <p className="text-lg text-[#334155]">{student ? (today ? `Hôm nay em đã học ${today} phút.` : 'Hôm nay em chưa học. Chọn một mục để bắt đầu.') : 'Đang xem với quyền quản trị.'}</p>
       </div>
 
-      <ul className="rounded-xl bg-white border border-slate-200 divide-y divide-slate-200">
+      <ul className="space-y-3">
         {list.map((w, i) => (
           <li key={w.name}>
-            <button type="button" onClick={w.go} className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 text-left hover:bg-slate-50 cursor-pointer">
+            <button type="button" onClick={w.go} style={{ borderColor: w.mau }} className="w-full flex items-center gap-3 sm:gap-4 rounded-2xl bg-white border-2 border-l-[10px] px-3 sm:px-5 py-4 text-left hover:shadow-lg cursor-pointer">
+              <span className="so-to !text-[30px]" style={{ '--c': w.mau } as React.CSSProperties} aria-hidden="true">{pad(i + 1)}</span>
               <span className="min-w-0 flex-1">
-                <span className="block font-bold text-[17px]">{w.name}</span>
-                <span className="block text-[15px] text-slate-600">{w.note}</span>
-                {w.stat && <span className="block sm:hidden text-sm text-slate-600 mt-0.5">{w.stat}</span>}
+                <span className="block font-extrabold text-xl leading-snug text-[#10245c]">{w.name}</span>
+                <span className="block text-base text-[#334155]">{w.note}</span>
+                {w.stat && <span className="block sm:hidden text-base font-bold mt-0.5" style={{ color: w.mau }}>{w.stat}</span>}
               </span>
-              {w.stat && <span className="hidden sm:block text-[15px] text-slate-600 whitespace-nowrap">{w.stat}</span>}
-              {i === 0 ? <span className="h-10 px-4 rounded-lg bg-[#0f4c81] text-white font-semibold text-[15px] inline-flex items-center whitespace-nowrap">Vào học</span> : <ChevronRight className="w-5 h-5 text-slate-500 shrink-0" />}
+              {w.stat && <span className="hidden sm:block text-base font-bold whitespace-nowrap" style={{ color: w.mau }}>{w.stat}</span>}
+              {i === 0 ? <span style={{ background: w.mau }} className="h-12 px-4 rounded-xl text-white font-extrabold text-lg inline-flex items-center whitespace-nowrap">Vào học</span> : <ChevronRight className="w-7 h-7 shrink-0" style={{ color: w.mau }} />}
             </button>
           </li>
         ))}
@@ -60,8 +61,8 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
       {recent.length > 0 && (
         <section>
           <div className="flex items-baseline justify-between gap-3 mb-2">
-            <h3 className="text-lg font-bold">Bài làm gần đây</h3>
-            <button type="button" onClick={onGoResults} className="min-h-[36px] text-[15px] font-semibold text-[#0f4c81] hover:underline cursor-pointer">Xem tất cả</button>
+            <h3 className="text-xl font-extrabold text-[#10245c]">Bài làm gần đây</h3>
+            <button type="button" onClick={onGoResults} className="min-h-[36px] text-[15px] font-semibold text-[#1d4ed8] hover:underline cursor-pointer">Xem tất cả</button>
           </div>
           <ul className="rounded-xl bg-white border border-slate-200 divide-y divide-slate-200">
             {recent.slice(0, 3).map(s => (
