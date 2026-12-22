@@ -467,7 +467,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
             <h3 className="text-sm font-black text-slate-800 dark:text-white">
               {currentStudent ? `${currentStudent.name} (Lớp ${currentStudent.className})` : 'Chào em! Hãy đăng bài trao đổi bài tập cùng các bạn nhé'}
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               {currentStudent ? 'Chia sẻ câu hỏi, ảnh chụp bài tập hoặc ý kiến học tập' : 'Vui lòng vào học với Tên và Lớp để đăng bài'}
             </p>
           </div>
@@ -535,7 +535,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                 <span>{isCompressing ? 'Đang nén ảnh...' : 'Đính kèm ảnh'}</span>
               </label>
 
-              <span className="text-[11px] text-slate-400 hidden sm:inline">
+              <span className="text-[11px] text-slate-600 hidden sm:inline">
                 (Ảnh bài tập, sơ đồ tư duy, bảng từ vựng...)
               </span>
             </div>
@@ -557,7 +557,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
           <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-2">
             <div className="text-4xl">📝</div>
             <h4 className="text-base font-bold text-slate-700 dark:text-slate-300">Chưa có bài viết nào</h4>
-            <p className="text-xs text-slate-400">Hãy là người đầu tiên đặt câu hỏi và chia sẻ cùng các bạn nhé!</p>
+            <p className="text-xs text-slate-600">Hãy là người đầu tiên đặt câu hỏi và chia sẻ cùng các bạn nhé!</p>
           </div>
         ) : (
           posts.map(post => {
@@ -660,7 +660,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-0.5">
+                      <div className="flex items-center gap-2 text-[11px] text-slate-600 mt-0.5">
                         <Clock className="w-3 h-3" />
                         <span>{new Date(post.createdAt).toLocaleDateString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}</span>
                       </div>
@@ -673,7 +673,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                       <button
                         type="button"
                         onClick={() => handleDeletePost(post.id)}
-                        className="p-1.5 rounded-xl hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition cursor-pointer"
+                        className="p-1.5 rounded-xl hover:bg-rose-50 text-slate-600 hover:text-rose-600 transition cursor-pointer"
                         title="Xóa bài viết này"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -683,7 +683,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setReportModalPostId(post.id)}
-                        className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-amber-600 transition cursor-pointer"
+                        className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-amber-600 transition cursor-pointer"
                         title="Báo cáo vi phạm cho Giáo viên"
                       >
                         <Flag className="w-4 h-4" />
@@ -748,12 +748,12 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                         </span>
                       </>
                     ) : (
-                      <span className="text-slate-400 italic">Hãy là người đầu tiên thả tim!</span>
+                      <span className="text-slate-600 italic">Hãy là người đầu tiên thả tim!</span>
                     )}
                   </div>
 
                   {/* Số lượt bình luận */}
-                  <div className="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-1 font-bold text-slate-600 dark:text-slate-600">
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>{(post.comments || []).length} bình luận</span>
                   </div>
@@ -767,7 +767,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                       <button 
                         type="button" 
                         onClick={() => setReactionUsersModalPostId(null)}
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-slate-600 hover:text-slate-600"
                       >
                         ✕
                       </button>
@@ -778,9 +778,9 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                         return (
                           <div key={stuId} className="flex items-center justify-between text-[11px]">
                             <span className="font-bold text-slate-800 dark:text-slate-200">
-                              {rConf.emoji} {rec.studentName} <span className="text-slate-400 font-normal">({rec.studentClass})</span>
+                              {rConf.emoji} {rec.studentName} <span className="text-slate-600 font-normal">({rec.studentClass})</span>
                             </span>
-                            <span className="text-slate-400">{rec.time}</span>
+                            <span className="text-slate-600">{rec.time}</span>
                           </div>
                         );
                       })}
@@ -828,7 +828,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                       className={`flex items-center gap-1.5 transition cursor-pointer px-4 py-2 rounded-xl text-xs font-bold ${
                         activeReactionConfig
                           ? `${activeReactionConfig.badgeBg} font-black shadow-xs`
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          : 'text-slate-600 dark:text-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       {activeReactionConfig ? (
@@ -849,7 +849,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setHoveredReactionPostId(hoveredReactionPostId === post.id ? null : post.id)}
-                    className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 text-xs font-bold transition cursor-pointer"
+                    className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 text-xs font-bold transition cursor-pointer"
                     title="Chọn biểu cảm khác"
                   >
                     <Smile className="w-4 h-4 text-amber-500" />
@@ -880,15 +880,15 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                                   <strong className="text-slate-900 dark:text-white font-bold">
                                     {cmt.authorId === 'admin-dinh-thanh' ? cmt.authorName : maskStudentPublicName(cmt.authorName, cmt.authorId)}
                                   </strong>
-                                  <span className="text-[10px] text-slate-400">({cmt.authorClass})</span>
+                                  <span className="text-[10px] text-slate-600">({cmt.authorClass})</span>
                                 </div>
-                                <div className="flex items-center gap-2 text-[10px] text-slate-400">
+                                <div className="flex items-center gap-2 text-[10px] text-slate-600">
                                   <span>{new Date(cmt.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>
                                   {canDeleteCmt && (
                                     <button
                                       type="button"
                                       onClick={() => handleDeleteComment(post.id, cmt.id)}
-                                      className="text-slate-400 hover:text-rose-600 transition cursor-pointer p-0.5"
+                                      className="text-slate-600 hover:text-rose-600 transition cursor-pointer p-0.5"
                                       title="Xóa bình luận này"
                                     >
                                       <Trash2 className="w-3 h-3" />
@@ -920,7 +920,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                                   type="button"
                                   onClick={() => handleLikeComment(post.id, cmt.id)}
                                   className={`flex items-center gap-1 transition cursor-pointer ${
-                                    hasLikedCmt ? 'text-rose-600 font-black' : 'text-slate-400 hover:text-rose-600'
+                                    hasLikedCmt ? 'text-rose-600 font-black' : 'text-slate-600 hover:text-rose-600'
                                   }`}
                                 >
                                   <Heart className={`w-3 h-3 ${hasLikedCmt ? 'fill-rose-600' : ''}`} />
@@ -936,7 +936,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
 
                   {/* STICKERS / BÌNH LUẬN MẪU TÍCH CỰC ĐỂ HỌC SINH CHỌN NHANH */}
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px]">
-                    <span className="text-slate-400 shrink-0 font-bold">Gợi ý nhanh:</span>
+                    <span className="text-slate-600 shrink-0 font-bold">Gợi ý nhanh:</span>
                     {QUICK_FEEDBACK_STICKERS.map((st, sIdx) => (
                       <button
                         key={sIdx}

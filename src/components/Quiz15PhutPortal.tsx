@@ -578,14 +578,14 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
         )}
 
         {/* 3D Podium Question Header */}
-        <div className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-6 bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#312e81] text-white shadow-xl border-t-2 border-white/25 border-b-[6px] border-blue-950 overflow-hidden">
+        <div className="relative rounded-2xl sm:rounded-3xl p-4 sm:p-6 bg-gradient-to-r from-white via-[#1d4ed8] to-sky-100 text-slate-900 shadow-xl border-t-2 border-sky-200 border-b-[6px] border-blue-950 overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
           <div className="flex items-center justify-between gap-2 mb-3 relative z-10 flex-wrap">
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-md border-b-2 border-orange-700">
                 CÂU {q.num} / 20
               </span>
-              <span className="text-[11px] px-2.5 py-1 rounded-xl bg-white/15 text-sky-100 font-bold border border-white/20">
+              <span className="text-[11px] px-2.5 py-1 rounded-xl bg-sky-100 text-slate-600 font-bold border border-sky-200">
                 {q.part === 1 ? 'Part I: Vocabulary & Comm.' : 'Part II: Grammar & Reading'}
               </span>
               <span className={`text-[11px] px-2.5 py-1 rounded-xl font-bold border ${lvlInfo.cls}`}>
@@ -597,10 +597,10 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
               <button
                 type="button"
                 onClick={() => speakEnglish(q.question)}
-                className="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-cyan-100 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 border border-white/20"
+                className="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-100 active:scale-95 text-slate-600 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 border border-sky-200"
                 title="Nghe đọc câu hỏi bằng giọng bản xứ"
               >
-                <Volume2 className="w-4 h-4 text-cyan-300" />
+                <Volume2 className="w-4 h-4 text-blue-700" />
                 <span className="hidden sm:inline">Nghe câu</span>
               </button>
 
@@ -621,7 +621,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
           </div>
 
           <div className="relative z-10">
-            <h3 className={`${getQuestionSizeClass()} text-white tracking-tight leading-relaxed drop-shadow-xs`}>
+            <h3 className={`${getQuestionSizeClass()} text-slate-900 tracking-tight leading-relaxed drop-shadow-xs`}>
               {q.question}
             </h3>
           </div>
@@ -965,11 +965,11 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
 
           {/* RESULT BANNER AFTER SUBMISSION */}
           {isSubmitted && submittedResult && (
-            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#312e81] text-white shadow-2xl border-2 border-blue-400 animate-fadeIn space-y-5">
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-white via-[#1d4ed8] to-sky-100 text-slate-900 shadow-2xl border-2 border-blue-400 animate-fadeIn space-y-5">
               <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="space-y-2 text-center md:text-left">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/35 text-xs font-black uppercase">
-                    <Trophy className="w-4 h-4 text-amber-300" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-400/20 text-emerald-700 border border-emerald-400/35 text-xs font-black uppercase">
+                    <Trophy className="w-4 h-4 text-amber-800" />
                     <span>Kết Quả Đề 15 Phút • Mã {activeExam.code}</span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-black">
@@ -983,36 +983,36 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                       ? '🥉 ĐẠT MỨC TRUNG BÌNH!'
                       : '💪 CỐ GẮNG HƠN Ở MÃ ĐỀ SAU NHÉ!'}
                   </h2>
-                  <p className="text-sm text-blue-100 max-w-xl">
+                  <p className="text-sm text-slate-600 max-w-xl">
                     Các em học sinh thân mến ! Em đã hoàn thành <strong>Mã đề {activeExam.code}</strong> ({activeExam.unitTitle} - Lớp {activeExam.grade}).
                     {bestStreak >= 3 ? ` Chuỗi trả lời đúng liên tiếp tốt nhất: ${bestStreak} câu!` : ''}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-5 bg-white/10 p-5 rounded-3xl border border-white/20 backdrop-blur-md shrink-0">
+                <div className="flex items-center gap-5 bg-sky-100 p-5 rounded-3xl border border-sky-200 backdrop-blur-md shrink-0">
                   <div className="text-center">
-                    <span className="text-xs font-bold text-blue-200 uppercase block">Điểm số</span>
-                    <span className="text-4xl sm:text-5xl font-black text-amber-300 font-mono">
+                    <span className="text-xs font-bold text-slate-600 uppercase block">Điểm số</span>
+                    <span className="text-4xl sm:text-5xl font-black text-amber-800 font-mono">
                       {submittedResult.score}
                     </span>
-                    <span className="text-xs text-blue-200 block font-bold">/ 10 điểm</span>
+                    <span className="text-xs text-slate-600 block font-bold">/ 10 điểm</span>
                   </div>
-                  <div className="w-px h-14 bg-white/20" />
+                  <div className="w-px h-14 bg-sky-100" />
                   <div className="space-y-1 text-xs sm:text-sm font-bold">
-                    <div className="text-emerald-300 flex items-center gap-1.5">
+                    <div className="text-emerald-700 flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Đúng: {submittedResult.correctCount}/20</span>
                     </div>
-                    <div className="text-rose-300 flex items-center gap-1.5">
+                    <div className="text-rose-700 flex items-center gap-1.5">
                       <XCircle className="w-4 h-4" />
                       <span>Sai: {20 - submittedResult.correctCount}</span>
                     </div>
-                    <div className="text-cyan-200 font-mono">⏱ {formatTime(submittedResult.timeSpentSeconds)}</div>
+                    <div className="text-slate-600 font-mono">⏱ {formatTime(submittedResult.timeSpentSeconds)}</div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/15">
+              <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-sky-200">
                 <button
                   type="button"
                   onClick={() => startExam(activeExam, playMode)}
@@ -1049,7 +1049,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveExam(null)}
-                  className="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm cursor-pointer border border-white/25"
+                  className="px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-100 text-slate-900 font-bold text-xs sm:text-sm cursor-pointer border border-sky-200"
                 >
                   Về bảng 50 mã đề
                 </button>
@@ -1161,7 +1161,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
            ================================================================= */
         <div className="space-y-5 animate-fadeIn">
           {/* HERO HEADER BANNER */}
-          <div className="bg-gradient-to-r from-[#0f294a] via-[#173e75] to-[#1e3a8a] rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-sky-400/35 relative overflow-hidden">
+          <div className="bg-gradient-to-r from-white via-sky-50 to-sky-100 rounded-3xl p-5 sm:p-6 text-slate-900 shadow-xl border border-sky-200 relative overflow-hidden">
             <div className="absolute -top-12 -right-12 w-56 h-56 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-2">
@@ -1170,7 +1170,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                     <button
                       type="button"
                       onClick={onBackHome}
-                      className="px-3 py-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1 cursor-pointer border border-white/25"
+                      className="px-3 py-1 rounded-xl bg-sky-100 hover:bg-sky-100 text-slate-900 text-xs font-bold flex items-center gap-1 cursor-pointer border border-sky-200"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Trang chủ</span>
@@ -1179,7 +1179,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                   <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wide shadow">
                     ⚡ MỖI KHỐI 50 MÃ ĐỀ ĐỘC LẬP • CHUẨN BGD&amp;ĐT
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/35 text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-700 border border-emerald-300/35 text-xs font-bold">
                     48 Units × 50 Mã = 2.400 Đề
                   </span>
                 </div>
@@ -1187,7 +1187,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight">
                   KHO ĐỀ KIỂM TRA 15 PHÚT TIẾNG ANH THCS (GLOBAL SUCCESS)
                 </h1>
-                <p className="text-xs sm:text-sm text-blue-100 max-w-3xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
                   Các em học sinh thân mến ! Mỗi Unit đều có sẵn <strong>50 mã đề 15 phút độc lập</strong> (20 câu trắc nghiệm A, B, C chuẩn mực).
                   Có thể <strong>làm bài online sôi động</strong> ngay trên web hoặc <strong>tải về file Word (.docx) chuẩn mẫu 3 trang</strong> (kèm Phiếu TLTN &amp; Bảng đáp án).
                 </p>
@@ -1206,10 +1206,10 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
             </div>
 
             {/* GRADE SELECTOR TABS */}
-            <div className="relative z-10 mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+            <div className="relative z-10 mt-5 pt-4 border-t border-sky-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-black text-sky-200 uppercase flex items-center gap-1.5 mr-1">
-                  <GraduationCap className="w-4 h-4 text-sky-300" />
+                <span className="text-xs font-black text-slate-600 uppercase flex items-center gap-1.5 mr-1">
+                  <GraduationCap className="w-4 h-4 text-blue-700" />
                   <span>1. Chọn Khối Lớp:</span>
                 </span>
                 {[6, 7, 8, 9].map((g) => {
@@ -1225,12 +1225,12 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                       className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2 ${
                         active
                           ? 'bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 shadow-lg scale-105'
-                          : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+                          : 'bg-sky-100 hover:bg-sky-100 text-slate-900 border border-sky-200'
                       }`}
                     >
                       <span>Tiếng Anh {g}</span>
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-bold ${
-                        active ? 'bg-slate-950/15 text-slate-950' : 'bg-black/25 text-sky-200'
+                        active ? 'bg-white text-slate-950' : 'bg-sky-100 text-sky-800'
                       }`}>
                         {g}01–{g}50
                       </span>
@@ -1239,7 +1239,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 })}
               </div>
 
-              <span className="text-[11px] text-sky-200 font-medium italic">
+              <span className="text-[11px] text-slate-600 font-medium italic">
                 Công cụ hỗ trợ, tham khảo dành cho giáo viên &amp; học sinh • Tác giả Đinh Thành (0915.213717)
               </span>
             </div>
@@ -1522,7 +1522,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                     <button
                       type="button"
                       onClick={handleDownloadAll50Docx}
-                      className="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                      className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-800 text-amber-800 font-black text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                     >
                       <Package className="w-4 h-4 shrink-0" />
                       <span>Tải Trọn Bộ 50 Mã Đề Unit {selectedUnit} (.docx + Bảng Đáp Án)</span>
@@ -1546,11 +1546,11 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
          ================================================================= */}
       {previewExam && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-          <div className="bg-slate-900 border border-blue-400/40 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+          <div className="bg-white border border-sky-200 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
             {/* Modal Header */}
-            <div className="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-3.5 bg-white border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h4 className="text-sm sm:text-base font-black text-white">
+                <h4 className="text-sm sm:text-base font-black text-slate-900">
                   👁️ XEM TRƯỚC CHUẨN MẪU A4 • MÃ ĐỀ {previewExam.code} (LỚP {previewExam.grade} - UNIT {previewExam.unitNumber})
                 </h4>
                 <p className="text-xs text-slate-400">
@@ -1578,7 +1578,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
             </div>
 
             {/* 3 Page Switch Tabs */}
-            <div className="px-5 py-2.5 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-2.5 bg-white border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 {[
                   { id: 1 as const, label: '📄 Trang 1: Đề 20 câu (1 mặt A4)' },
@@ -1603,7 +1603,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-600 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>In nhanh</span>

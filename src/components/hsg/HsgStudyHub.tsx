@@ -5,6 +5,9 @@ import {
 } from './hsgCore';
 import { HsgExamPlayer, HsgResult } from './HsgExamPlayer';
 import { HsgPractice } from './HsgPractice';
+import { StudyArcade } from './StudyArcade';
+import { hsgProgressService } from '../../services/hsgProgressService';
+import { studentGradebookService } from '../../services/studentGradebookService';
 import './hsg.css';
 
 /**
@@ -21,9 +24,9 @@ export interface HsgStudyHubProps {
   legacy?: React.ReactNode;
 }
 
-type Tab = 'lo-trinh' | 'de-cuong' | 'chuyen-de' | 'word-form' | 'de-8' | 'de-9' | 'so-loi' | 'tai-ve';
+type Tab = 'dau-truong' | 'lo-trinh' | 'de-cuong' | 'chuyen-de' | 'word-form' | 'de-8' | 'de-9' | 'so-loi' | 'tai-ve';
 const TABS: [Tab, string][] = [
-  ['lo-trinh', 'Lộ trình 20 tuần'], ['de-cuong', 'Đề cương'], ['chuyen-de', 'Chuyên đề'], ['word-form', 'Word form'],
+  ['lo-trinh', 'Lộ trình 20 tuần'], ['de-cuong', 'Đề cương'], ['chuyen-de', 'Chuyên đề'], ['word-form', 'Word form'], ['dau-truong', 'Đấu trường'],
   ['de-8', 'Đề HSG 8'], ['de-9', 'Đề HSG 9'], ['so-loi', 'Sổ lỗi sai'], ['tai-ve', 'Tải Word'],
 ];
 const LV: Record<HsgExamInfo['lv'], string> = { truong: 'Cấp trường', huyen: 'Cấp huyện, thành phố', tinh: 'Cấp tỉnh', luyen: 'Đề luyện' };
@@ -83,9 +86,39 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
   }, []);
 
   const record = useCallback((type: 'hsg_practice' | 'hsg_exam') => (r: HsgResult) => {
+    if (studentId) {
+      const snap = type === 'hsg_exam'
+        ? hsgProgressService.recordExamAttempt({ studentId, examId: r.title.slice(0, 60), examCode: /\] Đề (\d+)/.test(r.title) ? `HSG${r.grade}-${/\] Đề (\d+)/.exec(r.title)![1]}` : r.title.slice(0, 24), title: r.title, grade: r.grade, score10: r.score, score20: r.score * 2, correct: r.correct, total: r.total, timeSpentSeconds: r.seconds }).snapshot
+        : hsgProgressService.recordEntrySession({ studentId, module: 'hsg_practice', detail: `${r.title}: ${r.correct}/${r.total}`, durationDeltaSeconds: r.seconds });
+      studentGradebookService.syncHsgProgressSnapshot(studentId, snap);
+    }
     onRecordHsgSubmission?.({ testType: type, testTitle: r.title, grade: r.grade, correctCount: r.correct, totalQuestions: r.total, score: r.score, timeSpentSeconds: Math.max(30, r.seconds) });
     if (r.score >= 5) onPracticeReward?.(r.title, Math.max(5, Math.round(r.score * (type === 'hsg_exam' ? 3 : 2))));
-  }, [onRecordHsgSubmission, onPracticeReward]);
+  }, [onRecordHsgSubmission, onPracticeReward, studentId]);
+
+  // Lấy tiến độ đã lưu trên máy chủ về máy này trước khi ghi thêm
+  useEffect(() => {
+    const stu = studentId ? studentGradebookService.getStudents().find(s => s.id === studentId) : undefined;
+    if (!stu || (!stu.hsgTopicProgress && !stu.hsgExamAttempts && !stu.activityTimeline)) return;
+    hsgProgressService.saveSnapshot(hsgProgressService.mergeSnapshots(hsgProgressService.loadSnapshot(studentId), { topics: stu.hsgTopicProgress, exams: stu.hsgExamAttempts, sessions: stu.activityTimeline, lastEnteredAt: stu.lastEnteredAt }));
+  }, [studentId]);
+
+  // Ghi thời gian học từng chuyên đề để thầy theo dõi (chỉ tính khi trang đang mở và em còn thao tác)
+  useEffect(() => {
+    const m = /^(cd|np|wf)-(\d\d)/.exec(bai);
+    const u = m && index?.[m[1] as Kind].find(x => x.id === m[2]);
+    if (!studentId || !m || !u) return;
+    let last = Date.now();
+    const touch = () => { last = Date.now(); };
+    const ev = ['pointerdown', 'pointermove', 'keydown', 'scroll'];
+    ev.forEach(e => window.addEventListener(e, touch, { passive: true }));
+    const t = window.setInterval(() => {
+      if (document.hidden || Date.now() - last > 60000) return;
+      const snap = hsgProgressService.addTopicStudyTime({ studentId, topicId: `${m[1]}-${m[2]}`, topicTitle: unitName(m[1] as Kind, u), grade: 9, deltaSeconds: 30, markStudiedIfAboveSeconds: 120 });
+      studentGradebookService.syncHsgProgressSnapshot(studentId, snap);
+    }, 30000);
+    return () => { window.clearInterval(t); ev.forEach(e => window.removeEventListener(e, touch)); };
+  }, [bai.split('~')[0], index, studentId]);
 
   if (old && legacy) {
     return (
@@ -113,6 +146,7 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
     else if (tab === 'chuyen-de') body = <Units index={index} progress={progress} open={open} />;
     else if (tab === 'word-form') body = <UnitList title="Word form" note="Ba bộ từ dễ đến khó. Gõ dạng đúng của từ in hoa, bấm Enter để kiểm tra." kind="wf" units={index.wf} progress={progress} open={open} />;
     else if (tab === 'de-8' || tab === 'de-9') body = <Exams key={tab} grade={tab === 'de-8' ? 8 : 9} list={index.exams} audio={audio} progress={progress} open={open} />;
+    else if (tab === 'dau-truong') body = <StudyArcade mode="hsg" studentId={studentId} progress={progress} onResult={record('hsg_practice')} />;
     else if (tab === 'so-loi') body = <Mistakes progress={progress} open={open} />;
     else body = <Files index={index} isTeacher={isTeacher} />;
   }

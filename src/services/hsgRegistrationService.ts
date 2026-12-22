@@ -37,7 +37,8 @@ function readLocalRegistrations(): HsgRegistrationRecord[] {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    // Đơn cũ đang chờ duyệt được mở luôn; chỉ đơn bị Admin khóa (REJECTED) mới chặn
+    return Array.isArray(parsed) ? parsed.map(r => (r?.status === 'PENDING' ? { ...r, status: 'APPROVED' } : r)) : [];
   } catch {
     return [];
   }
@@ -138,7 +139,7 @@ class HsgRegistrationService {
   }
 
   /**
-   * Học sinh gửi đơn đăng ký ôn thi HSG (trạng thái PENDING, chờ Admin xác nhận & duyệt)
+   * Học sinh gửi đơn đăng ký ôn thi HSG (được vào học ngay)
    */
   public async submitRegistration(params: {
     student?: StudentProfile | null;
@@ -169,10 +170,7 @@ class HsgRegistrationService {
         schoolName: params.schoolName?.trim() || existing.schoolName,
         phone: params.phone?.trim() || existing.phone,
         goalNote: params.goalNote?.trim() || existing.goalNote,
-        status: existing.status === 'APPROVED' ? 'APPROVED' : 'PENDING',
-        reviewedBy: existing.status === 'APPROVED' ? existing.reviewedBy : undefined,
-        reviewedAt: existing.status === 'APPROVED' ? existing.reviewedAt : undefined,
-        reviewNote: existing.status === 'APPROVED' ? existing.reviewNote : undefined,
+        status: existing.status,
         updatedAt: nowIso
       };
       const idx = list.findIndex(r => r.id === existing.id);
@@ -189,7 +187,7 @@ class HsgRegistrationService {
         schoolName: params.schoolName?.trim(),
         phone: params.phone?.trim(),
         goalNote: params.goalNote?.trim(),
-        status: 'PENDING',
+        status: 'APPROVED',
         createdAt: nowIso,
         updatedAt: nowIso
       };
@@ -334,8 +332,8 @@ class HsgRegistrationService {
     }
 
     const msgMap: Record<string, string> = {
-      APPROVED: '✅ Đã xác nhận & duyệt học sinh vào ôn thi HSG!',
-      REJECTED: '❌ Đã từ chối đơn đăng ký ôn thi HSG.',
+      APPROVED: '✅ Đã mở lại khu ôn thi HSG cho học sinh!',
+      REJECTED: '🔒 Đã khóa khu ôn thi HSG của học sinh này.',
       PENDING: '🔄 Đã chuyển đơn về trạng thái chờ duyệt.',
       DELETE: '🗑️ Đã xóa đơn đăng ký ôn thi HSG.'
     };

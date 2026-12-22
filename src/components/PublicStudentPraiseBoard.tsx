@@ -143,7 +143,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
     return list.map(c => c.className);
   }, [report.byClass, selectedGrade]);
 
-  const isPortal = variant === 'portal';
+  const isPortal = false; // giao diện sáng dùng chung cho cả hai nơi
 
   return (
     <section

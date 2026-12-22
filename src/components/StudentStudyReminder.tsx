@@ -171,20 +171,20 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
           {/* LƯỚI 3 NHIỆM VỤ HỌC TẬP CHÍNH - CHỮ TO RÕ RÀNG */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {/* NHIỆM VỤ 1: TỪ VỰNG UNIT 4-6 (LỘ TRÌNH MỚI CUỐI KỲ 1) */}
-            <div className="rounded-2xl bg-gradient-to-b from-emerald-950/80 to-teal-950/80 border-2 border-emerald-400/70 p-4 flex flex-col justify-between shadow-md hover:border-emerald-300 transition-all">
+            <div className="rounded-2xl bg-gradient-to-b from-white to-sky-100 border-2 border-emerald-400/70 p-4 flex flex-col justify-between shadow-md hover:border-emerald-300 transition-all">
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                  <span className="text-xs sm:text-sm font-black uppercase text-emerald-300 flex items-center gap-1">
+                  <span className="text-xs sm:text-sm font-black uppercase text-emerald-700 flex items-center gap-1">
                     <span>📚 Nhiệm vụ 1: Từ Vựng CK1</span>
                   </span>
-                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 border border-emerald-400/40">
                     +15đ / Bài
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-black text-white">
+                <h4 className="text-sm sm:text-base font-black text-slate-900">
                   Luyện Từ Vựng Unit 4 - Unit 6
                 </h4>
-                <p className="text-xs sm:text-sm text-blue-200/90 mt-1 line-clamp-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Trọng tâm kiểm tra Cuối kỳ 1. Nghe phát âm &amp; nhớ mặt từ siêu tốc.
                 </p>
 
@@ -192,28 +192,28 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   <button
                     type="button"
                     onClick={() => onGoToVocabUnit(4, grade)}
-                    className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-emerald-600/40 border-2 border-white/30 text-white text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
+                    className="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-emerald-600/40 border-2 border-sky-200 text-slate-900 text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
                   >
                     U4 ({unit4.wordCount} từ)
                   </button>
                   <button
                     type="button"
                     onClick={() => onGoToVocabUnit(5, grade)}
-                    className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-emerald-600/40 border-2 border-white/30 text-white text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
+                    className="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-emerald-600/40 border-2 border-sky-200 text-slate-900 text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
                   >
                     U5 ({unit5.wordCount} từ)
                   </button>
                   <button
                     type="button"
                     onClick={() => onGoToVocabUnit(6, grade)}
-                    className="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-emerald-600/40 border-2 border-white/30 text-white text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
+                    className="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-emerald-600/40 border-2 border-sky-200 text-slate-900 text-xs sm:text-sm font-black backdrop-blur-md transition cursor-pointer shadow-xs"
                   >
                     U6 ({unit6.wordCount} từ)
                   </button>
                 </div>
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-blue-500/20">
+              <div className="mt-3.5 pt-2.5 border-t border-sky-200">
                 <button
                   type="button"
                   onClick={() => onGoToVocabUnit(4, grade)}
@@ -227,25 +227,25 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
             </div>
 
             {/* NHIỆM VỤ 2: ĐỀ CƯƠNG ÔN TẬP */}
-            <div className="rounded-2xl bg-gradient-to-b from-teal-950/80 to-cyan-950/80 border-2 border-teal-400/70 p-4 flex flex-col justify-between shadow-md hover:border-teal-300 transition-all">
+            <div className="rounded-2xl bg-gradient-to-b from-white to-sky-100 border-2 border-sky-200 p-4 flex flex-col justify-between shadow-md hover:border-teal-300 transition-all">
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                  <span className="text-xs sm:text-sm font-black uppercase text-cyan-300 flex items-center gap-1">
+                  <span className="text-xs sm:text-sm font-black uppercase text-blue-700 flex items-center gap-1">
                     <span>📖 Nhiệm vụ 2: Đề Cương</span>
                   </span>
-                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">
+                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-cyan-500/20 text-slate-600 border border-sky-200">
                     Bám Sát SGK
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-black text-white">
+                <h4 className="text-sm sm:text-base font-black text-slate-900">
                   Đề Cương Ôn Tập Cuối Kỳ 1 Lớp {grade}
                 </h4>
-                <p className="text-xs sm:text-sm text-blue-200/90 mt-1 line-clamp-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Luyện chắc ngữ pháp Unit 4, 5, 6 &amp; bài tập trắc nghiệm cuối kỳ.
                 </p>
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-blue-500/20 flex items-center gap-2">
+              <div className="mt-3.5 pt-2.5 border-t border-sky-200 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onGoToDecuong}
@@ -258,35 +258,35 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                 <button
                   type="button"
                   onClick={onGoToLeaderboard}
-                  className="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-xs sm:text-sm transition cursor-pointer border border-amber-400/30 flex items-center gap-1"
+                  className="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 font-bold text-xs sm:text-sm transition cursor-pointer border border-amber-400/30 flex items-center gap-1"
                   title="Xem kết quả thi đua cá nhân, tổ và lớp"
                 >
-                  <Trophy className="w-4 h-4 text-amber-400" />
+                  <Trophy className="w-4 h-4 text-amber-800" />
                   <span>Bảng Vàng</span>
                 </button>
               </div>
             </div>
 
             {/* NHIỆM VỤ 3: THI THỬ ONLINE */}
-            <div className="rounded-2xl bg-gradient-to-b from-emerald-950/80 to-amber-950/80 border-2 border-amber-400/70 p-4 flex flex-col justify-between shadow-md hover:border-amber-300 transition-all">
+            <div className="rounded-2xl bg-gradient-to-b from-white to-amber-950/80 border-2 border-amber-400/70 p-4 flex flex-col justify-between shadow-md hover:border-amber-300 transition-all">
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
-                  <span className="text-xs sm:text-sm font-black uppercase text-amber-300 flex items-center gap-1">
+                  <span className="text-xs sm:text-sm font-black uppercase text-amber-800 flex items-center gap-1">
                     <span>✍️ Nhiệm vụ 3: Thi Thử</span>
                   </span>
-                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                  <span className="text-xs font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-800 border border-amber-400/40">
                     +30đ Thi Đua
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-black text-white">
+                <h4 className="text-sm sm:text-base font-black text-slate-900">
                   Kiểm Tra Thử Cuối Kỳ 1 Lớp {grade}
                 </h4>
-                <p className="text-xs sm:text-sm text-blue-200/90 mt-1 line-clamp-1">
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Chuẩn ma trận Bộ GD&amp;ĐT, tự động bấm giờ &amp; giải thích chi tiết.
                 </p>
               </div>
 
-              <div className="mt-3.5 pt-2.5 border-t border-blue-500/20 flex items-center gap-2">
+              <div className="mt-3.5 pt-2.5 border-t border-sky-200 flex items-center gap-2">
                 <button
                   type="button"
                   onClick={onGoToExam}
@@ -299,7 +299,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                 <button
                   type="button"
                   onClick={onGoToQuiz}
-                  className="px-2.5 py-2 rounded-xl bg-blue-900/60 hover:bg-blue-800 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer border border-blue-700/50"
+                  className="px-2.5 py-2 rounded-xl bg-white hover:bg-blue-800 text-slate-600 font-bold text-xs sm:text-sm transition cursor-pointer border border-sky-200"
                   title="Kiểm tra trắc nghiệm 5 phút nhanh"
                 >
                   KT 5 Phút
@@ -309,11 +309,11 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
           </div>
 
           {/* 3. CHIẾN THUẬT LÀM BÀI NHẮC NGẮN GỌN (TINH TÚY - CHỮ TO RÕ RÀNG) */}
-          <div className="p-3 rounded-xl bg-blue-950/60 border border-blue-400/30 text-xs sm:text-sm">
+          <div className="p-3 rounded-xl bg-white border border-sky-200 text-xs sm:text-sm">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <Lightbulb className="w-4 h-4 text-amber-300 shrink-0" />
-                <span className="text-xs sm:text-sm font-black text-amber-300 uppercase tracking-wide">
+                <Lightbulb className="w-4 h-4 text-amber-800 shrink-0" />
+                <span className="text-xs sm:text-sm font-black text-amber-800 uppercase tracking-wide">
                   Chiến Thuật Bỏ Túi Của Thầy Thành:
                 </span>
               </div>

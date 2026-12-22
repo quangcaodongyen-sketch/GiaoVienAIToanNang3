@@ -415,7 +415,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
             }`}
           >
             <Award className="w-3.5 h-3.5" />
-            <span>🏆 Duyệt Ôn Thi HSG</span>
+            <span>🏆 Học Sinh HSG</span>
             {hsgPendingCount > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse">
                 {hsgPendingCount}

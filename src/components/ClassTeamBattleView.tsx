@@ -139,7 +139,7 @@ export const ClassTeamBattleView: React.FC<ClassTeamBattleViewProps> = ({
   return (
     <div className="space-y-4">
       {/* 1. BANNER TIÊU ĐỀ SƯ PHẠM GỌN NHẸ */}
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-sky-950 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-sky-800/40 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-white via-sky-50 to-sky-100 text-slate-900 rounded-2xl p-4 sm:p-5 shadow-lg border border-sky-200 relative overflow-hidden">
         <div className="relative z-10 space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
@@ -154,24 +154,24 @@ export const ClassTeamBattleView: React.FC<ClassTeamBattleViewProps> = ({
                 )}
               </div>
 
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
+              <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>🛡️ ĐẤU TRƯỜNG 4 TỔ THI ĐUA — LỚP {selectedClass}</span>
               </h2>
 
-              <p className="text-xs text-sky-200 font-normal mt-0.5">
+              <p className="text-xs text-slate-600 font-normal mt-0.5">
                 Chia đều 4 tổ cân bằng Nam/Nữ • 100% điểm cá nhân đóng góp trực tiếp vào Tổng điểm của Tổ
               </p>
             </div>
 
             {/* BỘ CHUYỂN CHẾ ĐỘ XEM: 4 TỔ TRONG LỚP HOẶC ĐUA TOP KHỐI */}
-            <div className="flex items-center gap-1.5 bg-black/40 p-1 rounded-xl border border-white/20 shrink-0">
+            <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-sky-200 shrink-0">
               <button
                 type="button"
                 onClick={() => setViewScope('class_teams')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                   viewScope === 'class_teams'
                     ? 'bg-amber-400 text-slate-950 shadow-md'
-                    : 'text-slate-300 hover:text-white'
+                    : 'text-slate-300 hover:text-blue-800'
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export const ClassTeamBattleView: React.FC<ClassTeamBattleViewProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-black transition cursor-pointer flex items-center gap-1.5 ${
                   viewScope === 'grade_leaderboard'
                     ? 'bg-amber-400 text-slate-950 shadow-md'
-                    : 'text-slate-300 hover:text-white'
+                    : 'text-slate-300 hover:text-blue-800'
                 }`}
               >
                 <Trophy className="w-3.5 h-3.5 text-amber-500" />
@@ -194,9 +194,9 @@ export const ClassTeamBattleView: React.FC<ClassTeamBattleViewProps> = ({
           </div>
 
           {/* DÒNG CHỌN LỚP TINH GỌN */}
-          <div className="flex items-center justify-between gap-2 flex-wrap pt-2.5 border-t border-white/10 text-xs">
+          <div className="flex items-center justify-between gap-2 flex-wrap pt-2.5 border-t border-sky-200 text-xs">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-sky-300 font-bold text-[11px] hidden sm:inline">Chọn lớp:</span>
+              <span className="text-blue-700 font-bold text-[11px] hidden sm:inline">Chọn lớp:</span>
               {officialClasses.map(cls => (
                 <button
                   key={cls}
@@ -205,7 +205,7 @@ export const ClassTeamBattleView: React.FC<ClassTeamBattleViewProps> = ({
                   className={`px-2.5 py-0.5 rounded-md font-black text-xs transition cursor-pointer ${
                     selectedClass === cls
                       ? 'bg-amber-400 text-slate-950 shadow-xs ring-2 ring-amber-300'
-                      : 'bg-white/10 text-white hover:bg-white/20'
+                      : 'bg-sky-100 text-slate-900 hover:bg-sky-100'
                   }`}
                 >
                   {cls}

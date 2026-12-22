@@ -133,7 +133,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
   ];
 
   return (
-    <div className={`grid gap-4 text-white ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
+    <div className={`grid gap-4 text-slate-900 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
       {/* ==================== CỘT CHÍNH TRUNG TÂM (8 CỘT) ==================== */}
       <div className={`${isMobileLayout ? '' : 'lg:col-span-8'} space-y-4`}>
         {/* 0. SPOTLIGHT NỔI BẬT: TRỌNG TÂM ÔN TẬP CUỐI KỲ 1 (CK1) — DỊU MẮT & 1-CLICK */}
@@ -197,7 +197,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         </div>
 
         {/* 1. WELCOME BANNER CARD */}
-        <div className={`rounded-3xl bg-gradient-to-r from-[#1F5673] via-[#276B8C] to-[#2F7E9C] border border-teal-300/40 p-5 sm:p-6 shadow-md flex gap-4 relative overflow-hidden ${isMobileLayout ? 'flex-col items-stretch' : 'flex-col sm:flex-row sm:items-center justify-between'}`}>
+        <div className={`rounded-3xl bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 border border-blue-500 p-5 sm:p-6 shadow-md flex gap-4 relative overflow-hidden ${isMobileLayout ? 'flex-col items-stretch' : 'flex-col sm:flex-row sm:items-center justify-between'}`}>
           <div className="absolute -right-8 -top-8 w-44 h-44 bg-sky-300/15 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-1.5 relative z-10">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-sky-200 text-xs font-bold">
@@ -209,15 +209,15 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
               Em đã hoàn thành <strong className="text-amber-300">{stats.overallPct}%</strong> tiến độ mục tiêu và tích lũy{' '}
-              <strong className="text-sky-300">{totalPoints} điểm</strong>. Hãy chọn bài học bên dưới để tiếp tục nhé!
+              <strong className="text-amber-300">{totalPoints} điểm</strong>. Hãy chọn bài học bên dưới để tiếp tục nhé!
             </p>
           </div>
 
-          <div className="shrink-0 relative z-10 flex items-center gap-3 bg-[#0B1F40]/75 border border-sky-300/30 px-4 py-3 rounded-2xl">
+          <div className="shrink-0 relative z-10 flex items-center gap-3 bg-white border border-sky-200 px-4 py-3 rounded-2xl">
             <div className="text-3xl">🎓</div>
             <div>
-              <div className="text-[11px] text-blue-200 font-bold uppercase">Điểm tích lũy</div>
-              <div className="text-2xl font-black text-amber-300 leading-tight">{totalPoints}đ</div>
+              <div className="text-[11px] text-slate-600 font-bold uppercase">Điểm tích lũy</div>
+              <div className="text-2xl font-black text-amber-800 leading-tight">{totalPoints}đ</div>
             </div>
           </div>
         </div>
@@ -225,13 +225,13 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         {/* 2. PROGRESS BARS & DONUT RING (2 CARDS SONG SONG) */}
         <div className={`grid gap-4 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-12'}`}>
           {/* Card Trái: Tiến Độ Học Tập (7 cột) */}
-          <div className={`${isMobileLayout ? '' : 'md:col-span-7'} bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-4`}>
+          <div className={`${isMobileLayout ? '' : 'md:col-span-7'} bg-sky-50 border border-sky-200 rounded-3xl p-5 shadow-lg space-y-4`}>
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-black text-white">Tiến Độ Học Tập</h3>
+              <h3 className="text-base font-black text-slate-900">Tiến Độ Học Tập</h3>
               <button
                 type="button"
                 onClick={onGoResults}
-                className="text-xs font-bold text-sky-300 hover:underline cursor-pointer"
+                className="text-xs font-bold text-blue-700 hover:underline cursor-pointer"
               >
                 Chi tiết →
               </button>
@@ -246,17 +246,17 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
                   className="w-full text-left group cursor-pointer space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-xs sm:text-sm">
-                    <span className="font-bold text-white group-hover:text-sky-300 transition-colors">
+                    <span className="font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
                       {row.label}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-blue-200">{row.badge}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#14376D] text-sky-200 font-black text-xs min-w-[44px] text-center">
+                      <span className="text-[11px] text-slate-600">{row.badge}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-sky-50 text-slate-600 font-black text-xs min-w-[44px] text-center">
                         {row.pct}%
                       </span>
                     </div>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#133262] overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-sky-50 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${row.color} transition-all duration-500`}
                       style={{ width: `${Math.max(4, row.pct)}%` }}
@@ -268,10 +268,10 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
           </div>
 
           {/* Card Phải: Biểu Đồ Tròn Hoàn Thành (5 cột) */}
-          <div className={`${isMobileLayout ? '' : 'md:col-span-5'} bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg flex flex-col justify-between`}>
+          <div className={`${isMobileLayout ? '' : 'md:col-span-5'} bg-sky-50 border border-sky-200 rounded-3xl p-5 shadow-lg flex flex-col justify-between`}>
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-base font-black text-white">Tổng Quan</h3>
-              <span className="px-2.5 py-0.5 rounded-lg bg-[#14376D] text-sky-200 text-[11px] font-bold flex items-center gap-1">
+              <h3 className="text-base font-black text-slate-900">Tổng Quan</h3>
+              <span className="px-2.5 py-0.5 rounded-lg bg-sky-50 text-slate-600 text-[11px] font-bold flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 <span>{studyMinutes}p</span>
               </span>
@@ -312,18 +312,18 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
                   />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-2xl font-black text-white">{donePct}%</span>
-                  <span className="text-[11px] text-blue-200 font-bold">Hoàn thành</span>
+                  <span className="text-2xl font-black text-slate-900">{donePct}%</span>
+                  <span className="text-[11px] text-slate-600 font-bold">Hoàn thành</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-4 text-xs pt-2 border-t border-blue-400/20">
-              <span className="flex items-center gap-1.5 text-blue-100">
+            <div className="flex items-center justify-center gap-4 text-xs pt-2 border-t border-sky-200">
+              <span className="flex items-center gap-1.5 text-slate-600">
                 <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
                 <span>Hoàn thành</span>
               </span>
-              <span className="flex items-center gap-1.5 text-blue-100">
+              <span className="flex items-center gap-1.5 text-slate-600">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                 <span>Đang học</span>
               </span>
@@ -335,7 +335,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         <div className={`grid gap-4 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>
           <div
             onClick={onGoVocab}
-            className="rounded-3xl bg-gradient-to-br from-[#D9531E] via-[#EA580C] to-[#F59E0B] p-5 shadow-lg cursor-pointer hover:brightness-105 transition flex flex-col justify-between min-h-[148px] text-white"
+            className="rounded-3xl bg-gradient-to-br from-orange-800 via-orange-700 to-orange-700 p-5 shadow-lg cursor-pointer hover:brightness-105 transition flex flex-col justify-between min-h-[148px] text-white"
           >
             <div>
               <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black uppercase">
@@ -354,7 +354,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
 
           <div
             onClick={onGoHsg}
-            className="rounded-3xl bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#0284C7] p-5 shadow-lg cursor-pointer hover:brightness-105 transition flex flex-col justify-between min-h-[148px] text-white border border-sky-300/35"
+            className="rounded-3xl bg-gradient-to-br from-blue-800 via-blue-700 to-blue-700 p-5 shadow-lg cursor-pointer hover:brightness-105 transition flex flex-col justify-between min-h-[148px] text-white border border-sky-300/35"
           >
             <div>
               <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-black uppercase">
@@ -376,16 +376,16 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
       {/* ==================== CỘT PHẢI: LỊCH HỌC & BÀI HỌC TRỌNG TÂM (4 CỘT) ==================== */}
       <div className={`${isMobileLayout ? '' : 'lg:col-span-4'} space-y-4`}>
         {/* Lịch Tháng Hiện Tại */}
-        <div className="bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-3">
+        <div className="bg-sky-50 border border-sky-200 rounded-3xl p-5 shadow-lg space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
-              <CalendarIcon className="w-4 h-4 text-sky-300" />
+            <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+              <CalendarIcon className="w-4 h-4 text-blue-700" />
               <span>{calendarData.monthLabel}</span>
             </h3>
-            <span className="text-[11px] font-bold text-sky-300">Lịch học tập</span>
+            <span className="text-[11px] font-bold text-blue-700">Lịch học tập</span>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-blue-200 pb-1">
+          <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-600 pb-1">
             {['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'].map(d => (
               <div key={d}>{d}</div>
             ))}
@@ -401,7 +401,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
                   className={`h-7 flex items-center justify-center rounded-lg font-bold ${
                     isToday
                       ? 'bg-sky-400 text-slate-950 font-black shadow'
-                      : 'text-blue-100 hover:bg-[#14376D]'
+                      : 'text-slate-600 hover:bg-sky-100'
                   }`}
                 >
                   {day}
@@ -412,13 +412,13 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
         </div>
 
         {/* Bài Học & Nhiệm Vụ Trọng Tâm */}
-        <div className="bg-[#123A72] border border-sky-300/35 rounded-3xl p-5 shadow-lg space-y-3">
+        <div className="bg-sky-50 border border-sky-200 rounded-3xl p-5 shadow-lg space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm sm:text-base font-black text-white">Bài Học Trọng Tâm</h3>
+            <h3 className="text-sm sm:text-base font-black text-slate-900">Bài Học Trọng Tâm</h3>
             <button
               type="button"
               onClick={onGoDownloads}
-              className="text-xs font-bold text-sky-300 hover:underline cursor-pointer"
+              className="text-xs font-bold text-blue-700 hover:underline cursor-pointer"
             >
               Tài liệu →
             </button>
@@ -428,69 +428,69 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({
             <button
               type="button"
               onClick={onGoVocab}
-              className="w-full p-3 rounded-2xl bg-[#102B54] hover:bg-[#163B72] border border-blue-400/25 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
+              className="w-full p-3 rounded-2xl bg-white hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-sky-400/20 text-blue-700 flex items-center justify-center shrink-0">
                   <BookOpen className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-black text-white truncate">Từ Vựng SGK Lớp {grade}</div>
-                  <div className="text-[11px] text-blue-200 truncate">Nghe phát âm &amp; ghi nhớ</div>
+                  <div className="text-xs sm:text-sm font-black text-slate-900 truncate">Từ Vựng SGK Lớp {grade}</div>
+                  <div className="text-[11px] text-slate-600 truncate">Nghe phát âm &amp; ghi nhớ</div>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-sky-300 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-blue-700 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onGoExam}
-              className="w-full p-3 rounded-2xl bg-[#102B54] hover:bg-[#163B72] border border-blue-400/25 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
+              className="w-full p-3 rounded-2xl bg-white hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-amber-400/20 text-amber-800 flex items-center justify-center shrink-0">
                   <Award className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-black text-white truncate">Đề Kiểm Tra 15 Phút (50 Mã)</div>
-                  <div className="text-[11px] text-blue-200 truncate">Làm online &amp; tải Word chuẩn mẫu</div>
+                  <div className="text-xs sm:text-sm font-black text-slate-900 truncate">Đề Kiểm Tra 15 Phút (50 Mã)</div>
+                  <div className="text-[11px] text-slate-600 truncate">Làm online &amp; tải Word chuẩn mẫu</div>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-amber-300 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-amber-800 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onGoHsg}
-              className="w-full p-3 rounded-2xl bg-[#102B54] hover:bg-[#163B72] border border-blue-400/25 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
+              className="w-full p-3 rounded-2xl bg-white hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-400/20 text-emerald-700 flex items-center justify-center shrink-0">
                   <Trophy className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-black text-white truncate">Đề Ôn Thi HSG (6–9)</div>
-                  <div className="text-[11px] text-blue-200 truncate">Đủ 5 phần + Đáp án + Ma trận</div>
+                  <div className="text-xs sm:text-sm font-black text-slate-900 truncate">Đề Ôn Thi HSG (6–9)</div>
+                  <div className="text-[11px] text-slate-600 truncate">Đủ 5 phần + Đáp án + Ma trận</div>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-300 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-emerald-700 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onGoDecuong}
-              className="w-full p-3 rounded-2xl bg-[#102B54] hover:bg-[#163B72] border border-blue-400/25 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
+              className="w-full p-3 rounded-2xl bg-white hover:bg-sky-100 border border-sky-200 flex items-center justify-between gap-2.5 text-left transition cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-blue-400/20 text-blue-200 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-blue-400/20 text-slate-600 flex items-center justify-center shrink-0">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-black text-white truncate">Đề Cương Ôn Tập Lớp {grade}</div>
-                  <div className="text-[11px] text-blue-200 truncate">Ngữ pháp &amp; bài tập trọng tâm</div>
+                  <div className="text-xs sm:text-sm font-black text-slate-900 truncate">Đề Cương Ôn Tập Lớp {grade}</div>
+                  <div className="text-[11px] text-slate-600 truncate">Ngữ pháp &amp; bài tập trọng tâm</div>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-blue-200 shrink-0" />
+              <ArrowRight className="w-4 h-4 text-slate-600 shrink-0" />
             </button>
           </div>
         </div>

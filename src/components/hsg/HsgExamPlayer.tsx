@@ -320,7 +320,7 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
             <div className="mt-2 flex gap-3 overflow-x-auto">
               {tracks.map((f, i) => (
                 <label key={f} className="flex items-center gap-2 text-sm font-bold shrink-0"><Headphones className="w-4 h-4 text-[#0f4c81]" />{tracks.length > 1 ? `Nghe ${i + 1}` : 'Bài nghe'}
-                  <audio controls preload="none" src={audio!.base + f} className="h-10 max-w-[260px]" /></label>
+                  <audio controls preload="none" onTimeUpdate={e => { const s = Math.floor(e.currentTarget.currentTime); if (s % 20 === 0) window.dispatchEvent(new Event('touchmove')); }} src={audio!.base + f} className="h-10 max-w-[260px]" /></label>
               ))}
             </div>
           ) : <p className="mt-1.5 text-sm text-[#92400e]">File nghe của đề này đang được đưa lên. Em làm trước các phần khác, phần nghe để trống.</p>)}

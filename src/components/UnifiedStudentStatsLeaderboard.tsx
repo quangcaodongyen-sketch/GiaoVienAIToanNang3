@@ -1051,7 +1051,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
           ========================================================================= */}
 
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-xl border-2 border-blue-500/30 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-white via-sky-50 to-sky-100 rounded-3xl p-5 sm:p-6 text-slate-900 shadow-xl border-2 border-sky-200 relative overflow-hidden">
 
         {/* Nền ánh sáng rực rỡ */}
 
@@ -1067,7 +1067,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
             <div className="flex items-center gap-2 flex-wrap">
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-black uppercase tracking-wider border border-emerald-400/30">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-700 text-xs font-black uppercase tracking-wider border border-emerald-400/30">
 
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
 
@@ -1075,17 +1075,17 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               </span>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-200 text-xs font-bold border border-blue-400/30">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-500/20 text-slate-600 text-xs font-bold border border-sky-200">
 
-                <Clock className="w-3.5 h-3.5 text-blue-300" />
+                <Clock className="w-3.5 h-3.5 text-blue-700" />
 
                 <span>Cập nhật lúc: {lastUpdatedTime || 'Vừa xong'}</span>
 
               </span>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold border border-amber-400/30">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 text-xs font-bold border border-amber-400/30">
 
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-800" />
 
                 <span>Minh Bạch 100%</span>
 
@@ -1095,9 +1095,9 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
 
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white flex items-center gap-2.5">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-slate-900 flex items-center gap-2.5">
 
-              <Trophy className="w-7 h-7 sm:w-8 sm:h-8 text-amber-400 drop-shadow-md" />
+              <Trophy className="w-7 h-7 sm:w-8 sm:h-8 text-amber-800 drop-shadow-md" />
 
               <span>Trung Tâm Thống Kê & Bảng Vàng Thi Đua Toàn Năng</span>
 
@@ -1105,7 +1105,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
 
-            <p className="text-xs sm:text-sm text-blue-200/90 max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
 
               Hệ thống theo dõi tiến độ, vinh danh cấp bậc học sinh, tự động tính điểm chuyên cần, từ vựng 3D, đề cương và bài kiểm tra. Cập nhật liên tục từng giây cho học sinh và giáo viên Trường THCS Đồng Yên.
 
@@ -1161,13 +1161,13 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               onClick={handleExportCSV}
 
-              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-900 font-bold text-xs sm:text-sm border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
 
               title="Xuất bảng Excel/CSV danh sách học sinh"
 
             >
 
-              <Download className="w-4 h-4 text-emerald-400" />
+              <Download className="w-4 h-4 text-emerald-700" />
 
               <span>Xuất Excel</span>
 
@@ -1205,23 +1205,23 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
         {/* ==================== 4 THẺ THỐNG KÊ CHỈ SỐ NHANH ==================== */}
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5 pt-5 border-t border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5 pt-5 border-t border-sky-200">
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-white/10">
+          <div className="bg-sky-100 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-sky-200">
 
-            <div className="flex items-center justify-between text-blue-200 text-xs font-semibold mb-1">
+            <div className="flex items-center justify-between text-slate-600 text-xs font-semibold mb-1">
 
               <span>Sĩ Số & Tỷ Lệ Vào Học</span>
 
-              <Users className="w-4 h-4 text-blue-300" />
+              <Users className="w-4 h-4 text-blue-700" />
 
             </div>
 
             <div className="flex items-baseline gap-2">
 
-              <span className="text-xl sm:text-2xl font-black text-white">{statsOverview.entered}/{statsOverview.total}</span>
+              <span className="text-xl sm:text-2xl font-black text-slate-900">{statsOverview.entered}/{statsOverview.total}</span>
 
-              <span className="text-xs font-black px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <span className="text-xs font-black px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 border border-emerald-400/30">
 
                 {statsOverview.percent}%
 
@@ -1245,23 +1245,23 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-white/10">
+          <div className="bg-sky-100 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-sky-200">
 
-            <div className="flex items-center justify-between text-amber-200 text-xs font-semibold mb-1">
+            <div className="flex items-center justify-between text-amber-800 text-xs font-semibold mb-1">
 
               <span>Quán Quân Dẫn Đầu</span>
 
-              <CrownIcon className="w-4 h-4 text-amber-300" />
+              <CrownIcon className="w-4 h-4 text-amber-800" />
 
             </div>
 
-            <div className="truncate text-base sm:text-lg font-black text-amber-300">
+            <div className="truncate text-base sm:text-lg font-black text-amber-800">
 
               {top1Student ? top1Student.studentName : 'Đang cập nhật...'}
 
             </div>
 
-            <div className="text-[11px] text-amber-100/80 truncate">
+            <div className="text-[11px] text-amber-800 truncate">
 
               {top1Student ? `${top1Student.className} — ${top1Student.totalMeritPoints} điểm thi đua` : 'Chưa có dữ liệu'}
 
@@ -1271,23 +1271,23 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-white/10">
+          <div className="bg-sky-100 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-sky-200">
 
-            <div className="flex items-center justify-between text-emerald-200 text-xs font-semibold mb-1">
+            <div className="flex items-center justify-between text-emerald-700 text-xs font-semibold mb-1">
 
               <span>Điểm Thi Cao Nhất</span>
 
-              <Star className="w-4 h-4 text-emerald-300" />
+              <Star className="w-4 h-4 text-emerald-700" />
 
             </div>
 
-            <div className="text-xl sm:text-2xl font-black text-white">
+            <div className="text-xl sm:text-2xl font-black text-slate-900">
 
               {statsOverview.highestScore}/10đ
 
             </div>
 
-            <div className="text-[11px] text-emerald-200/80">
+            <div className="text-[11px] text-emerald-700">
 
               Điểm TB bộ môn: {statsOverview.avgScore}/10đ
 
@@ -1297,17 +1297,17 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
 
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-white/10">
+          <div className="bg-sky-100 backdrop-blur-sm rounded-2xl p-3 sm:p-3.5 border border-sky-200">
 
-            <div className="flex items-center justify-between text-purple-200 text-xs font-semibold mb-1">
+            <div className="flex items-center justify-between text-slate-600 text-xs font-semibold mb-1">
 
               <span>Hệ Thống Cấp Bậc</span>
 
-              <Sparkles className="w-4 h-4 text-purple-300" />
+              <Sparkles className="w-4 h-4 text-purple-700" />
 
             </div>
 
-            <div className="text-base sm:text-lg font-black text-purple-200 flex items-center gap-1.5">
+            <div className="text-base sm:text-lg font-black text-slate-600 flex items-center gap-1.5">
 
               <span>7 Cấp Bậc Sư Phạm</span>
 
@@ -1319,7 +1319,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               onClick={() => setShowLevelGuideModal(true)}
 
-              className="text-[11px] text-purple-300 hover:text-white underline cursor-pointer"
+              className="text-[11px] text-purple-700 hover:text-blue-800 underline cursor-pointer"
 
             >
 
@@ -1546,7 +1546,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
           {/* 3 Tab chính của phân hệ thống kê duy nhất - CỠ CHỮ TO RÕ RÀNG */}
 
-          <div className="flex flex-wrap items-center gap-2.5 p-2 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-emerald-900/90 backdrop-blur-2xl border-2 border-emerald-400/50 shadow-md w-fit text-sm sm:text-base md:text-lg font-black">
+          <div className="flex flex-wrap items-center gap-2.5 p-2 rounded-2xl bg-gradient-to-r from-white via-sky-50 to-sky-100 backdrop-blur-2xl border-2 border-emerald-400/50 shadow-md w-fit text-sm sm:text-base md:text-lg font-black">
 
             <button
 
@@ -1560,7 +1560,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                   ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
 
-                  : 'bg-white/20 hover:bg-emerald-600/40 text-white font-black border-2 border-white/35 backdrop-blur-2xl shadow-md hover:border-emerald-300'
+                  : 'bg-sky-100 hover:bg-emerald-600/40 text-slate-900 font-black border-2 border-sky-200 backdrop-blur-2xl shadow-md hover:border-emerald-300'
 
               }`}
 
@@ -1586,7 +1586,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                   ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
 
-                  : 'bg-white/20 hover:bg-emerald-600/40 text-white font-black border-2 border-white/35 backdrop-blur-2xl shadow-md hover:border-emerald-300'
+                  : 'bg-sky-100 hover:bg-emerald-600/40 text-slate-900 font-black border-2 border-sky-200 backdrop-blur-2xl shadow-md hover:border-emerald-300'
 
               }`}
 
@@ -1610,7 +1610,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                   ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
 
-                  : 'bg-white/20 hover:bg-emerald-600/40 text-white font-black border-2 border-white/35 backdrop-blur-2xl shadow-md hover:border-emerald-300'
+                  : 'bg-sky-100 hover:bg-emerald-600/40 text-slate-900 font-black border-2 border-sky-200 backdrop-blur-2xl shadow-md hover:border-emerald-300'
 
               }`}
 
@@ -1636,7 +1636,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                   ? 'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white font-black shadow-[0_8px_25px_rgba(16,185,129,0.7)] border-2 border-emerald-200 -translate-y-0.5 scale-[1.02]'
 
-                  : 'bg-white/20 hover:bg-emerald-600/40 text-white font-black border-2 border-white/35 backdrop-blur-2xl shadow-md hover:border-emerald-300'
+                  : 'bg-sky-100 hover:bg-emerald-600/40 text-slate-900 font-black border-2 border-sky-200 backdrop-blur-2xl shadow-md hover:border-emerald-300'
 
               }`}
 
@@ -1786,7 +1786,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                   ? 'bg-emerald-700 text-white border-emerald-300 shadow-md'
 
-                  : 'bg-emerald-950/80 text-white border-emerald-400/50 hover:border-emerald-300'
+                  : 'bg-white text-slate-900 border-emerald-400/50 hover:border-emerald-300'
 
               }`}
 
@@ -1954,15 +1954,15 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
           {/* BỤC VINH DANH TOP 3 HỌC SINH QUÁN QUÂN, Á QUÂN, QUÝ QUÂN (PODIUM 3D ĐẲNG CẤP SƯ PHẠM TRANG TRỌNG) */}
           {leaderboard.length >= 3 && !searchQuery && (
-            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-500/50 bg-gradient-to-b from-[#0F1C36] via-[#091224] to-[#040814] p-4 sm:p-7 shadow-[0_15px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl mb-6">
+            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-500/50 bg-gradient-to-b from-white via-sky-50 to-sky-100 p-4 sm:p-7 shadow-[0_15px_50px_rgba(0,0,0,0.65)] mb-6">
               {/* Hiệu ứng hào quang ánh vàng kim sang trọng phía trên */}
               <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 sm:w-[500px] h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
 
               {/* TIÊU ĐỀ BỤC VINH DANH TRANG TRỌNG */}
               <div className="text-center relative z-10 mb-4 sm:mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500/25 via-yellow-400/30 to-amber-500/25 text-amber-300 text-[11px] sm:text-xs font-black uppercase tracking-wider border border-amber-400/50 shadow-sm">
-                  <CrownIcon className="w-4 h-4 text-amber-300 drop-shadow animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500/25 via-yellow-400/30 to-amber-500/25 text-amber-800 text-[11px] sm:text-xs font-black uppercase tracking-wider border border-amber-400/50 shadow-sm">
+                  <CrownIcon className="w-4 h-4 text-amber-800 drop-shadow animate-pulse" />
                   <span>BẢNG VÀNG VINH DANH • TOP 3 DẪN ĐẦU</span>
                 </span>
 
@@ -1995,7 +1995,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
                     <div className="mt-2.5 sm:mt-3 text-center w-full px-0.5">
                       {/* Hiển thị trọn vẹn 100% họ và tên không bị cắt dấu ... */}
                       <div 
-                        className="text-xs sm:text-sm md:text-base font-black text-slate-100 leading-snug drop-shadow-sm break-words"
+                        className="text-xs sm:text-sm md:text-base font-black text-slate-600 leading-snug drop-shadow-sm break-words"
                         title={top2Student.studentName}
                       >
                         {top2Student.studentName}
@@ -2008,7 +2008,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
                       </div>
 
                       <div className="mt-1.5">
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-200 text-[10px] sm:text-xs font-black border border-slate-600 shadow-xs">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-600 text-[10px] sm:text-xs font-black border border-slate-600 shadow-xs">
                           {top2Student.totalMeritPoints.toLocaleString('vi-VN')}đ
                         </span>
                       </div>
@@ -2016,11 +2016,11 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                     {/* BỆ BẠC HẠNG 2 */}
                     <div className="w-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-800 h-22 sm:h-28 rounded-t-2xl sm:rounded-t-3xl mt-3 flex flex-col items-center justify-center border-t-4 border-l border-r border-slate-200 shadow-[0_10px_25px_rgba(0,0,0,0.5)] relative overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-black/20 pointer-events-none" />
-                      <span className="text-3xl sm:text-4xl md:text-5xl font-black text-white drop-shadow relative z-10 leading-none">
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/10 via-transparent to-white pointer-events-none" />
+                      <span className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 drop-shadow relative z-10 leading-none">
                         2
                       </span>
-                      <span className="text-[9px] sm:text-[10px] font-black uppercase text-slate-200/90 tracking-wider relative z-10 mt-1">
+                      <span className="text-[9px] sm:text-[10px] font-black uppercase text-slate-600 tracking-wider relative z-10 mt-1">
                         Á QUÂN
                       </span>
                     </div>
@@ -2044,14 +2044,14 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
                     <div className="mt-3 sm:mt-3.5 text-center w-full px-0.5">
                       {/* Hiển thị trọn vẹn 100% họ và tên Hoàng Trung Nguyên */}
                       <div 
-                        className="text-sm sm:text-base md:text-lg font-black text-yellow-300 leading-snug drop-shadow-md break-words"
+                        className="text-sm sm:text-base md:text-lg font-black text-amber-800 leading-snug drop-shadow-md break-words"
                         title={top1Student.studentName}
                       >
                         {top1Student.studentName}
                       </div>
 
                       <div className="mt-1">
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[11px] sm:text-xs font-black">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/40 text-amber-800 text-[11px] sm:text-xs font-black">
                           {top1Student.className}
                         </span>
                       </div>
@@ -2093,20 +2093,20 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
                     <div className="mt-2.5 sm:mt-3 text-center w-full px-0.5">
                       {/* Hiển thị trọn vẹn 100% họ và tên không bị cắt dấu ... */}
                       <div 
-                        className="text-xs sm:text-sm md:text-base font-black text-amber-200 leading-snug drop-shadow-sm break-words"
+                        className="text-xs sm:text-sm md:text-base font-black text-amber-800 leading-snug drop-shadow-sm break-words"
                         title={top3Student.studentName}
                       >
                         {top3Student.studentName}
                       </div>
 
                       <div className="mt-1">
-                        <span className="inline-block px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-800/50 text-amber-300/90 text-[10px] sm:text-[11px] font-bold">
+                        <span className="inline-block px-2 py-0.5 rounded-full bg-amber-950/80 border border-amber-800/50 text-amber-800 text-[10px] sm:text-[11px] font-bold">
                           {top3Student.className}
                         </span>
                       </div>
 
                       <div className="mt-1.5">
-                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-900/90 text-amber-300 text-[10px] sm:text-xs font-black border border-amber-900/60 shadow-xs">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-white text-amber-800 text-[10px] sm:text-xs font-black border border-amber-900/60 shadow-xs">
                           {top3Student.totalMeritPoints.toLocaleString('vi-VN')}đ
                         </span>
                       </div>
@@ -3965,7 +3965,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in">
 
-          <div className="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 rounded-3xl max-w-md w-full p-6 border-2 border-amber-400/50 shadow-2xl space-y-4 text-center relative overflow-hidden">
+          <div className="bg-gradient-to-b from-white via-sky-50 to-sky-100 rounded-3xl max-w-md w-full p-6 border-2 border-amber-400/50 shadow-2xl space-y-4 text-center relative overflow-hidden">
 
             <div className="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -3989,13 +3989,13 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
             <div>
 
-              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-black uppercase tracking-wider border border-amber-400/40">
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-800 text-[11px] font-black uppercase tracking-wider border border-amber-400/40">
 
                 <span>⭐ Hộp Quà May Mắn Thầy Đinh Thành</span>
 
               </span>
 
-              <h3 className="text-xl font-black text-white mt-2">
+              <h3 className="text-xl font-black text-slate-900 mt-2">
 
                 {luckyBoxResult.alreadyOpenedToday 
 
@@ -4005,9 +4005,9 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               </h3>
 
-              <p className="text-xs text-amber-200/90 font-medium mt-1">
+              <p className="text-xs text-amber-800 font-medium mt-1">
 
-                Dành tặng riêng cho học sinh: <strong className="text-white underline">{luckyBoxResult.studentName}</strong> (Lớp {luckyBoxResult.className})
+                Dành tặng riêng cho học sinh: <strong className="text-slate-900 underline">{luckyBoxResult.studentName}</strong> (Lớp {luckyBoxResult.className})
 
               </p>
 
@@ -4017,7 +4017,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
             <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-orange-500/20 border-2 border-amber-400/50 text-center shadow-inner">
 
-              <span className="text-[11px] text-amber-300 font-bold uppercase tracking-wider block">
+              <span className="text-[11px] text-amber-800 font-bold uppercase tracking-wider block">
 
                 Điểm Thưởng Thi Đua Nhận Được:
 
@@ -4029,7 +4029,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               </div>
 
-              <span className="text-[11px] text-emerald-300 font-bold block">
+              <span className="text-[11px] text-emerald-700 font-bold block">
 
                 ⭐ Tổng điểm mới: {luckyBoxResult.newTotalPoints} điểm (Bảo toàn vĩnh viễn)
 
@@ -4045,7 +4045,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                 <span className="text-base">💌</span>
 
-                <span className="text-xs font-black text-amber-300 uppercase tracking-wide">
+                <span className="text-xs font-black text-amber-800 uppercase tracking-wide">
 
                   Lời Nhắn Nhủ Sư Phạm Từ Thầy Đinh Thành:
 
@@ -4053,7 +4053,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-200 italic leading-relaxed font-medium bg-slate-900/60 p-3 rounded-xl border border-slate-700/50">
+              <p className="text-xs sm:text-sm text-slate-600 italic leading-relaxed font-medium bg-white p-3 rounded-xl border border-slate-700/50">
 
                 "{luckyBoxResult.wishMessage}"
 
@@ -4063,7 +4063,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
                 <span>👨‍🏫 {luckyBoxResult.teacherName}</span>
 
-                <span className="text-cyan-300 font-bold">Zalo: {luckyBoxResult.teacherPhone}</span>
+                <span className="text-blue-700 font-bold">Zalo: {luckyBoxResult.teacherPhone}</span>
 
               </div>
 
@@ -4073,7 +4073,7 @@ ${missing.slice(0, 15).map((s, i) => `${i + 1}. ${s.name} (${s.className})`).joi
 
             {luckyBoxResult.alreadyOpenedToday && (
 
-              <p className="text-[11px] text-amber-300/80 italic">
+              <p className="text-[11px] text-amber-800 italic">
 
                 * Hôm nay em đã mở quà rồi! Hãy quay lại vào ngày mai để tiếp tục mở hộp quà mới nhé!
 

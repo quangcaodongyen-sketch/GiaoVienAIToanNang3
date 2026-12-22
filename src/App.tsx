@@ -1237,7 +1237,7 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen ${t.pageBg} ${t.textBody} flex flex-col font-sans transition-colors duration-300 relative`}>
+    <div className={`min-h-screen ${mainViewTab === 'students' ? 'bg-[#eef5fc] text-slate-900' : `${t.pageBg} ${t.textBody}`} flex flex-col font-sans transition-colors duration-300 relative`}>
       {/* BANNER NỔI BẬT DÀNH CHO ADMIN KHI WEB ĐANG KHÓA NÂNG CẤP */}
       {isMaintenanceLocked ? (
         <div className="bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white px-3 sm:px-6 py-2.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2 shadow-xl z-50 sticky top-0 border-b border-red-400/40">
@@ -1274,7 +1274,7 @@ export default function App() {
           (Khi ở Tab Học Sinh: Ẩn toàn bộ thanh công cụ của GV và Admin, giống như sang 1 trang web mới chỉ dành cho học sinh)
           ========================================================================= */}
       {mainViewTab === 'students' ? (
-        <header className="sticky top-0 z-50 bg-[#0B1E36] border-b border-blue-500/30 shadow-lg transition-all duration-300">
+        <header className="sticky top-0 z-50 bg-white border-b border-sky-200 shadow-lg transition-all duration-300">
           <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center h-16 sm:h-20">
               {/* Logo Học Sinh Đĩnh Đạc & Thân Thiện */}
@@ -1284,10 +1284,10 @@ export default function App() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-base sm:text-xl font-black text-white tracking-tight">
+                    <h1 className="text-base sm:text-xl font-black text-slate-900 tracking-tight">
                       GÓC HỌC TẬP HỌC SINH
                     </h1>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-sky-300 border border-sky-400/40 shadow-xs">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-500/25 text-blue-700 border border-sky-200 shadow-xs">
                       THCS Đồng Yên
                     </span>
                     {isAdminSession && (
@@ -1324,7 +1324,7 @@ export default function App() {
                       </div>
                     )}
                   </div>
-                  <p className="text-[11px] sm:text-xs text-blue-200/90 font-medium hidden sm:block">
+                  <p className="text-[11px] sm:text-xs text-slate-600 font-medium hidden sm:block">
                     Luyện Từ Vựng Siêu Trí Nhớ • Đề Cương &amp; Đề Kiểm Tra Online • Bảng Vàng Thi Đua
                   </p>
                 </div>
@@ -1334,7 +1334,7 @@ export default function App() {
               <div className="flex items-center gap-1.5 sm:gap-2.5 flex-wrap justify-end">
                 {/* Bộ chuyển Giao diện Máy tính / Điện thoại */}
                 <div
-                  className="inline-flex items-center p-0.5 rounded-xl bg-[#07152B] border border-sky-400/35 shadow-inner"
+                  className="inline-flex items-center p-0.5 rounded-xl bg-white border border-sky-200 shadow-inner"
                   title="Chọn giao diện phù hợp cho Máy tính hoặc Điện thoại"
                 >
                   <button
@@ -1343,7 +1343,7 @@ export default function App() {
                     className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center gap-1 ${
                       deviceLayoutMode === 'desktop'
                         ? 'bg-[#2563EB] text-white shadow-xs'
-                        : 'text-blue-200 hover:text-white'
+                        : 'text-slate-600 hover:text-blue-800'
                     }`}
                   >
                     <span>🖥️</span>
@@ -1355,7 +1355,7 @@ export default function App() {
                     className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition cursor-pointer flex items-center gap-1 ${
                       deviceLayoutMode === 'mobile'
                         ? 'bg-[#2563EB] text-white shadow-xs'
-                        : 'text-blue-200 hover:text-white'
+                        : 'text-slate-600 hover:text-blue-800'
                     }`}
                   >
                     <span>📱</span>

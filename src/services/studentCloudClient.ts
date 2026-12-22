@@ -222,6 +222,12 @@ function mergeStudentRecords(existing: any, incoming: any): any {
   if (incoming.studentCode && !existing.studentCode) merged.studentCode = incoming.studentCode;
   if (incoming.studyTrack) merged.studyTrack = incoming.studyTrack;
   if (incoming.isSelfRegistered) merged.isSelfRegistered = true;
+  if (incoming.rosterVerified !== undefined) merged.rosterVerified = incoming.rosterVerified;
+  if (incoming.studyDaily && typeof incoming.studyDaily === 'object') {
+    const days: Record<string, number> = { ...(existing.studyDaily || {}) };
+    Object.entries(incoming.studyDaily).forEach(([d, m]) => { days[d] = Math.max(days[d] || 0, Number(m) || 0); });
+    merged.studyDaily = Object.fromEntries(Object.entries(days).sort((x, y) => (x[0] < y[0] ? 1 : -1)).slice(0, 60));
+  }
   if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
     merged.lastLoginDate = incoming.lastLoginDate;
   }
@@ -423,7 +429,10 @@ export const studentCloudClient = {
 
   async fetchAdminStudents(adminToken: string): Promise<any | null> {
     const apiRes = await tryApiGet({}, adminToken ? { 'X-Admin-Auth': adminToken } : {});
-    if (apiRes && !apiRes.isCloudOffline && !apiRes.restricted) return apiRes;
+    if (apiRes && !apiRes.isCloudOffline && !apiRes.restricted) {
+      this.storage = apiRes.storage || null;
+      return apiRes;
+    }
 
     if (!adminToken) return apiRes;
     const bin = await fetchCloudBinRaw();
@@ -443,6 +452,29 @@ export const studentCloudClient = {
     };
   },
 
+  /** Hỏi máy chủ: họ tên này có đúng lớp này không. null = không hỏi được. Không bao giờ nhận về danh sách lớp. */
+  async checkRoster(name: string, className: string): Promise<{ configured: boolean; match: boolean; name?: string; className?: string } | null> {
+    const res = await tryApiPost({ action: 'roster_check', name, className });
+    return res && res.ok && typeof res.match === 'boolean' ? res : null;
+  },
+
+  /** Danh sách lớp: chỉ Admin (máy chủ kiểm tra token). Mỗi dòng: [họ tên, lớp, mã]. */
+  async adminGetRoster(token: string): Promise<{ configured: boolean; unreadable?: boolean; rows: string[][] } | null> {
+    const res = await tryApiGet({ action: 'roster_list' }, token ? { 'X-Admin-Auth': token } : {});
+    return res && res.ok && Array.isArray(res.rows) ? res : null;
+  },
+  async adminSaveRoster(token: string, rows: string[][]): Promise<any | null> {
+    return tryApiPost({ action: 'roster_save', rows, clear: rows.length === 0 }, { 'X-Admin-Auth': token });
+  },
+  async adminSetClass(token: string, studentId: string, className: string): Promise<any | null> {
+    return tryApiPost({ action: 'admin_set_class', studentId, className }, { 'X-Admin-Auth': token });
+  },
+
+  /** Lớp do Admin chuyển, máy chủ báo về cho đúng máy của học sinh sau mỗi lần đồng bộ */
+  classFixes: [] as { id: string; className: string; grade: number; profileUpdatedAt: number }[],
+  /** Mức đầy của kho dữ liệu, cập nhật mỗi lần Admin tải */
+  storage: null as { bytes: number; limit: number } | null,
+
   async pushStudentsAndSubmissions(students: any[], submissions: any[]): Promise<boolean> {
     const apiRes = await tryApiPost({
       school: 'HocSinhTuDangKy',
@@ -450,7 +482,10 @@ export const studentCloudClient = {
       students,
       submissions
     });
-    if (apiRes && apiRes.ok) return true;
+    if (apiRes && apiRes.ok) {
+      this.classFixes = Array.isArray(apiRes.classFixes) ? apiRes.classFixes : [];
+      return true;
+    }
 
     const current = (await fetchCloudBinRaw()) || {};
     const existingStudents = Array.isArray(current.students) ? current.students.filter(Boolean) : [];

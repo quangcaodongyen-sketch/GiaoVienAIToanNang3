@@ -35,3 +35,7 @@ public/*.zip
 _sao_luu_bao_mat_*/
 .env.*
 !.env.example
+
+# Danh sach hoc sinh: khong bao gio dua len GitHub, Admin nap trong trang quan tri
+public/data/officialStudentRoster.json
+**/Danh sach lop*/

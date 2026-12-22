@@ -9,7 +9,6 @@ import {
   Trash2,
   UserCheck,
   XCircle,
-  Lock,
   Phone,
   GraduationCap
 } from 'lucide-react';
@@ -88,13 +87,13 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
     let note: string | undefined;
     if (decision === 'REJECTED') {
       const reason = window.prompt(
-        `Nhập lý do từ chối đơn của em "${reg.fullName}" (có thể để trống):`,
+        `Khóa khu ôn thi HSG của em "${reg.fullName}". Lời nhắn cho em (có thể để trống):`,
         'Vui lòng liên hệ Thầy Đinh Thành (Zalo: 0915.213717) để xác nhận thông tin lớp.'
       );
       if (reason === null) return;
       note = reason;
     } else if (decision === 'DELETE') {
-      if (!window.confirm(`Xóa vĩnh viễn đơn đăng ký ôn thi HSG của em "${reg.fullName}" (${reg.className})?`)) {
+      if (!window.confirm(`Xóa khỏi danh sách HSG em "${reg.fullName}" (${reg.className})?`)) {
         return;
       }
     }
@@ -136,10 +135,10 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
             <span>Quản Lý Bồi Dưỡng HSG Tiếng Anh (6-9)</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-            <span>🏆 Xác Nhận &amp; Duyệt Học Sinh Đăng Ký Bồi Dưỡng HSG</span>
+            <span>🏆 Học Sinh Đang Ôn Thi HSG</span>
           </h3>
           <p className="text-xs sm:text-sm text-blue-100 font-semibold">
-            Học sinh bắt buộc phải đăng ký và được Admin xác nhận duyệt mới có thể mở khóa khu vực Bồi dưỡng HSG.
+            Học sinh đăng ký là vào học ngay. Cần chặn em nào, thầy bấm Khóa; mở lại bất cứ lúc nào.
           </p>
         </div>
 
@@ -150,28 +149,12 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
           className="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-black text-xs shadow-md border border-sky-300/40 flex items-center gap-2 cursor-pointer shrink-0 disabled:opacity-60"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-          <span>{isLoading ? 'Đang tải Cloud...' : 'Đồng Bộ Đơn Từ Cloud'}</span>
+          <span>{isLoading ? 'Đang tải Cloud...' : 'Cập Nhật Danh Sách'}</span>
         </button>
       </div>
 
       {/* 4 THẺ THỐNG KÊ NHANH */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button
-          type="button"
-          onClick={() => setStatusFilter('PENDING')}
-          className={`p-3.5 rounded-2xl border text-left transition cursor-pointer ${
-            statusFilter === 'PENDING'
-              ? 'bg-amber-50 border-amber-500 ring-2 ring-amber-400/50'
-              : 'bg-white border-slate-200 hover:border-amber-300'
-          }`}
-        >
-          <div className="text-[11px] font-bold text-amber-700 flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Chờ Xác Nhận Duyệt</span>
-          </div>
-          <div className="text-2xl font-black text-amber-600 mt-1">{counts.pending}</div>
-        </button>
-
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <button
           type="button"
           onClick={() => setStatusFilter('APPROVED')}
@@ -183,7 +166,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
         >
           <div className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
             <UserCheck className="w-3.5 h-3.5" />
-            <span>Đã Duyệt Vào Ôn HSG</span>
+            <span>Đang Học HSG</span>
           </div>
           <div className="text-2xl font-black text-emerald-600 mt-1">{counts.approved}</div>
         </button>
@@ -199,7 +182,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
         >
           <div className="text-[11px] font-bold text-rose-700 flex items-center gap-1">
             <XCircle className="w-3.5 h-3.5" />
-            <span>Từ Chối / Chưa Đạt</span>
+            <span>Đang Khóa</span>
           </div>
           <div className="text-2xl font-black text-rose-600 mt-1">{counts.rejected}</div>
         </button>
@@ -215,7 +198,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
         >
           <div className="text-[11px] font-bold text-blue-700 flex items-center gap-1">
             <GraduationCap className="w-3.5 h-3.5" />
-            <span>Tổng Đơn Đăng Ký</span>
+            <span>Tổng Học Sinh</span>
           </div>
           <div className="text-2xl font-black text-blue-700 mt-1">{counts.total}</div>
         </button>
@@ -257,10 +240,10 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
         <div className="p-10 rounded-2xl bg-white border border-slate-200 text-center space-y-2">
           <Award className="w-10 h-10 text-amber-400 mx-auto" />
           <div className="text-sm font-black text-slate-800">
-            Chưa có đơn đăng ký ôn thi HSG nào khớp bộ lọc
+            Chưa có học sinh nào khớp bộ lọc
           </div>
           <p className="text-xs text-slate-500">
-            Khi học sinh nhấn vào Tab Ôn Thi HSG và gửi đơn đăng ký, đơn sẽ hiển thị tại đây để Admin xác nhận và duyệt.
+            Học sinh vào khu Ôn thi HSG lần đầu sẽ tự có tên ở đây.
           </p>
         </div>
       ) : (
@@ -285,12 +268,12 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
                   )}
                   {reg.status === 'APPROVED' && (
                     <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black text-[11px] flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3" /> ĐÃ XÁC NHẬN &amp; DUYỆT
+                      <ShieldCheck className="w-3 h-3" /> ĐANG HỌC
                     </span>
                   )}
                   {reg.status === 'REJECTED' && (
                     <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-black text-[11px] flex items-center gap-1">
-                      <XCircle className="w-3 h-3" /> ĐÃ TỪ CHỐI
+                      <XCircle className="w-3 h-3" /> ĐANG KHÓA
                     </span>
                   )}
 
@@ -317,7 +300,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
                       <span>Zalo/SĐT: {reg.phone}</span>
                     </span>
                   )}
-                  <span>Gửi lúc: <strong>{formatTime(reg.createdAt)}</strong></span>
+                  <span>Vào từ: <strong>{formatTime(reg.createdAt)}</strong></span>
                   {reg.reviewedAt && (
                     <span className="text-slate-500">
                       Xử lý bởi <strong>{reg.reviewedBy || 'Admin'}</strong> ({formatTime(reg.reviewedAt)})
@@ -346,20 +329,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
                     className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs shadow-sm flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Xác Nhận &amp; Duyệt</span>
-                  </button>
-                )}
-
-                {reg.status === 'APPROVED' && (
-                  <button
-                    type="button"
-                    disabled={actionBusyId === reg.id}
-                    onClick={() => handleReview(reg, 'PENDING')}
-                    className="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                    title="Tạm khóa quyền ôn thi HSG của học sinh này"
-                  >
-                    <Lock className="w-3.5 h-3.5" />
-                    <span>Thu Hồi Duyệt</span>
+                    <span>Mở Lại</span>
                   </button>
                 )}
 
@@ -371,7 +341,7 @@ export const AdminHsgApprovalPanel: React.FC<AdminHsgApprovalPanelProps> = ({
                     className="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <XCircle className="w-3.5 h-3.5" />
-                    <span>Từ Chối</span>
+                    <span>Khóa</span>
                   </button>
                 )}
 

@@ -6,8 +6,59 @@
 //   CLOUD_SECURITY_KEY = (Security key MOI cua bin tren extendsclass)
 //   ADMIN_API_SECRET   = (ma bam SHA-256 tao bang scripts/tao-ma-bam-mat-khau.html, muc "Token API Admin")
 //   CLOUD_STORAGE_URL  = (tuy chon) dia chi bin, mac dinh nhu duoi
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+
 const CLOUD_STORAGE_URL = process.env.CLOUD_STORAGE_URL ? String(process.env.CLOUD_STORAGE_URL).trim() : 'https://json.extendsclass.com/bin/bbfdeba';
 const CLOUD_SECURITY_KEY = process.env.CLOUD_SECURITY_KEY ? String(process.env.CLOUD_SECURITY_KEY).trim() : '';
+
+// ===== DANH SACH LOP (chi Admin xem) =====
+// Admin nap danh sach trong trang quan tri. May chu nen + ma hoa AES-256-GCM roi moi luu (truong rosterEnc),
+// khoa sinh tu ADMIN_API_SECRET + CLOUD_SECURITY_KEY nen chi may chu nay doc duoc.
+// Hoc sinh chi hoi duoc "ten nay co dung lop nay khong", khong bao gio nhan ve danh sach.
+const STORAGE_LIMIT_BYTES = 100 * 1024;
+let rosterCache = { enc: null, rows: [] };
+
+function rosterKey() {
+  const secret = process.env.ADMIN_API_SECRET ? String(process.env.ADMIN_API_SECRET).trim() : '';
+  if (!secret) return null;
+  return crypto.createHash('sha256').update(`dkt-roster-v1|${secret}|${CLOUD_SECURITY_KEY}`).digest();
+}
+
+function encryptRoster(rows) {
+  const k = rosterKey();
+  if (!k) return null;
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', k, iv);
+  const body = Buffer.concat([c.update(zlib.gzipSync(rows.map(r => r.join('|')).join('\n'), { level: 9 })), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), body]).toString('base64');
+}
+
+// Tra ve null khi chua nap danh sach hoac khong giai ma duoc (vi du da doi ma quan tri)
+function readRoster(data) {
+  const enc = data && typeof data.rosterEnc === 'string' ? data.rosterEnc : '';
+  if (!enc) return null;
+  if (rosterCache.enc === enc) return rosterCache.rows;
+  try {
+    const b = Buffer.from(enc, 'base64');
+    const d = crypto.createDecipheriv('aes-256-gcm', rosterKey(), b.subarray(0, 12));
+    d.setAuthTag(b.subarray(12, 28));
+    const rows = zlib.gunzipSync(Buffer.concat([d.update(b.subarray(28)), d.final()])).toString('utf8').split('\n').map(l => l.split('|'));
+    rosterCache = { enc, rows };
+    return rows;
+  } catch (e) {
+    return null;
+  }
+}
+
+function findInRoster(rows, name, className) {
+  const cls = normalizeClass(className);
+  const exact = String(name || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const plain = normalizeVietnamese(name);
+  if (!plain || !cls) return null;
+  const inClass = rows.filter(r => r[1] === cls && normalizeVietnamese(r[0]) === plain);
+  return inClass.find(r => r[0].toLowerCase() === exact) || inClass[0] || null;
+}
 
 function normalizeVietnamese(s) {
   if (!s) return '';
@@ -149,6 +200,19 @@ function sanitizeStudentAdminRecord(s) {
   return copy;
 }
 
+// So phut hoc theo ngay: moi ngay lay so lon hon, giu 60 ngay gan nhat
+function mergeStudyDaily(a, b) {
+  const out = {};
+  [a, b].forEach(src => {
+    if (!src || typeof src !== 'object') return;
+    Object.entries(src).forEach(([d, m]) => {
+      const n = Math.min(1440, Math.round(Number(m) || 0));
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && n > 0) out[d] = Math.max(out[d] || 0, n);
+    });
+  });
+  return Object.fromEntries(Object.entries(out).sort((x, y) => (x[0] < y[0] ? 1 : -1)).slice(0, 60));
+}
+
 function sanitizeHsgReg(reg) {
   if (!reg || typeof reg !== 'object') return null;
   const gradeNum = [6, 7, 8, 9].includes(Number(reg.grade)) ? Number(reg.grade) : 8;
@@ -162,7 +226,8 @@ function sanitizeHsgReg(reg) {
     schoolName: String(reg.schoolName || '').trim().slice(0, 80),
     phone: String(reg.phone || '').trim().slice(0, 24),
     goalNote: String(reg.goalNote || '').trim().slice(0, 240),
-    status: ['PENDING', 'APPROVED', 'REJECTED'].includes(reg.status) ? reg.status : 'PENDING',
+    // [22/12/2026] Dang ky la vao hoc ngay. Chi Admin khoa (REJECTED) moi khong vao duoc.
+    status: reg.status === 'REJECTED' ? 'REJECTED' : 'APPROVED',
     createdAt: String(reg.createdAt || new Date().toISOString()),
     updatedAt: String(reg.updatedAt || new Date().toISOString()),
     reviewedBy: reg.reviewedBy ? String(reg.reviewedBy).trim().slice(0, 60) : undefined,
@@ -184,10 +249,36 @@ async function fetchCloudBinData() {
   });
   if (!resp.ok) return null;
   const rawText = await resp.text();
-  return safeParseJson(rawText);
+  const data = safeParseJson(rawText);
+  if (!data || typeof data.z !== 'string') return data;
+  return JSON.parse(zlib.gunzipSync(Buffer.from(data.z, 'base64')).toString('utf8'));
 }
 
-async function writeCloudBinData(payloadObj) {
+// Kho chi chua 100 KB. Du lieu lon hon 60 KB thi nen lai (nho di khoang 5 lan); van chat thi rut nhat ky cu.
+function packForBin(payloadObj) {
+  const raw = JSON.stringify(payloadObj);
+  if (Buffer.byteLength(raw) <= 60 * 1024) return raw;
+  const zip = text => JSON.stringify({ v: 2, z: zlib.gzipSync(text, { level: 9 }).toString('base64') });
+  let out = zip(raw);
+  for (const keep of [20, 5]) {
+    if (out.length <= STORAGE_LIMIT_BYTES - 4096) break;
+    (payloadObj.students || []).forEach(s => {
+      if (s && Array.isArray(s.activityTimeline)) s.activityTimeline = s.activityTimeline.slice(0, keep);
+    });
+    out = zip(JSON.stringify(payloadObj));
+  }
+  return out;
+}
+
+// [22/12/2026] Doc truoc khi ghi: kho khong tra loi thi DUNG, tuyet doi khong ghi de bang du lieu rong
+async function fetchForWrite() {
+  const data = await fetchCloudBinData();
+  if (!data || typeof data !== 'object') throw new Error('Kho du lieu khong phan hoi, da huy ghi de bao toan du lieu');
+  return data;
+}
+
+async function writeCloudBinData(payloadObj, current) {
+  if (payloadObj.rosterEnc === undefined && current && current.rosterEnc) payloadObj.rosterEnc = current.rosterEnc;
   return fetch(CLOUD_STORAGE_URL, {
     method: 'PUT',
     headers: {
@@ -196,7 +287,7 @@ async function writeCloudBinData(payloadObj) {
       'Security-key': CLOUD_SECURITY_KEY,
       'api-key': CLOUD_SECURITY_KEY
     },
-    body: JSON.stringify(payloadObj)
+    body: packForBin(payloadObj)
   });
 }
 
@@ -478,6 +569,10 @@ export default async function handler(req, res) {
           const hsgRegistrations = Array.isArray(data.hsgRegistrations)
             ? data.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean)
             : [];
+          if (action === 'roster_list') {
+            const roster = readRoster(data);
+            return res.status(200).json({ ok: true, configured: Boolean(roster), unreadable: Boolean(data.rosterEnc) && !roster, rows: roster || [] });
+          }
           if (action === 'hsg_list') {
             return res.status(200).json({
               ok: true,
@@ -498,6 +593,7 @@ export default async function handler(req, res) {
             students: selfStudents,
             submissions: selfSubmissions,
             hsgRegistrations,
+            storage: { bytes: Buffer.byteLength(packForBin(data)), limit: STORAGE_LIMIT_BYTES },
             studyInvitations: []
           });
         }
@@ -517,7 +613,7 @@ export default async function handler(req, res) {
           if (!incomingReg || incomingReg.fullName.length < 2) {
             return res.status(400).json({ ok: false, error: 'Vui lòng nhập đầy đủ họ tên / biệt danh học sinh!' });
           }
-          const currentData = (await fetchCloudBinData()) || {};
+          const currentData = await fetchForWrite();
           const existingRegs = Array.isArray(currentData.hsgRegistrations)
             ? currentData.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean)
             : [];
@@ -528,7 +624,7 @@ export default async function handler(req, res) {
             (incomingReg.studentCode && r.studentCode && r.studentCode.toLowerCase() === incomingReg.studentCode.toLowerCase())
           );
 
-          let savedReg = { ...incomingReg, status: 'PENDING', updatedAt: new Date().toISOString() };
+          let savedReg = { ...incomingReg, status: 'APPROVED', updatedAt: new Date().toISOString() };
           if (idx !== -1) {
             const prev = existingRegs[idx];
             if (prev.status === 'APPROVED') {
@@ -546,10 +642,11 @@ export default async function handler(req, res) {
                 ...prev,
                 ...incomingReg,
                 id: prev.id,
-                status: 'PENDING',
-                reviewedBy: undefined,
-                reviewedAt: undefined,
-                reviewNote: undefined,
+                // Hoc sinh bi Admin khoa khong tu mo lai duoc bang cach dang ky lai
+                status: prev.status,
+                reviewedBy: prev.reviewedBy,
+                reviewedAt: prev.reviewedAt,
+                reviewNote: prev.reviewNote,
                 updatedAt: new Date().toISOString()
               };
             }
@@ -565,7 +662,7 @@ export default async function handler(req, res) {
             submissions: Array.isArray(currentData.submissions) ? currentData.submissions : [],
             hsgRegistrations: existingRegs,
             studyInvitations: []
-          });
+          }, currentData);
           return res.status(200).json({ ok: writeResp.ok, registration: savedReg });
         }
 
@@ -579,7 +676,7 @@ export default async function handler(req, res) {
           const reviewerName = String(body.reviewerName || 'Admin Thầy Đinh Thành').trim();
           const reviewNote = body.reviewNote ? String(body.reviewNote).trim() : undefined;
 
-          const currentData = (await fetchCloudBinData()) || {};
+          const currentData = await fetchForWrite();
           let existingRegs = Array.isArray(currentData.hsgRegistrations)
             ? currentData.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean)
             : [];
@@ -621,7 +718,7 @@ export default async function handler(req, res) {
             submissions: Array.isArray(currentData.submissions) ? currentData.submissions : [],
             hsgRegistrations: existingRegs,
             studyInvitations: []
-          });
+          }, currentData);
           return res.status(200).json({ ok: writeResp.ok, registration: updatedReg, registrations: existingRegs });
         }
 
@@ -634,7 +731,7 @@ export default async function handler(req, res) {
           if (!incomingStu || !incomingStu.id) {
             return res.status(400).json({ ok: false, error: 'Thiếu thông tin học sinh' });
           }
-          const currentData = (await fetchCloudBinData()) || {};
+          const currentData = await fetchForWrite();
           const existingStudents = Array.isArray(currentData.students) ? currentData.students : [];
           const existingSubmissions = Array.isArray(currentData.submissions) ? currentData.submissions : [];
           const existingRegs = Array.isArray(currentData.hsgRegistrations) ? currentData.hsgRegistrations : [];
@@ -653,8 +750,59 @@ export default async function handler(req, res) {
             submissions: existingSubmissions,
             hsgRegistrations: existingRegs,
             studyInvitations: []
-          });
+          }, currentData);
           return res.status(200).json({ ok: writeResp.ok, student: incomingStu });
+        }
+
+        // Hoc sinh dang ky: hoi "ten nay co dung lop nay khong". Khong noi em o lop nao, khong tra danh sach.
+        if (body?.action === 'roster_check') {
+          const roster = readRoster(await fetchCloudBinData());
+          if (!roster) return res.status(200).json({ ok: true, configured: false, match: false });
+          const hit = findInRoster(roster, body.name, body.className);
+          return res.status(200).json(hit
+            ? { ok: true, configured: true, match: true, name: hit[0], className: hit[1] }
+            : { ok: true, configured: true, match: false });
+        }
+
+        // Admin nap / thay danh sach lop. Moi dong: [ho ten, lop, ma hoc sinh]
+        if (body?.action === 'roster_save') {
+          if (!isAdminRequest(req, body)) return res.status(403).json({ ok: false, error: 'Unauthorized' });
+          const clean = v => String(v || '').normalize('NFC').replace(/[|\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim();
+          const seen = new Set();
+          const rows = (Array.isArray(body.rows) ? body.rows : []).slice(0, 3000)
+            .map(r => [clean(r?.[0]).slice(0, 60), normalizeClass(clean(r?.[1])).slice(0, 12), clean(r?.[2]).slice(0, 24)])
+            .filter(r => {
+              const k = r[0].toLowerCase() + '|' + r[1];
+              if (r[0].length < 2 || !r[1] || seen.has(k)) return false;
+              seen.add(k);
+              return true;
+            });
+          if (!rows.length && body.clear !== true) return res.status(400).json({ ok: false, error: 'Danh sách trống' });
+          const currentData = await fetchForWrite();
+          const rosterEnc = rows.length ? encryptRoster(rows) : '';
+          if (rosterEnc === null) return res.status(200).json({ ok: false, error: 'Máy chủ chưa đặt ADMIN_API_SECRET' });
+          const writeResp = await writeCloudBinData({ ...currentData, updatedAt: Date.now(), rosterEnc });
+          return res.status(200).json({ ok: writeResp.ok, count: rows.length });
+        }
+
+        // Admin chuyen hoc sinh ve dung lop
+        if (body?.action === 'admin_set_class') {
+          if (!isAdminRequest(req, body)) return res.status(403).json({ ok: false, error: 'Unauthorized' });
+          const cls = normalizeClass(String(body.className || '')).slice(0, 12);
+          const currentData = await fetchForWrite();
+          const stu = (Array.isArray(currentData.students) ? currentData.students : []).find(s => s && s.id === body.studentId);
+          if (!stu || !cls) return res.status(200).json({ ok: false, error: 'Không tìm thấy học sinh hoặc thiếu lớp' });
+          const g = Number(cls.charAt(0));
+          stu.className = cls;
+          if ([6, 7, 8, 9].includes(g)) stu.grade = g;
+          stu.profileUpdatedAt = Date.now();
+          const roster = readRoster(currentData);
+          if (roster) stu.rosterVerified = Boolean(findInRoster(roster, stu.name, cls));
+          (Array.isArray(currentData.hsgRegistrations) ? currentData.hsgRegistrations : []).forEach(r => {
+            if (r && r.studentId === stu.id) { r.className = cls; r.grade = stu.grade; }
+          });
+          const writeResp = await writeCloudBinData({ ...currentData, updatedAt: Date.now() });
+          return res.status(200).json({ ok: writeResp.ok, className: cls, grade: stu.grade, rosterVerified: stu.rosterVerified });
         }
 
         // Lenh Admin: xoa sach du lieu Cloud ngay lap tuc
@@ -662,25 +810,15 @@ export default async function handler(req, res) {
           if (!isAdminRequest(req, body)) {
             return res.status(403).json({ ok: false, error: 'Unauthorized' });
           }
-          const currentData = (await fetchCloudBinData()) || {};
-          const emptyPayload = JSON.stringify({
+          const currentData = await fetchForWrite();
+          const purgeResp = await writeCloudBinData({
             school: 'HocSinhTuDangKy',
             updatedAt: Date.now(),
             students: [],
             submissions: [],
             hsgRegistrations: Array.isArray(currentData.hsgRegistrations) ? currentData.hsgRegistrations : [],
             studyInvitations: []
-          });
-          const purgeResp = await fetch(CLOUD_STORAGE_URL, {
-            method: 'PUT',
-            headers: {
-              'Content-Type': 'application/json',
-              'User-Agent': 'Mozilla/5.0 (Vercel Serverless)',
-              'Security-key': CLOUD_SECURITY_KEY,
-              'api-key': CLOUD_SECURITY_KEY
-            },
-            body: emptyPayload
-          });
+          }, currentData);
           return res.status(200).json({ ok: purgeResp.ok, purged: true });
         }
 
@@ -691,22 +829,13 @@ export default async function handler(req, res) {
         let existingStudents = [];
         let existingSubmissions = [];
         let existingHsgRegistrations = [];
-        try {
-          const currentCloudData = await fetchCloudBinData();
-          if (currentCloudData) {
-            if (Array.isArray(currentCloudData?.students)) {
-              existingStudents = currentCloudData.students.filter(Boolean);
-            }
-            if (Array.isArray(currentCloudData?.submissions)) {
-              existingSubmissions = currentCloudData.submissions.filter(Boolean);
-            }
-            if (Array.isArray(currentCloudData?.hsgRegistrations)) {
-              existingHsgRegistrations = currentCloudData.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean);
-            }
-          }
-        } catch (e) {
-          console.warn('Fetch current cloud data for merge failed:', e.message);
+        const currentCloudData = await fetchForWrite();
+        if (Array.isArray(currentCloudData.students)) existingStudents = currentCloudData.students.filter(Boolean);
+        if (Array.isArray(currentCloudData.submissions)) existingSubmissions = currentCloudData.submissions.filter(Boolean);
+        if (Array.isArray(currentCloudData.hsgRegistrations)) {
+          existingHsgRegistrations = currentCloudData.hsgRegistrations.map(sanitizeHsgReg).filter(Boolean);
         }
+        const roster = readRoster(currentCloudData);
 
         // Map quan ly tat ca hoc sinh theo key chuan hoa
         const studentMap = new Map();
@@ -736,7 +865,9 @@ export default async function handler(req, res) {
               (existing.vocabPoints || 0) > 0 ||
               (existing.practicePoints || 0) > 0 ||
               (existing.examBonusPoints || 0) > 0 ||
-              (existing.vocabUnitsCompletedCount || 0) > 0
+              (existing.vocabUnitsCompletedCount || 0) > 0 ||
+              (incoming.studyTimeMinutes || 0) > 0 ||
+              (existing.studyTimeMinutes || 0) > 0
             );
 
             if ((incoming.forceZeroReset || incoming.totalMeritPoints === 0) && !hasActivity) {
@@ -809,6 +940,8 @@ export default async function handler(req, res) {
             }
             if (incoming.studentCode && !existing.studentCode) existing.studentCode = incoming.studentCode;
             if (incoming.studyTrack) existing.studyTrack = incoming.studyTrack;
+            if (incoming.rosterVerified !== undefined) existing.rosterVerified = Boolean(incoming.rosterVerified);
+            if (incoming.studyDaily) existing.studyDaily = mergeStudyDaily(existing.studyDaily, incoming.studyDaily);
             if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
               existing.lastLoginDate = incoming.lastLoginDate;
             }
@@ -932,6 +1065,10 @@ export default async function handler(req, res) {
           if (s.studyProgressPercent) c.studyProgressPercent = s.studyProgressPercent;
           if (s.lastLoginDate) c.lastLoginDate = s.lastLoginDate;
           if (s.lastEnteredAt) c.lastEnteredAt = s.lastEnteredAt;
+          // Da nap danh sach lop: may chu tu doi chieu, khong tin co do trinh duyet gui
+          if (roster) c.rosterVerified = Boolean(findInRoster(roster, s.name, s.className));
+          else if (s.rosterVerified !== undefined) c.rosterVerified = s.rosterVerified;
+          if (s.studyDaily) c.studyDaily = mergeStudyDaily(s.studyDaily, null);
           if (s.hsgTopicProgress) c.hsgTopicProgress = s.hsgTopicProgress;
           if (s.hsgExamAttempts) c.hsgExamAttempts = s.hsgExamAttempts;
           if (Array.isArray(s.activityTimeline) && s.activityTimeline.length > 0) {
@@ -940,34 +1077,34 @@ export default async function handler(req, res) {
           return c;
         });
 
+        // Admin da chuyen lop: bao lai cho dung may cua hoc sinh do (co mat khau khop) de cap nhat
+        const classFixes = [];
+        incomingStudents.forEach(inc => {
+          const cur = studentMap.get(getStudentKey(inc) || inc.id);
+          if (cur && inc.className && normalizeClass(cur.className) !== normalizeClass(inc.className) &&
+              Number(cur.profileUpdatedAt || 0) > Number(inc.profileUpdatedAt || 0) && cur.password && provesOwnership(cur, inc)) {
+            classFixes.push({ id: cur.id, className: cur.className, grade: cur.grade, profileUpdatedAt: cur.profileUpdatedAt });
+          }
+        });
+
         const validStudentIds = new Set(mergedStudents.map(s => s.id));
         const mergedSubmissions = Array.from(subMap.values()).filter(sub => sub && validStudentIds.has(sub.studentId));
 
-        const finalPayload = JSON.stringify({
+        const resp = await writeCloudBinData({
           school: 'HocSinhTuDangKy',
           updatedAt: Date.now(),
           students: mergedStudents,
           submissions: mergedSubmissions,
           hsgRegistrations: existingHsgRegistrations,
           studyInvitations: []
-        });
-
-        const resp = await fetch(CLOUD_STORAGE_URL, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'User-Agent': 'Mozilla/5.0 (Vercel Serverless)',
-            'Security-key': CLOUD_SECURITY_KEY,
-            'api-key': CLOUD_SECURITY_KEY
-          },
-          body: finalPayload
-        });
+        }, currentCloudData);
 
         if (resp.ok) {
           const result = await resp.json();
           return res.status(200).json({
             ok: true,
             mergedStudentsCount: mergedStudents.length,
+            classFixes,
             result
           });
         }

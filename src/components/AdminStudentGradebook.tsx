@@ -76,6 +76,8 @@ import {
 
 } from '../services/studentGradebookService';
 import { AdminHsgApprovalPanel } from './AdminHsgApprovalPanel';
+import { AdminLearningReport } from './AdminLearningReport';
+import { AdminRosterPanel } from './AdminRosterPanel';
 import { hsgRegistrationService } from '../services/hsgRegistrationService';
 import { formatDurationCompact } from '../services/hsgProgressService';
 
@@ -85,11 +87,12 @@ export const AdminStudentGradebook: React.FC = () => {
 
   // Sub-tabs: 'gradebook' (Sổ điểm) | 'monitoring' (Theo dõi học tập & Tính điểm) | 'classes' (Lớp & HS) | 'leaderboard' (Bảng thi đua & Báo cáo) | 'hsg_approval'
 
-  const [subTab, setSubTab] = useState<'gradebook' | 'monitoring' | 'classes' | 'leaderboard' | 'hsg_approval'>('gradebook');
+  const [subTab, setSubTab] = useState<'learning' | 'roster' | 'gradebook' | 'monitoring' | 'classes' | 'leaderboard' | 'hsg_approval'>('learning');
   const [hsgPendingCount, setHsgPendingCount] = useState<number>(() => hsgRegistrationService.getPendingCount());
   const [inspectedStudent, setInspectedStudent] = useState<StudentProfile | null>(null);
   const [monitoringTrackFilter, setMonitoringTrackFilter] = useState<'ALL' | 'standard' | 'hsg'>('ALL');
   const [monitoringSearch, setMonitoringSearch] = useState<string>('');
+  const [isReportLoading, setIsReportLoading] = useState<boolean>(false);
   const [isRecalcBusy, setIsRecalcBusy] = useState<string | null>(null);
 
 
@@ -203,6 +206,19 @@ export const AdminStudentGradebook: React.FC = () => {
   };
 
 
+
+  // Dữ liệu từ máy chủ về sau khi trang đã vẽ: cập nhật ngay, và tự tải lại mỗi 2 phút khi đang mở
+  useEffect(() => {
+    const pull = () => {
+      setStudents(studentGradebookService.getStudents());
+      setSubmissions(studentGradebookService.getSubmissions());
+    };
+    window.addEventListener('gvai_gradebook_updated', pull);
+    const timer = window.setInterval(() => {
+      if (!document.hidden) studentGradebookService.syncFromCloud(true).then(pull).catch(() => {});
+    }, 120000);
+    return () => { window.removeEventListener('gvai_gradebook_updated', pull); window.clearInterval(timer); };
+  }, []);
 
   useEffect(() => {
 
@@ -862,6 +878,46 @@ export const AdminStudentGradebook: React.FC = () => {
 
         <button
 
+          onClick={() => setSubTab('learning')}
+
+          className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+
+            subTab === 'learning'
+
+              ? 'border-blue-700 text-blue-800 bg-blue-50/80 rounded-t-2xl shadow-xs'
+
+              : 'border-transparent text-slate-600 hover:text-blue-700 hover:bg-slate-100 rounded-t-2xl'
+
+          }`}
+
+        >
+
+          <BarChart3 className="w-4 h-4 text-blue-700" /> Báo Cáo Học Tập
+
+        </button>
+
+        <button
+
+          onClick={() => setSubTab('roster')}
+
+          className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+
+            subTab === 'roster'
+
+              ? 'border-blue-700 text-blue-800 bg-blue-50/80 rounded-t-2xl shadow-xs'
+
+              : 'border-transparent text-slate-600 hover:text-blue-700 hover:bg-slate-100 rounded-t-2xl'
+
+          }`}
+
+        >
+
+          <Users className="w-4 h-4 text-blue-700" /> Danh Sách Lớp
+
+        </button>
+
+        <button
+
           onClick={() => setSubTab('gradebook')}
 
           className={`px-5 py-3 font-black text-xs sm:text-sm border-b-4 flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
@@ -957,7 +1013,7 @@ export const AdminStudentGradebook: React.FC = () => {
         >
 
           <Sparkles className="w-4 h-4 text-amber-600" />
-          <span>🏆 Duyệt Ôn Thi HSG</span>
+          <span>🏆 Học Sinh HSG</span>
           {hsgPendingCount > 0 && (
             <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black animate-pulse">
               {hsgPendingCount}
@@ -1991,6 +2047,17 @@ export const AdminStudentGradebook: React.FC = () => {
       {/* ========================================================================= */}
       {/* SUB-TAB 4: XÁC NHẬN & DUYỆT ĐƠN ĐĂNG KÝ ÔN THI HSG                        */}
       {/* ========================================================================= */}
+      {subTab === 'learning' && (
+        <AdminLearningReport
+          students={students}
+          submissions={submissions}
+          loading={isReportLoading}
+          onRefresh={async () => { setIsReportLoading(true); try { await refreshData(); } finally { setIsReportLoading(false); } }}
+        />
+      )}
+
+      {subTab === 'roster' && <AdminRosterPanel students={students} />}
+
       {subTab === 'hsg_approval' && (
         <AdminHsgApprovalPanel
           onCountsChanged={(pending) => setHsgPendingCount(pending)}

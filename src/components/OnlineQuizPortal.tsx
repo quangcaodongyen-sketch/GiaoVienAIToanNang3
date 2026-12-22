@@ -898,41 +898,41 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
            ======================================================== */
         <div className="space-y-6 animate-fadeIn">
           {/* BANNER GIỚI THIỆU PHÂN HỆ KIỂM TRA ONLINE */}
-          <div className="bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-950 rounded-2xl p-4 sm:p-5 text-white shadow-lg relative overflow-hidden border border-blue-500/30">
+          <div className="bg-gradient-to-r from-white via-sky-50 to-sky-100 rounded-2xl p-4 sm:p-5 text-slate-900 shadow-lg relative overflow-hidden border border-sky-200">
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-blue-700 border border-sky-200 text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-700" />
                   <span>Trắc Nghiệm Chuẩn Bộ GD&ĐT</span>
                 </div>
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
+                <h2 className="text-base sm:text-lg font-black tracking-tight text-slate-900 m-0">
                   KIỂM TRA ONLINE THEO TỪNG BÀI
                 </h2>
               </div>
-              <p className="text-slate-300 text-xs max-w-xl hidden md:block m-0">
+              <p className="text-slate-600 text-xs max-w-xl hidden md:block m-0">
                 Mỗi Unit gồm 5 bài kiểm tra chuyên sâu (20 câu/bài), chấm điểm tự động và giải thích chi tiết.
               </p>
             </div>
 
             {/* BẢNG CHỌN KHỐI LỚP HOẶC KHÓA THEO LỚP HỌC SINH */}
             {studentGrade ? (
-              <div className="relative z-10 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs flex-wrap gap-2">
+              <div className="relative z-10 pt-2.5 border-t border-sky-200 flex items-center justify-between text-xs flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs shadow-xs">
                     Lớp {studentGrade}
                   </span>
-                  <span className="text-white font-bold text-xs sm:text-sm">
+                  <span className="text-slate-900 font-bold text-xs sm:text-sm">
                     Bài kiểm tra online dành riêng cho học sinh Khối {studentGrade}
                   </span>
                 </div>
-                <span className="text-cyan-200 text-xs font-bold">
+                <span className="text-slate-600 text-xs font-bold">
                   ✨ Tổng số {currentGrade.units.length} Units theo SGK
                 </span>
               </div>
             ) : (
-              <div className="relative z-10 pt-2.5 border-t border-white/10 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-cyan-200 flex items-center gap-1">
-                  <GraduationCap className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="relative z-10 pt-2.5 border-t border-sky-200 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
+                  <GraduationCap className="w-3.5 h-3.5 text-blue-700" />
                   <span>Khối lớp:</span>
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -950,12 +950,12 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                         className={`px-3 py-1 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                           isSelected
                             ? 'bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-md font-black scale-105'
-                            : 'bg-white/10 hover:bg-white/20 text-white'
+                            : 'bg-sky-100 hover:bg-sky-100 text-slate-900'
                         }`}
                       >
                         <span>Lớp {gNum}</span>
                         <span className={`text-[10px] px-1 py-0.2 rounded font-bold ${
-                          isSelected ? 'bg-slate-950/20 text-slate-950' : 'bg-black/30 text-cyan-200'
+                          isSelected ? 'bg-white text-slate-950' : 'bg-black/30 text-cyan-200'
                         }`}>
                           {isTHPT ? 'THPT' : 'THCS'}
                         </span>
@@ -1065,7 +1065,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                             <span>Điểm cao nhất: {pastAttempt.score}/10</span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-400 font-bold text-xs">
+                          <span className="px-2.5 py-0.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">
                             Chưa làm
                           </span>
                         )}

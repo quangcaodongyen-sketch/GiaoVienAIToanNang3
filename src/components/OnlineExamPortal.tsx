@@ -1636,7 +1636,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   return (
     <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto pb-24">
       {/* BANNER ĐIỀU KHIỂN & CHỌN ĐỀ CHÍNH THỨC - MOBILE OPTIMIZED */}
-      <div className="bg-gradient-to-br from-blue-950 via-indigo-900 to-sky-950 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white shadow-xl relative overflow-hidden border border-sky-800/40">
+      <div className="bg-gradient-to-br from-white via-sky-50 to-sky-100 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-slate-900 shadow-xl relative overflow-hidden border border-sky-200">
         <div className="absolute right-0 top-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-3 sm:space-y-4">
@@ -1645,11 +1645,11 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
               <span className="px-2.5 py-1 rounded-md bg-amber-400 text-blue-950 text-xs sm:text-sm font-black tracking-wide uppercase shadow-xs">
                 CHUẨN BGD&ĐT (CV 7991)
               </span>
-              <h2 className="text-base sm:text-xl font-black tracking-tight text-white">
+              <h2 className="text-base sm:text-xl font-black tracking-tight text-slate-900">
                 ĐỀ KIỂM TRA THỬ MINH HỌA & LUYỆN TẬP ONLINE
               </h2>
             </div>
-            <div className="text-xs sm:text-sm text-sky-200">
+            <div className="text-xs sm:text-sm text-slate-600">
               Audio 2 giọng Nam & Nữ • Chấm điểm & Giải thích chi tiết
             </div>
           </div>
@@ -1657,33 +1657,33 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
           {/* DÒNG 1: KHÓA ĐÚNG KHỐI LỚP CỦA HỌC SINH (HOẶC CHỌN KHỐI NẾU KHÁCH) */}
           {studentGrade ? (
-            <div className="space-y-1.5 pt-2 border-t border-white/10">
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-white/10 backdrop-blur-xs border border-white/20">
+            <div className="space-y-1.5 pt-2 border-t border-sky-200">
+              <div className="flex items-center justify-between p-3 rounded-2xl bg-sky-100 backdrop-blur-xs border border-sky-200">
                 <div className="flex items-center gap-2.5">
                   <span className="w-9 h-9 rounded-xl bg-amber-400 text-blue-950 font-black text-base flex items-center justify-center shadow-sm">
                     {studentGrade}
                   </span>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+                    <h4 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
                       <span>Đề Kiểm Tra Thử Minh Họa Tiếng Anh Lớp {studentGrade}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500 text-white font-bold">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-700 text-white font-bold">
                         Chuẩn Khối {studentGrade}
                       </span>
                     </h4>
-                    <p className="text-[11px] text-sky-200">
+                    <p className="text-[11px] text-slate-600">
                       Đã tự động khóa theo lớp của em ({currentAvailableCodes.length} mã đề kiểm tra thử minh họa bám sát ma trận CV 7991/BGDĐT)
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-amber-300 hidden sm:inline">
+                <span className="text-xs font-bold text-amber-800 hidden sm:inline">
                   🎯 {currentAvailableCodes.length > 0 ? `${currentAvailableCodes.length} Mã Đề Chuẩn` : 'Tự đảo câu hỏi'}
                 </span>
               </div>
             </div>
           ) : (
-            <div className="space-y-1.5 pt-2 border-t border-white/10">
-              <div className="text-xs sm:text-sm font-bold text-sky-200 flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-amber-300" /> 
+            <div className="space-y-1.5 pt-2 border-t border-sky-200">
+              <div className="text-xs sm:text-sm font-bold text-slate-600 flex items-center gap-1.5">
+                <BookOpen className="w-4 h-4 text-amber-800" /> 
                 <span>1. Chọn khối lớp làm bài:</span>
               </div>
               <div className="grid grid-cols-4 sm:flex sm:items-center gap-1.5 sm:gap-2">
@@ -1707,12 +1707,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       className={`py-2 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 active:scale-95 ${
                         selectedGrade === grade
                           ? 'bg-amber-400 text-blue-950 shadow-md ring-2 ring-white/80 scale-102'
-                          : 'bg-white/10 text-white hover:bg-white/20'
+                          : 'bg-sky-100 text-slate-900 hover:bg-sky-100'
                       }`}
                     >
                       <span>{label}</span>
                       <span className={`text-[10px] sm:text-xs px-1.5 py-0.2 rounded-full font-bold ${
-                        selectedGrade === grade ? 'bg-blue-950 text-amber-300' : (count > 0 ? 'bg-emerald-500 text-white' : 'bg-slate-600/80 text-slate-300')
+                        selectedGrade === grade ? 'bg-white text-amber-800' : (count > 0 ? 'bg-emerald-700 text-white' : 'bg-slate-600/80 text-slate-300')
                       }`}>
                         {count > 0 ? `${count} mã đề` : '0 mã đề'}
                       </span>
@@ -1724,8 +1724,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
           )}
 
           {/* DÒNG 2: CHỌN ĐỢT THI */}
-          <div className="space-y-1.5 pt-2 border-t border-white/10">
-            <div className="text-xs sm:text-sm font-bold text-sky-200">
+          <div className="space-y-1.5 pt-2 border-t border-sky-200">
+            <div className="text-xs sm:text-sm font-bold text-slate-600">
               2. Đợt kiểm tra:
             </div>
             <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2">
@@ -1753,8 +1753,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     }}
                     className={`px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-center active:scale-95 ${
                       examType === term.id
-                        ? 'bg-sky-500 text-white shadow-xs ring-2 ring-white/60'
-                        : 'bg-black/30 text-sky-200 hover:bg-black/50'
+                        ? 'bg-blue-600 text-white shadow-xs ring-2 ring-white/60'
+                        : 'bg-white text-slate-600 hover:bg-sky-100'
                     }`}
                   >
                     {label}
@@ -1765,22 +1765,22 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
           </div>
 
           {/* DÒNG 3: BẢNG MÃ ĐỀ KIỂM TRA - MOBILE FIRST */}
-          <div className="pt-2 border-t border-white/10 space-y-2">
+          <div className="pt-2 border-t border-sky-200 space-y-2">
             <div className="flex items-center justify-between flex-wrap gap-1">
-              <span className="text-xs sm:text-sm font-black text-emerald-300 flex items-center gap-1.5">
+              <span className="text-xs sm:text-sm font-black text-emerald-700 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 {hasOfficialForCurrent 
                   ? `3. Chọn mã đề kiểm tra ôn luyện (Khối ${selectedGrade} - ${currentAvailableCodes.length} mã đề chuẩn):`
                   : 'Mã đề kiểm tra:'}
               </span>
-              <span className="text-xs sm:text-sm text-amber-300 font-bold">
+              <span className="text-xs sm:text-sm text-amber-800 font-bold">
                 {hasOfficialForCurrent ? `Đang làm: Mã ${currentAvailableCodes[selectedExamIndex % currentAvailableCodes.length]}` : ''}
               </span>
             </div>
 
             {isLoadingExams ? (
-              <div className="text-xs sm:text-sm text-sky-200 bg-sky-500/20 p-3 rounded-xl border border-sky-400/30 flex items-center gap-2">
-                <RotateCw className="w-4 h-4 animate-spin text-sky-300" />
+              <div className="text-xs sm:text-sm text-slate-600 bg-sky-500/20 p-3 rounded-xl border border-sky-200 flex items-center gap-2">
+                <RotateCw className="w-4 h-4 animate-spin text-blue-700" />
                 <span>Đang nạp dữ liệu đề kiểm tra trực tuyến... Xin chờ giây lát.</span>
               </div>
             ) : hasOfficialForCurrent ? (
@@ -1803,12 +1803,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2 active:scale-95 shadow-sm ${
                         isSelected
                           ? 'bg-gradient-to-r from-emerald-400 to-teal-400 text-blue-950 ring-2 sm:ring-4 ring-white shadow-lg scale-105 font-black'
-                          : 'bg-white/15 text-white hover:bg-white/25 hover:scale-102 border border-white/20'
+                          : 'bg-sky-100 text-slate-900 hover:bg-sky-100 hover:scale-102 border border-sky-200'
                       }`}
                       title={`Làm bài Mã đề ${codeStr} (Tự động đảo câu hỏi & đáp án)`}
                     >
                       <span>📘 Mã {codeStr}</span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold ${isSelected ? 'bg-blue-950/20 text-blue-950' : 'bg-black/25 text-amber-300'}`}>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold ${isSelected ? 'bg-white text-blue-950' : 'bg-black/25 text-amber-300'}`}>
                         Tự đảo 🎲
                       </span>
                     </button>
@@ -1816,7 +1816,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                 })}
               </div>
             ) : (
-              <div className="text-xs sm:text-sm text-amber-200 bg-amber-500/20 p-3 rounded-xl border border-amber-400/30">
+              <div className="text-xs sm:text-sm text-amber-800 bg-amber-500/20 p-3 rounded-xl border border-amber-400/30">
                 Hiện có 0 mã đề cho mục này — Thầy giáo sẽ tự tạo đề và đưa lên hệ thống sau!
               </div>
             )}
