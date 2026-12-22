@@ -2056,7 +2056,7 @@ export const AdminStudentGradebook: React.FC = () => {
         />
       )}
 
-      {subTab === 'roster' && <AdminRosterPanel students={students} />}
+      {subTab === 'roster' && <AdminRosterPanel students={students} submissions={submissions} onRefresh={refreshData} />}
 
       {subTab === 'hsg_approval' && (
         <AdminHsgApprovalPanel

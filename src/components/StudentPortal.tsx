@@ -3861,6 +3861,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   onGoVocab={() => { setActiveTab('vocab'); setTrack('standard'); }}
                   onGoDecuong={() => { setActiveTab(`decuong_e${currentStudent?.grade || 8}` as any); setTrack('standard'); }}
                   onGoExam={() => setActiveTab('exam')}
+                  onGoUnitTest={(unit) => { try { sessionStorage.setItem('gvai_q15_unit', String(unit)); } catch {} setActiveTab('quiz15m'); window.scrollTo({ top: 0 }); }}
                   onGoGames={() => setActiveTab('dau_truong')}
                   onGoHsg={() => { setActiveTab('hsg'); setTrack('hsg'); }}
                   onGoResults={() => { setActiveTab('leaderboard'); setCompetitionSubTab('all'); }}

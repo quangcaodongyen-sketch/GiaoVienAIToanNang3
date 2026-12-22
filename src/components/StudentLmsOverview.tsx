@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { StudentProfile, StudentSubmission } from '../services/studentGradebookService';
+import { LoTrinh } from './LoTrinh';
 
 export interface StudentLmsOverviewProps {
   student: StudentProfile | null;
@@ -11,12 +12,13 @@ export interface StudentLmsOverviewProps {
   onGoGames: () => void;
   onGoHsg: () => void;
   onGoResults: () => void;
+  onGoUnitTest: (unit: number) => void;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Trang chủ của học sinh: chào, vào học, kết quả gần đây. Mỗi việc chỉ xuất hiện một lần. */
-export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student, submissions, onGoVocab, onGoDecuong, onGoExam, onGoGames, onGoHsg, onGoResults }) => {
+export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student, submissions, onGoVocab, onGoDecuong, onGoExam, onGoGames, onGoHsg, onGoResults, onGoUnitTest }) => {
   const grade = student?.grade || 8;
   const recent = useMemo(() => [...submissions].sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1)), [submissions]);
   const now = new Date();
@@ -40,6 +42,8 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
         <h2 className="text-2xl sm:text-3xl font-black text-[#10245c]">Chào {student?.name || 'thầy'}</h2>
         <p className="text-lg text-[#334155]">{student ? (today ? `Hôm nay em đã học ${today} phút.` : 'Hôm nay em chưa học. Chọn một mục để bắt đầu.') : 'Đang xem với quyền quản trị.'}</p>
       </div>
+
+      {student && <LoTrinh student={student} submissions={submissions} onTest={onGoUnitTest} onVocab={onGoVocab} onExam={onGoExam} onHsg={onGoHsg} />}
 
       <ul className="space-y-3">
         {list.map((w, i) => (

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Headphones, ChevronDown, ChevronUp } from 'lucide-react';
+import { studentGradebookService } from '../services/studentGradebookService';
 
 interface Bai {
   qs: [string, string[], number][];
@@ -35,6 +36,31 @@ export const Nghe15: React.FC<{ grade: number; unit: number }> = ({ grade, unit 
   }, [mo, grade, unit]);
 
   const dung = bai ? bai.qs.filter((q, i) => chon[i] === q[2]).length : 0;
+
+  // Chấm xong thì lưu điểm (thang 10) cho em đang đăng nhập để thầy theo dõi
+  const cham = () => {
+    setNop(true);
+    const hs = studentGradebookService.getActiveStudent();
+    if (!hs || !bai) return;
+    try {
+      studentGradebookService.recordSubmission({
+        studentId: hs.id,
+        studentCode: hs.studentCode,
+        studentName: hs.name,
+        classId: hs.classId,
+        className: hs.className,
+        grade,
+        testType: 'online_quiz',
+        unitNumber: unit,
+        unitTitle: `Unit ${unit}`,
+        testTitle: `Luyện nghe 15 phút - Lớp ${grade} Unit ${unit}`,
+        score: Math.round((dung / bai.qs.length) * 100) / 10,
+        correctCount: dung,
+        totalQuestions: bai.qs.length,
+        timeSpentSeconds: 60,
+      });
+    } catch {}
+  };
 
   return (
     <div className="bg-white rounded-3xl border-2 border-violet-200 shadow-xs overflow-hidden">
@@ -98,7 +124,7 @@ export const Nghe15: React.FC<{ grade: number; unit: number }> = ({ grade, unit 
                 <button
                   type="button"
                   disabled={Object.keys(chon).length < bai.qs.length}
-                  onClick={() => setNop(true)}
+                  onClick={cham}
                   className="w-full min-h-[48px] rounded-2xl bg-violet-600 text-white font-black text-sm disabled:opacity-50 cursor-pointer"
                 >
                   Chấm điểm ({Object.keys(chon).length}/{bai.qs.length})

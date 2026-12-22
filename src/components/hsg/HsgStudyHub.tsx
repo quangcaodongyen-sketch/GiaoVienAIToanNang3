@@ -7,7 +7,8 @@ import { HsgExamPlayer, HsgResult } from './HsgExamPlayer';
 import { HsgPractice } from './HsgPractice';
 import { StudyArcade } from './StudyArcade';
 import { hsgProgressService } from '../../services/hsgProgressService';
-import { studentGradebookService } from '../../services/studentGradebookService';
+import { studentGradebookService, type StudentSubmission } from '../../services/studentGradebookService';
+import { HSG_DIEM_DAT, loTrinhHsg } from '../../services/loTrinh';
 import './hsg.css';
 
 /**
@@ -146,7 +147,7 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
     else if (unit && setNo !== undefined && unit.s[+setNo]) {
       body = <HsgPractice key={bai} file={`${DIR[kind]}/${unit.id}.json`} unitId={unitKey} unitTitle={unitName(kind, unit)} setIndex={+setNo} progress={progress} onBack={() => open(unitKey)} onResult={record('hsg_practice')} />;
     } else if (unit) body = <UnitView kind={kind} unit={unit} progress={progress} isTeacher={isTeacher} open={open} />;
-    else if (tab === 'lo-trinh') body = <Plan index={index} progress={progress} open={open} />;
+    else if (tab === 'lo-trinh') body = <Plan index={index} progress={progress} submissions={studentId ? studentGradebookService.getSubmissions({ studentId }) : []} open={open} />;
     else if (tab === 'de-cuong') body = <Outline files={index.decuong} />;
     else if (tab === 'chuyen-de') body = <Units index={index} progress={progress} open={open} />;
     else if (tab === 'word-form') body = <UnitList title="Word form" note="Ba bộ từ dễ đến khó. Gõ dạng đúng của từ in hoa, bấm Enter để kiểm tra." kind="wf" units={index.wf} progress={progress} open={open} />;
@@ -192,30 +193,30 @@ const unitTotals = (k: Kind, u: HsgUnit, p: HsgProgress) => {
 };
 
 /* ---------- Lộ trình ---------- */
-const Plan: React.FC<{ index: HsgIndex; progress: HsgProgress; open: (v: string) => void }> = ({ index, progress, open }) => {
+const Plan: React.FC<{ index: HsgIndex; progress: HsgProgress; submissions: StudentSubmission[]; open: (v: string) => void }> = ({ index, progress, submissions, open }) => {
   const units = (id: string) => index[id.slice(0, 2) as Kind].find(u => u.id === id.slice(3))!;
-  const weekDone = (w: HsgIndex['plan'][number]) => w.de.length > 0 && w.de.every(d => progress.data.exams[d]);
-  const next = index.plan.find(w => !weekDone(w))?.w;
-  const doneCount = index.plan.filter(weekDone).length;
+  const lt = loTrinhHsg(index, progress, submissions);
+  const next = lt.tiep?.w.w;
   return (
     <section>
       <div className="rounded-2xl bg-white border border-[#cddcf6] p-4 sm:p-5">
         <h2 className="text-xl sm:text-2xl font-extrabold text-[#10245c]">Mỗi tuần học một phần, làm hai đề</h2>
-        <p className="mt-1 text-base sm:text-lg max-w-[70ch]">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Tuần được đánh dấu xong khi em nộp đủ các đề của tuần đó.</p>
-        <p className="mt-2 text-lg font-extrabold text-[#1d4ed8]">{doneCount}/20 tuần đã xong</p><Bar v={doneCount} max={20} />
+        <p className="mt-1 text-base sm:text-lg max-w-[70ch]">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Mục tiêu mỗi tuần là 100%: làm từ 80% số câu mỗi bài tập và đạt từ {HSG_DIEM_DAT} điểm mỗi đề. Đề dưới {HSG_DIEM_DAT} điểm chỉ được tính một nửa.</p>
+        <p className="mt-2 text-lg font-extrabold text-[#1d4ed8]">Cả lộ trình: {lt.phanTram}% ({lt.xong}/{index.plan.length} tuần đạt chỉ tiêu)</p><Bar v={lt.phanTram} max={100} />
       </div>
       <ol className="mt-4 space-y-3">
-        {index.plan.map(w => {
-          const ok = weekDone(w), now = w.w === next;
+        {lt.tuan.map(({ w, phanTram, de }) => {
+          const ok = phanTram === 100, now = w.w === next;
           return (
             <li key={w.w} className={`rounded-2xl bg-white p-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 sm:gap-x-5 border-2 ${now ? 'border-[#1d4ed8]' : 'border-[#dbe6fa]'}`}>
               <span className="so-to !text-[34px]" style={mauOf(ok ? '#047857' : now ? '#c2410c' : '#1d4ed8')}>{String(w.w).padStart(2, '0')}</span>
               <div className="min-w-0">
                 <p className="font-bold text-lg leading-snug text-[#10245c]">{w.t}</p>
-                <p className="text-base font-bold">{ok ? <span className="text-[#047857] inline-flex items-center gap-1"><Check className="w-5 h-5" /> Đã xong</span> : now ? <span className="text-[#c2410c]">Tuần {w.w}: học tiếp ở đây</span> : <span className="text-[#475569]">Tuần {w.w}</span>}</p>
+                <p className="text-base font-bold">{ok ? <span className="text-[#047857] inline-flex items-center gap-1"><Check className="w-5 h-5" /> Đạt chỉ tiêu 100%</span> : now ? <span className="text-[#c2410c]">Tuần {w.w}: {phanTram}%, học tiếp ở đây</span> : <span className="text-[#475569]">Tuần {w.w}: {phanTram}%</span>}</p>
+                <Bar v={phanTram} max={100} />
                 <div className="flex flex-wrap gap-2 mt-2">
                   {w.bt.map(b => { const u = units(b), k = b.slice(0, 2) as Kind; return <button key={b} type="button" onClick={() => open(b)} className="px-3 min-h-[46px] rounded-xl border-2 border-[#c7d6f5] bg-[#eef4ff] text-base font-bold text-[#10245c] text-left hover:border-[#1d4ed8]">{k === 'np' ? `Trắc nghiệm: ${u.t}` : k === 'wf' ? `Word form ${+u.id}` : u.t}</button>; })}
-                  {w.de.map(d => { const e = progress.data.exams[d]; return <button key={d} type="button" onClick={() => open(`de-${d}`)} className={`px-4 min-h-[46px] rounded-xl text-base font-extrabold ${e ? 'border-2 border-[#047857] text-[#047857] bg-white' : d[0] === '8' ? 'bg-[#047857] text-white' : 'bg-[#b91c1c] text-white'}`}>Đề {+d.slice(2)} lớp {d[0]}{e ? `: ${vn(e.best)}` : ''}</button>; })}
+                  {w.de.map(d => { const diem = de.find(x => x.ma === d)?.diem ?? null, e = diem !== null; return <button key={d} type="button" onClick={() => open(`de-${d}`)} className={`px-4 min-h-[46px] rounded-xl text-base font-extrabold ${e ? 'border-2 border-[#047857] text-[#047857] bg-white' : d[0] === '8' ? 'bg-[#047857] text-white' : 'bg-[#b91c1c] text-white'}`}>Đề {+d.slice(2)} lớp {d[0]}{diem !== null ? `: ${vn(diem)}` : ''}</button>; })}
                 </div>
               </div>
             </li>

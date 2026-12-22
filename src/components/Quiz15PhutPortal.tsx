@@ -84,6 +84,9 @@ export interface Quiz15PhutPortalProps {
 }
 
 type FontSizeMode = 'normal' | 'large' | 'xlarge';
+
+// Unit học sinh vừa chọn ở lộ trình học tập
+const unitTuLoTrinh = () => { try { return Number(sessionStorage.getItem('gvai_q15_unit')) || 0; } catch { return 0; } };
 type PlayMode = 'arena' | 'timed';
 type ViewLayoutMode = 'stage' | 'list';
 
@@ -105,7 +108,8 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
     if (studentGrade && [6, 7, 8, 9].includes(studentGrade)) return studentGrade;
     return 6;
   });
-  const [selectedUnit, setSelectedUnit] = useState<number>(1);
+  const [unitDau] = useState(unitTuLoTrinh);
+  const [selectedUnit, setSelectedUnit] = useState<number>(unitDau || 1);
   const [selectedCode, setSelectedCode] = useState<string>('601');
   const [codeSearch, setCodeSearch] = useState<string>('');
   const [schoolName, setSchoolName] = useState<string>(() => getSavedSchoolName());
@@ -117,7 +121,8 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
   useEffect(() => {
     if (studentGrade && [6, 7, 8, 9].includes(studentGrade)) {
       setSelectedGrade(studentGrade);
-      setSelectedUnit(1);
+      setSelectedUnit(unitDau || 1);
+      try { sessionStorage.removeItem('gvai_q15_unit'); } catch { /* bỏ qua */ }
     }
   }, [studentGrade]);
 
