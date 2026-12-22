@@ -51,7 +51,9 @@ function sha256Utf8(input: string): string {
   const l = bytes.length * 8;
   bytes.push(0x80);
   while ((bytes.length * 8) % 512 !== 448) bytes.push(0);
-  for (let i = 7; i >= 0; i--) bytes.push((l >>> (i * 8)) & 0xff);
+  const hi = Math.floor(l / 0x100000000);
+  for (let i = 3; i >= 0; i--) bytes.push((hi >>> (i * 8)) & 0xff);
+  for (let i = 3; i >= 0; i--) bytes.push((l >>> (i * 8)) & 0xff);
   const w = new Array<number>(64);
   let [h0, h1, h2, h3, h4, h5, h6, h7] = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
