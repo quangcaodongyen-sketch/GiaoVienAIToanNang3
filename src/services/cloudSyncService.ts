@@ -159,7 +159,7 @@ ${JSON.stringify(payloadData, null, 2)}
     }
   }
 
-  // Tải toàn bộ đơn đăng ký từ Cloud về cho Admin Thầy Thành & Cô Mai Tình xem
+  // Tải toàn bộ đơn đăng ký từ Cloud về cho Admin Thầy Thành xem
   public async fetchRegistrationsFromCloud(): Promise<Array<RegistrationRequest & { issueNumber?: number }>> {
     try {
       const response = await fetch(`${GITHUB_API_URL}/issues?labels=registration&state=all&per_page=100`, {
@@ -668,7 +668,7 @@ ${JSON.stringify(payloadData, null, 2)}
         return {
           isApproved: true,
           packageType: myReg.packageType,
-          approvedBy: myReg.reviewedBy || 'Admin Thầy Thành / Cô Mai Tình',
+          approvedBy: myReg.reviewedBy || 'Admin Thầy Thành',
           approvedAt: myReg.reviewedAt,
           isBlocked: false,
           appId: myReg.appId,

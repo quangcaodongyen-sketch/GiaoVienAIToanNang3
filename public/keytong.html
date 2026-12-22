@@ -511,9 +511,6 @@
     const ADMIN_PASS_SHA256 = [
       "3660c80e08273aa9c369f8e8c464c80b25ec3701d03c647c0f6395206d099fad"
     ];
-    const SUB_ADMIN_PASS_SHA256 = [
-      "264309c0e6032ff3dc6faaa0c85c2e9280ff5845136f637da8c8316c9692ce74"
-    ];
     const GH_CLOUD_REPO = "quangcaodongyen-sketch/GiaoVienAI-License-Cloud";
     const GH_CLOUD_API = "https://api.github.com/repos/" + GH_CLOUD_REPO;
     const GH_LEGACY_REPO = "quangcaodongyen-sketch/GiaoVienAIToanNang3";
@@ -1107,10 +1104,8 @@
     function doLogin() {
       const v = document.getElementById("pinInput").value.trim();
       const h = sha256LowerUtf8(v);
-      const isAdmin = ADMIN_PASS_SHA256.includes(h);
-      const isSubAdmin = SUB_ADMIN_PASS_SHA256.includes(h);
-      if (isAdmin || isSubAdmin) {
-        const reviewer = isSubAdmin ? "Cô Mai Tình - Phó Quản trị (iPhone)" : "Tác giả Đinh Thành (iPhone)";
+      if (ADMIN_PASS_SHA256.includes(h)) {
+        const reviewer = "Tác giả Đinh Thành (iPhone)";
         localStorage.setItem("gvai_keytong_auth", "1");
         localStorage.setItem("gvai_keytong_reviewer", reviewer);
         document.getElementById("loginOverlay").classList.add("hidden");

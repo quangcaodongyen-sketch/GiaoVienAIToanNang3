@@ -670,7 +670,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
     });
 
     try {
-      const reviewer = currentAdminName || (userRole === 'SUB_ADMIN' ? 'Cô Mai Tình - Phó Quản trị' : 'Tác giả Đinh Thành (Admin)');
+      const reviewer = currentAdminName || (userRole === 'SUB_ADMIN' ? 'Phó Quản trị' : 'Tác giả Đinh Thành (Admin)');
       const effectiveFullName = options?.fullName || 'Thầy/Cô Giáo viên';
       const effectivePhone = options?.phoneNumber || '';
       const effectiveSchool = options?.schoolUnit || '';
@@ -1073,7 +1073,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
   };
 
   const handleRejectReq = async (id: string, issueNumber?: number) => {
-    const reviewer = currentAdminName || (userRole === 'SUB_ADMIN' ? 'Cô Mai Tình' : 'Tác giả Đinh Thành');
+    const reviewer = currentAdminName || (userRole === 'SUB_ADMIN' ? 'Phó Quản trị' : 'Tác giả Đinh Thành');
     if (window.confirm('Thầy/Cô có chắc chắn muốn TỪ CHỐI đơn đăng ký này?')) {
       activityTrackingService.rejectRegistration(id, reviewer);
       if (issueNumber) {
@@ -5494,7 +5494,7 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                 ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
                                 : 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
                             }`}>
-                              {item.activated_by.includes('Thành') ? '👑 Thầy Thành' : '🌸 Mai Tình'}
+                              {item.activated_by.includes('Thành') ? '👑 Thầy Thành' : item.activated_by}
                             </span>
                           ) : (
                             <span className="text-slate-500 text-[10px]">Tự động / Hệ thống</span>

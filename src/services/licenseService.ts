@@ -12,7 +12,7 @@ export interface LicenseRecord {
   status: 'ACTIVE' | 'PENDING' | 'EXPIRED' | 'REVOKED';
   expiry_timestamp: number;
   activated_at?: string;
-  activated_by?: string; // 'Tác giả Đinh Thành' hoặc 'Mai Tình'
+  activated_by?: string; // 'Tác giả Đinh Thành'
   last_online_at?: string;
   ip_address?: string;
   notes?: string;
