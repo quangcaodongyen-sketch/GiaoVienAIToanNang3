@@ -100,7 +100,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-sm sm:text-base md:text-lg font-black text-emerald-950 tracking-tight">
-                LỘ TRÌNH HỌC MỚI: UNIT 4, 5, 6 &amp; NHẬN NHIỆM VỤ CUỐI KỲ 1
+                Lộ trình học mới: Unit 4, 5, 6 &amp; nhận nhiệm vụ cuối kỳ 1
               </h3>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-400 text-slate-950 shadow-2xs">
                 Thầy Đinh Thành
@@ -113,12 +113,12 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
             {/* DÒNG NHẮC LỊCH VÀ DỤNG CỤ ĐƠN GIẢN - CHỮ TO RÕ RÀNG */}
             <div className="text-xs sm:text-sm md:text-[15px] text-slate-700 font-semibold mt-1.5 flex items-center gap-2 sm:gap-3 flex-wrap">
               <span className="text-amber-800 font-black flex items-center gap-1.5">
-                <span>📢 Lịch thi:</span>
-                <strong className="underline decoration-amber-400 underline-offset-2">Chiều Thứ 2 (02/11/2026)</strong>
+                <span>Lịch thi:</span>
+                <strong className="underline decoration-amber-400 underline-offset-2">Chiều thứ 2 (02/11/2026)</strong>
               </span>
               <span className="text-slate-400 hidden sm:inline">•</span>
               <span className="text-teal-800 font-bold flex items-center gap-1.5">
-                <span>✏️ Dụng cụ:</span>
+                <span>Dụng cụ:</span>
                 <strong>2 bút chì 2B gọt sẵn + tẩy mềm + bút mực</strong>
               </span>
               <span className="text-slate-400 hidden sm:inline">•</span>
@@ -142,7 +142,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
             title={isBellEnabled ? 'Đang bật chuông nhắc nhở' : 'Bấm để bật chuông nhắc nhở'}
           >
             <Bell className={`w-3.5 h-3.5 ${isBellEnabled ? 'text-amber-400 animate-pulse' : 'text-slate-400'}`} />
-            <span className="text-[11px] hidden sm:inline">{isBellEnabled ? 'Đang Nhắc' : 'Tắt Nhắc'}</span>
+            <span className="text-[11px] hidden sm:inline">{isBellEnabled ? 'Đang nhắc' : 'Tắt nhắc'}</span>
           </button>
 
           <button
@@ -153,12 +153,12 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
             {isExpanded ? (
               <>
                 <ChevronUp className="w-3.5 h-3.5 text-cyan-300" />
-                <span className="text-[11px]">Thu Gọn</span>
+                <span className="text-[11px]">Thu gọn</span>
               </>
             ) : (
               <>
                 <ChevronDown className="w-3.5 h-3.5 text-cyan-300" />
-                <span className="text-[11px]">Mở Nhiệm Vụ</span>
+                <span className="text-[11px]">Mở nhiệm vụ</span>
               </>
             )}
           </button>
@@ -175,14 +175,14 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
                   <span className="text-xs sm:text-sm font-black uppercase text-emerald-700 flex items-center gap-1">
-                    <span>📚 Nhiệm vụ 1: Từ Vựng CK1</span>
+                    <span>Nhiệm vụ 1: từ vựng CK1</span>
                   </span>
                   <span className="text-xs font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-700 border border-emerald-400/40">
                     +15đ / Bài
                   </span>
                 </div>
                 <h4 className="text-sm sm:text-base font-black text-slate-900">
-                  Luyện Từ Vựng Unit 4 - Unit 6
+                  Luyện từ vựng Unit 4 - Unit 6
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Trọng tâm kiểm tra Cuối kỳ 1. Nghe phát âm &amp; nhớ mặt từ siêu tốc.
@@ -220,7 +220,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   className="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 text-white font-black text-xs sm:text-sm transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5 active:scale-95"
                 >
                   <BookOpen className="w-4 h-4 text-white" />
-                  <span>Vào Học Từ Vựng</span>
+                  <span>Vào học từ vựng</span>
                   <ArrowRight className="w-3.5 h-3.5 text-white/80" />
                 </button>
               </div>
@@ -231,14 +231,14 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
                   <span className="text-xs sm:text-sm font-black uppercase text-blue-700 flex items-center gap-1">
-                    <span>📖 Nhiệm vụ 2: Đề Cương</span>
+                    <span>Nhiệm vụ 2: đề cương</span>
                   </span>
                   <span className="text-xs font-black px-2 py-0.5 rounded-md bg-cyan-500/20 text-slate-600 border border-sky-200">
-                    Bám Sát SGK
+                    Bám sát SGK
                   </span>
                 </div>
                 <h4 className="text-sm sm:text-base font-black text-slate-900">
-                  Đề Cương Ôn Tập Cuối Kỳ 1 Lớp {grade}
+                  Đề cương ôn tập cuối kỳ 1 lớp {grade}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Luyện chắc ngữ pháp Unit 4, 5, 6 &amp; bài tập trắc nghiệm cuối kỳ.
@@ -252,7 +252,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   className="flex-1 px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 text-white font-black text-xs sm:text-sm transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5 active:scale-95"
                 >
                   <FileText className="w-4 h-4 text-white" />
-                  <span>Mở Đề Cương Ôn</span>
+                  <span>Mở đề cương ôn</span>
                   <ArrowRight className="w-3.5 h-3.5 text-white/80" />
                 </button>
                 <button
@@ -262,7 +262,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   title="Xem kết quả thi đua cá nhân, tổ và lớp"
                 >
                   <Trophy className="w-4 h-4 text-amber-800" />
-                  <span>Bảng Vàng</span>
+                  <span>Bảng vàng</span>
                 </button>
               </div>
             </div>
@@ -272,14 +272,14 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5">
                   <span className="text-xs sm:text-sm font-black uppercase text-amber-800 flex items-center gap-1">
-                    <span>✍️ Nhiệm vụ 3: Thi Thử</span>
+                    <span>Nhiệm vụ 3: thi thử</span>
                   </span>
                   <span className="text-xs font-black px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-800 border border-amber-400/40">
                     +30đ Thi Đua
                   </span>
                 </div>
                 <h4 className="text-sm sm:text-base font-black text-slate-900">
-                  Kiểm Tra Thử Cuối Kỳ 1 Lớp {grade}
+                  Kiểm tra thử cuối kỳ 1 lớp {grade}
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-1">
                   Chuẩn ma trận Bộ GD&amp;ĐT, tự động bấm giờ &amp; giải thích chi tiết.
@@ -293,7 +293,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   className="flex-1 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 text-slate-950 font-black text-xs sm:text-sm transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5 active:scale-95"
                 >
                   <Award className="w-4 h-4 text-slate-950" />
-                  <span>Vào Thi Thử GK1</span>
+                  <span>Vào thi thử GK1</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-950/80" />
                 </button>
                 <button
@@ -302,7 +302,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
                   className="px-2.5 py-2 rounded-xl bg-white hover:bg-blue-800 text-slate-600 font-bold text-xs sm:text-sm transition cursor-pointer border border-sky-200"
                   title="Kiểm tra trắc nghiệm 5 phút nhanh"
                 >
-                  KT 5 Phút
+                  Kt 5 phút
                 </button>
               </div>
             </div>
@@ -314,7 +314,7 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
               <div className="flex items-center gap-2">
                 <Lightbulb className="w-4 h-4 text-amber-800 shrink-0" />
                 <span className="text-xs sm:text-sm font-black text-amber-800 uppercase tracking-wide">
-                  Chiến Thuật Bỏ Túi Của Thầy Thành:
+                  Chiến thuật bỏ túi của thầy Thành:
                 </span>
               </div>
               <button
@@ -353,13 +353,13 @@ export const StudentStudyReminder: React.FC<StudentStudyReminderProps> = ({
             {showFullTips && (
               <div className="mt-2 pt-2 border-t border-emerald-200 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-800">
                 <div className="p-2.5 rounded-xl bg-white border-2 border-emerald-200 space-y-1 shadow-xs text-slate-800">
-                  <strong className="text-amber-900 block">🔊 Ngữ âm &amp; Trọng âm:</strong>
+                  <strong className="text-amber-900 block">Ngữ âm &amp; Trọng âm:</strong>
                   <p>• <strong>Đuôi -s/-es:</strong> Nhớ <em>"Thời phong kiến f-p-k-t-th"</em> ➔ <code>/s/</code>; đuôi <em>s, x, ch, sh, z, ge</em> ➔ <code>/iz/</code>; còn lại ➔ <code>/z/</code>.</p>
                   <p>• <strong>Đuôi -ed:</strong> Tận cùng <em>t, d</em> ➔ <code>/id/</code>; tận cùng <em>p, k, f, s, sh, ch</em> ➔ <code>/t/</code>; còn lại ➔ <code>/d/</code>.</p>
                   <p>• <strong>Trọng âm từ 2 âm tiết:</strong> Danh/Tính từ thường nhấn <strong>âm 1</strong>; Động từ nhấn <strong>âm 2</strong>.</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white border-2 border-emerald-200 space-y-1 shadow-xs text-slate-800">
-                  <strong className="text-teal-900 block">📖 Chiến thuật Đọc hiểu &amp; Làm bài:</strong>
+                  <strong className="text-teal-900 block">Chiến thuật Đọc hiểu &amp; Làm bài:</strong>
                   <p>• <strong>Đọc câu hỏi trước:</strong> Gạch chân từ khóa (tên riêng, số năm, địa danh) rồi quét vào bài tìm câu trả lời.</p>
                   <p>• <strong>Quản lý thời gian:</strong> 40 câu làm trong 45 phút ➔ Mỗi câu khoảng 1 phút, để dành 5 phút cuối kiểm tra tô đáp án.</p>
                   <p>• <strong>Tuyệt đối không bỏ trống:</strong> Luôn tô kín 100% các ô trên phiếu trắc nghiệm bằng bút chì 2B.</p>

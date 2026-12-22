@@ -33,45 +33,15 @@ import {
 
 export type FontSizeMode = 'normal' | 'large' | 'xlarge';
 
-// CẤU HÌNH 4 MÀU 3D ĐỘC LẬP CHO 4 ĐÁP ÁN A, B, C, D (KAHOOT / QUIZ SHOW STYLE)
-const OPTION_THEMES = [
-  // A: Đỏ / Ruby / Coral (Nổi bật rực rỡ)
-  {
-    label: 'A',
-    badge: 'bg-gradient-to-b from-rose-500 to-red-600 text-white border-b-4 border-red-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-red-600 to-rose-700 text-white border-b-2 border-red-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-rose-300 dark:border-rose-900/60 bg-gradient-to-r from-rose-50/80 to-pink-50/50 hover:from-rose-100 hover:to-pink-100 dark:from-rose-950/25 dark:to-pink-950/15 text-slate-800 dark:text-slate-100 hover:border-rose-400',
-    selected: 'border-2 border-b-[5px] border-rose-600 bg-rose-100 dark:bg-rose-900/60 text-rose-950 dark:text-rose-100 ring-4 ring-rose-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-rose-700 dark:text-rose-300'
-  },
-  // B: Xanh Dương / Ocean / Sky (Tươi mát, hiện đại)
-  {
-    label: 'B',
-    badge: 'bg-gradient-to-b from-blue-500 to-indigo-600 text-white border-b-4 border-blue-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-blue-600 to-indigo-700 text-white border-b-2 border-blue-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-blue-300 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/80 to-sky-50/50 hover:from-blue-100 hover:to-sky-100 dark:from-blue-950/25 dark:to-sky-950/15 text-slate-800 dark:text-slate-100 hover:border-blue-400',
-    selected: 'border-2 border-b-[5px] border-blue-600 bg-blue-100 dark:bg-blue-900/60 text-blue-950 dark:text-blue-100 ring-4 ring-blue-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-blue-700 dark:text-blue-300'
-  },
-  // C: Vàng Cam / Amber / Honey (Ấm áp, sắc nét)
-  {
-    label: 'C',
-    badge: 'bg-gradient-to-b from-amber-500 to-orange-600 text-white border-b-4 border-amber-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-amber-600 to-orange-700 text-white border-b-2 border-amber-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-amber-300 dark:border-amber-900/60 bg-gradient-to-r from-amber-50/80 to-yellow-50/50 hover:from-amber-100 hover:to-yellow-100 dark:from-amber-950/25 dark:to-yellow-950/15 text-slate-800 dark:text-slate-100 hover:border-amber-400',
-    selected: 'border-2 border-b-[5px] border-amber-600 bg-amber-100 dark:bg-amber-900/60 text-amber-950 dark:text-amber-100 ring-4 ring-amber-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-amber-700 dark:text-amber-300'
-  },
-  // D: Xanh Lá / Emerald / Mint (Tươi tắn, tự tin)
-  {
-    label: 'D',
-    badge: 'bg-gradient-to-b from-emerald-500 to-teal-600 text-white border-b-4 border-emerald-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-emerald-600 to-teal-700 text-white border-b-2 border-emerald-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-emerald-300 dark:border-emerald-900/60 bg-gradient-to-r from-emerald-50/80 to-teal-50/50 hover:from-emerald-100 hover:to-teal-100 dark:from-emerald-950/25 dark:to-teal-950/15 text-slate-800 dark:text-slate-100 hover:border-emerald-400',
-    selected: 'border-2 border-b-[5px] border-emerald-600 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-100 ring-4 ring-emerald-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-emerald-700 dark:text-emerald-300'
-  }
-];
+// Bốn phương án cùng một kiểu, chỉ đổi màu khi chọn và khi chấm đúng/sai
+const OPTION_THEMES = ['A', 'B', 'C', 'D'].map(label => ({
+  label,
+  badge: 'bg-slate-100 text-slate-700',
+  badgeActive: 'bg-[#0f4c81] text-white',
+  unselected: 'border border-slate-300 bg-white hover:border-[#0f4c81] text-slate-900',
+  selected: 'border border-[#0f4c81] bg-[#e3edf6] text-slate-900',
+  accentText: 'text-slate-900'
+}));
 
 
 // Phân loại dạng bài tập bám sát SGK Global Success
@@ -397,40 +367,13 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
         </div>
       )}
       {/* HEADER BANNER - SLIM & COMPACT */}
-      <div className="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-800 border border-blue-400/30 rounded-2xl p-4 sm:p-5 text-white shadow-lg relative overflow-hidden">
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold uppercase tracking-wider">
-              <BookMarked className="w-3.5 h-3.5 text-emerald-300" />
-              <span>SGK Global Success</span>
-            </div>
-            <h2 className="text-base sm:text-lg font-black tracking-tight text-white m-0">
-              BÀI TẬP SGK THEO TỪNG BÀI HỌC
-            </h2>
-          </div>
-          <p className="text-blue-100/80 text-xs max-w-xl hidden md:block m-0">
-            Đầy đủ 7 phần: Getting Started, Closer Look, Skills, Looking Back & Project kèm phát âm chuẩn.
-          </p>
-        </div>
+      <div className="text-slate-900">
+        <div className="mb-3"><h2 className="text-2xl font-bold">Bài tập SGK Tiếng Anh {studentGrade || selectedGrade}</h2><p className="text-slate-600">Bảy phần theo sách Global Success, có nghe phát âm.</p></div>
 
         {/* BỘ LỌC CHỌN KHỐI LỚP HOẶC KHÓA THEO LỚP HỌC SINH */}
-        {studentGrade ? (
-          <div className="relative z-10 pt-2.5 border-t border-blue-500/30 flex items-center justify-between text-xs flex-wrap gap-2">
-            <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 font-black text-xs shadow-xs">
-                Lớp {studentGrade}
-              </span>
-              <span className="text-white font-bold text-xs sm:text-sm">
-                Bài tập SGK Global Success dành riêng cho Khối {studentGrade}
-              </span>
-            </div>
-            <span className="text-emerald-200 text-xs font-bold">
-              ✨ Đầy đủ 7 phần luyện tập theo từng Unit
-            </span>
-          </div>
-        ) : (
+        {!studentGrade && (
           <div className="relative z-10 pt-2.5 border-t border-blue-500/30 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-blue-200 flex items-center gap-1">
+            <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
               <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
               <span>Khối lớp:</span>
             </span>
@@ -447,7 +390,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                   className={`px-3 py-1 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     selectedGrade === g
                       ? 'bg-gradient-to-r from-emerald-400 to-teal-300 text-slate-950 shadow-md font-black scale-105'
-                      : 'bg-white/10 hover:bg-white/20 text-white'
+                      : 'bg-white border border-slate-300 text-slate-800'
                   }`}
                 >
                   <span>Lớp {g}</span>
@@ -467,14 +410,12 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
       <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <FolderOpen className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            
             <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white uppercase tracking-wider">
-              Danh Sách Unit Sách Giáo Khoa Lớp {selectedGrade}
+              Chọn Unit
             </h3>
           </div>
-          <span className="text-xs sm:text-sm text-slate-500 font-semibold">
-            {gradeUnits.length} Units bám sát SGK Global Success
-          </span>
+          
         </div>
 
         {/* Thanh cuộn ngang các Unit */}
@@ -489,13 +430,13 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                   setSelectedUnitNum(unit.unitNumber);
                   handleSelectSection('getting_started');
                 }}
-                className={`shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-left flex flex-col gap-1 border-2 ${
+                className={`shrink-0 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-left flex flex-col gap-1 border ${
                   isSelected
-                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-emerald-500 shadow-md scale-102 ring-2 ring-emerald-400/30'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-[#0f4c81]'
                     : 'bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700'
                 }`}
               >
-                <span className={`text-[11px] font-black uppercase ${isSelected ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                <span className={`text-[11px] font-black uppercase ${isSelected ? 'text-white' : 'text-slate-600'}`}>
                   Unit {unit.unitNumber}
                 </span>
                 <span className="truncate max-w-[200px] font-bold">
@@ -513,14 +454,11 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
           {/* Thông tin bài học */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
-              <span className="text-xs font-black uppercase text-emerald-600 dark:text-emerald-400 tracking-wider">
-                Lớp {selectedGrade} • Sách Giáo Khoa Global Success
-              </span>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
                 {currentUnit.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 font-medium">
-                💬 {currentUnit.theme} • 💡 <span className="font-bold text-slate-800 dark:text-slate-100">{currentUnit.grammarSummary}</span>
+                {currentUnit.theme}. <span className="font-bold text-slate-800 dark:text-slate-100">{currentUnit.grammarSummary}</span>
               </p>
             </div>
 
@@ -534,7 +472,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
               }`}
             >
               <Sparkles className="w-4 h-4" />
-              <span>Làm Toàn Bộ Unit (35 câu)</span>
+              <span>Làm toàn bộ Unit (35 câu)</span>
             </button>
           </div>
 
@@ -542,15 +480,12 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
           <div>
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs sm:text-sm font-black text-slate-800 dark:text-slate-200 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-emerald-500" />
-                <span>Chọn Phần Bài Học Để Luyện Tập (7 Phần Chuẩn SGK):</span>
-              </span>
-              <span className="text-xs text-slate-500 font-semibold">
-                7 phần chuẩn SGK
+                
+                <span>Chọn phần</span>
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
               {currentUnit.sections.map((sec, idx) => {
                 const isCurrent = !isFullUnitMode && activeSectionId === sec.sectionId;
                 const completedScore = completedSections[`g${selectedGrade}_u${selectedUnitNum}_${sec.sectionId}`];
@@ -561,30 +496,20 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                     key={sec.sectionId}
                     type="button"
                     onClick={() => handleSelectSection(sec.sectionId)}
-                    className={`p-3.5 sm:p-4 rounded-2xl border-2 text-left transition-all flex flex-col justify-between cursor-pointer gap-2.5 ${
+                    className={`px-4 py-3 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer gap-2.5 ${
                       isCurrent
-                        ? 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/60 shadow-md ring-4 ring-emerald-500/20 scale-102'
+                        ? 'border-[#0f4c81] bg-[#e3edf6]'
                         : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900 shadow-xs'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
-                          isCurrent
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-600'
-                        }`}>
-                          Phần {idx + 1}
-                        </span>
-                        <IconComponent className={`w-3.5 h-3.5 ${isCurrent ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600'}`} />
-                      </div>
+                      
                       <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-snug">
                         {sec.sectionName.replace(/^\d+\.\s*/, '').replace(/\s*\(.*?\)/, '')}
                       </h4>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100 dark:border-slate-800">
-                      <span className="text-slate-600 font-semibold">5 câu</span>
+                    <div className="text-sm">
                       {completedScore !== undefined ? (
                         <span className="font-black text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 bg-emerald-100 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded">
                           <Check className="w-3 h-3" /> {completedScore}đ
@@ -602,14 +527,12 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
       )}
 
       {/* KHU VỰC BÀI TẬP (EXERCISE ARENA) */}
-      <div className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border-2 border-blue-200 shadow-md space-y-6">
+      <div className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-3xl border border-slate-200 shadow-md space-y-6">
         {/* THANH ĐIỀU HƯỚNG VÀ BỘ CHỈNH CỠ CHỮ */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 uppercase tracking-wide">
-                {isFullUnitMode ? 'TOÀN BỘ UNIT' : 'THEO TIẾT HỌC'}
-              </span>
+              
               <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
                 {isFullUnitMode ? `Toàn bộ bài tập Unit ${selectedUnitNum}: ${currentUnit?.title}` : currentSectionObj?.sectionName}
               </h3>
@@ -634,7 +557,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                 onClick={() => handleSetFontSize('normal')}
                 className={`px-2.5 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
                   fontSizeMode === 'normal'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-[#0f4c81] text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
                 title="Cỡ chữ Nhỏ (16px)"
@@ -646,19 +569,19 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                 onClick={() => handleSetFontSize('large')}
                 className={`px-2.5 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
                   fontSizeMode === 'large'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-[#0f4c81] text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
                 title="Cỡ chữ Chuẩn To Rõ (19px - Khuyên dùng)"
               >
-                A (Chuẩn)
+                A (chuẩn)
               </button>
               <button
                 type="button"
                 onClick={() => handleSetFontSize('xlarge')}
                 className={`px-2.5 py-1 rounded-xl text-xs font-black transition cursor-pointer ${
                   fontSizeMode === 'xlarge'
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-[#0f4c81] text-white'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
                 title="Cỡ chữ Cực To (23px)"
@@ -704,7 +627,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
           <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-white via-sky-50 to-sky-100 text-slate-900 shadow-2xl flex flex-wrap items-center justify-between gap-4 border-2 border-emerald-500/50 animate-fadeIn">
             <div className="space-y-1.5">
               <span className="text-xs font-black uppercase text-emerald-700 tracking-wider">
-                Kết Quả Chấm Điểm Tự Động • Chuẩn SGK 100%
+                Kết quả chấm điểm tự động • chuẩn SGK 100%
               </span>
               <h4 className="text-3xl sm:text-4xl font-black">
                 Điểm số: <span className="text-amber-800 font-mono">{scoreResult.score}</span> / 10 điểm
@@ -716,9 +639,9 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
 
             <div className="flex items-center gap-3">
               <div className="text-center px-5 py-3 rounded-2xl bg-sky-100 backdrop-blur-md border border-sky-200">
-                <span className="text-[11px] text-slate-300 uppercase block font-bold">Đánh Giá</span>
+                <span className="text-[11px] text-slate-300 uppercase block font-bold">Đánh giá</span>
                 <span className="text-base sm:text-lg font-black text-emerald-700">
-                  {scoreResult.score >= 9 ? '🌟 Xuất Sắc' : scoreResult.score >= 8 ? '🥇 Giỏi' : scoreResult.score >= 6.5 ? '🥈 Khá' : '💪 Cần Cố Gắng'}
+                  {scoreResult.score >= 9 ? 'Xuất sắc' : scoreResult.score >= 8 ? 'Giỏi' : scoreResult.score >= 6.5 ? 'Khá' : 'Cần cố gắng'}
                 </span>
               </div>
             </div>
@@ -773,13 +696,11 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
             </div>
             <div>
               <span className="font-black text-blue-950 dark:text-blue-100 flex items-center gap-1.5">
-                <span>Phát Âm Chuẩn Bản Xứ:</span>
-                <span className="bg-emerald-700 text-white text-[10px] px-2 py-0.2 rounded-full uppercase font-black">
-                  Chuẩn 100%
-                </span>
+                <span>Phát âm chuẩn bản xứ:</span>
+                
               </span>
               <p className="text-[11px] text-slate-500 dark:text-slate-600">
-                Bấm vào biểu tượng 🔊 bên cạnh mỗi từ hoặc phương án để nghe phát âm chuẩn tuyệt đối
+                Bấm vào biểu tượng bên cạnh mỗi từ hoặc phương án để nghe
               </p>
             </div>
           </div>
@@ -794,7 +715,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                   voiceAccent === 'US' ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                🇺🇸 US (Mỹ)
+                US (Mỹ)
               </button>
               <button
                 type="button"
@@ -803,7 +724,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                   voiceAccent === 'UK' ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                🇬🇧 UK (Anh)
+                UK (Anh)
               </button>
             </div>
 
@@ -825,7 +746,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                   speechRate < 0.8 ? 'bg-indigo-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                🐢 0.7x Chậm rõ âm
+                0.7x Chậm rõ âm
               </button>
             </div>
 
@@ -836,7 +757,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
               className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-sm border border-amber-300 flex items-center gap-1.5 transition cursor-pointer hover:scale-105"
             >
               <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-              <span>🗣️ Tra Bảng 44 Âm IPA</span>
+              <span>Tra bảng 44 âm IPA</span>
             </button>
           </div>
         </div>
@@ -865,19 +786,18 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                 {/* ========================================================
                     THANH 3D CÂU HỎI MÀU SẮC ĐẸP (3D PODIUM BANNER)
                    ======================================================== */}
-                <div className="relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white shadow-xl border-t-2 border-white/30 border-b-[6px] border-blue-950 overflow-hidden group">
+                <div className="space-y-2">
                   {/* Hiệu ứng ánh sáng 3D bóng bẩy phía trên */}
-                  <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
                   <div className="absolute -bottom-10 -right-10 w-44 h-44 bg-blue-500/15 rounded-full blur-2xl pointer-events-none" />
 
                   {/* Header trong thanh 3D: Số câu, Chuyên mục, Phát âm & Đánh giá */}
                   <div className="flex items-center justify-between gap-3 mb-3 relative z-10 flex-wrap">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-md border-b-2 border-orange-700">
-                        CÂU {idx + 1}
+                      <span className="font-bold text-[#0f4c81]">
+                        Câu {idx + 1}
                       </span>
                       {q.section && (
-                        <span className="text-xs px-3 py-1 rounded-xl bg-white/15 text-cyan-200 font-bold border border-white/20 backdrop-blur-xs">
+                        <span className="text-sm text-slate-600">
                           {q.section}
                         </span>
                       )}
@@ -889,9 +809,9 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                         type="button"
                         onClick={() => speakSentence(q.question)}
                         title="Nghe phát âm chuẩn bản ngữ câu hỏi này"
-                        className="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5 border border-white/20 shadow-xs"
+                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0f4c81] border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5 border border-slate-300 shadow-xs"
                       >
-                        <Volume2 className="w-4 h-4 text-cyan-300" />
+                        <Volume2 className="w-4 h-4 text-[#0f4c81]" />
                         <span className="hidden sm:inline">Nghe đọc</span>
                       </button>
 
@@ -901,12 +821,12 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                           {isCorrect ? (
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-emerald-700">
                               <CheckCircle2 className="w-4 h-4" />
-                              <span>CHÍNH XÁC (+1đ)</span>
+                              <span>Đúng, +1 điểm</span>
                             </div>
                           ) : (
                             <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-rose-700">
                               <XCircle className="w-4 h-4" />
-                              <span>CHƯA ĐÚNG</span>
+                              <span>Chưa đúng</span>
                             </div>
                           )}
                         </span>
@@ -916,7 +836,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
 
                   {/* Nội dung câu hỏi - Chữ to, nổi bật trên nền Thanh 3D */}
                   <div className="relative z-10 pt-1">
-                    <h3 className={`${getQuestionSizeClass()} text-white font-black tracking-tight leading-relaxed drop-shadow-sm`}>
+                    <h3 className={`${getQuestionSizeClass()} text-slate-900 font-bold leading-relaxed drop-shadow-sm`}>
                       {q.question}
                     </h3>
                   </div>
@@ -942,13 +862,13 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
                     } else {
                       // Đã nộp bài
                       if (isOptionCorrect) {
-                        btnContainerStyle = 'border-2 border-b-[5px] border-emerald-600 bg-emerald-100/90 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100 ring-4 ring-emerald-500/30 shadow-md translate-y-0.5';
-                        badgeStyle = 'bg-gradient-to-b from-emerald-500 to-green-600 text-white border-b-4 border-emerald-800 shadow-md scale-105';
+                        btnContainerStyle = 'border border-emerald-600 bg-emerald-100/90 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100 shadow-md translate-y-0.5';
+                        badgeStyle = 'bg-emerald-700 text-white shadow-md scale-105';
                       } else if (isOptionSelected && !isOptionCorrect) {
-                        btnContainerStyle = 'border-2 border-b-[5px] border-rose-500 bg-rose-100/90 dark:bg-rose-950 text-rose-950 dark:text-rose-100 line-through opacity-85';
-                        badgeStyle = 'bg-gradient-to-b from-rose-500 to-red-600 text-white border-b-4 border-rose-800 shadow-md';
+                        btnContainerStyle = 'border border-rose-500 bg-rose-100/90 dark:bg-rose-950 text-rose-950 dark:text-rose-100 line-through opacity-85';
+                        badgeStyle = 'bg-rose-700 text-white shadow-md';
                       } else {
-                        btnContainerStyle = 'opacity-50 border-2 border-b-[5px] border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50/50 dark:bg-slate-800/20';
+                        btnContainerStyle = 'opacity-50 border border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50/50 dark:bg-slate-800/20';
                       }
                     }
 
@@ -1041,7 +961,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
             <button
               type="button"
               onClick={handleSubmitExercises}
-              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2 scale-102 border-b-4 border-emerald-800 active:border-b-2 active:translate-y-0.5"
+              className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2 scale-102 border-b-4 border-emerald-800 "
             >
               <CheckCircle2 className="w-5 h-5" />
               <span>Nộp bài & Chấm điểm ngay</span>

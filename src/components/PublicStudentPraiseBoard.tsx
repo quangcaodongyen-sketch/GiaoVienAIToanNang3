@@ -172,11 +172,11 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-black uppercase tracking-wide mb-2">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Thống Kê Học Tập &amp; Tuyên Dương Công Khai Theo Khối • Lớp</span>
+              <span>Thống kê học tập &amp; tuyên dương công khai theo khối • lớp</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black flex items-center gap-2">
               <Trophy className="w-6 h-6 text-amber-300 shrink-0" />
-              <span>Bảng Vàng Tuyên Dương Học Sinh Tiêu Biểu (Khối 6 – 9)</span>
+              <span>Bảng vàng tuyên dương học sinh tiêu biểu (khối 6 – 9)</span>
             </h2>
             <p className={`text-xs sm:text-sm mt-1 ${isPortal ? 'text-blue-100' : 'text-emerald-100'}`}>
               Các em học sinh thân mến! Thống kê lượt tham gia học tập thực tế trên hệ thống và tuyên dương công khai các em chăm chỉ theo từng Khối và từng Lớp (bảo mật thông tin cá nhân an toàn mạng).
@@ -191,7 +191,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
               className="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-black cursor-pointer flex items-center gap-1.5"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span>Cập Nhật Số Liệu</span>
+              <span>Cập nhật số liệu</span>
             </button>
             {onOpenStudentPortal && (
               <button
@@ -200,7 +200,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
                 className="px-4 py-2 rounded-xl bg-[#fde047] hover:bg-yellow-300 text-slate-950 text-xs font-black shadow cursor-pointer flex items-center gap-1.5"
               >
                 <GraduationCap className="w-4 h-4" />
-                <span>Vào Ôn Thi HSG Ngay</span>
+                <span>Vào ôn thi HSG ngay</span>
               </button>
             )}
           </div>
@@ -266,7 +266,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
                     : 'bg-white text-slate-700 border border-slate-300'
                 }`}
               >
-                🏅 Tuyên Dương Theo Khối
+                Tuyên dương theo khối
               </button>
               <button
                 type="button"
@@ -279,7 +279,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
                     : 'bg-white text-slate-700 border border-slate-300'
                 }`}
               >
-                🏫 Tuyên Dương Theo Lớp
+                Tuyên dương theo lớp
               </button>
             </div>
 
@@ -340,7 +340,7 @@ export const PublicStudentPraiseBoard: React.FC<PublicStudentPraiseBoardProps> =
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 border-slate-200/30">
                 <h3 className={`text-base font-black ${isPortal ? 'text-amber-300' : 'text-[#15803d]'}`}>
-                  🌟 Gương Mặt Tiêu Biểu {selectedGrade === 0 ? 'Toàn Trường (Khối 6–9)' : `Khối ${selectedGrade}`}
+                  Gương mặt tiêu biểu {selectedGrade === 0 ? 'Toàn trường (khối 6–9)' : `Khối ${selectedGrade}`}
                 </h3>
                 <span className={`text-xs font-bold ${isPortal ? 'text-blue-200' : 'text-slate-600'}`}>
                   {currentGradeGroup.studentsCount} học viên • {currentGradeGroup.participationsCount} lượt học &amp; thi

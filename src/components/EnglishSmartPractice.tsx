@@ -159,11 +159,7 @@ export const EnglishSmartPractice: React.FC<EnglishSmartPracticeProps> = ({ curr
     <div className="max-w-6xl mx-auto space-y-5">
       {/* Đầu trang */}
       <section className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div className="bg-[#0f4c81] text-white px-5 sm:px-7 py-5">
-          <div className="text-xs font-semibold text-sky-100/90">Luyện Tiếng Anh thông minh · Từ vựng Global Success</div>
-          <h2 className="text-2xl sm:text-3xl font-black leading-tight mt-1">Mỗi ngày 10–15 phút, nhớ từ lâu hơn</h2>
-          <p className="text-sm sm:text-base text-sky-100 mt-1 max-w-3xl">Hệ thống tự nhắc đúng từ em sắp quên. Học xong một lượt: nghe – nhận nghĩa – viết đúng chính tả – đọc to.</p>
-        </div>
+        <div className="px-5 sm:px-7 pt-5"><h2 className="text-2xl font-bold text-slate-900">Luyện nghe, nói và nhớ từ</h2><p className="text-slate-600">Mỗi ngày 10 đến 15 phút. Từ nào em sắp quên sẽ được nhắc lại.</p></div>
         <div className="px-5 sm:px-7 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Stat label="Chuỗi ngày học" value={`${store.streak} ngày`} />
           <Stat label="Điểm kinh nghiệm" value={`${store.xp} XP`} />
@@ -268,7 +264,7 @@ const Progress: React.FC<{ i: number; n: number }> = ({ i, n }) => (
 
 const SpeakBtn: React.FC<{ onClick: () => void; label?: string }> = ({ onClick, label = 'Nghe' }) => (
   <button type="button" onClick={onClick} className="min-h-11 px-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-[#0f4c81] dark:text-sky-300 font-bold border border-sky-200 dark:border-sky-800 hover:bg-sky-100">
-    🔊 {label}
+    {label}
   </button>
 );
 
@@ -351,7 +347,7 @@ const ListenMode: React.FC<{ items: VocabItem[]; pool: VocabItem[]; say: (t: str
       <Progress i={idx} n={list.length} />
       <div className="text-center space-y-3">
         <p className="font-bold text-slate-600 dark:text-slate-300">Nghe và chọn nghĩa đúng</p>
-        <button type="button" onClick={() => say(w.word)} className="min-h-16 px-8 rounded-2xl bg-[#0f4c81] text-white text-xl font-black">🔊 Nghe lại</button>
+        <button type="button" onClick={() => say(w.word)} className="min-h-16 px-8 rounded-2xl bg-[#0f4c81] text-white text-xl font-black">Nghe lại</button>
         {picked && <p className="text-2xl font-black text-slate-900 dark:text-white">{w.word} <span className="text-base text-slate-500 font-mono">{w.phonetic}</span></p>}
       </div>
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -469,7 +465,7 @@ const SpeakMode: React.FC<{ items: VocabItem[]; say: (t: string) => void; accent
           <SpeakBtn onClick={() => say(w.word)} label="Nghe mẫu" />
           {SRClass && result === null && (
             <button type="button" onClick={listen} disabled={listening} className="min-h-11 px-5 rounded-xl bg-[#0f4c81] text-white font-bold disabled:opacity-60">
-              {listening ? '🎙️ Đang nghe…' : '🎙️ Bấm và đọc'}
+              {listening ? 'Đang nghe…' : 'Bấm và đọc'}
             </button>
           )}
         </div>

@@ -426,36 +426,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
   return (
     <div className="space-y-6 max-w-4xl mx-auto animate-in fade-in">
       {/* BANNER HEADER DIỄN ĐÀN */}
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 text-white p-6 sm:p-7 rounded-3xl shadow-lg relative overflow-hidden">
-        <div className="relative z-10 space-y-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-black uppercase tracking-wider backdrop-blur-md">
-              CỘNG ĐỒNG HỌC TẬP THCS ĐỒNG YÊN
-            </span>
-            <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider">
-              TƯƠNG TÁC SÔI ĐỘNG • VĂN MINH HỌC ĐƯỜNG
-            </span>
-          </div>
-
-          <h2 className="text-xl sm:text-3xl font-black uppercase tracking-tight flex items-center gap-2.5">
-            <span>💬 Diễn Đàn Trao Đổi Bài Học &amp; Thảo Luận Học Sinh</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-blue-100 max-w-2xl leading-relaxed">
-            Học sinh có thể tự do hỏi đáp bài tập, chia sẻ phương pháp học tiếng Anh, cùng nhau bình luận, thả tim, thả like và các biểu cảm sáng tạo Facebook-style!
-          </p>
-
-          <div className="pt-2 flex items-center gap-3 text-xs font-bold text-amber-200 flex-wrap">
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-xl">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>Đăng bài học tập: <strong>+5đ chuyên cần</strong></span>
-            </span>
-            <span className="flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-xl">
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Bình luận giúp đỡ bạn: <strong>+2đ chuyên cần</strong></span>
-            </span>
-          </div>
-        </div>
-      </div>
+      <div><h2 className="text-2xl font-bold text-slate-900">Hỏi thầy và các bạn</h2><p className="text-slate-600">Đăng câu hỏi hoặc ảnh bài tập, thầy và các bạn sẽ trả lời. Đăng bài được 5 điểm, trả lời được 2 điểm.</p></div>
 
       {/* KHUNG ĐĂNG BÀI VIẾT MỚI */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
@@ -545,7 +516,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
               className="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
             >
               <Send className="w-4 h-4" />
-              <span>Đăng Lên Diễn Đàn</span>
+              <span>Đăng lên diễn đàn</span>
             </button>
           </div>
         </form>
@@ -601,10 +572,10 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                   <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/70 border-2 border-rose-500/70 text-rose-900 dark:text-rose-100 text-xs space-y-2 animate-in fade-in">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <span className="font-black flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
-                        ⚠️ BÀI VIẾT NÀY ĐÃ BỊ TỰ ĐỘNG ẨN KHỎI HỌC SINH (CHỨA NỘI DUNG VI PHẠM)
+                        Bài viết này đã bị tự động ẩn khỏi học sinh (chứa nội dung vi phạm)
                       </span>
                       <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-200 dark:bg-rose-900 text-rose-900 dark:text-rose-100 font-mono font-bold">
-                        Đặc quyền Admin Thầy Thành
+                        Đặc quyền Admin thầy Thành
                       </span>
                     </div>
                     <p className="text-[11px] text-rose-700 dark:text-rose-300">
@@ -617,7 +588,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                         className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>Xóa Vĩnh Viễn Bài Này</span>
+                        <span>Xóa vĩnh viễn bài này</span>
                       </button>
                       {post.imageUrl && (
                         <button
@@ -625,7 +596,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                           onClick={() => handleDeleteImage(post.id)}
                           className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs cursor-pointer"
                         >
-                          <span>🖼️ Xóa Riêng Ảnh Vi Phạm</span>
+                          <span>Xóa riêng ảnh vi phạm</span>
                         </button>
                       )}
                       <button
@@ -634,7 +605,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                         className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1 shadow-xs cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Gỡ Cờ & Cho Phép Hiển Thị Lại</span>
+                        <span>Gỡ cờ & cho phép hiển thị lại</span>
                       </button>
                     </div>
                   </div>
@@ -656,7 +627,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                         </span>
                         {post.isPinned && (
                           <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">
-                            📌 Ghim Của Thầy
+                            Ghim của thầy
                           </span>
                         )}
                       </div>
@@ -763,7 +734,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                 {reactionUsersModalPostId === post.id && post.reactionUsers && Object.keys(post.reactionUsers).length > 0 && (
                   <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs space-y-1.5 animate-in fade-in">
                     <div className="flex items-center justify-between font-bold text-slate-700 dark:text-slate-300 pb-1 border-b border-slate-200/60">
-                      <span>👥 Danh sách các bạn đã thả cảm xúc ({Object.keys(post.reactionUsers).length}):</span>
+                      <span>Danh sách các bạn đã thả cảm xúc ({Object.keys(post.reactionUsers).length}):</span>
                       <button 
                         type="button" 
                         onClick={() => setReactionUsersModalPostId(null)}
@@ -839,7 +810,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                       ) : (
                         <>
                           <Heart className="w-4 h-4 text-rose-500" />
-                          <span>Thả Tim</span>
+                          <span>Thả tim</span>
                         </>
                       )}
                     </button>
@@ -899,7 +870,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
 
                               {isAdmin && (cmt.isAutoFlagged || cmt.isHiddenFromStudents) && (
                                 <div className="p-2 rounded-xl bg-rose-100/70 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300 text-[10px] flex items-center justify-between gap-2">
-                                  <span>⚠️ Bình luận này đã tự động ẩn khỏi học sinh ({cmt.flagReason || 'Từ ngữ vi phạm'})</span>
+                                  <span>Bình luận này đã tự động ẩn khỏi học sinh ({cmt.flagReason || 'Từ ngữ vi phạm'})</span>
                                   <button
                                     type="button"
                                     onClick={() => handleUnflagComment(post.id, cmt.id)}
@@ -965,8 +936,8 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                           handleSendComment(post.id);
                         }
                       }}
-                      placeholder="Viết bình luận hoặc trao đổi cùng bạn (nhấn Enter để gửi)..."
-                      className="flex-1 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-hidden focus:border-indigo-600 focus:bg-white transition"
+                      placeholder="Viết câu trả lời"
+                      className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs outline-hidden focus:border-indigo-600 focus:bg-white transition"
                     />
 
                     <button
@@ -991,7 +962,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
           <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
             <div className="flex items-center gap-3 text-amber-600">
               <Flag className="w-6 h-6" />
-              <h4 className="text-base font-black text-slate-900 dark:text-white">Báo Cáo Vi Phạm Bài Viết</h4>
+              <h4 className="text-base font-black text-slate-900 dark:text-white">Báo cáo vi phạm bài viết</h4>
             </div>
 
             <p className="text-xs text-slate-500">
@@ -1022,7 +993,7 @@ export const StudentForumView: React.FC<StudentForumViewProps> = ({
                 onClick={handleSendReport}
                 className="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-xs shadow-sm"
               >
-                Gửi Báo Cáo
+                Gửi báo cáo
               </button>
             </div>
           </div>

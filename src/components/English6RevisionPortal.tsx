@@ -681,31 +681,30 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
 
       {/* BANNER HEADER — giao diện học thuật 14/12/2026 */}
       <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-        <div className="bg-[#0f4c81] text-white px-5 sm:px-7 py-5 sm:py-6">
+        <div className="border-b border-slate-200 px-5 sm:px-6 py-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1 space-y-1.5">
-              <div className="text-xs font-semibold text-sky-100/90">Ôn tập Tiếng Anh · Năm học 2026–2027 · Bám sát ma trận CV 7991 · SGK Global Success</div>
-              <h2 className="text-2xl sm:text-[32px] font-black leading-tight">Đề Cương Ôn Tập &amp; Luyện Thi Trực Tuyến — Tiếng Anh 6</h2>
-              <p className="text-sm sm:text-base text-sky-100 max-w-3xl leading-relaxed">Học sinh ôn tập lý thuyết Unit 1, 2, 3, luyện nghe Audio có lời thoại, làm bài tập trắc nghiệm chữ to rõ, nộp bài &amp; chấm chữa đầy đủ. Có thể làm lại nhiều lần để gỡ điểm và tích lũy điểm chuyên cần.</p>
+              <h2 className="text-2xl font-bold text-slate-900">Đề cương Tiếng Anh 6</h2>
+              <p className="text-slate-600">Lý thuyết theo Unit, luyện nghe, trắc nghiệm và viết. Làm lại được nhiều lần.</p>
             </div>
-            <div className="flex items-center gap-1 bg-white/10 px-2 py-1.5 rounded-xl border border-white/20 text-xs" role="group" aria-label="Cỡ chữ">
-              <Type className="w-3.5 h-3.5 text-amber-300 mx-1" aria-hidden="true" />
+            <div className="flex items-center gap-1 px-1 py-1 rounded-xl border border-slate-200 text-xs" role="group" aria-label="Cỡ chữ">
+              
               <button
                 type="button"
                 onClick={() => setFontSizeMode('normal')}
                 aria-pressed={fontSizeMode === 'normal'}
                 className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'normal' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
+                  fontSizeMode === 'normal' ? 'bg-[#e3edf6] text-[#0b3a63]' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
-                A Vừa
+                A vừa
               </button>
               <button
                 type="button"
                 onClick={() => setFontSizeMode('large')}
                 aria-pressed={fontSizeMode === 'large'}
                 className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'large' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
+                  fontSizeMode === 'large' ? 'bg-[#e3edf6] text-[#0b3a63]' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 A+ To
@@ -715,7 +714,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 onClick={() => setFontSizeMode('xlarge')}
                 aria-pressed={fontSizeMode === 'xlarge'}
                 className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-                  fontSizeMode === 'xlarge' ? 'bg-white text-[#0f4c81] shadow-sm' : 'text-white/85 hover:bg-white/10'
+                  fontSizeMode === 'xlarge' ? 'bg-[#e3edf6] text-[#0b3a63]' : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 A++ Rất to
@@ -766,7 +765,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             title="Lý Thuyết Trọng Tâm Unit 1, 2, 3"
           >
             <BookOpen className="w-4 h-4 shrink-0" />
-            <span className="truncate">1. Lý Thuyết</span>
+            <span className="truncate">Lý thuyết</span>
           </button>
 
           {/* Tab 2: Luyện Nghe */}
@@ -781,8 +780,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             title="Luyện Nghe Audio Part 1 &amp; 2"
           >
             <Headphones className="w-4 h-4 shrink-0" />
-            <span className="truncate">2. Luyện Nghe</span>
-            <span className="text-[10px] opacity-80 font-mono hidden md:inline">({listeningAnswered}/10)</span>
+            <span className="truncate">Luyện nghe</span>
           </button>
 
           {/* Tab 3: Trắc Nghiệm */}
@@ -797,8 +795,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             title="Bài Tập Trắc Nghiệm 26 Câu"
           >
             <PenTool className="w-4 h-4 shrink-0" />
-            <span className="truncate">3. Trắc Nghiệm</span>
-            <span className="text-[10px] opacity-80 font-mono hidden md:inline">({practiceAnswered}/26)</span>
+            <span className="truncate">Trắc nghiệm</span>
           </button>
 
           {/* Tab 4: Luyện Viết */}
@@ -813,7 +810,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             title="Luyện Viết Đoạn Văn 40-60 từ"
           >
             <FileText className="w-4 h-4 shrink-0" />
-            <span className="truncate">4. Luyện Viết</span>
+            <span className="truncate">Luyện viết</span>
           </button>
 
           {/* Tab 5: Chấm Chữa & Điểm */}
@@ -828,7 +825,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             title="Bảng Điểm, Chấm Chữa Chi Tiết &amp; Làm Lại"
           >
             <Trophy className="w-4 h-4 shrink-0 text-amber-500" />
-            <span className="truncate">5. Chấm Chữa</span>
+            <span className="truncate">Chấm chữa</span>
             {isSubmitted && (
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-slate-950 text-amber-300 font-mono font-black">
                 {totalScore10}đ
@@ -845,7 +842,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
               <span className="px-3 py-1.5 rounded-xl bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 font-black text-xs sm:text-sm">UNIT 1</span>
-              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">MY NEW SCHOOL (Ngôi Trường Mới Của Tôi)</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">My new school (ngôi trường mới của tôi)</h3>
             </div>
             
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${fsBody}`}>
@@ -873,7 +870,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2.5 md:col-span-2 border border-slate-200/60 dark:border-slate-700/60">
-                <h4 className="font-black text-teal-700 dark:text-teal-300 text-base sm:text-lg">3. Thì Hiện Tại Đơn (The Present Simple)</h4>
+                <h4 className="font-black text-teal-700 dark:text-teal-300 text-base sm:text-lg">3. Thì hiện tại đơn (the present simple)</h4>
                 <p>• <strong>Công thức:</strong> S + V(s/es) | S + don't / doesn't + V-inf | Do / Does + S + V-inf?</p>
                 <p>• <strong>Chủ ngữ số ít (He, She, It, danh từ số ít):</strong> Động từ thêm <em>-s</em> hoặc <em>-es</em>.</p>
                 <p>• <strong>Chủ ngữ số nhiều (I, We, You, They, danh từ số nhiều):</strong> Động từ giữ nguyên mẫu (V-inf).</p>
@@ -890,7 +887,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
               <span className="px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 font-black text-xs sm:text-sm">UNIT 2</span>
-              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">MY HOUSE (Ngôi Nhà Của Tôi)</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">My house (ngôi nhà của tôi)</h3>
             </div>
 
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${fsBody}`}>
@@ -917,7 +914,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2.5 md:col-span-2 border border-slate-200/60 dark:border-slate-700/60">
-                <h4 className="font-black text-indigo-700 dark:text-indigo-300 text-base sm:text-lg">3. Sở Hữu Cách (Possessive Case)</h4>
+                <h4 className="font-black text-indigo-700 dark:text-indigo-300 text-base sm:text-lg">3. Sở hữu cách (possessive case)</h4>
                 <p>• Thêm <strong>'s</strong> sau danh từ chỉ người số ít: <em>Nam's house</em> (ngôi nhà của Nam), <em>my mother's bag</em> (cặp của mẹ).</p>
                 <p>• Nếu danh từ số nhiều đã có tận cùng là <em>-s</em>: chỉ thêm dấu phẩy <strong>'</strong>: <em>the teachers' room</em>.</p>
                 <p>• <strong>Cấu trúc chuyển đổi câu tương đương gỡ điểm:</strong></p>
@@ -931,7 +928,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
               <span className="px-3 py-1.5 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-pink-800 dark:text-pink-200 font-black text-xs sm:text-sm">UNIT 3</span>
-              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">MY FRIENDS (Những Người Bạn Của Tôi)</h3>
+              <h3 className="text-lg sm:text-2xl font-black text-slate-800 dark:text-white uppercase">My friends (những người bạn của tôi)</h3>
             </div>
 
             <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${fsBody}`}>
@@ -948,7 +945,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
               </div>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2 border border-slate-200/60 dark:border-slate-700/60">
-                <h4 className="font-black text-pink-700 dark:text-pink-300 text-base sm:text-lg">2. Thì Hiện Tại Tiếp Diễn (The Present Continuous)</h4>
+                <h4 className="font-black text-pink-700 dark:text-pink-300 text-base sm:text-lg">2. Thì hiện tại tiếp diễn (the present continuous)</h4>
                 <p>• <strong>Công thức:</strong> S + am / is / are + V-ing</p>
                 <p>• <strong>Ý nghĩa:</strong> Diễn tả hành động ĐANG XẢY RA ngay lúc nói.</p>
                 <p>• <strong>Dấu hiệu nhận biết:</strong> <em>now, right now, at present, at the moment, Look!, Listen!, Be quiet!</em></p>
@@ -995,7 +992,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 onClick={() => setActiveTab('practice')}
                 className="px-3 py-2 rounded-xl bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-600 shadow-xs transition flex items-center gap-1 cursor-pointer"
               >
-                <span>Sang Phần Trắc Nghiệm</span>
+                <span>Sang phần trắc nghiệm</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {!isSubmitted ? (
@@ -1005,7 +1002,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-1.5 cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Nộp Bài Chấm Điểm</span>
+                  <span>Nộp bài chấm điểm</span>
                 </button>
               ) : (
                 <button
@@ -1014,7 +1011,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                   className="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCw className="w-4 h-4" />
-                  <span>Làm Lại Lần {attemptCount + 1}</span>
+                  <span>Làm lại lần {attemptCount + 1}</span>
                 </button>
               )}
             </div>
@@ -1025,7 +1022,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             <div className="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <span className="px-3 py-1 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 font-black text-xs sm:text-sm">
-                  PART 1 • 1.25 ĐIỂM
+                  Part 1 • 1.25 điểm
                 </span>
                 <h3 className="text-base sm:text-xl font-black text-slate-800 dark:text-white mt-1.5 leading-snug">
                   Listen to Mi talking about her house and decide whether statements 1-5 are True (A) or False (B).
@@ -1037,7 +1034,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Lightbulb className="w-4 h-4 text-amber-500" />
-                <span>{showTapescript1 ? 'Ẩn Lời Thoại (Tapescript)' : 'Xem Lời Thoại (Tapescript)'}</span>
+                <span>{showTapescript1 ? 'Ẩn lời thoại (Tapescript)' : 'Xem lời thoại (Tapescript)'}</span>
                 {showTapescript1 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>
@@ -1146,7 +1143,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             <div className="flex items-center justify-between gap-3 flex-wrap pb-3 border-b border-slate-100 dark:border-slate-800">
               <div>
                 <span className="px-3 py-1 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 font-black text-xs sm:text-sm">
-                  PART 2 • 1.25 ĐIỂM
+                  Part 2 • 1.25 điểm
                 </span>
                 <h3 className="text-base sm:text-xl font-black text-slate-800 dark:text-white mt-1.5 leading-snug">
                   Listen to Phong and An talking about their school and choose the best answer A, B, or C.
@@ -1158,7 +1155,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
               >
                 <Lightbulb className="w-4 h-4 text-amber-500" />
-                <span>{showTapescript2 ? 'Ẩn Lời Thoại (Tapescript)' : 'Xem Lời Thoại (Tapescript)'}</span>
+                <span>{showTapescript2 ? 'Ẩn lời thoại (Tapescript)' : 'Xem lời thoại (Tapescript)'}</span>
                 {showTapescript2 ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>
@@ -1298,7 +1295,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Nộp Bài &amp; Chấm Chữa</span>
+                  <span>Nộp bài &amp; chấm chữa</span>
                 </button>
               ) : (
                 <>
@@ -1308,7 +1305,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                     className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                   >
                     <Trophy className="w-4 h-4" />
-                    <span>Xem Điểm ({totalScore10}đ)</span>
+                    <span>Xem điểm ({totalScore10}đ)</span>
                   </button>
                   <button
                     type="button"
@@ -1316,7 +1313,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                     className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCw className="w-4 h-4" />
-                    <span>Làm Lại Lần {attemptCount + 1}</span>
+                    <span>Làm lại lần {attemptCount + 1}</span>
                   </button>
                 </>
               )}
@@ -1348,7 +1345,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 practiceFilter === 'cloze' ? 'bg-teal-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
               }`}
             >
-              Đọc Điền Từ (5 câu)
+              Đọc điền từ (5 câu)
             </button>
             <button
               onClick={() => setPracticeFilter('read')}
@@ -1447,7 +1444,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <span className="px-3 py-1.5 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200 font-black text-xs sm:text-sm">
-                WRITING TASK • 1.0 ĐIỂM
+                Writing task • 1.0 điểm
               </span>
               <span className="text-xs sm:text-sm font-bold text-slate-500">
                 Số từ: <strong className={wordCount >= 40 && wordCount <= 70 ? 'text-emerald-600 text-base' : 'text-amber-600 text-base'}>{wordCount}</strong> / 40 - 60 từ
@@ -1465,7 +1462,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
 
             {/* Dàn ý gợi ý gỡ điểm */}
             <div className={`p-4 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/40 ${fsBody} space-y-2`}>
-              <p className="font-black text-teal-800 dark:text-teal-200">💡 4 Câu gợi ý gỡ điểm tuyệt đối:</p>
+              <p className="font-black text-teal-800 dark:text-teal-200">4 Câu gợi ý gỡ điểm tuyệt đối:</p>
               <p>1. <strong>Mở đoạn:</strong> My best friend is... / I live in a beautiful house in...</p>
               <p>2. <strong>Ngoại hình / Cấu trúc:</strong> He/She has... (round face, short hair...) / My house has six rooms...</p>
               <p>3. <strong>Tính cách / Điểm nổi bật:</strong> He/She is very kind, creative and helpful... / My favourite room is my bedroom because...</p>
@@ -1496,7 +1493,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                   className="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
-                  <span>Nộp Bài Đoạn Văn (+10 Điểm Chuyên Cần)</span>
+                  <span>Nộp bài đoạn văn (+10 điểm chuyên cần)</span>
                 </button>
               </div>
             </div>
@@ -1506,7 +1503,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <span className="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 font-black text-xs sm:text-sm">
-                BÀI MẪU CHUẨN ĐIỂM 10
+                Bài mẫu chuẩn điểm 10
               </span>
               <button
                 type="button"
@@ -1533,7 +1530,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
 
               <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 space-y-2.5 border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-black text-slate-800 dark:text-white text-base sm:text-lg">Mẫu 2: Miêu tả Ngôi Nhà Của Em (55 từ)</h4>
+                  <h4 className="font-black text-slate-800 dark:text-white text-base sm:text-lg">Mẫu 2: miêu tả ngôi nhà của em (55 từ)</h4>
                   <span className="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">55 từ • Dễ thuộc</span>
                 </div>
                 <p className="text-slate-800 dark:text-slate-100 leading-relaxed italic">
@@ -1557,7 +1554,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 <Trophy className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-black text-slate-800 dark:text-white">
-                Em Chưa Nộp Bài Để Xem Bảng Điểm &amp; Chấm Chữa
+                Em chưa nộp bài để xem bảng điểm &amp; chấm chữa
               </h3>
               <p className="text-slate-500 text-sm max-w-lg mx-auto">
                 Hiện tại em đã hoàn thành <strong>{answeredCount}/{allItems.length} câu</strong>. Hãy chuyển sang Tab Luyện Nghe và Tab Trắc Nghiệm để hoàn thành bài và bấm nút "Nộp Bài" nhé!
@@ -1593,7 +1590,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
                   {/* Cột 1: Điểm số */}
                   <div className="text-center md:border-r border-slate-200 dark:border-slate-800 pr-4 space-y-1">
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Điểm Tổng Kết</span>
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Điểm tổng kết</span>
                     <div className="text-5xl font-black text-teal-600 tracking-tight">
                       {totalScore10}
                     </div>
@@ -1636,14 +1633,14 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
                       className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <RotateCw className="w-4 h-4" />
-                      <span>Làm Lại Lần {attemptCount + 1}</span>
+                      <span>Làm lại lần {attemptCount + 1}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onGoToExam ? onGoToExam() : null}
                       className="w-full py-2.5 px-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 text-teal-700 dark:text-teal-300 font-bold text-xs border border-teal-300 dark:border-teal-800 shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <span>Vào Kiểm Tra Thử Mã Đề 605</span>
+                      <span>Vào kiểm tra thử mã đề 605</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

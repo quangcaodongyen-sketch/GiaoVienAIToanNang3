@@ -138,10 +138,10 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
   const shared = { pool: pool!, onDone: finish, onWrong: wrong, onAgain: again, onBack: back };
 
   return (
-    <section className="hsg-arcade rounded-2xl bg-[#f6f8fb] text-[#14202e]">
+    <section className="hsg-arcade text-[#14202e]">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         {game ? <button type="button" onClick={back} className="inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#0f4c81]"><ArrowLeft className="w-4 h-4" /> Các trò khác</button>
-          : <div><h2 className="text-lg sm:text-xl font-extrabold">Đấu trường</h2><p className="text-sm text-[#52606d]">Vừa chơi vừa ôn. Câu hỏi lấy từ {mode === 'hsg' ? 'bộ ôn thi HSG' : `chương trình lớp ${grade}`}, điểm vẫn được ghi cho thầy xem.</p></div>}
+          : <div><h2 className="text-lg sm:text-xl font-extrabold">Trò chơi luyện tập</h2><p className="text-sm text-[#52606d]">Vừa chơi vừa ôn. Câu hỏi lấy từ {mode === 'hsg' ? 'bộ ôn thi HSG' : `chương trình lớp ${grade}`}, điểm vẫn được ghi cho thầy xem.</p></div>}
         <div className="flex items-center gap-4 font-extrabold tabular-nums">
           <span className="inline-flex items-center gap-1 text-[#c2410c]" title="Số ngày liên tiếp làm Thử thách hôm nay"><Flame className="w-5 h-5" /> {streak} ngày</span>
           <span className="inline-flex items-center gap-1 text-[#a16207]" title="Tổng số sao"><Star className="w-5 h-5 fill-current" /> {save.stars}</span>
@@ -159,10 +159,10 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
             const note = g.id === 'ngay' ? (save.day === today ? 'Hôm nay đã xong. Vẫn làm lại được.' : streak ? `Đang giữ chuỗi ${streak} ngày, đừng để đứt!` : 'Bắt đầu chuỗi ngày đầu tiên')
               : b === undefined ? 'Chưa chơi lần nào' : g.id === 'dua' ? `Kỷ lục ${b} điểm` : g.id === 'nui' ? `Cao nhất chặng ${b}/15` : `Nhanh nhất ${b} giây`;
             return (
-              <li key={g.id}><button type="button" onClick={() => { setGame(g.id); quizSounds.playSelect(); }} className="arc-card w-full h-full text-left rounded-2xl p-5 text-white" style={{ background: g.c }}>
-                <span className="block text-xl font-extrabold">{g.t}</span>
-                <span className="block mt-1 text-white/90">{g.d}</span>
-                <span className="block mt-4 text-sm font-bold">{note}</span>
+              <li key={g.id}><button type="button" onClick={() => { setGame(g.id); quizSounds.playSelect(); }} className="arc-card w-full h-full text-left rounded-xl p-5 bg-white border border-[#dbe2ea] hover:border-[#0f4c81]">
+                <span className="block text-lg font-bold" style={{ color: g.c }}>{g.t}</span>
+                <span className="block mt-1 text-[#475569]">{g.d}</span>
+                <span className="block mt-3 text-[15px] font-semibold">{note}</span>
               </button></li>
             );
           })}

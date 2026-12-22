@@ -100,7 +100,7 @@ export const Ck1StudyGuidePanel: React.FC<Ck1StudyGuidePanelProps> = ({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black uppercase tracking-wide">
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-            <span>🎯 Trọng Tâm Ôn Tập Cuối Kì I (CK1) • Tiếng Anh {grade}</span>
+            <span>Trọng tâm ôn tập cuối kì i (CK1) • Tiếng Anh {grade}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-emerald-950">
             {guide?.title || `Đề Cương & Bộ Đề Cuối Kì I Tiếng Anh ${grade}`}
@@ -117,7 +117,7 @@ export const Ck1StudyGuidePanel: React.FC<Ck1StudyGuidePanelProps> = ({
             className="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2 shrink-0"
           >
             <Award className="w-4 h-4 text-amber-300" />
-            <span>Làm Đề Thi Thử CK1 ({examDocs.length || 12} mã đề)</span>
+            <span>Làm đề thi thử CK1 ({examDocs.length || 12} mã đề)</span>
           </button>
         )}
       </div>
@@ -192,7 +192,7 @@ export const Ck1StudyGuidePanel: React.FC<Ck1StudyGuidePanelProps> = ({
         <div className="pt-2 border-t border-emerald-200/80 space-y-2.5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="text-xs sm:text-sm font-black text-slate-800">
-              📥 Tải Đề Kiểm Tra CK1 (.docx) &amp; Tranh Speaking Lớp {grade} về máy:
+              Tải đề kiểm tra CK1 (.docx) &amp; tranh Speaking lớp {grade} về máy:
             </span>
             {examDocs.length > 0 && (
               <button
@@ -236,7 +236,7 @@ export const Ck1StudyGuidePanel: React.FC<Ck1StudyGuidePanelProps> = ({
                   <ImageIcon className="w-4 h-4 text-amber-600 shrink-0" />
                   <div className="min-w-0">
                     <div className="font-bold text-slate-900 truncate">{img.title}</div>
-                    <div className="text-[11px] text-slate-500">Ảnh Tranh Nói • {formatSize(img.sizeBytes)}</div>
+                    <div className="text-[11px] text-slate-500">Ảnh tranh nói • {formatSize(img.sizeBytes)}</div>
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold shrink-0 flex items-center gap-1">

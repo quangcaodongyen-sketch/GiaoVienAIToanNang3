@@ -36,45 +36,15 @@ import {
 
 export type FontSizeMode = 'normal' | 'large' | 'xlarge';
 
-// CẤU HÌNH 4 MÀU 3D ĐỘC LẬP CHO 4 ĐÁP ÁN A, B, C, D (KAHOOT / QUIZ SHOW STYLE)
-const OPTION_THEMES = [
-  // A: Đỏ / Ruby / Coral (Nổi bật rực rỡ)
-  {
-    label: 'A',
-    badge: 'bg-gradient-to-b from-rose-500 to-red-600 text-white border-b-4 border-red-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-red-600 to-rose-700 text-white border-b-2 border-red-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-rose-300 dark:border-rose-900/60 bg-gradient-to-r from-rose-50/80 to-pink-50/50 hover:from-rose-100 hover:to-pink-100 dark:from-rose-950/25 dark:to-pink-950/15 text-slate-800 dark:text-slate-100 hover:border-rose-400',
-    selected: 'border-2 border-b-[5px] border-rose-600 bg-rose-100 dark:bg-rose-900/60 text-rose-950 dark:text-rose-100 ring-4 ring-rose-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-rose-700 dark:text-rose-300'
-  },
-  // B: Xanh Dương / Ocean / Sky (Tươi mát, hiện đại)
-  {
-    label: 'B',
-    badge: 'bg-gradient-to-b from-blue-500 to-indigo-600 text-white border-b-4 border-blue-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-blue-600 to-indigo-700 text-white border-b-2 border-blue-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-blue-300 dark:border-blue-900/60 bg-gradient-to-r from-blue-50/80 to-sky-50/50 hover:from-blue-100 hover:to-sky-100 dark:from-blue-950/25 dark:to-sky-950/15 text-slate-800 dark:text-slate-100 hover:border-blue-400',
-    selected: 'border-2 border-b-[5px] border-blue-600 bg-blue-100 dark:bg-blue-900/60 text-blue-950 dark:text-blue-100 ring-4 ring-blue-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-blue-700 dark:text-blue-300'
-  },
-  // C: Vàng Cam / Amber / Honey (Ấm áp, sắc nét)
-  {
-    label: 'C',
-    badge: 'bg-gradient-to-b from-amber-500 to-orange-600 text-white border-b-4 border-amber-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-amber-600 to-orange-700 text-white border-b-2 border-amber-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-amber-300 dark:border-amber-900/60 bg-gradient-to-r from-amber-50/80 to-yellow-50/50 hover:from-amber-100 hover:to-yellow-100 dark:from-amber-950/25 dark:to-yellow-950/15 text-slate-800 dark:text-slate-100 hover:border-amber-400',
-    selected: 'border-2 border-b-[5px] border-amber-600 bg-amber-100 dark:bg-amber-900/60 text-amber-950 dark:text-amber-100 ring-4 ring-amber-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-amber-700 dark:text-amber-300'
-  },
-  // D: Xanh Lá / Emerald / Mint (Tươi tắn, tự tin)
-  {
-    label: 'D',
-    badge: 'bg-gradient-to-b from-emerald-500 to-teal-600 text-white border-b-4 border-emerald-800 shadow-md',
-    badgeActive: 'bg-gradient-to-b from-emerald-600 to-teal-700 text-white border-b-2 border-emerald-900 shadow-lg scale-105',
-    unselected: 'border-2 border-b-[5px] border-emerald-300 dark:border-emerald-900/60 bg-gradient-to-r from-emerald-50/80 to-teal-50/50 hover:from-emerald-100 hover:to-teal-100 dark:from-emerald-950/25 dark:to-teal-950/15 text-slate-800 dark:text-slate-100 hover:border-emerald-400',
-    selected: 'border-2 border-b-[5px] border-emerald-600 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-100 ring-4 ring-emerald-400/40 shadow-md translate-y-0.5',
-    accentText: 'text-emerald-700 dark:text-emerald-300'
-  }
-];
+// Bốn phương án cùng một kiểu, chỉ đổi màu khi chọn và khi chấm đúng/sai
+const OPTION_THEMES = ['A', 'B', 'C', 'D'].map(label => ({
+  label,
+  badge: 'bg-slate-100 text-slate-700',
+  badgeActive: 'bg-[#0f4c81] text-white',
+  unselected: 'border border-slate-300 bg-white hover:border-[#0f4c81] text-slate-900',
+  selected: 'border border-[#0f4c81] bg-[#e3edf6] text-slate-900',
+  accentText: 'text-slate-900'
+}));
 
 export interface OnlineQuizPortalProps {
   studentGrade?: number;
@@ -377,7 +347,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                   </span>
                 </div>
                 <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-1">
-                  {activeTest.title} (20 Câu • 20 Phút)
+                  {activeTest.title} (20 câu • 20 phút)
                 </h3>
               </div>
             </div>
@@ -412,7 +382,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                   }`}
                   title="Cỡ chữ Chuẩn To Rõ (19px - Khuyên dùng)"
                 >
-                  A (Chuẩn)
+                  A (chuẩn)
                 </button>
                 <button
                   type="button"
@@ -444,7 +414,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 <button
                   type="button"
                   onClick={handlePromptSubmit}
-                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer border-b-4 border-emerald-800 active:border-b-2 active:translate-y-0.5"
+                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer border-b-4 border-emerald-800 "
                 >
                   <FileCheck2 className="w-4 h-4" />
                   <span>Nộp bài ({Object.keys(selectedAnswers).length}/20)</span>
@@ -453,7 +423,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 <button
                   type="button"
                   onClick={handleRetakeTest}
-                  className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-md cursor-pointer border-b-4 border-blue-800 active:border-b-2 active:translate-y-0.5"
+                  className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-md cursor-pointer border-b-4 border-blue-800 "
                 >
                   <RotateCw className="w-4 h-4" />
                   <span>Làm lại bài này</span>
@@ -512,13 +482,13 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 <div className="space-y-2 text-center md:text-left">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-xs sm:text-sm font-black uppercase tracking-wider">
                     <Trophy className="w-4 h-4 text-amber-300" />
-                    <span>Kết Quả Đánh Giá Tức Thì • 20 Câu Trắc Nghiệm</span>
+                    <span>Kết quả đánh giá tức thì • 20 câu trắc nghiệm</span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
                     {submittedResult.score >= 9.0 ? 'XUẤT SẮC (9.0 - 10.0đ)' :
-                     submittedResult.score >= 8.0 ? '🥇 THÀNH TÍCH RẤT GIỎI!' :
-                     submittedResult.score >= 6.5 ? '🥈 KẾT QUẢ KHÁ TỐT!' :
-                     submittedResult.score >= 5.0 ? '🥉 ĐẠT MỨC TRUNG BÌNH!' : '💪 HÃY CỐ GẮNG HƠN Ở LẦN SAU!'}
+                     submittedResult.score >= 8.0 ? 'Thành tích rất giỏi!' :
+                     submittedResult.score >= 6.5 ? 'Kết quả khá tốt!' :
+                     submittedResult.score >= 5.0 ? 'Đạt mức trung bình!' : 'Hãy cố gắng hơn ở lần sau!'}
                   </h2>
                   <p className="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed font-medium">
                     Em đã hoàn thành bài kiểm tra <strong>{activeTest.title}</strong> thuộc <strong>{currentUnit.unitTitle}</strong> (Lớp {selectedGradeNum}). Xem toàn bộ giải thích chi tiết và phát âm từng câu bên dưới!
@@ -557,7 +527,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 <button
                   type="button"
                   onClick={handleRetakeTest}
-                  className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-md cursor-pointer border-b-4 border-blue-800 active:border-b-2 active:translate-y-0.5"
+                  className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm transition flex items-center gap-2 shadow-md cursor-pointer border-b-4 border-blue-800 "
                 >
                   <RotateCw className="w-4 h-4" />
                   <span>Làm lại bài này (Luyện điểm 10)</span>
@@ -583,13 +553,11 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
               </div>
               <div>
                 <span className="font-black text-blue-950 dark:text-blue-100 flex items-center gap-1.5">
-                  <span>Phát Âm Chuẩn Bản Xứ:</span>
-                  <span className="bg-emerald-500 text-white text-[10px] px-2 py-0.2 rounded-full uppercase font-black">
-                    Chuẩn 100%
-                  </span>
+                  <span>Phát âm chuẩn bản xứ:</span>
+                  
                 </span>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Bấm vào biểu tượng 🔊 bên cạnh mỗi từ hoặc phương án để nghe phát âm chuẩn tuyệt đối
+                  Bấm vào biểu tượng bên cạnh mỗi từ hoặc phương án để nghe
                 </p>
               </div>
             </div>
@@ -604,7 +572,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     voiceAccent === 'US' ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  🇺🇸 US (Mỹ)
+                  US (Mỹ)
                 </button>
                 <button
                   type="button"
@@ -613,7 +581,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     voiceAccent === 'UK' ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  🇬🇧 UK (Anh)
+                  UK (Anh)
                 </button>
               </div>
 
@@ -635,7 +603,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     speechRate < 0.8 ? 'bg-indigo-600 text-white font-black shadow-sm' : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  🐢 0.7x Chậm rõ âm
+                  0.7x Chậm rõ âm
                 </button>
               </div>
 
@@ -646,7 +614,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs shadow-sm border border-amber-300 flex items-center gap-1.5 transition cursor-pointer hover:scale-105"
               >
                 <Sparkles className="w-3.5 h-3.5 text-slate-950" />
-                <span>🗣️ Tra Bảng 44 Âm IPA</span>
+                <span>Tra bảng 44 âm IPA</span>
               </button>
             </div>
           </div>
@@ -675,19 +643,18 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                   {/* ========================================================
                       THANH 3D CÂU HỎI MÀU SẮC ĐẸP (3D PODIUM BANNER)
                      ======================================================== */}
-                  <div className="relative rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white shadow-xl border-t-2 border-white/30 border-b-[6px] border-blue-950 overflow-hidden group">
+                  <div className="space-y-2">
                     {/* Hiệu ứng ánh sáng 3D bóng bẩy phía trên */}
-                    <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
                     <div className="absolute -bottom-10 -right-10 w-44 h-44 bg-indigo-500/15 rounded-full blur-2xl pointer-events-none" />
 
                     {/* Header trong thanh 3D */}
                     <div className="flex items-center justify-between gap-3 mb-3 relative z-10 flex-wrap">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-3.5 py-1 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-md border-b-2 border-orange-700">
-                          CÂU {idx + 1} / 20
+                        <span className="font-bold text-[#0f4c81]">
+                          Câu {idx + 1} / 20
                         </span>
                         {q.level && (
-                          <span className="text-xs px-3 py-1 rounded-xl bg-white/15 text-cyan-200 font-bold border border-white/20 backdrop-blur-xs">
+                          <span className="text-sm text-slate-600">
                             Cấp độ: {q.level}
                           </span>
                         )}
@@ -698,9 +665,9 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                           type="button"
                           onClick={() => speakSentence(q.question)}
                           title="Nghe phát âm chuẩn câu hỏi này"
-                          className="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-cyan-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5 border border-white/20 shadow-xs"
+                          className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0f4c81] border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1.5 border border-slate-300 shadow-xs"
                         >
-                          <Volume2 className="w-4 h-4 text-cyan-300" />
+                          <Volume2 className="w-4 h-4 text-[#0f4c81]" />
                           <span className="hidden sm:inline">Nghe đọc</span>
                         </button>
 
@@ -710,12 +677,12 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                             {isCorrect ? (
                               <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-emerald-700">
                                 <CheckCircle2 className="w-4 h-4" />
-                                <span>ĐÚNG (+0.5đ)</span>
+                                <span>Đúng, +0,5 điểm</span>
                               </div>
                             ) : (
                               <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-rose-700">
                                 <XCircle className="w-4 h-4" />
-                                <span>CHƯA ĐÚNG</span>
+                                <span>Chưa đúng</span>
                               </div>
                             )}
                           </span>
@@ -725,7 +692,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
 
                     {/* Câu hỏi chữ to nổi bật trên nền Thanh 3D */}
                     <div className="relative z-10 pt-1">
-                      <h3 className={`${getQuestionSizeClass()} text-white font-black tracking-tight leading-relaxed drop-shadow-sm whitespace-pre-line`}>
+                      <h3 className={`${getQuestionSizeClass()} text-slate-900 font-bold leading-relaxed drop-shadow-sm whitespace-pre-line`}>
                         {q.question}
                       </h3>
                     </div>
@@ -751,13 +718,13 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                       } else {
                         // After submission:
                         if (isTargetCorrect) {
-                          btnContainerStyle = 'border-2 border-b-[5px] border-emerald-600 bg-emerald-100/90 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100 ring-4 ring-emerald-500/30 shadow-md translate-y-0.5';
-                          badgeStyle = 'bg-gradient-to-b from-emerald-500 to-green-600 text-white border-b-4 border-emerald-800 shadow-md scale-105';
+                          btnContainerStyle = 'border border-emerald-600 bg-emerald-100/90 dark:bg-emerald-950 text-emerald-950 dark:text-emerald-100 shadow-md translate-y-0.5';
+                          badgeStyle = 'bg-emerald-700 text-white shadow-md scale-105';
                         } else if (isSelected && !isTargetCorrect) {
-                          btnContainerStyle = 'border-2 border-b-[5px] border-rose-500 bg-rose-100/90 dark:bg-rose-950 text-rose-950 dark:text-rose-100 line-through opacity-85';
-                          badgeStyle = 'bg-gradient-to-b from-rose-500 to-red-600 text-white border-b-4 border-rose-800 shadow-md';
+                          btnContainerStyle = 'border border-rose-500 bg-rose-100/90 dark:bg-rose-950 text-rose-950 dark:text-rose-100 line-through opacity-85';
+                          badgeStyle = 'bg-rose-700 text-white shadow-md';
                         } else {
-                          btnContainerStyle = 'opacity-50 border-2 border-b-[5px] border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50/50 dark:bg-slate-800/20';
+                          btnContainerStyle = 'opacity-50 border border-slate-200 dark:border-slate-800 text-slate-500 bg-slate-50/50 dark:bg-slate-800/20';
                         }
                       }
 
@@ -798,13 +765,13 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                           {isSubmitted && isTargetCorrect && (
                             <span className="text-xs font-black uppercase text-white bg-emerald-600 px-2.5 py-1 rounded-xl shrink-0 flex items-center gap-1 shadow-md border-b-2 border-emerald-800">
                               <Check className="w-3.5 h-3.5" />
-                              <span>ĐÁP ÁN ĐÚNG</span>
+                              <span>Đáp án đúng</span>
                             </span>
                           )}
                           {isSubmitted && isSelected && !isTargetCorrect && (
                             <span className="text-xs font-black uppercase text-white bg-rose-600 px-2.5 py-1 rounded-xl shrink-0 flex items-center gap-1 shadow-md border-b-2 border-rose-800">
                               <XCircle className="w-3.5 h-3.5" />
-                              <span>CHƯA ĐÚNG</span>
+                              <span>Chưa đúng</span>
                             </span>
                           )}
                         </button>
@@ -849,7 +816,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
               <button
                 type="button"
                 onClick={handlePromptSubmit}
-                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2 cursor-pointer border-b-4 border-emerald-800 active:border-b-2 active:translate-y-0.5"
+                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg transition flex items-center gap-2 cursor-pointer border-b-4 border-emerald-800 "
               >
                 <FileCheck2 className="w-5 h-5" />
                 <span>Nộp bài & Chấm điểm ngay</span>
@@ -898,38 +865,11 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
            ======================================================== */
         <div className="space-y-6 animate-fadeIn">
           {/* BANNER GIỚI THIỆU PHÂN HỆ KIỂM TRA ONLINE */}
-          <div className="bg-gradient-to-r from-white via-sky-50 to-sky-100 rounded-2xl p-4 sm:p-5 text-slate-900 shadow-lg relative overflow-hidden border border-sky-200">
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-blue-700 border border-sky-200 text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-700" />
-                  <span>Trắc Nghiệm Chuẩn Bộ GD&ĐT</span>
-                </div>
-                <h2 className="text-base sm:text-lg font-black tracking-tight text-slate-900 m-0">
-                  KIỂM TRA ONLINE THEO TỪNG BÀI
-                </h2>
-              </div>
-              <p className="text-slate-600 text-xs max-w-xl hidden md:block m-0">
-                Mỗi Unit gồm 5 bài kiểm tra chuyên sâu (20 câu/bài), chấm điểm tự động và giải thích chi tiết.
-              </p>
-            </div>
+          <div className="text-slate-900">
+            <div className="mb-3"><h2 className="text-2xl font-bold text-slate-900">Kiểm tra theo từng Unit</h2><p className="text-slate-600">Mỗi Unit có 5 bài, mỗi bài 20 câu, chấm điểm và giải thích ngay.</p></div>
 
             {/* BẢNG CHỌN KHỐI LỚP HOẶC KHÓA THEO LỚP HỌC SINH */}
-            {studentGrade ? (
-              <div className="relative z-10 pt-2.5 border-t border-sky-200 flex items-center justify-between text-xs flex-wrap gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-black text-xs shadow-xs">
-                    Lớp {studentGrade}
-                  </span>
-                  <span className="text-slate-900 font-bold text-xs sm:text-sm">
-                    Bài kiểm tra online dành riêng cho học sinh Khối {studentGrade}
-                  </span>
-                </div>
-                <span className="text-slate-600 text-xs font-bold">
-                  ✨ Tổng số {currentGrade.units.length} Units theo SGK
-                </span>
-              </div>
-            ) : (
+            {!studentGrade && (
               <div className="relative z-10 pt-2.5 border-t border-sky-200 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
                   <GraduationCap className="w-3.5 h-3.5 text-blue-700" />
@@ -972,11 +912,9 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-blue-600" />
-                <span>BƯỚC 2: CHỌN UNIT BÀI HỌC (LỚP {selectedGradeNum} - GLOBAL SUCCESS):</span>
+                <span>Chọn Unit</span>
               </span>
-              <span className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400">
-                Tổng số {currentGrade.units.length} Units
-              </span>
+              
             </div>
 
             {/* Danh sách các Unit dạng lưới */}
@@ -1025,17 +963,13 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     {currentUnit.unitTitle}
                   </span>
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
-                  5 Bài Kiểm Tra Trắc Nghiệm Chuyên Sâu • Mỗi Bài 20 Câu (Chấm Điểm Ngay)
-                </h3>
+                <h3 className="text-lg font-bold text-slate-900">Năm bài kiểm tra</h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5 font-medium">
-                  Chủ đề: {currentUnit.unitTopic} • Ngữ pháp: {currentUnit.grammarFocus}
+                  {currentUnit.unitTopic}. Ngữ pháp: {currentUnit.grammarFocus}
                 </p>
               </div>
 
-              <span className="text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-2xl bg-cyan-50 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 border border-cyan-300/60 shadow-xs">
-                🎯 Thang điểm 10 • Chấm điểm tức thì
-              </span>
+              
             </div>
 
             {/* 5 Card tương ứng với 5 Bài kiểm tra */}
@@ -1051,9 +985,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     <div>
                       {/* Badge bài kiểm tra & Điểm số đã đạt */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="px-3 py-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs shadow-xs">
-                          BÀI {test.testNumber} / 5
-                        </span>
+                        <span className="text-sm text-slate-600">20 câu, 20 phút</span>
                         
                         {pastAttempt ? (
                           <span className={`px-2.5 py-1 rounded-xl text-xs font-black border flex items-center gap-1 ${
@@ -1079,19 +1011,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                         {test.focus}
                       </p>
 
-                      <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 font-bold">
-                        <span className="flex items-center gap-1">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                          <span>20 câu hỏi</span>
-                        </span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1 font-mono">
-                          <Clock className="w-4 h-4 text-blue-600" />
-                          <span>20 phút</span>
-                        </span>
-                        <span>•</span>
-                        <span className="text-cyan-600">A, B, C, D</span>
-                      </div>
+                      
                     </div>
 
                     {/* Nút bắt đầu làm bài */}
@@ -1099,10 +1019,9 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                       <button
                         type="button"
                         onClick={() => handleStartTest(test)}
-                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer active:scale-98 border-b-4 border-blue-800 active:border-b-2 active:translate-y-0.5"
+                        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer active:scale-98 border-b-4 border-blue-800 "
                       >
-                        <Award className="w-4 h-4 text-amber-300" />
-                        <span>{pastAttempt ? 'Làm lại để nâng điểm' : 'Bắt đầu làm bài kiểm tra ngay'}</span>
+                        <span>{pastAttempt ? 'Làm lại' : 'Làm bài'}</span>
                       </button>
                     </div>
                   </div>

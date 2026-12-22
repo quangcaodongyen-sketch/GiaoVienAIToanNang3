@@ -7638,7 +7638,7 @@ class StudentGradebookService {
         return {
           ok: false,
           needConfirm: true,
-          msg: `Tên "${cleanNick}" chưa có trong danh sách lớp ${cleanCls}. Em xem lại họ tên (đủ dấu) và lớp. Nếu đã đúng, bấm Đăng Ký lần nữa để vào học.`
+          msg: `Tên "${cleanNick}" chưa có trong danh sách lớp ${cleanCls}. Em xem lại họ tên (đủ dấu) và lớp. Nếu đã đúng, bấm nút đăng ký lần nữa để vào học.`
         };
       }
       officialNameRaw = nameCheck.cleanName || cleanNick;

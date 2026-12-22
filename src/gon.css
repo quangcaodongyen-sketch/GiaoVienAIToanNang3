@@ -1,0 +1,40 @@
+/* Giao diện gọn cho góc học sinh (22/12/2026): một màu nhấn, thẻ phẳng, chữ thường.
+   Mọi thứ nằm trong .gon nên không ảnh hưởng trang quản trị và các phần mềm của giáo viên. */
+.gon { --nhan: #0f4c81; --nhan-dam: #0b3a63; --vien: #dbe2ea; --nen: #f1f5f9; }
+.gon .font-black, .gon .font-extrabold { font-weight: 700; }
+.gon .uppercase { text-transform: none; }
+.gon .tracking-wider, .gon .tracking-wide, .gon .tracking-widest, .gon .tracking-tight { letter-spacing: 0; }
+.gon [class*='text-[9px]'], .gon [class*='text-[10px]'], .gon [class*='text-[11px]'] { font-size: 13px; }
+.gon .text-xs { font-size: 14px; line-height: 1.45; }
+.gon .text-sm { font-size: 15px; line-height: 1.5; }
+.gon main [class*='shadow']:not(.fixed *) { --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; }
+.gon .rounded-3xl, .gon .rounded-2xl { border-radius: 12px; }
+.gon .rounded-xl { border-radius: 8px; }
+.gon .animate-pulse, .gon .animate-bounce, .gon .animate-ping { animation: none; }
+.gon main .blur-3xl, .gon main .blur-2xl { display: none; }
+.gon main [class*='scale-10']:not(.fixed *), .gon main [class*='-translate-y-0']:not(.fixed *) { transform: none; }
+
+.gon .border-sky-200, .gon .border-sky-300, .gon .border-sky-100, .gon .border-slate-200 { border-color: var(--vien); }
+.gon .divide-sky-100 > * + * { border-color: var(--vien); }
+.gon .bg-sky-50 { background-color: #fff; }
+.gon .bg-sky-100, .gon [class*='bg-sky-500/2'], .gon [class*='bg-sky-400/2'] { background-color: var(--nen); }
+
+/* Dải màu: thẻ sáng thành trắng, nút đậm thành một màu nhấn */
+.gon main [class*='bg-gradient-to']:not(.bg-clip-text) { background-image: none; background-color: var(--nen); }
+.gon main [class*='bg-gradient-to'].from-white { background-color: #fff; }
+.gon main [class*='bg-gradient-to'].text-white, .gon main [class*='bg-gradient-to'][class*='-600'], .gon main [class*='bg-gradient-to'][class*='-700'] { background-color: var(--nhan); color: #fff; }
+.gon main button.bg-blue-500, .gon main button.bg-blue-600, .gon main button[class*='bg-[#2563EB]'], .gon main [class*='bg-[#2563EB]'],
+.gon main button.bg-teal-600, .gon main button.bg-teal-700, .gon main button.bg-indigo-600 { background-color: var(--nhan); border-color: var(--nhan); color: #fff; }
+.gon main button.bg-amber-400, .gon main button.bg-amber-500, .gon main button.bg-sky-400, .gon main button.bg-emerald-400, .gon main button.bg-yellow-400 { background-color: #e3edf6; border-color: #c4d7e8; color: var(--nhan-dam); }
+.gon main span.bg-blue-600 { background-color: var(--nhan); }
+.gon main a.bg-blue-600, .gon main a[class*='bg-gradient-to'] { background-color: var(--nhan); color: #fff; }
+.gon main .grid[class*='space-y'] > * { margin-top: 0; }
+/* Đúng và sai luôn giữ xanh lá, đỏ: không đổi sang màu nhấn */
+.gon main :is(div, span, p)[class*='bg-gradient-to']:is([class*='from-emerald-5'], [class*='from-emerald-6'], [class*='from-green-']) { background-color: #047857; color: #fff; }
+.gon main :is(div, span, p)[class*='bg-gradient-to']:is([class*='from-rose-5'], [class*='from-rose-6'], [class*='from-red-5'], [class*='from-red-6']) { background-color: #be123c; color: #fff; }
+.gon main button[type='submit'] { background-color: var(--nhan); border-color: var(--nhan); color: #fff; }
+.gon main .border-2:not(button):not(input):not(textarea):not(select) { border-width: 1px; }
+.gon main button[class*='bg-gradient-to']:not(.text-white):not(.from-white) { background-color: #cfe0ef; border: 1px solid var(--nhan); color: var(--nhan-dam); }
+.gon main [class*='bg-gradient-to'].pointer-events-none { display: none; }
+.gon main button[class*='bg-gradient-to']:is([class*='-50/'], [class*='-50 ']):not(.text-white) { background-color: #fff; border-color: var(--vien); }
+.gon main button[class*='border-b-'] { border-bottom-width: 1px; }

@@ -417,10 +417,10 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-black tracking-wider uppercase mb-1">
             <Mic className="w-3.5 h-3.5 text-purple-600" />
-            <span>KỸ NĂNG NÓI & KHẢO THÍ CHUẨN BỘ GD&ĐT (CUỐI KỲ)</span>
+            <span>Kỹ năng nói & khảo thí chuẩn bộ GD&ĐT (cuối kỳ)</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <span>🗣️ BÀI KIỂM TRA NÓI (SPEAKING TEST) – THANG ĐIỂM: 2.0 ĐIỂM</span>
+            <span>Bài kiểm tra nói (speaking test) – thang điểm: 2.0 điểm</span>
           </h3>
           <p className="text-xs sm:text-sm text-purple-900/80 mt-1 font-medium">
             Chủ đề: <strong className="text-purple-950 font-bold">{topicConfig.topicTitle}</strong> (Tiếng Anh {grade} Global Success)
@@ -431,7 +431,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
         {isRecording && (
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-rose-500 text-white font-black text-xs sm:text-sm shadow-md animate-pulse">
             <span className="w-2.5 h-2.5 rounded-full bg-white"></span>
-            <span>ĐANG GHI ÂM: {formatTime(secondsRecorded)}</span>
+            <span>Đang ghi âm: {formatTime(secondsRecorded)}</span>
             <div className="flex items-center gap-0.5 ml-1">
               <span className="w-1 h-3 bg-white rounded-full animate-bounce"></span>
               <span className="w-1 h-4 bg-white rounded-full animate-bounce delay-75"></span>
@@ -446,7 +446,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
         <div className="mb-5 p-4 rounded-2xl bg-white border border-purple-200 shadow-xs space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs sm:text-sm font-black text-purple-900">
-              🖼️ Tranh &amp; Thẻ Chủ Đề Thi Nói Cuối Kì I (Lớp {grade} • {examCode})
+              Tranh &amp; thẻ chủ đề thi nói cuối kì i (lớp {grade} • {examCode})
             </span>
             {speakingDownloadUrl && (
               <a
@@ -455,7 +455,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
                 className="px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs flex items-center gap-1.5 border border-purple-300 transition"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Tải Thẻ Tranh Speaking (.docx)</span>
+                <span>Tải thẻ tranh Speaking (.docx)</span>
               </a>
             )}
           </div>
@@ -510,7 +510,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
                 className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-black text-sm transition shadow-md flex items-center gap-2 cursor-pointer active:scale-95"
               >
                 <Mic className="w-4 h-4" />
-                <span>{audioUrl ? '🔄 Ghi âm lại bài nói' : '🎤 Bắt đầu ghi âm bài nói'}</span>
+                <span>{audioUrl ? 'Ghi âm lại bài nói' : 'Bắt đầu ghi âm bài nói'}</span>
               </button>
             ) : (
               <button
@@ -519,7 +519,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
                 className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm transition shadow-md flex items-center gap-2 cursor-pointer active:scale-95 animate-pulse"
               >
                 <Square className="w-4 h-4 fill-white" />
-                <span>⏹️ Dừng ghi âm & Lưu bài</span>
+                <span>Dừng ghi âm & Lưu bài</span>
               </button>
             )}
 
@@ -531,7 +531,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
                 className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-sm transition shadow-md flex items-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>{isEvaluating ? '🤖 Đang chấm điểm...' : '✨ AI Chấm điểm bài nói (2.0đ)'}</span>
+                <span>{isEvaluating ? 'Đang chấm điểm...' : 'AI Chấm điểm bài nói (2.0đ)'}</span>
               </button>
             )}
           </div>
@@ -545,7 +545,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
         {audioUrl && (
           <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-purple-50/40 p-3 rounded-xl border border-purple-100">
             <div className="flex items-center gap-3 flex-1 min-w-[260px]">
-              <span className="text-xs font-black text-slate-700 whitespace-nowrap">🎧 Nghe lại bài nói:</span>
+              <span className="text-xs font-black text-slate-700 whitespace-nowrap">Nghe lại bài nói:</span>
               <audio controls src={audioUrl} className="h-9 flex-1 min-w-[200px]" />
             </div>
             <a
@@ -563,7 +563,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
         {(liveTranscript || isRecording) && (
           <div className="mt-3.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed font-sans">
             <span className="block font-black text-purple-900 text-xs uppercase tracking-wide mb-1">
-              🎙️ Bản gỡ băng bài nói trực tiếp (Speech-to-Text Transcript):
+              Bản gỡ băng bài nói trực tiếp (Speech-to-Text Transcript):
             </span>
             <div className="italic text-slate-700">
               {liveTranscript || 'Hệ thống đang lắng nghe học sinh nói vào Micro...'}
@@ -578,9 +578,9 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
           {/* Header Score & Badge */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-purple-100 pb-4 mb-4">
             <div>
-              <span className="text-xs font-black text-purple-700 uppercase tracking-wider">KẾT QUẢ KHẢO THÍ BÀI KIỂM TRA NÓI (SPEAKING TEST)</span>
+              <span className="text-xs font-black text-purple-700 uppercase tracking-wider">Kết quả khảo thí bài kiểm tra nói (speaking test)</span>
               <h4 className="text-lg font-black text-slate-900 tracking-tight mt-0.5">
-                BẢNG ĐIỂM CHI TIẾT THEO 4 TIÊU CHÍ CHUẨN BỘ GD&ĐT
+                Bảng điểm chi tiết theo 4 tiêu chí chuẩn bộ GD&ĐT
               </h4>
             </div>
             <div className="text-left sm:text-right">
@@ -643,7 +643,7 @@ const SpeakingStudioCK: React.FC<SpeakingStudioCKProps> = ({
           {/* Teacher's Pedagogical Feedback */}
           <div className="p-4 rounded-xl bg-purple-50/50 border border-purple-200/80 text-xs sm:text-sm text-slate-800 leading-relaxed font-sans space-y-1.5">
             <div className="font-black text-purple-900 text-xs uppercase tracking-wide flex items-center gap-1.5">
-              <span>👩‍🏫 LỜI NHẬN XÉT SƯ PHẠM CỦA GIÁO VIÊN:</span>
+              <span>Lời nhận xét sư phạm của giáo viên:</span>
             </div>
             <div>• <strong className="text-purple-950">Ưu điểm:</strong> {evaluation.strengths}</div>
             <div>• <strong className="text-purple-950">Gợi ý hoàn thiện:</strong> {evaluation.improvements}</div>
@@ -811,7 +811,7 @@ const PartAudioPlayer: React.FC<PartAudioPlayerProps> = ({ partTitle, partSubtit
             className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-black text-xs flex items-center gap-1 cursor-pointer shrink-0 transition"
             title="Lùi lại 5 giây để nghe lại từ vừa phát"
           >
-            <span>⏪ -5s</span>
+            <span>-5s</span>
           </button>
 
           {/* Thanh trượt Seek Slider */}
@@ -835,7 +835,7 @@ const PartAudioPlayer: React.FC<PartAudioPlayerProps> = ({ partTitle, partSubtit
             className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-black text-xs flex items-center gap-1 cursor-pointer shrink-0 transition"
             title="Tiến lên 5 giây"
           >
-            <span>+5s ⏩</span>
+            <span>+5s </span>
           </button>
         </div>
 
@@ -845,8 +845,7 @@ const PartAudioPlayer: React.FC<PartAudioPlayerProps> = ({ partTitle, partSubtit
             ⏱️ {formatTime(currentTime)}
           </span>
           <span className="text-[11px] text-slate-400 hidden sm:inline">
-            👈 Kéo thanh trượt để nghe lại bất kỳ từ hoặc câu nào 👉
-          </span>
+            Kéo thanh trượt để nghe lại bất kỳ từ hoặc câu nào           </span>
           <span className="text-slate-700">
             {formatTime(duration)}
           </span>
@@ -1640,51 +1639,15 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
         <div className="absolute right-0 top-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 space-y-3 sm:space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 py-1 rounded-md bg-amber-400 text-blue-950 text-xs sm:text-sm font-black tracking-wide uppercase shadow-xs">
-                CHUẨN BGD&ĐT (CV 7991)
-              </span>
-              <h2 className="text-base sm:text-xl font-black tracking-tight text-slate-900">
-                ĐỀ KIỂM TRA THỬ MINH HỌA & LUYỆN TẬP ONLINE
-              </h2>
-            </div>
-            <div className="text-xs sm:text-sm text-slate-600">
-              Audio 2 giọng Nam & Nữ • Chấm điểm & Giải thích chi tiết
-            </div>
-          </div>
+          <div><h2 className="text-2xl font-bold text-slate-900">Đề kiểm tra Tiếng Anh {studentGrade || selectedGrade}</h2><p className="text-slate-600">Chấm điểm và giải thích ngay sau khi nộp. Bài nghe có hai giọng.</p></div>
 
 
           {/* DÒNG 1: KHÓA ĐÚNG KHỐI LỚP CỦA HỌC SINH (HOẶC CHỌN KHỐI NẾU KHÁCH) */}
-          {studentGrade ? (
-            <div className="space-y-1.5 pt-2 border-t border-sky-200">
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-sky-100 backdrop-blur-xs border border-sky-200">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-xl bg-amber-400 text-blue-950 font-black text-base flex items-center justify-center shadow-sm">
-                    {studentGrade}
-                  </span>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
-                      <span>Đề Kiểm Tra Thử Minh Họa Tiếng Anh Lớp {studentGrade}</span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-700 text-white font-bold">
-                        Chuẩn Khối {studentGrade}
-                      </span>
-                    </h4>
-                    <p className="text-[11px] text-slate-600">
-                      Đã tự động khóa theo lớp của em ({currentAvailableCodes.length} mã đề kiểm tra thử minh họa bám sát ma trận CV 7991/BGDĐT)
-                    </p>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-amber-800 hidden sm:inline">
-                  🎯 {currentAvailableCodes.length > 0 ? `${currentAvailableCodes.length} Mã Đề Chuẩn` : 'Tự đảo câu hỏi'}
-                </span>
-              </div>
-            </div>
-          ) : (
+          {!studentGrade && (
             <div className="space-y-1.5 pt-2 border-t border-sky-200">
               <div className="text-xs sm:text-sm font-bold text-slate-600 flex items-center gap-1.5">
                 <BookOpen className="w-4 h-4 text-amber-800" /> 
-                <span>1. Chọn khối lớp làm bài:</span>
+                <span>Lớp</span>
               </div>
               <div className="grid grid-cols-4 sm:flex sm:items-center gap-1.5 sm:gap-2">
                 {[
@@ -1726,7 +1689,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
           {/* DÒNG 2: CHỌN ĐỢT THI */}
           <div className="space-y-1.5 pt-2 border-t border-sky-200">
             <div className="text-xs sm:text-sm font-bold text-slate-600">
-              2. Đợt kiểm tra:
+              Đợt kiểm tra
             </div>
             <div className="grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2">
               {[
@@ -1738,11 +1701,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                 let termCount = 0;
                 const tData = examDataByTerm[term.id];
                 if (tData) {
-                  Object.values(tData).forEach(gMap => {
-                    termCount += Object.keys(gMap || {}).length;
-                  });
+                  termCount = Object.keys(tData[String(selectedGrade)] || {}).length;
                 }
-                const label = `${term.name} (${termCount} mã đề)`;
+                const label = termCount ? `${term.name} (${termCount} đề)` : term.name;
                 return (
                   <button
                     key={term.id}
@@ -1765,13 +1726,13 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
           </div>
 
           {/* DÒNG 3: BẢNG MÃ ĐỀ KIỂM TRA - MOBILE FIRST */}
-          <div className="pt-2 border-t border-sky-200 space-y-2">
+          <div className={`pt-2 border-t border-sky-200 space-y-2 ${hasOfficialForCurrent || isLoadingExams ? '' : 'hidden'}`}>
             <div className="flex items-center justify-between flex-wrap gap-1">
               <span className="text-xs sm:text-sm font-black text-emerald-700 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4" />
                 {hasOfficialForCurrent 
-                  ? `3. Chọn mã đề kiểm tra ôn luyện (Khối ${selectedGrade} - ${currentAvailableCodes.length} mã đề chuẩn):`
-                  : 'Mã đề kiểm tra:'}
+                  ? `Chọn mã đề (${currentAvailableCodes.length} đề)`
+                  : 'Mã đề'}
               </span>
               <span className="text-xs sm:text-sm text-amber-800 font-bold">
                 {hasOfficialForCurrent ? `Đang làm: Mã ${currentAvailableCodes[selectedExamIndex % currentAvailableCodes.length]}` : ''}
@@ -1807,19 +1768,13 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       }`}
                       title={`Làm bài Mã đề ${codeStr} (Tự động đảo câu hỏi & đáp án)`}
                     >
-                      <span>📘 Mã {codeStr}</span>
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-extrabold ${isSelected ? 'bg-white text-blue-950' : 'bg-black/25 text-amber-300'}`}>
-                        Tự đảo 🎲
-                      </span>
+                      <span>Mã {codeStr}</span>
+                      
                     </button>
                   );
                 })}
               </div>
-            ) : (
-              <div className="text-xs sm:text-sm text-amber-800 bg-amber-500/20 p-3 rounded-xl border border-amber-400/30">
-                Hiện có 0 mã đề cho mục này — Thầy giáo sẽ tự tạo đề và đưa lên hệ thống sau!
-              </div>
-            )}
+            ) : null}
           </div>
         </div>
       </div>
@@ -1885,17 +1840,13 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
       {/* NỘI DUNG CHÍNH: NẾU CHƯA CÓ ĐỀ THÌ HIỂN THỊ KHUNG CHỜ */}
       {!currentExam ? (
-        <div className="bg-white rounded-3xl p-6 sm:p-12 text-center border-2 border-dashed border-sky-300 shadow-sm space-y-4">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shadow-inner">
-            <UploadCloud className="w-8 h-8" />
-          </div>
+        <div className="bg-white rounded-3xl p-6 sm:p-12 text-center border border-slate-200 shadow-sm space-y-4">
+          
           <div className="max-w-xl mx-auto space-y-2">
             <h3 className="text-lg sm:text-xl font-black text-slate-800">
-              Hiện Chưa Có Mã Đề Kiểm Tra Cho Mục Này (0 Mã Đề)
+              Chưa có đề cho đợt này
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              Hệ thống hiện tại lưu trữ <b>đầy đủ các mã đề chuẩn Giữa Học Kỳ 1 toàn trường THCS Đồng Yên: Lớp 6 (Mã 601), Lớp 7 (Mã 701 - 703), Lớp 8 (Mã 801), Lớp 9 (Mã 901 - 903)</b>. Học sinh tự do chọn bất kỳ mã đề nào, mỗi lần làm bài hệ thống đều <b>tự động đảo câu hỏi &amp; đáp án</b> để tránh học tủ, học vẹt!
-            </p>
+            <p className="text-slate-600">Em chọn một đề có sẵn dưới đây, hoặc đổi sang đợt kiểm tra khác ở trên.</p>
           </div>
           <div className="pt-2 flex items-center justify-center gap-2.5 flex-wrap">
             {(!studentGrade || studentGrade === 6) && (
@@ -1905,14 +1856,14 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   onClick={() => { setSelectedGrade(6); setExamType('cuoi-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📘 Lớp 6 - CK1 Mã 601 (12 đề)</span>
+                  <span>Đề 601, CK1</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(6); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📘 Lớp 6 - GK1 Mã 601 (Tự đảo 🎲)</span>
+                  <span>Đề 601, GK1</span>
                 </button>
               </>
             )}
@@ -1923,21 +1874,21 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   onClick={() => { setSelectedGrade(7); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📙 Lớp 7 - Mã 701 (Tự đảo 🎲)</span>
+                  <span>Đề 701</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(7); setExamType('giua-ky-1'); setSelectedExamIndex(1); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-600 to-amber-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📗 Lớp 7 - Mã 702 (Tự đảo 🎲)</span>
+                  <span>Đề 702</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(7); setExamType('giua-ky-1'); setSelectedExamIndex(2); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-red-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>📕 Lớp 7 - Mã 703 (Tự đảo 🎲)</span>
+                  <span>Đề 703</span>
                 </button>
               </>
             )}
@@ -1948,14 +1899,14 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   onClick={() => { setSelectedGrade(8); setExamType('cuoi-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 8 - CK1 Mã 801 (12 đề)</span>
+                  <span>Đề 801, CK1</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(8); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 8 - GK1 Mã 801 (Tự đảo 🎲)</span>
+                  <span>Đề 801, GK1</span>
                 </button>
               </>
             )}
@@ -1966,21 +1917,21 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   onClick={() => { setSelectedGrade(9); setExamType('giua-ky-1'); setSelectedExamIndex(0); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 9 - Mã 901 (Tự đảo 🎲)</span>
+                  <span>Đề 901</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(9); setExamType('giua-ky-1'); setSelectedExamIndex(1); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-700 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 9 - Mã 902 (Tự đảo 🎲)</span>
+                  <span>Đề 902</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setSelectedGrade(9); setExamType('giua-ky-1'); setSelectedExamIndex(2); }}
                   className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-800 text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>🎓 Lớp 9 - Mã 903 (Tự đảo 🎲)</span>
+                  <span>Đề 903</span>
                 </button>
               </>
             )}
@@ -1994,12 +1945,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider">
-                    BỘ ĐỀ KIỂM TRA THỬ MINH HỌA & LUYỆN TẬP — NĂM HỌC 2026 - 2027
-                  </span>
-                  <span className="px-2 py-0.5 rounded text-[11px] sm:text-xs font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
-                    ĐỀ LUYỆN TẬP MINH HỌA (CV 7991)
-                  </span>
+                  
+                  
                 </div>
                 <h3 className="text-lg sm:text-2xl font-black text-slate-800 mt-1 uppercase leading-tight">
                   {currentExam.typeTitle}
@@ -2015,7 +1962,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="px-3.5 py-1.5 sm:py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-center shadow-2xs">
-                  <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">MÃ ĐỀ KIỂM TRA</div>
+                  <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">Mã đề kiểm tra</div>
                   <div className="text-base sm:text-lg font-black text-sky-900">{currentExam.examCode}</div>
                 </div>
 
@@ -2039,8 +1986,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     title="Tải trọn bộ 6 mã đề bản Word (.docx)"
                   >
                     <Download className="w-4 h-4" />
-                    <span className="hidden sm:inline">Cả 6 Mã Đề</span>
-                    <span className="sm:hidden">6 Mã Đề</span>
+                    <span className="hidden sm:inline">Cả 6 mã đề</span>
+                    <span className="sm:hidden">6 mã đề</span>
                   </a>
                 )}
 
@@ -2051,7 +1998,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   title="Làm lại đề này từ đầu"
                 >
                   <RotateCw className="w-4 h-4" />
-                  <span className="hidden sm:inline">Làm Lại</span>
+                  <span className="hidden sm:inline">Làm lại</span>
                 </button>
               </div>
             </div>
@@ -2083,9 +2030,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   </div>
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-black uppercase tracking-wider text-white/90 flex items-center gap-2">
-                      <span>KẾT QUẢ ĐÃ ĐƯỢC VÀO SỔ ĐIỂM</span>
+                      <span>Kết quả đã được vào sổ điểm</span>
                       <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-white/25 border border-white/40">
-                        THÔNG TƯ 22/2021/TT-BGDĐT
+                        Thông tư 22/2021/tt-bgdđt
                       </span>
                     </div>
                     <div className="text-3xl sm:text-5xl font-black tracking-tight text-white flex items-baseline gap-2">
@@ -2099,7 +2046,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       {scoreResult.skippedCount > 0 && (
                         <>
                           <span>•</span>
-                          <span className="text-amber-200 font-extrabold">⚠️ Bỏ qua: {scoreResult.skippedCount} câu</span>
+                          <span className="text-amber-200 font-extrabold">Bỏ qua: {scoreResult.skippedCount} câu</span>
                         </>
                       )}
                       <span>•</span>
@@ -2109,7 +2056,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     {/* DÒNG CĂN CỨ THÔNG TƯ 22 & LỜI PHÊ SƯ PHẠM */}
                     <div className="mt-2.5 pt-2.5 border-t border-white/20 text-xs sm:text-sm space-y-1">
                       <div className="text-white/90">
-                        <strong className="text-amber-200">📋 Căn cứ xếp loại:</strong> {scoreResult.rankInfo.ruleNote}
+                        <strong className="text-amber-200">Căn cứ xếp loại:</strong> {scoreResult.rankInfo.ruleNote}
                       </div>
                       <div className="text-white/95 italic bg-black/15 p-2 rounded-xl border border-white/10">
                         💬 <strong>Lời nhận xét của Thầy:</strong> "{scoreResult.rankInfo.feedback}"
@@ -2126,7 +2073,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white text-slate-900 font-black text-xs sm:text-sm hover:bg-amber-300 transition cursor-pointer shadow-md flex items-center justify-center gap-1.5"
                     >
                       <Award className="w-4 h-4 text-amber-600" />
-                      <span>Xem Sổ Điểm Lớp</span>
+                      <span>Xem sổ điểm lớp</span>
                     </button>
                   )}
                   <button
@@ -2135,7 +2082,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     className="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-black/25 hover:bg-black/35 text-white font-black text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-1.5 border border-white/20"
                   >
                     <RotateCw className="w-4 h-4" />
-                    <span>Làm Lại Đề Này</span>
+                    <span>Làm lại đề này</span>
                   </button>
                 </div>
               </div>
@@ -2152,7 +2099,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   </div>
                   <div>
                     <h4 className="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-1.5">
-                      🎧 Âm thanh bài nghe hội thoại (AI Bản ngữ)
+                      Âm thanh bài nghe hội thoại (AI Bản ngữ)
                     </h4>
                     <p className="text-xs text-sky-800 font-medium">
                       2 giọng đối thoại luân phiên (1 Nam, 1 Nữ) · Tuyệt đối không đọc tên nhân vật
@@ -2174,7 +2121,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                         }`}
                       >
                         {isPlayingAudio && currentPlayingPart === 'part1' ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                        <span>{isPlayingAudio && currentPlayingPart === 'part1' ? "⏸ Dừng Part 1" : "🎧 Nghe Part 1 (Hội thoại)"}</span>
+                        <span>{isPlayingAudio && currentPlayingPart === 'part1' ? "Dừng part 1" : "Nghe part 1 (hội thoại)"}</span>
                       </button>
 
                       <button
@@ -2187,7 +2134,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                         }`}
                       >
                         {isPlayingAudio && currentPlayingPart === 'part2' ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                        <span>{isPlayingAudio && currentPlayingPart === 'part2' ? "⏸ Dừng Part 2" : "🎧 Nghe Part 2 (Độc thoại)"}</span>
+                        <span>{isPlayingAudio && currentPlayingPart === 'part2' ? "Dừng part 2" : "Nghe part 2 (độc thoại)"}</span>
                       </button>
                     </>
                   ) : (
@@ -2201,7 +2148,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       }`}
                     >
                       {isPlayingAudio ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                      <span>{isPlayingAudio ? "⏸ Dừng nghe" : "▶ Bật nghe hội thoại"}</span>
+                      <span>{isPlayingAudio ? "Dừng nghe" : "Bật nghe hội thoại"}</span>
                     </button>
                   )}
 
@@ -2239,7 +2186,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
               {showAudioScript && currentExam.audioScript && (
                 <div className="mt-2 pt-3 border-t border-sky-200 text-xs sm:text-sm text-slate-700 bg-white p-4 rounded-xl leading-relaxed shadow-inner space-y-2">
                   <div className="text-xs font-black text-sky-900 uppercase tracking-wider mb-2">
-                    📜 Transcript bài nghe (Đối thoại tự nhiên, không đọc tên nhân vật):
+                    Transcript bài nghe (Đối thoại tự nhiên, không đọc tên nhân vật):
                   </div>
                   {currentExam.audioScript.split('\n').filter(Boolean).map((line, lIdx) => (
                     <div 
@@ -2255,7 +2202,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                       <span className={`text-[11px] font-black px-2 py-0.5 rounded-md shrink-0 shadow-2xs ${
                         lIdx % 2 === 0 ? 'bg-sky-600 text-white' : 'bg-pink-600 text-white'
                       }`}>
-                        {lIdx % 2 === 0 ? 'Giọng 1 (Nam)' : 'Giọng 2 (Nữ)'}
+                        {lIdx % 2 === 0 ? 'Giọng 1 (nam)' : 'Giọng 2 (nữ)'}
                       </span>
                       <span className="flex-1 leading-snug">{line}</span>
                     </div>
@@ -2540,7 +2487,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                               />
                               <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200">
                                 <span>
-                                  ✍️ Số từ đã viết: <strong className="text-sky-700 font-black text-sm sm:text-base">{((userAnswers[q.id] || '').trim().match(/\S+/g) || []).length}</strong> từ
+                                  Số từ đã viết: <strong className="text-sky-700 font-black text-sm sm:text-base">{((userAnswers[q.id] || '').trim().match(/\S+/g) || []).length}</strong> từ
                                 </span>
                                 {currentExam.writingRubric && (
                                   <span className="text-slate-600">
@@ -2558,7 +2505,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                                 <div className="flex items-center gap-2">
                                   <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600 shrink-0" />
                                   <span className="font-black text-indigo-950 text-base sm:text-lg tracking-tight">
-                                    ⭐ BÀI VIẾT MẪU ĐẠT ĐIỂM TỐI ĐA (1.0đ) ĐỂ EM CHÉP VÀO VỞ LUYỆN TẬP
+                                    Bài viết mẫu đạt điểm tối đa (1.0đ) để em chép vào vở luyện tập
                                   </span>
                                 </div>
                                 <button
@@ -2571,14 +2518,14 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                                   }`}
                                 >
                                   <Copy className="w-4 h-4" />
-                                  <span>{copiedEssayId === q.id ? '✓ Đã sao chép vào bộ nhớ!' : '📋 Sao chép bài viết mẫu'}</span>
+                                  <span>{copiedEssayId === q.id ? '✓ Đã sao chép vào bộ nhớ!' : 'Sao chép bài viết mẫu'}</span>
                                 </button>
                               </div>
 
                               {/* BÀI MẪU NGUYÊN BẢN TIẾNG ANH - FONT TO RÕ RÀNG */}
                               <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-indigo-200 shadow-inner font-sans text-base sm:text-lg leading-relaxed text-slate-900 font-medium">
                                 <span className="block text-xs sm:text-sm font-black text-indigo-800 uppercase tracking-wider mb-2">
-                                  🇬🇧 Model Paragraph (Đoạn văn tiếng Anh chuẩn):
+                                  Model Paragraph (Đoạn văn tiếng Anh chuẩn):
                                 </span>
                                 <p className="italic bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100 text-indigo-950 font-semibold">
                                   "{q.correct}"
@@ -2601,7 +2548,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                                 <div className="flex items-center gap-2">
                                   <Sparkles className="w-5 h-5 text-amber-600 shrink-0" />
                                   <span className="font-black text-amber-950 text-base sm:text-lg">
-                                    💡 Hướng dẫn chữa bài & Phân tích chi tiết của Giáo viên:
+                                    Hướng dẫn chữa bài & Phân tích chi tiết của Giáo viên:
                                   </span>
                                 </div>
                                 {(isWrong || isSkipped) && (
@@ -2676,7 +2623,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Award className="w-5 h-5" />
-                  <span>Nộp Bài & Chấm Điểm Ngay</span>
+                  <span>Nộp bài & chấm điểm ngay</span>
                 </button>
               ) : (
                 <button
@@ -2685,7 +2632,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-sky-700 hover:to-blue-800 text-white font-black text-base shadow-lg transition cursor-pointer flex items-center justify-center gap-2 active:scale-95"
                 >
                   <RotateCw className="w-5 h-5" />
-                  <span>Làm Lại Đề Này</span>
+                  <span>Làm lại đề này</span>
                 </button>
               )}
             </div>

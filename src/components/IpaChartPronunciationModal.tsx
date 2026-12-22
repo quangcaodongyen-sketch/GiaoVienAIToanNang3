@@ -584,9 +584,9 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
             </div>
             <div>
               <h2 className="text-lg sm:text-xl font-black flex items-center gap-2 tracking-tight">
-                <span>Bảng 44 Âm Chuẩn Quốc Tế IPA (International Phonetic Alphabet)</span>
+                <span>Bảng 44 âm chuẩn quốc tế IPA (International Phonetic Alphabet)</span>
                 <span className="text-[11px] bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full font-black uppercase tracking-wider">
-                  Chuẩn Tuyệt Đối
+                  Chuẩn tuyệt đối
                 </span>
               </h2>
               <p className="text-xs text-blue-100 font-medium">
@@ -605,7 +605,7 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
                   currentAccent === 'US' ? 'bg-amber-400 text-slate-950 font-black shadow' : 'text-blue-100 hover:text-white'
                 }`}
               >
-                <span>🇺🇸 US (Mỹ)</span>
+                <span>US (mỹ)</span>
               </button>
               <button
                 type="button"
@@ -614,7 +614,7 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
                   currentAccent === 'UK' ? 'bg-amber-400 text-slate-950 font-black shadow' : 'text-blue-100 hover:text-white'
                 }`}
               >
-                <span>🇬🇧 UK (Anh)</span>
+                <span>UK (Anh)</span>
               </button>
             </div>
 
@@ -631,7 +631,7 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
         {/* BỘ LỌC DẠNG ÂM */}
         <div className="bg-blue-50 dark:bg-slate-800/80 px-4 py-2.5 border-b border-blue-200 dark:border-slate-700 flex flex-wrap items-center gap-2 shrink-0">
           <span className="text-xs font-black text-blue-900 dark:text-blue-200 uppercase tracking-wider mr-1">
-            Bộ Lọc:
+            Bộ lọc:
           </span>
           {[
             { id: 'all', label: 'Tất cả 44 Âm' },
@@ -738,7 +738,7 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
                   className="px-4 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black text-sm flex items-center gap-2 shadow-lg shadow-blue-500/30 hover:scale-105 active:scale-95 transition cursor-pointer"
                 >
                   <Volume2 className={`w-5 h-5 ${isSpeaking ? 'animate-bounce text-amber-300' : ''}`} />
-                  <span>Nghe Phát Âm</span>
+                  <span>Nghe phát âm</span>
                 </button>
               </div>
 
@@ -797,7 +797,7 @@ export const IpaChartPronunciationModal: React.FC<IpaChartPronunciationModalProp
             </div>
 
             <div className="mt-4 pt-3 border-t border-blue-200 dark:border-slate-700 text-[11px] text-slate-500 text-center">
-              💡 Bấm vào từng âm bên trái để luyện nghe giọng đọc chuẩn bản xứ {currentAccent === 'US' ? 'Hoa Kỳ (US)' : 'Vương quốc Anh (UK)'}
+              Bấm vào từng âm bên trái để luyện nghe giọng đọc chuẩn bản xứ {currentAccent === 'US' ? 'Hoa kỳ (US)' : 'Vương quốc anh (UK)'}
             </div>
           </div>
         </div>

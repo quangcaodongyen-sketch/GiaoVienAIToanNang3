@@ -1456,377 +1456,21 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {/* BANNER CHÍNH SÁCH KHUYẾN MẠI THI ĐUA & BẬT MÍ NGÀY MAI */}
 
-      <div className={`p-3.5 sm:p-4 rounded-3xl bg-sky-50 border-2 border-sky-200 shadow-lg flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-3 text-xs text-slate-900`}>
-
-        <div className="flex items-start gap-2.5">
-
-          <span className="text-2xl shrink-0">🎁</span>
-
-          <div>
-
-            <div className="font-black text-sm text-amber-800 flex items-center gap-1.5 flex-wrap">
-
-              <span>{loginReward.title}</span>
-
-              {loginReward.vocabMultiplier > 1 && (
-
-                <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black animate-pulse border border-rose-300/60">
-
-                  🔥 NHÂN ĐÔI ĐIỂM
-
-                </span>
-
-              )}
-
-            </div>
-
-            <p className="text-slate-600 mt-0.5 font-semibold leading-relaxed">
-
-              {loginReward.bannerText}
-
-            </p>
-
-            {loginReward.nextDayPromoPreview && (
-
-              <p className="text-amber-800 font-black mt-1 flex items-center gap-1">
-
-                <span>🔔</span>
-
-                <span>{loginReward.nextDayPromoPreview}</span>
-
-              </p>
-
-            )}
-
-          </div>
-
-        </div>
-
-        <div className="shrink-0 flex items-center gap-2 self-start md:self-auto flex-wrap">
-
-          <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs shadow-xs">
-
-            +{loginReward.vocabPointsPerUnit || 10}đ / Bài Học
-
-          </span>
-
-          <span className="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs shadow-xs">
-
-            1 Bài ➔ Tăng 35%
-
-          </span>
-
-        </div>
-
-      </div>
+      
 
       {/* TRỌNG TÂM ÔN TẬP CUỐI HỌC KỲ 1 (CK1) - DỊU MẮT & BẤM MỞ TRỰC TIẾP */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#F7FAF7] via-[#FFFCF5] to-[#EDF5EF] border-2 border-emerald-400/80 shadow-md text-slate-900 relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500"></div>
-
-        {/* Header thông báo */}
-        <div className={`flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-3 pb-3.5 border-b border-emerald-200`}>
-          <div className="flex items-center gap-3">
-            <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center font-black text-2xl shadow-sm shrink-0">
-              🎯
-            </span>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-black uppercase tracking-wider shadow-2xs">
-                  🎯 TRỌNG TÂM CUỐI KỲ 1 (CK1)
-                </span>
-                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-black">
-                  👨‍🏫 Thầy Đinh Thành
-                </span>
-                <span className="px-3 py-1 rounded-full bg-teal-50 text-teal-900 border border-teal-300 text-xs font-black">
-                  Units 4, 5, 6 • Bấm vào thẻ để học ngay
-                </span>
-              </div>
-              <h3 className="text-base sm:text-lg md:text-xl font-black text-emerald-950 uppercase tracking-tight mt-1.5">
-                TRỌNG TÂM ÔN TẬP CUỐI HỌC KỲ 1 (CK1) — LỚP {selectedGrade}
-              </h3>
-            </div>
-          </div>
-          {onGoToExam && (
-            <button
-              type="button"
-              onClick={onGoToExam}
-              className="shrink-0 bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-black text-center shadow-sm transition cursor-pointer flex items-center gap-1.5"
-            >
-              <span>📝 Vào Làm Đề Thi CK1 Ngay →</span>
-            </button>
-          )}
-        </div>
-
-        {/* Lời dặn dò chuẩn sư phạm */}
-        <div className="mt-3.5 p-3.5 rounded-2xl bg-white/90 border border-emerald-200 text-xs sm:text-sm text-slate-800 shadow-2xs leading-relaxed font-medium">
-          <strong className="text-emerald-900 font-black">Các em học sinh thân mến !</strong> Bấm trực tiếp vào 1 trong 4 thẻ nhiệm vụ bên dưới để vào đúng phần ôn tập Cuối học kỳ 1 (<strong className="text-emerald-800">Từ vựng Unit 4–6</strong>, <strong className="text-emerald-800">Đề cương CK1</strong> hoặc <strong className="text-amber-800">Làm đề thi thử có chấm điểm &amp; lời giải ngay</strong>).
-        </div>
-
-        {/* 4 Khối nhiệm vụ trọng tâm CK1 — Bấm vào là chuyển trang thực sự */}
-        <div className={`grid gap-3 mt-3.5 ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
-          {/* Nhiệm vụ 1: Ôn luyện từ vựng Unit 4, 5, 6 */}
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedUnit(4);
-              const el = document.getElementById('vocab-lesson-workspace');
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }}
-            className="p-4 rounded-2xl bg-white hover:bg-emerald-50/70 border-2 border-emerald-200 hover:border-emerald-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
-          >
-            <div>
-              <div className="font-black text-emerald-900 flex items-center gap-1.5 text-sm sm:text-base">
-                <span>🧠 1. Từ Vựng Unit 4, 5, 6</span>
-              </div>
-              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
-                Học bộ từ vựng <strong className="text-slate-900">Unit 4, 5, 6</strong> (trọng tâm đề thi CK1), luyện nghe phát âm &amp; thẻ ghi nhớ.
-              </p>
-            </div>
-            <span className="w-full text-center px-3 py-2 rounded-xl bg-emerald-700 group-hover:bg-emerald-800 text-white font-black text-xs shadow-2xs transition">
-              Bắt đầu Unit 4–6 →
-            </span>
-          </button>
-
-          {/* Nhiệm vụ 2: Đề cương Cuối kỳ 1 */}
-          <button
-            type="button"
-            onClick={() => {
-              if (onGoToDecuong) onGoToDecuong();
-            }}
-            className="p-4 rounded-2xl bg-white hover:bg-teal-50/70 border-2 border-teal-200 hover:border-teal-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
-          >
-            <div>
-              <div className="font-black text-teal-900 flex items-center gap-1.5 text-sm sm:text-base">
-                <span>📑 2. Đề Cương Cuối Kỳ 1</span>
-              </div>
-              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
-                Tổng hợp trọng tâm Ngữ pháp, Từ vựng, Viết đoạn văn &amp; Speaking 2.0đ kèm file Word tải về.
-              </p>
-            </div>
-            <span className="w-full text-center px-3 py-2 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white font-black text-xs shadow-2xs transition">
-              Mở Đề Cương CK1 →
-            </span>
-          </button>
-
-          {/* Nhiệm vụ 3: Làm đề thi thử Cuối kỳ 1 */}
-          <button
-            type="button"
-            onClick={() => {
-              if (onGoToExam) onGoToExam();
-            }}
-            className="p-4 rounded-2xl bg-amber-50/60 hover:bg-amber-100/70 border-2 border-amber-300 hover:border-amber-500 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
-          >
-            <div>
-              <div className="font-black text-amber-950 flex items-center gap-1.5 text-sm sm:text-base">
-                <span>📝 3. Luyện Đề Cuối Kỳ 1</span>
-              </div>
-              <p className="text-slate-700 font-medium leading-relaxed text-xs mt-1.5">
-                Làm trực tuyến 12 mã đề chuẩn Bộ GD&amp;ĐT (chấm điểm ngay, giải thích chi tiết từng câu, nghe Audio).
-              </p>
-            </div>
-            <span className="w-full text-center px-3 py-2 rounded-xl bg-amber-500 group-hover:bg-amber-600 text-slate-950 font-black text-xs shadow-2xs transition">
-              Làm Đề Thi Thử CK1 →
-            </span>
-          </button>
-
-          {/* Nhiệm vụ 4: Xem kết quả & Bứt phá */}
-          <button
-            type="button"
-            onClick={() => {
-              if (onGoToResults) onGoToResults();
-            }}
-            className="p-4 rounded-2xl bg-white hover:bg-emerald-50/70 border-2 border-slate-200 hover:border-emerald-400 flex flex-col justify-between gap-3 shadow-2xs text-left transition cursor-pointer group"
-          >
-            <div>
-              <div className="font-black text-slate-900 flex items-center gap-1.5 text-sm sm:text-base">
-                <span>🎯 4. Kết Quả &amp; Lưu Điểm</span>
-              </div>
-              <p className="text-slate-600 font-medium leading-relaxed text-xs mt-1.5">
-                Hệ thống tự ghi nhớ kết quả điểm thi của em để theo dõi tiến bộ qua từng mã đề ôn luyện.
-              </p>
-            </div>
-            <span className="w-full text-center px-3 py-2 rounded-xl bg-slate-800 group-hover:bg-slate-900 text-white font-black text-xs shadow-2xs transition">
-              Xem Bảng Điểm →
-            </span>
-          </button>
-        </div>
-      </div>
+      
 
       {/* ==================== 1. THANH TIÊU ĐỀ & KHÓA KHỐI LỚP ==================== */}
 
-      <div id="vocab-lesson-workspace" className={`bg-sky-100 p-4 sm:p-5 rounded-3xl border border-sky-200 shadow-md flex ${isMobileLayout ? 'flex-col items-start' : 'flex-col md:flex-row md:items-center'} justify-between gap-4 text-slate-900`}>
-
-        <div className="flex items-center gap-3">
-
-          <span className="p-3 rounded-2xl bg-gradient-to-br from-blue-500 via-sky-500 to-cyan-500 text-white shadow-md font-black text-xl flex items-center justify-center shrink-0">
-
-            🧠
-
-          </span>
-
-          <div>
-
-            <div className="flex items-center gap-2 flex-wrap">
-
-              <h3 className="text-base sm:text-lg font-black text-slate-900">
-
-                Học & Luyện Tập Từ Vựng Tiếng Anh
-
-              </h3>
-
-
-
-              {/* HUY HIỆU KHÓA ĐÚNG KHỐI LỚP CỦA HỌC SINH */}
-
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/25 text-slate-600 font-black text-xs border border-sky-200">
-
-                <Lock className="w-3.5 h-3.5 text-slate-600" />
-
-                <span>Tiếng Anh Lớp {selectedGrade} ({currentStudent?.className || 'Chương Trình Chuẩn'})</span>
-
-              </div>
-
-            </div>
-
-            <p className="text-xs text-slate-600 font-semibold mt-0.5">
-
-              Tự động hiển thị đúng chương trình của lớp em để tránh nhầm lẫn • Tích hợp đầy đủ các dạng luyện tập
-
-            </p>
-
-          </div>
-
-        </div>
-
-
-
-        {/* HUY HIỆU TỰ ĐỘNG CHẤM ĐIỂM & NÚT MỞ MINI-GAME */}
-
-        <div className="flex items-center gap-2 flex-wrap self-start md:self-auto">
-
-          <div 
-            className="px-3.5 py-2.5 rounded-2xl bg-emerald-500/20 text-emerald-700 font-bold text-xs flex items-center gap-1.5 border border-emerald-400/40 shadow-xs"
-            title="Điểm số được hệ thống tự động chấm và cộng vào Sổ Thi Đua khi em hoàn thành đúng các câu hỏi bài tập thực tế"
-          >
-            <Sparkles className="w-4 h-4 text-emerald-700" />
-            <span>⭐ Điểm Cộng Tự Động Khi Làm Bài</span>
-          </div>
-
-
-
-          <button
-
-            type="button"
-
-            onClick={() => setShow3dMiniGames(!show3dMiniGames)}
-
-            className="px-3.5 py-2.5 rounded-2xl bg-sky-100 hover:bg-[#2360AD] text-slate-900 font-bold text-xs transition flex items-center gap-1.5 cursor-pointer border border-sky-200"
-
-            title="Mở 11 Mini-game 3D và nhạc Chant ôn luyện"
-
-          >
-
-            <Gamepad2 className="w-4 h-4 text-blue-700" />
-
-            <span>{show3dMiniGames ? '✕ Đóng Mini-Game' : '🎮 Mini-Game & Chant'}</span>
-
-          </button>
-
-        </div>
-
-      </div>
+      <div id="vocab-lesson-workspace" />
 
 
 
       {/* =========================================================================
           BẢNG TÍCH ĐIỂM SƯ PHẠM THỜI GIAN THỰC (TƯƠNG PHẢN CAO TRÊN NỀN ĐẠI DƯƠNG)
           ========================================================================= */}
-      {(liveStudent || currentStudent) && (
-        <div className="bg-sky-50 p-4 sm:p-5 rounded-3xl border border-sky-200 shadow-md space-y-3 text-slate-900">
-          <div className={`flex ${isMobileLayout ? 'flex-col' : 'flex-col lg:flex-row lg:items-center'} justify-between gap-4`}>
-            {/* Cột trái: Thông tin học sinh & Cam kết bảo toàn điểm */}
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-400 to-amber-500 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg ring-2 ring-amber-300 shrink-0">
-                ⭐
-              </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[11px] uppercase font-black text-amber-800 tracking-wider">
-                    Bảng Điểm Học Tập Của Em:
-                  </span>
-                  <h4 className="text-base sm:text-lg font-black text-slate-900">
-                    {(liveStudent || currentStudent)?.name}
-                  </h4>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-xs font-black border border-sky-300/50">
-                    Lớp {(liveStudent || currentStudent)?.className}
-                  </span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-700 text-[11px] font-black border border-emerald-400/40">
-                    Trường THCS Đồng Yên
-                  </span>
-                </div>
-                <p className="text-[11px] sm:text-xs text-slate-600 font-medium mt-1 flex items-center gap-1.5 flex-wrap">
-                  <span className="text-emerald-700 font-bold flex items-center gap-0.5">
-                    ✓ Bảo Toàn Tối Cao:
-                  </span>
-                  <span>Mọi điểm số khi em làm bài, học từ vựng đều được tự động cộng dồn và bảo toàn vĩnh viễn trên hệ thống.</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Cột phải: 4 Thẻ điểm số chi tiết nền Navy sâu - chữ trắng/sáng tương phản cao */}
-            <div className={`grid gap-2.5 shrink-0 ${isMobileLayout ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
-              {/* Thẻ 1: Tổng điểm thi đua */}
-              <div className="p-3 rounded-2xl bg-white border-2 border-amber-400/65 shadow-sm text-center">
-                <span className="text-[10px] uppercase font-black text-amber-800 block tracking-wider">
-                  Tổng Điểm Thi Đua
-                </span>
-                <div className="text-2xl sm:text-3xl font-black text-amber-800 flex items-center justify-center gap-1 my-0.5">
-                  <span>{(liveStudent || currentStudent)?.totalMeritPoints || 0}</span>
-                  <span className="text-xs font-bold text-amber-800">đ</span>
-                </div>
-                <span className="text-[10px] text-slate-600 block font-bold">Bảo toàn vĩnh viễn</span>
-              </div>
-
-              {/* Thẻ 2: Điểm từ vựng */}
-              <div className="p-3 rounded-2xl bg-white border-2 border-emerald-400/65 shadow-sm text-center">
-                <span className="text-[10px] uppercase font-black text-emerald-700 block">
-                  Điểm Từ Vựng
-                </span>
-                <div className="text-2xl sm:text-3xl font-black text-emerald-700 flex items-center justify-center gap-1 my-0.5">
-                  <span>{(liveStudent || currentStudent)?.vocabPoints || 0}</span>
-                  <span className="text-xs font-bold text-emerald-700">đ</span>
-                </div>
-                <span className="text-[10px] text-slate-600 block font-bold">Flashcard &amp; Bài tập</span>
-              </div>
-
-              {/* Thẻ 3: Điểm luyện tập & Chuyên cần */}
-              <div className="p-3 rounded-2xl bg-white border-2 border-sky-200 shadow-sm text-center">
-                <span className="text-[10px] uppercase font-black text-blue-700 block">
-                  Luyện Tập &amp; Chuyên Cần
-                </span>
-                <div className="text-2xl sm:text-3xl font-black text-blue-700 flex items-center justify-center gap-1 my-0.5">
-                  <span>{((liveStudent || currentStudent)?.practicePoints || 0) + ((liveStudent || currentStudent)?.attendancePoints || 0)}</span>
-                  <span className="text-xs font-bold text-slate-600">đ</span>
-                </div>
-                <span className="text-[10px] text-slate-600 block font-bold">Đăng nhập &amp; Trắc nghiệm</span>
-              </div>
-
-              {/* Thẻ 4: Thứ hạng thi đua toàn trường */}
-              <div className="p-3 rounded-2xl bg-white border-2 border-sky-200 shadow-sm text-center">
-                <span className="text-[10px] uppercase font-black text-slate-600 block">
-                  Hạng Toàn Trường
-                </span>
-                <div className="text-2xl sm:text-3xl font-black text-slate-900 flex items-center justify-center gap-0.5 my-0.5">
-                  <span className="text-sm font-bold text-blue-700">Top</span>
-                  <span>{studentRank}</span>
-                </div>
-                <span className="text-[10px] text-slate-600 block font-bold">Bảng Vàng Thi Đua</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      
 
       {/* ==================== 2. THANH CHỌN BÀI (UNIT) OCEAN BLUE & TỐI ƯU DI ĐỘNG ==================== */}
       <div className="bg-sky-50 p-4 sm:p-5 rounded-3xl border border-sky-200 shadow-lg space-y-3.5 text-slate-900">
@@ -1835,15 +1479,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
         <div className="flex items-center justify-between gap-3 flex-wrap">
           {/* Tiêu đề & Thông tin Unit hiện tại */}
           <div className="flex items-center gap-2.5">
-            <span className="w-9 h-9 rounded-2xl bg-white text-blue-700 border border-sky-200 flex items-center justify-center font-black text-lg shadow-xs">
-              📖
-            </span>
+            
             <div>
               <span className="text-sm sm:text-base md:text-lg font-black text-slate-900 uppercase tracking-wider block">
-                Chọn Bài Học (Unit 1 - 12):
+                Từ vựng Tiếng Anh {selectedGrade}
               </span>
               <span className="text-xs text-slate-600 font-bold hidden sm:block">
-                Đang học: <strong className="text-blue-700">Unit {selectedUnit}</strong> ({filteredVocab.length} từ vựng)
+                Unit {selectedUnit}, {filteredVocab.length} từ
               </span>
             </div>
           </div>
@@ -1861,10 +1503,18 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
                 }`}
                 title="Thay đổi khối lớp đang học"
               >
-                <span>{allowGradeSwitch ? '✕ Đóng' : '🔄 Đổi khối'}</span>
+                <span>{allowGradeSwitch ? '✕ Đóng' : 'Đổi khối'}</span>
               </button>
             )}
 
+            <button
+              type="button"
+              onClick={() => setShow3dMiniGames(!show3dMiniGames)}
+              aria-pressed={show3dMiniGames}
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-900 text-xs font-black cursor-pointer border border-sky-200"
+            >
+              {show3dMiniGames ? 'Đóng trò chơi' : 'Trò chơi và bài hát'}
+            </button>
             {onOpenIpaModal && (
               <button
                 type="button"
@@ -1872,7 +1522,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
                 className="px-3 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 border border-sky-200 text-xs font-black transition flex items-center gap-1.5 cursor-pointer shadow-xs"
                 title="Bảng Phiên Âm Quốc Tế IPA"
               >
-                <span>🔤 Bảng IPA</span>
+                <span>Bảng IPA</span>
               </button>
             )}
 
@@ -1882,7 +1532,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
               className="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-slate-900 text-xs font-black flex items-center gap-1.5 cursor-pointer border border-sky-200 shadow-xs transition"
               title="Đổi giọng phát âm Anh - Mỹ hoặc Anh - Anh"
             >
-              <span>{voiceAccent === 'US' ? '🇺🇸 Giọng Mỹ' : '🇬🇧 Giọng Anh'}</span>
+              <span>{voiceAccent === 'US' ? 'Giọng Mỹ' : 'Giọng Anh'}</span>
             </button>
           </div>
         </div>
@@ -1907,45 +1557,18 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
               >
                 {(availableUnits.length > 0 ? availableUnits : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => ({ unitNumber: n, title: `Unit ${n}`, wordCount: 20 }))).map(u => (
                   <option key={u.unitNumber} value={u.unitNumber} className="bg-white text-slate-900 font-bold text-sm">
-                    Unit {u.unitNumber}: {u.title} ({u.wordCount} từ){[4, 5, 6].includes(u.unitNumber) ? ' ★ TRỌNG TÂM CUỐI KỲ 1 (CK1)' : ([1, 2, 3].includes(u.unitNumber) ? ' (GK1 Đã Học)' : '')}
+                    Unit {u.unitNumber}: {u.title} ({u.wordCount} từ){[4, 5, 6].includes(u.unitNumber) ? ' ★ Trọng tâm cuối kỳ 1 (CK1)' : ([1, 2, 3].includes(u.unitNumber) ? ' (GK1 đã học)' : '')}
                   </option>
                 ))}
               </select>
             </div>
 
             {/* 3 Nút Bấm Chạm Nhanh CK1 Dành Cho Học Sinh Dùng Điện Thoại */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs">
-              <span className="text-[10px] text-slate-600 font-black uppercase tracking-wider shrink-0">CK1:</span>
-              {[4, 5, 6].map(n => {
-                const isAct = selectedUnit === n;
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => {
-                      setSelectedUnit(n);
-                      setCardIndex(0);
-                      setIsFlipped(false);
-                      handleRestartQuiz();
-                      handleRestartListen();
-                      handleSpellRestart();
-                    }}
-                    className={`flex-1 py-1.5 px-2 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1 cursor-pointer active:scale-95 ${
-                      isAct
-                        ? 'bg-[#2563EB] text-white shadow-md border-2 border-sky-300'
-                        : 'bg-white text-slate-600 font-black border border-sky-200 hover:bg-sky-100 shadow-xs'
-                    }`}
-                  >
-                    <span>Unit {n}</span>
-                    <span className="text-[9px] px-1 rounded-sm bg-rose-600 text-white font-bold">CK1</span>
-                  </button>
-                );
-              })}
-            </div>
+            
           </div>
 
           {/* Giao diện máy tính */}
-          <div className={`${isMobileLayout ? 'hidden' : 'hidden sm:flex'} items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs sm:text-sm md:text-base w-full`}>
+          <div className={`${isMobileLayout ? 'hidden' : 'hidden sm:grid grid-cols-6 lg:grid-cols-12 gap-1.5'} py-1 text-sm w-full`}>
             {(availableUnits.length > 0 ? availableUnits : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => ({ unitNumber: n, title: `Unit ${n}`, wordCount: 20 }))).map(u => {
               const uMission = missionState?.mission1.units[u.unitNumber];
               const isCK1Target = [4, 5, 6].includes(u.unitNumber);
@@ -1964,33 +1587,17 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
                     handleRestartListen();
                     handleSpellRestart();
                   }}
-                  className={`px-3.5 py-2.5 rounded-2xl font-black text-sm sm:text-base transition-all shrink-0 cursor-pointer flex items-center gap-1.5 duration-200 select-none whitespace-nowrap ${
+                  className={`px-1 py-2 rounded-2xl font-black text-sm transition-all cursor-pointer text-center duration-200 select-none whitespace-nowrap ${
                     isAct
                       ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5 scale-105'
                       : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 shadow-xs hover:border-sky-300 hover:-translate-y-0.5'
                   }`}
-                  title={`${u.title} (${u.wordCount} từ)`}
+                  title={`${u.title} (${u.wordCount} từ)${isCK1Target ? ', có trong đề cuối kì 1' : isGK1Target ? ', có trong đề giữa kì 1' : ''}${uMission?.unitPercent ? `, đã xong ${uMission.unitPercent}%` : ''}`}
                 >
                   <span>Unit {u.unitNumber}</span>
-                  {isCK1Target && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-md font-black bg-rose-600 text-white shadow-xs">
-                      CK1
-                    </span>
-                  )}
-                  {isGK1Target && !isCK1Target && (
-                    <span className="text-[10px] px-1.5 py-0.5 rounded-md font-bold bg-sky-500 text-slate-950 shadow-xs">
-                      GK1
-                    </span>
-                  )}
-                  {uMission !== undefined && (
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black ${
-                      uMission.unitPercent >= 100
-                        ? 'bg-emerald-400 text-slate-950'
-                        : (uMission.unitPercent > 0 ? 'bg-sky-400 text-slate-950' : 'bg-sky-100 text-slate-600')
-                    }`}>
-                      {uMission.unitPercent}%
-                    </span>
-                  )}
+                  
+                  
+                  
                 </button>
               );
             })}
@@ -1998,55 +1605,15 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
         </div>
 
         {/* Banner tiến độ nhiệm vụ Lộ trình mới Unit 4 - 6 (CK1) */}
-        {[4, 5, 6].includes(selectedUnit) && (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-900 shadow-sm">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1.5 rounded-xl bg-[#2563EB] text-white font-black text-xs shrink-0 shadow-md flex items-center gap-1.5 border border-sky-300/40">
-                🚀 Nhiệm Vụ CK1
-              </span>
-              <div>
-                <div className="font-black text-slate-900 text-xs sm:text-sm">
-                  Unit {selectedUnit}: Đã đạt {missionState?.mission1.units[selectedUnit]?.qualityPassedCount || 0}/{missionState?.mission1.units[selectedUnit]?.totalRequiredModes || 8} dạng bài ({missionState?.mission1.units[selectedUnit]?.unitPercent || 0}% hoàn thành).
-                </div>
-                <div className="text-slate-600 text-[11px] sm:text-xs font-bold mt-0.5 flex items-center gap-1">
-                  <span>🛡️</span>
-                  <span>Tiêu chuẩn chất lượng: Đạt độ chính xác từ 60% trở lên để được tính hoàn thành bài học Unit {selectedUnit}.</span>
-                </div>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-xl bg-sky-400/20 text-slate-600 border border-sky-200 font-black shrink-0 self-start sm:self-auto text-xs shadow-xs">
-              {missionState?.mission1.units[selectedUnit]?.statusNote || 'Lộ trình mới Unit 4 - 6'}
-            </span>
-          </div>
-        )}
+        
 
         {/* Banner ôn luyện GK1 (Unit 1, 2, 3) */}
-        {[1, 2, 3].includes(selectedUnit) && (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-900 shadow-sm">
-            <div className="flex items-center gap-3">
-              <span className="px-3 py-1.5 rounded-xl bg-[#1D4ED8] text-white font-black text-xs shrink-0 shadow-md flex items-center gap-1.5 border border-sky-300/40">
-                🎯 Ôn Lại GK1
-              </span>
-              <div>
-                <div className="font-black text-slate-900 text-xs sm:text-sm">
-                  Unit {selectedUnit}: Đã hoàn thành trong đợt Giữa Kỳ 1 ({missionState?.mission1.units[selectedUnit]?.qualityPassedCount || 0}/8 dạng bài đạt chất lượng).
-                </div>
-                <div className="text-slate-600 text-[11px] sm:text-xs font-bold mt-0.5 flex items-center gap-1">
-                  <span>💡</span>
-                  <span>Em có thể tiếp tục ôn luyện để củng cố vững chắc kiến thức nền tảng.</span>
-                </div>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-xl bg-sky-400/20 text-slate-600 border border-sky-200 font-black shrink-0 self-start sm:self-auto text-xs shadow-xs">
-              Đợt Giữa Kỳ 1
-            </span>
-          </div>
-        )}
+        
 
         {/* Khung chuyển khối lớp mở rộng khi cần */}
         {!currentStudent && allowGradeSwitch && (
           <div className="p-3 rounded-2xl bg-white border border-sky-200 flex items-center gap-2 flex-wrap text-xs animate-in fade-in text-slate-900">
-            <span className="font-black text-slate-600">🏫 Khối THCS:</span>
+            <span className="font-black text-slate-600">Khối THCS:</span>
             {[6, 7, 8, 9].map(g => (
               <button
                 key={g}
@@ -2068,7 +1635,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
             ))}
             {isAdmin && (
               <>
-                <span className="font-black text-amber-800 ml-2">👑 THPT (Admin VIP):</span>
+                <span className="font-black text-amber-800 ml-2">THPT (Admin VIP):</span>
                 {[10, 11, 12].map(g => (
                   <button
                     key={g}
@@ -2085,7 +1652,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
                         : 'bg-sky-50 text-amber-800 hover:bg-sky-100 border border-amber-400/40'
                     }`}
                   >
-                    ⭐ Lớp {g}
+                    Lớp {g}
                   </button>
                 ))}
               </>
@@ -2096,32 +1663,22 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {/* ==================== 3. THANH CHỌN 8 DẠNG BÀI TẬP TỪ VỰNG (OCEAN BLUE LMS) ==================== */}
       <div className="bg-sky-50 p-4 sm:p-5 rounded-3xl border border-sky-200 shadow-lg space-y-3.5 text-slate-900">
-        <div className="flex items-center justify-between gap-2 text-xs font-bold flex-wrap">
-          <span className="flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-blue-700" />
-            <span className="text-slate-900 font-black uppercase tracking-wider text-sm sm:text-base md:text-lg">
-              Các Dạng Luyện Tập Từ Vựng:
-            </span>
-          </span>
-          <span className="px-3 py-1 rounded-full bg-white text-slate-600 border border-sky-200 font-black text-xs sm:text-sm shadow-xs">
-            Khối {selectedGrade} • Unit {selectedUnit} ({filteredVocab.length} từ)
-          </span>
-        </div>
+        
 
         {/* LƯỚI 8 NÚT TAB - ĐỒNG BỘ MÀU XANH ĐẠI DƯƠNG & ĐÁP ỨNG CHẾ ĐỘ ĐIỆN THOẠI */}
-        <div className={`grid gap-2.5 pt-1 text-xs sm:text-sm font-black ${isMobileLayout ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-4 xl:grid-cols-8'}`}>
+        <div className={`grid gap-2.5 pt-1 text-xs sm:text-sm font-black ${isMobileLayout ? 'grid-cols-2' : 'grid-cols-4 xl:grid-cols-8'}`}>
           
           {/* 1. Flashcard */}
           <button
             type="button"
             onClick={() => setCurrentMode('flashcard')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'flashcard'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>🃏 1. Thẻ Nhớ</span>
+            <span>Thẻ nhớ</span>
             {missionState?.mission1.units[selectedUnit]?.modes['flashcard']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2129,13 +1686,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('match')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'match'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>🧩 2. Ghép Cặp</span>
+            <span>Ghép cặp</span>
             {missionState?.mission1.units[selectedUnit]?.modes['match']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2143,13 +1700,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('quiz')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'quiz'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>🎯 3. Trắc Nghiệm</span>
+            <span>Trắc nghiệm</span>
             {missionState?.mission1.units[selectedUnit]?.modes['quiz']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2157,13 +1714,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('listen')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'listen'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>🎧 4. Luyện Nghe</span>
+            <span>Luyện nghe</span>
             {missionState?.mission1.units[selectedUnit]?.modes['listen']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2171,13 +1728,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('spelling')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'spelling'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>✍️ 5. Luyện Gõ</span>
+            <span>Luyện gõ</span>
             {missionState?.mission1.units[selectedUnit]?.modes['spelling']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2185,14 +1742,14 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('chant')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'chant'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
             title="Bài Chant Nhạc Beat Điệu Call & Response"
           >
-            <span>🎵 6. Bài Chant</span>
+            <span>Bài chant</span>
             {missionState?.mission1.units[selectedUnit]?.modes['chant']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2200,13 +1757,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('scramble')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'scramble'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>🔤 7. Xếp Chữ</span>
+            <span>Xếp chữ</span>
             {missionState?.mission1.units[selectedUnit]?.modes['scramble']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2214,13 +1771,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           <button
             type="button"
             onClick={() => setCurrentMode('blitz')}
-            className={`px-2.5 py-3.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
+            className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'blitz'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
                 : 'bg-white hover:bg-sky-100 text-slate-600 font-black border border-sky-200 hover:border-sky-300'
             }`}
           >
-            <span>⚡ 8. Phản Xạ</span>
+            <span>Phản xạ</span>
             {missionState?.mission1.units[selectedUnit]?.modes['blitz']?.qualityPassed && <span className="text-[10px] bg-emerald-400 text-slate-950 font-black px-1.5 py-0.5 rounded-full shadow-xs">✓</span>}
           </button>
 
@@ -2243,7 +1800,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               onClick={() => setIsFlipped(!isFlipped)}
 
-              className="w-full min-h-[320px] sm:min-h-[360px] rounded-3xl p-6 sm:p-8 border-2 border-emerald-400 bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 text-slate-900 shadow-[0_15px_45px_rgba(16,185,129,0.18)] flex flex-col justify-between cursor-pointer select-none transition-all hover:border-emerald-500 hover:scale-[1.01] relative overflow-hidden"
+              className="w-full min-h-[320px] sm:min-h-[360px] rounded-3xl p-6 sm:p-8 border border-slate-200 bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/50 text-slate-900 shadow-[0_15px_45px_rgba(16,185,129,0.18)] flex flex-col justify-between cursor-pointer select-none transition-all hover:border-emerald-500 hover:scale-[1.01] relative overflow-hidden"
 
             >
 
@@ -2261,7 +1818,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   </span>
 
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
 
                     {currentWord.type || 'v'}
 
@@ -2291,7 +1848,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <div className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-mono text-emerald-700 font-black">
 
-                    <span>/{currentWord.phonetic}/</span>
+                    <span>/{String(currentWord.phonetic || '').replace(/^\/+|\/+$/g, '')}/</span>
 
                     <button
 
@@ -2319,7 +1876,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <p className="text-xs sm:text-sm font-black text-emerald-800 pt-2 flex items-center justify-center gap-1.5">
 
-                    💡 Chạm vào thẻ bất kỳ đâu để lật xem nghĩa & ví dụ
+                    Chạm vào thẻ bất kỳ đâu để lật xem nghĩa & ví dụ
 
                   </p>
 
@@ -2383,11 +1940,11 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   }}
 
-                  className="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-black text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer border-2 border-emerald-300 shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-black text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer border border-slate-200 shadow-xs"
 
                 >
 
-                  <ArrowLeft className="w-4 h-4" /> Từ Trước
+                  <ArrowLeft className="w-4 h-4" /> Từ trước
 
                 </button>
 
@@ -2413,7 +1970,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <RotateCw className="w-4 h-4" />
 
-                  <span>{isFlipped ? 'Xem Từ Tiếng Anh' : 'Lật Xem Nghĩa'}</span>
+                  <span>{isFlipped ? 'Xem từ Tiếng Anh' : 'Lật xem nghĩa'}</span>
 
                 </button>
 
@@ -2437,11 +1994,11 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   }}
 
-                  className="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-black text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer border-2 border-emerald-300 shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-black text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer border border-slate-200 shadow-xs"
 
                 >
 
-                  Từ Tiếp <ArrowRight className="w-4 h-4" />
+                  Từ tiếp <ArrowRight className="w-4 h-4" />
 
                 </button>
 
@@ -2467,7 +2024,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 >
 
-                  <span>🐢 Đọc Chậm (0.65x)</span>
+                  <span>Đọc chậm</span>
 
                 </button>
 
@@ -2483,7 +2040,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 >
 
-                  <span>⚡ Đọc Chuẩn (0.85x)</span>
+                  <span>Đọc thường</span>
 
                 </button>
 
@@ -2509,7 +2066,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               >
 
-                <Shuffle className="w-3.5 h-3.5" /> Xáo Trộn Ngẫu Nhiên
+                <Shuffle className="w-3.5 h-3.5" /> Xáo trộn ngẫu nhiên
 
               </button>
 
@@ -2521,13 +2078,13 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
           {/* CỘT PHẢI: BẢNG TỪ GỘP CHUNG RÚT GỌN */}
 
-          <div className="bg-white p-4 sm:p-5 rounded-3xl border-2 border-emerald-400 shadow-xl flex flex-col h-[420px] sm:h-[460px] text-slate-900">
+          <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xl flex flex-col h-[420px] sm:h-[460px] text-slate-900">
 
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 gap-2">
 
               <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-1.5">
 
-                <span>📋 Danh Sách Từ ({filteredVocab.length})</span>
+                <span>Danh sách từ ({filteredVocab.length})</span>
 
               </h4>
 
@@ -2551,7 +2108,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   placeholder="Tìm từ / nghĩa..."
 
-                  className="w-full pl-8 pr-2.5 py-2 rounded-xl border-2 border-emerald-300 bg-slate-50 text-xs sm:text-sm text-slate-950 font-bold placeholder-slate-400"
+                  className="w-full pl-8 pr-2.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-950 font-bold placeholder-slate-400"
 
                 />
 
@@ -2681,7 +2238,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'quiz' && (
 
-        <div className="bg-white p-4 sm:p-6 rounded-3xl border-2 border-emerald-400 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
+        <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
 
           {!quizFinished ? (
 
@@ -2693,7 +2250,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 shrink-0">
 
-                  🎯 Câu {quizIndex + 1} / {practiceVocabList.length}
+                  Câu {quizIndex + 1} / {practiceVocabList.length}
 
                 </span>
 
@@ -2717,7 +2274,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0 flex items-center gap-1">
 
-                  <span>⭐ Đúng:</span>
+                  <span>Đúng:</span>
 
                   <span className="text-emerald-600 dark:text-emerald-400 font-black">{quizScore}/{quizIndex + (quizSelectedOption ? 1 : 0)}</span>
 
@@ -2761,7 +2318,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <div className="text-xs font-mono font-bold text-sky-600 dark:text-sky-400 mt-0.5">
 
-                    /{currentQuizWord.phonetic}/ • <span className="italic font-sans text-slate-500">{currentQuizWord.type || 'v'}</span>
+                    /{String(currentQuizWord.phonetic || '').replace(/^\/+|\/+$/g, '')}/ • <span className="italic font-sans text-slate-500">{currentQuizWord.type || 'v'}</span>
 
                   </div>
 
@@ -2801,7 +2358,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                         bg-gradient-to-r from-emerald-500 to-teal-600 text-white
 
-                        border-2 border-emerald-300
+                        border border-slate-200
 
                         shadow-[0_4px_12px_rgba(16,185,129,0.45)]
 
@@ -2929,7 +2486,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                           <CheckCircle2 className="w-4 h-4 text-white shrink-0" />
 
-                          <span className="font-black text-xs sm:text-sm">🎉 CHÍNH XÁC! (+10đ ⭐)</span>
+                          <span className="font-black text-xs sm:text-sm">CHÍNH XÁC! (+10đ )</span>
 
                         </>
 
@@ -2965,7 +2522,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     >
 
-                      <span>{quizIndex < practiceVocabList.length - 1 ? 'Tiếp' : 'Xem Kết Quả'}</span>
+                      <span>{quizIndex < practiceVocabList.length - 1 ? 'Tiếp' : 'Xem kết quả'}</span>
 
                       <ArrowRight className="w-3 h-3" />
 
@@ -3007,7 +2564,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
 
-                Hoàn Thành 20 Câu Trắc Nghiệm Unit {selectedUnit}!
+                Hoàn thành 20 câu trắc nghiệm Unit {selectedUnit}!
 
               </h3>
 
@@ -3019,7 +2576,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 text-xs font-bold inline-block">
 
-                ⭐ Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
+                Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
 
               </div>
 
@@ -3037,7 +2594,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <RotateCw className="w-3.5 h-3.5" />
 
-                  <span>Luyện 20 Câu Mới</span>
+                  <span>Luyện 20 câu mới</span>
 
                 </button>
 
@@ -3051,7 +2608,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 >
 
-                  <span>Chuyển Sang Luyện Nghe</span>
+                  <span>Chuyển sang luyện nghe</span>
 
                   <ArrowRight className="w-3.5 h-3.5" />
 
@@ -3073,7 +2630,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'listen' && (
 
-        <div className="bg-white p-4 sm:p-6 rounded-3xl border-2 border-emerald-400 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
+        <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
 
           {!listenFinished ? (
 
@@ -3085,7 +2642,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 shrink-0">
 
-                  🎧 Câu nghe {listenIndex + 1} / {practiceVocabList.length}
+                  Câu nghe {listenIndex + 1} / {practiceVocabList.length}
 
                 </span>
 
@@ -3109,7 +2666,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0 flex items-center gap-1">
 
-                  <span>⭐ Đúng:</span>
+                  <span>Đúng:</span>
 
                   <span className="text-emerald-600 dark:text-emerald-400 font-black">{listenScore}/{listenIndex + (listenSelectedOption ? 1 : 0)}</span>
 
@@ -3139,7 +2696,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                       <Volume2 className="w-4 h-4" />
 
-                      <span>Bấm Để Nghe Lại</span>
+                      <span>Bấm để nghe lại</span>
 
                     </button>
 
@@ -3153,7 +2710,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     >
 
-                      <span>🐢 Nghe Chậm</span>
+                      <span>Nghe chậm</span>
 
                     </button>
 
@@ -3195,7 +2752,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                         bg-gradient-to-r from-emerald-500 to-teal-600 text-white
 
-                        border-2 border-emerald-300
+                        border border-slate-200
 
                         shadow-[0_4px_12px_rgba(16,185,129,0.45)]
 
@@ -3303,7 +2860,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                           <span className="font-black text-xs sm:text-sm truncate">
 
-                            🎉 ĐÚNG! "{currentListenWord?.word}": {currentListenWord?.meaning}
+                            ĐÚNG! "{currentListenWord?.word}": {currentListenWord?.meaning}
 
                           </span>
 
@@ -3341,7 +2898,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     >
 
-                      <span>{listenIndex < practiceVocabList.length - 1 ? 'Tiếp' : 'Xem Kết Quả'}</span>
+                      <span>{listenIndex < practiceVocabList.length - 1 ? 'Tiếp' : 'Xem kết quả'}</span>
 
                       <ArrowRight className="w-3 h-3" />
 
@@ -3383,7 +2940,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
 
-                Hoàn Thành 20 Câu Luyện Nghe Unit {selectedUnit}!
+                Hoàn thành 20 câu luyện nghe Unit {selectedUnit}!
 
               </h3>
 
@@ -3395,7 +2952,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <div className="p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold inline-block">
 
-                ⭐ Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
+                Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
 
               </div>
 
@@ -3413,7 +2970,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <RotateCw className="w-3.5 h-3.5" />
 
-                  <span>Luyện 20 Câu Mới</span>
+                  <span>Luyện 20 câu mới</span>
 
                 </button>
 
@@ -3427,7 +2984,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 >
 
-                  <span>Chuyển Sang Luyện Gõ</span>
+                  <span>Chuyển sang luyện gõ</span>
 
                   <ArrowRight className="w-3.5 h-3.5" />
 
@@ -3449,7 +3006,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'match' && (
 
-        <div className="bg-white p-5 sm:p-8 rounded-3xl border-2 border-emerald-400 shadow-xl max-w-4xl mx-auto space-y-6 text-slate-900">
+        <div className="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-xl max-w-4xl mx-auto space-y-6 text-slate-900">
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
 
@@ -3465,7 +3022,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <h4 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
 
-                  Nối Cặp Từ Tiếng Anh Với Nghĩa Tiếng Việt
+                  Nối cặp từ Tiếng Anh với nghĩa Tiếng Việt
 
                 </h4>
 
@@ -3481,11 +3038,11 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500 shadow-[0_0_8px_#38bdf8]"></span>
 
-                  <span className="text-sky-600 dark:text-sky-400">Tiếng Anh (Xanh Lam 3D)</span>
+                  <span className="text-sky-600 dark:text-sky-400">Tiếng Anh (xanh lam 3D)</span>
 
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_#fbbf24] ml-1"></span>
 
-                  <span className="text-amber-600 dark:text-amber-400">Tiếng Việt (Cam Hổ Phách 3D)</span>
+                  <span className="text-amber-600 dark:text-amber-400">Tiếng Việt (cam hổ phách 3D)</span>
 
                 </span>
 
@@ -3501,7 +3058,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <div className="px-3.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 text-xs font-black text-slate-700 dark:text-slate-300 flex items-center gap-2 shadow-xs">
 
-                <span>🧩 Đã ghép:</span>
+                <span>Đã ghép:</span>
 
                 <span className="text-indigo-600 dark:text-indigo-400 font-black">
 
@@ -3525,7 +3082,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <RotateCw className="w-3.5 h-3.5" />
 
-                <span>Đổi Ván Mới</span>
+                <span>Đổi ván mới</span>
 
               </button>
 
@@ -3563,7 +3120,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     bg-emerald-500/10 dark:bg-emerald-950/20
 
-                    border-2 border-emerald-400/40 dark:border-emerald-500/30
+                    border border-slate-200/40 dark:border-emerald-500/30
 
                     text-emerald-800 dark:text-emerald-300
 
@@ -3715,7 +3272,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     <span className={`text-[10px] font-black tracking-wider uppercase px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${badgeClasses}`}>
 
-                      {isWord ? '🇬🇧 English' : '🇻🇳 Tiếng Việt'}
+                      {isWord ? 'English' : 'Tiếng Việt'}
 
                     </span>
 
@@ -3759,7 +3316,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
 
-                Tuyệt Vời! Đã Nối Đúng Tất Cả Các Cặp Từ!
+                Tuyệt vời! Đã nối đúng tất cả các cặp từ!
 
               </h3>
 
@@ -3771,7 +3328,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <div className="p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold inline-block">
 
-                ⭐ Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
+                Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
 
               </div>
 
@@ -3789,7 +3346,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <RotateCw className="w-4 h-4" />
 
-                  <span>Chơi Thêm Ván Mới</span>
+                  <span>Chơi thêm ván mới</span>
 
                 </button>
 
@@ -3825,7 +3382,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'spelling' && (
 
-        <div className="bg-white p-4 sm:p-6 rounded-3xl border-2 border-emerald-400 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
+        <div className="bg-white p-4 sm:p-6 rounded-3xl border border-slate-200 shadow-xl max-w-2xl mx-auto space-y-4 text-slate-900">
 
           {!spellFinished ? (
 
@@ -3837,7 +3394,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 shrink-0">
 
-                  ✍️ Luyện gõ {spellIndex + 1} / {practiceVocabList.length}
+                  Luyện gõ {spellIndex + 1} / {practiceVocabList.length}
 
                 </span>
 
@@ -3861,7 +3418,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <span className="px-2.5 py-1 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 shrink-0 flex items-center gap-1">
 
-                  <span>⭐ Đúng:</span>
+                  <span>Đúng:</span>
 
                   <span className="text-emerald-600 dark:text-emerald-400 font-black">{spellScore}/{spellIndex + (spellFeedback === 'correct' ? 1 : 0)}</span>
 
@@ -3891,7 +3448,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <div className="flex items-center justify-center gap-2 text-xs font-mono text-sky-600 dark:text-sky-400">
 
-                    <span>/{currentSpellWord.phonetic}/</span>
+                    <span>/{String(currentSpellWord.phonetic || '').replace(/^\/+|\/+$/g, '')}/</span>
 
                     <button
 
@@ -3981,7 +3538,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                         <CheckCircle2 className="w-4 h-4 shrink-0" />
 
-                        <span>Chính xác 100%! (+10đ ⭐) - Tự chuyển sang từ tiếp theo...</span>
+                        <span>Chính xác 100%! (+10đ ) - Tự chuyển sang từ tiếp theo...</span>
 
                       </div>
 
@@ -4061,7 +3618,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                       <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
 
-                      <span>Gợi Ý</span>
+                      <span>Gợi ý</span>
 
                     </button>
 
@@ -4077,7 +3634,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                       <Eye className="w-3.5 h-3.5 text-slate-500" />
 
-                      <span>Xem Đáp Án</span>
+                      <span>Xem đáp án</span>
 
                     </button>
 
@@ -4097,7 +3654,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     >
 
-                      <span>Từ Tiếp Theo</span>
+                      <span>Từ tiếp theo</span>
 
                       <ArrowRight className="w-3.5 h-3.5" />
 
@@ -4113,7 +3670,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                     >
 
-                      Kiểm Tra (Enter)
+                      Kiểm tra (Enter)
 
                     </button>
 
@@ -4137,7 +3694,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
 
-                Hoàn Thành 20 Từ Luyện Gõ Unit {selectedUnit}!
+                Hoàn thành 20 từ luyện gõ Unit {selectedUnit}!
 
               </h3>
 
@@ -4149,7 +3706,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <div className="p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold inline-block">
 
-                ⭐ Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
+                Em được cộng +10 điểm chuyên cần vào tổng điểm thi đua!
 
               </div>
 
@@ -4167,7 +3724,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                   <RotateCw className="w-3.5 h-3.5" />
 
-                  <span>Luyện 20 Từ Mới</span>
+                  <span>Luyện 20 từ mới</span>
 
                 </button>
 
@@ -4189,7 +3746,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'chant' && (
 
-        <div className="bg-white rounded-3xl border-2 border-emerald-400 shadow-xl overflow-hidden space-y-3 text-slate-900">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden space-y-3 text-slate-900">
 
           <div className="bg-gradient-to-r from-pink-600 via-rose-600 to-purple-600 px-5 py-3 text-white flex items-center justify-between flex-wrap gap-2">
 
@@ -4201,7 +3758,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <h4 className="font-black text-sm sm:text-base">
 
-                  Bài Chant &amp; Karaoke Nhịp Điệu (Call &amp; Response) • Tiếng Anh Lớp {selectedGrade}
+                  Bài chant &amp; karaoke nhịp điệu (call &amp; response) • Tiếng Anh lớp {selectedGrade}
 
                 </h4>
 
@@ -4256,7 +3813,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'scramble' && (
 
-        <div className="bg-white rounded-3xl border-2 border-emerald-400 shadow-xl overflow-hidden space-y-3 text-slate-900">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden space-y-3 text-slate-900">
 
           <div className="bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-3 text-white flex items-center justify-between flex-wrap gap-2">
 
@@ -4268,7 +3825,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <h4 className="font-black text-sm sm:text-base">
 
-                  Xếp Chữ / Ghép Chữ (Word Scramble) • Tiếng Anh Lớp {selectedGrade}
+                  Xếp chữ / ghép chữ (Word scramble) • Tiếng Anh lớp {selectedGrade}
 
                 </h4>
 
@@ -4323,7 +3880,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
       {currentMode === 'blitz' && (
 
-        <div className="bg-white rounded-3xl border-2 border-emerald-400 shadow-xl overflow-hidden space-y-3 text-slate-900">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden space-y-3 text-slate-900">
 
           <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-5 py-3 text-slate-950 flex items-center justify-between flex-wrap gap-2">
 
@@ -4335,7 +3892,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
                 <h4 className="font-black text-sm sm:text-base">
 
-                  Phản Xạ Nhanh 5 Giây (Speed Blitz Đúng / Sai) • Tiếng Anh Lớp {selectedGrade}
+                  Phản xạ nhanh 5 giây (speed blitz đúng / sai) • Tiếng Anh lớp {selectedGrade}
 
                 </h4>
 
@@ -4396,7 +3953,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               <Gamepad2 className="w-4 h-4 text-blue-700" />
 
-              <span>🎮 11 Mini-Games 3D & Nhạc Chant Ôn Luyện Từ Vựng Toàn Diện</span>
+              <span>11 mini-games 3D & nhạc chant ôn luyện từ vựng toàn diện</span>
 
             </span>
 
@@ -4410,7 +3967,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               >
 
-                <RotateCw className="w-3 h-3" /> Làm Mới
+                <RotateCw className="w-3 h-3" /> Làm mới
 
               </button>
 
@@ -4422,7 +3979,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
 
               >
 
-                ✕ Đóng Mini-Game
+                ✕ Đóng mini-game
 
               </button>
 
