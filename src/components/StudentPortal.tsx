@@ -827,7 +827,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         hasFireworks: false,
         isStreakHero: false,
         streakPoints: 0,
-        cheerMessage: `Thầy giáo Đinh Văn Thành rất vui mừng khi thấy em ${student.name} (Lớp ${student.className}) tiếp tục quay lại học bài! Điểm danh chuyên cần hôm nay em đã nhận trọn vẹn rồi. Bây giờ em hãy vào luyện từ vựng, làm đề cương và thi thử để tích lũy thêm thật nhiều điểm thưởng thi đua cho Tổ mình nhé! Chúc em học giỏi!`
+        cheerMessage: `Thầy Thành rất vui khi em quay lại. Em luyện từ vựng và làm đề để tích thêm điểm cho Tổ mình nhé!`
       });
       return;
     }
@@ -847,7 +847,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         hasFireworks: true,
         isStreakHero: true,
         streakPoints: streakAwarded,
-        cheerMessage: `⭐ VINH DANH CHĂM CHỈ! Thầy giáo Đinh Văn Thành vô cùng tự hào và khen ngợi em ${student.name} (Lớp ${student.className})! Hôm qua em đã rất chăm chỉ học bài, hôm nay em lại tiếp tục kiên trì quay lại ôn luyện! Thầy Thành tặng em +${streakAwarded} ĐIỂM THƯỞNG CHĂM CHỈ + quà chuyên cần vào Bảng xếp hạng thi đua! Chúc em luôn giữ vững ngọn lửa đam mê và gặt hái thật nhiều điểm 9, 10 rực rỡ!`
+        cheerMessage: `Em học đều hai ngày liền, Thầy Thành khen em! Tặng em +${streakAwarded} điểm chăm chỉ. Giữ vững nhé!`
       });
       return;
     }
@@ -6344,169 +6344,65 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           ========================================================================= */}
 
       {welcomeModalData?.isOpen && (
-
-        <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-
-          <div className="bg-white dark:bg-slate-900 border-2 border-amber-400 dark:border-amber-500 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative text-center animate-in zoom-in-95 duration-200">
-
-            {/* Nút đóng góc phải */}
-
+        <div
+          className="fixed inset-0 z-[60] bg-slate-950/75 flex items-center justify-center p-3"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Chào mừng em vào học"
+          onClick={(e) => { if (e.target === e.currentTarget) setWelcomeModalData(null); }}
+        >
+          <div className="bang-chao relative w-full max-w-sm max-h-full flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-400 shadow-2xl text-center">
             <button
-
               type="button"
-
               onClick={() => setWelcomeModalData(null)}
-
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
-
+              aria-label="Đóng"
+              className="absolute top-2 right-2 z-10 w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer"
             >
-
-              <X className="w-4 h-4" />
-
+              <X className="w-5 h-5" />
             </button>
 
+            {/* Phần nội dung: tự cuộn khi màn hình thấp */}
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-2">
+              <div className="bang-chao-hinh text-4xl mb-1" aria-hidden="true">{welcomeModalData.mascotEmoji || '🦉'}</div>
+              <h3 className="px-10 text-lg font-black text-slate-900 dark:text-white">
+                Chào mừng em {welcomeModalData.studentName}!
+              </h3>
+              <p className="text-xs text-blue-700 dark:text-blue-400 font-bold">Lớp {welcomeModalData.studentClass}</p>
 
-
-            {/* Mascot & Huy hiệu */}
-
-            <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 flex items-center justify-center text-4xl shadow-lg shadow-amber-500/30 mb-3 animate-bounce">
-
-              {welcomeModalData.mascotEmoji || '🦉'}
-
-            </div>
-
-
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-xs font-black uppercase tracking-wider mb-2">
-
-              <Sparkles className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-
-              <span>{welcomeModalData.badgeTitle || 'Chiến Binh Chăm Ngoan 🛡️'}</span>
-
-            </div>
-
-
-
-            <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-
-              Chào mừng em {welcomeModalData.studentName.toUpperCase()}!
-
-            </h3>
-
-            <p className="text-xs text-blue-600 dark:text-blue-400 font-bold mt-0.5">
-
-              Học sinh Lớp {welcomeModalData.studentClass}
-
-            </p>
-
-
-
-            {/* HỘP QUÀ TẶNG ĐIỂM RỰC RỠ */}
-            <div className={`my-4 py-3.5 px-4 rounded-2xl text-white shadow-xl border ${
-              welcomeModalData.hasFireworks
-                ? 'bg-gradient-to-r from-rose-600 via-amber-500 to-indigo-600 border-amber-300 shadow-rose-500/30'
-                : welcomeModalData.pointsAwarded === 0
-                  ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-teal-600 border-blue-300/40 shadow-blue-500/25'
-                  : 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 border-amber-300/50 shadow-amber-500/25'
-            }`}>
-              <div className="text-[11px] font-black uppercase tracking-wider text-amber-100 flex items-center justify-center gap-1.5 flex-wrap">
-                {welcomeModalData.hasFireworks ? (
-                  <>
-                    <span>🎆🎇</span>
-                    <span>Đặc quyền pháo hoa: chăm chỉ học tập liên tiếp</span>
-                    <span>🎇🎆</span>
-                  </>
-                ) : welcomeModalData.pointsAwarded === 0 ? (
-                  'Chào mừng em tiếp tục quay lại học bài'
-                ) : loginRewardInfo.isPromoToday ? (
-                  'Quà tặng khuyến mại duy nhất hôm nay'
+              <div className="my-3 py-2.5 px-3 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-300 text-amber-900 dark:text-amber-200">
+                {welcomeModalData.pointsAwarded === 0 ? (
+                  <div className="text-sm font-black">🛡️ Hôm nay em đã nhận điểm chuyên cần</div>
                 ) : (
-                  'Điểm chuyên cần đăng nhập (1 lần/ngày)'
+                  <div className="text-2xl font-black">+{welcomeModalData.pointsAwarded} điểm</div>
                 )}
-              </div>
-
-              {welcomeModalData.pointsAwarded === 0 ? (
-                <div className="my-2 py-2 px-3 rounded-xl bg-white border border-sky-200 text-center">
-                  <div className="text-sm sm:text-base font-black text-amber-800 flex items-center justify-center gap-1.5">
-                    <span>🛡️</span>
-                    <span>Đã nhận điểm chuyên cần hôm nay</span>
+                {welcomeModalData.hasFireworks && (
+                  <div className="text-xs font-semibold">
+                    Gồm +{welcomeModalData.streakPoints || 20}đ thưởng học liên tiếp {loginRewardInfo.isPromoToday ? '+ 10đ quà hôm nay' : '+ 5đ chuyên cần'}
                   </div>
-                  <div className="text-[11px] text-slate-600 font-medium mt-1">
-                    (Điểm danh chuyên cần chỉ cộng 1 lần/ngày. Em hãy luyện từ vựng và làm bài thi để ghi thêm nhiều điểm thi đua nhé!)
-                  </div>
-                </div>
-              ) : (
-                <div className="text-3xl sm:text-4xl font-black tracking-tight my-1 drop-shadow-sm flex items-center justify-center gap-2">
-                  <span>+{welcomeModalData.pointsAwarded} ĐIỂM</span>
-                  {welcomeModalData.hasFireworks && <span className="animate-spin text-2xl">✨</span>}
-                </div>
-              )}
-
-              {welcomeModalData.hasFireworks && (
-                <div className="text-[11px] font-bold text-amber-100 mb-1">
-                  (Bao gồm +{welcomeModalData.streakPoints || 20}đ thưởng pháo hoa học liên tiếp {loginRewardInfo.isPromoToday ? '+ 10đ quà hôm nay' : '+ 5đ chuyên cần'})
-                </div>
-              )}
-
-              <div className="text-xs font-semibold text-white/95 flex items-center justify-center gap-1">
-                <span>Tổng điểm thi đua hiện tại:</span>
-                <span className="font-black text-yellow-200">⭐ {welcomeModalData.totalPoints}đ</span>
-              </div>
-            </div>
-
-
-
-
-
-
-
-            {/* LỜI NHẮN NHỦ SƯ PHẠM CỦA THẦY THÀNH */}
-
-            <div className="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200/80 dark:border-slate-700 text-left space-y-1 mb-5">
-
-              <div className="flex items-center gap-1.5 text-xs font-black text-blue-700 dark:text-blue-400">
-
-                <span>👨‍🏫</span>
-
-                <span>Thầy giáo Đinh Văn Thành nhắn nhủ:</span>
-
+                )}
+                <div className="text-xs font-semibold">Tổng điểm thi đua: ⭐ {welcomeModalData.totalPoints}đ</div>
               </div>
 
-              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed italic">
-
-                "{welcomeModalData.cheerMessage}"
-
+              <p className="bang-chao-loi text-xs text-slate-700 dark:text-slate-300 leading-relaxed text-left">
+                {welcomeModalData.cheerMessage}
               </p>
-
             </div>
 
-
-
-            {/* NÚT BẮT ĐẦU VÀO HỌC */}
-
-            <button
-
-              type="button"
-
-              onClick={() => setWelcomeModalData(null)}
-
-              className="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base shadow-lg shadow-blue-500/30 transition cursor-pointer flex items-center justify-center gap-2 group"
-
-            >
-
-              <span>Em cảm ơn thầy &amp; vào học ngay!</span>
-
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-
-            </button>
-
+            {/* Nút luôn nằm trong màn hình */}
+            <div className="shrink-0 px-4 pb-4 pt-2">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setWelcomeModalData(null)}
+                className="w-full min-h-[48px] px-4 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-black text-sm cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>Vào học ngay</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
-
         </div>
-
       )}
-
-
 
       {/* TOAST ĂN MỪNG THƯỞNG ĐIỂM CHUYÊN CẦN HỌC THỰC TẾ (CỨ 10 PHÚT = +3Đ) */}
 

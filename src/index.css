@@ -79,3 +79,18 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Tự vừa PC, laptop, điện thoại (22/12/2026) ===== */
+/* Mọi bảng nổi nằm gọn trong màn hình và cuộn được, không để mất nút đóng / nút bấm */
+.fixed.inset-0.items-center > div:not(.absolute):not(.fixed):not(.bang-chao) {
+  max-height: calc(100vh - 16px) !important;
+  max-height: calc(100dvh - 16px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+@media (max-height: 640px) { .bang-chao-hinh { display: none; } }
+@media (max-height: 420px) { .bang-chao-loi { display: none; } }
+/* iPhone không tự phóng to khi chạm ô nhập */
+@media (max-width: 767px) { input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: 16px !important; } }
+img, video, iframe { max-width: 100%; }
+audio { max-width: 100%; }

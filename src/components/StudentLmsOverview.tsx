@@ -52,7 +52,8 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
                 {w.stat && <span className="block sm:hidden text-base font-bold mt-0.5" style={{ color: w.mau }}>{w.stat}</span>}
               </span>
               {w.stat && <span className="hidden sm:block text-base font-bold whitespace-nowrap" style={{ color: w.mau }}>{w.stat}</span>}
-              {i === 0 ? <span style={{ background: w.mau }} className="h-12 px-4 rounded-xl text-white font-extrabold text-lg inline-flex items-center whitespace-nowrap">Vào học</span> : <ChevronRight className="w-7 h-7 shrink-0" style={{ color: w.mau }} />}
+              {i === 0 && <span style={{ background: w.mau }} className="hidden sm:inline-flex h-12 px-4 rounded-xl text-white font-extrabold text-lg items-center whitespace-nowrap">Vào học</span>}
+              <ChevronRight className={`w-7 h-7 shrink-0 ${i === 0 ? 'sm:hidden' : ''}`} style={{ color: w.mau }} />
             </button>
           </li>
         ))}
