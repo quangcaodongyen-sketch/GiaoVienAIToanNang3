@@ -47,6 +47,23 @@ export const apps: AppCard[] = [
     order: 0
   },
 
+  // ==================== KHO ĐỀ CƯƠNG, BÀI TẬP & ĐỀ THI HSG TIẾNG ANH 8-9 ====================
+  {
+    id: "bo-on-thi-hsg-tieng-anh-8-9",
+    title: "ĐỀ CƯƠNG, BÀI TẬP & 94 ĐỀ HSG ANH 8–9",
+    description: "Kho Đề cương lộ trình 20 tuần, 24 Chuyên đề, 1.752 câu Trắc nghiệm có giải thích, 1.188 câu Word Form & 94 Đề HSG (61 Lớp 8 + 33 Lớp 9). Tải về đúng mẫu Word (.docx) hoặc làm trực tiếp online!",
+    image: "/taode_tienganh.png",
+    url: "#hsg",
+    category: "ĐỀ KIỂM TRA CẤP THCS (CV 7991)",
+    levelBadge: "THCS",
+    badge: "WORD + ONLINE",
+    active: true,
+    featured: true,
+    order: 0,
+    version: "2026.12",
+    updatedAt: "22/12/2026"
+  },
+
   // ==================== KHO ĐỀ KIỂM TRA 15 PHÚT TIẾNG ANH THCS (50 MÃ ĐỀ / KHỐI) ====================
   {
     id: "kho-de-15p-tienganh-online",

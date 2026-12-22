@@ -101,6 +101,7 @@ import { classTeamService } from '../services/classTeamService';
 
 import { HsgEnglishPreparationPortal } from './HsgEnglishPreparationPortal';
 import { HsgAccessGate } from './HsgAccessGate';
+const HsgStudyHub = React.lazy(() => import('./hsg/HsgStudyHub'));
 import { hsgRegistrationService, HsgRegistrationRecord } from '../services/hsgRegistrationService';
 import { PublicStudentPraiseBoard } from './PublicStudentPraiseBoard';
 import { hsgProgressService } from '../services/hsgProgressService';
@@ -3946,7 +3947,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-black hidden xl:inline ${
                     activeTab === 'hsg' ? 'bg-white/20 text-white' : 'bg-[#174280] text-sky-200'
                   }`}>
-                    {hsgRegistration?.status === 'APPROVED' || isAdminUnlocked ? 'Mở' : 'Duyệt'}
+                    8–9
                   </span>
                 </button>
 
@@ -5364,9 +5365,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           onAdminUnlocked={() => setIsAdminUnlocked(true)}
           onOpenAdminPortal={onOpenAdminPortal}
         >
-          <HsgEnglishPreparationPortal
-            defaultGrade={hsgRegistration?.grade || currentStudent?.grade}
-            onRecordHsgSubmission={(subData) => {
+          {(() => {
+            const hsgProps: React.ComponentProps<typeof HsgEnglishPreparationPortal> = {
+              defaultGrade: hsgRegistration?.grade || currentStudent?.grade,
+              onRecordHsgSubmission: (subData) => {
               if (currentStudent) {
                 try {
                   studentGradebookService.recordSubmission({
@@ -5389,8 +5391,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   if (fresh) setCurrentStudent({ ...fresh });
                 } catch {}
               }
-            }}
-            onPracticeReward={(title, pts) => {
+            },
+              onPracticeReward: (title, pts) => {
               if (currentStudent) {
                 try {
                   studentGradebookService.recordPracticeMerit(currentStudent.id, title, pts);
@@ -5398,8 +5400,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   if (fresh) setCurrentStudent({ ...fresh });
                 } catch {}
               }
-            }}
-          />
+            }
+            };
+            return (
+              <React.Suspense fallback={<p className="py-10 text-center text-white font-bold">Đang mở khu ôn thi HSG…</p>}>
+                <HsgStudyHub
+                  {...hsgProps}
+                  studentId={currentStudent?.id}
+                  isTeacher={isAdminUnlocked}
+                  legacy={<HsgEnglishPreparationPortal {...hsgProps} />}
+                />
+              </React.Suspense>
+            );
+          })()}
         </HsgAccessGate>
 
       )}

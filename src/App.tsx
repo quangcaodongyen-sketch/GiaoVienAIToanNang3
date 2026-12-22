@@ -470,8 +470,11 @@ export default function App() {
         if (wantHsg) {
           setRequestedStudentTab('hsg');
           setRequestedStudentTabSeq(prev => prev + 1);
-          if (window.location.pathname !== '/hocsinh' || window.location.search !== '?tab=hsg' || window.location.hash) {
-            window.history.replaceState(null, '', '/hocsinh?tab=hsg');
+          // Giữ &bai=... để link giao bài HSG mở đúng đề
+          const hsgQuery = new URLSearchParams(window.location.search);
+          if (window.location.pathname !== '/hocsinh' || hsgQuery.get('tab') !== 'hsg' || window.location.hash) {
+            hsgQuery.set('tab', 'hsg');
+            window.history.replaceState(null, '', '/hocsinh?' + hsgQuery.toString());
           }
         } else if (window.location.pathname !== '/hocsinh' || window.location.hash) {
           window.history.replaceState(null, '', '/hocsinh');
@@ -991,6 +994,11 @@ export default function App() {
 
   const handleAppClick = (app: AppCard, e: React.MouseEvent) => {
     webSecurityGuard.setActiveApp(app.id, app.title);
+    if (app.id === 'bo-on-thi-hsg-tieng-anh-8-9' || app.url === '#hsg') {
+      e.preventDefault();
+      openHsgPortal();
+      return;
+    }
     if (app.id === 'kho-de-15p-tienganh-online' || app.url === '/15phut' || app.url === '#de-15-phut') {
       e.preventDefault();
       openQuiz15mPortal();
@@ -2128,13 +2136,14 @@ export default function App() {
                 )}
               </div>
 
-              {/* TAB 7: ÔN THI HSG (6-9) */}
+              {/* TAB 7: ĐỀ CƯƠNG & ÔN THI HSG (6-9) */}
               <button
                 type="button"
                 onClick={openHsgPortal}
-                className="px-2.5 py-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black transition cursor-pointer flex items-center gap-1 shadow-xs"
+                title="Đề cương, 2.940 bài tập & 94 đề thi HSG Tiếng Anh 8-9 (Tải Word & Làm Online)"
               >
-                <span>🏆 ÔN THI HSG</span>
+                <span>🏆 ĐỀ CƯƠNG &amp; ĐỀ HSG</span>
               </button>
 
               {/* TAB 8: ĐỀ 15 PHÚT (50 MÃ ĐỀ/KHỐI) */}
@@ -2266,6 +2275,15 @@ export default function App() {
 
                       <button
                         type="button"
+                        onClick={openHsgPortal}
+                        className="px-5 py-2.5 rounded-full bg-[#fde047] hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Award className="w-4 h-4" />
+                        <span>Đề Cương &amp; 94 Đề HSG Anh 8–9</span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => openAuthModal('teacher')}
                         className="px-5 py-2.5 rounded-full bg-[#ee7420] hover:bg-[#d96210] text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1.5"
                       >
@@ -2361,6 +2379,7 @@ export default function App() {
                 window.history.pushState(null, '', '/hocsinh');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onOpenHsgPortal={openHsgPortal}
               onOpenAuthModal={(tab) => openAuthModal(tab)}
               isGreenTheme={themeMode === 'pharmacy-green' || themeMode === 'emerald-sage' || themeMode === 'royal-purple'}
               deviceLayoutMode={deviceLayoutMode}

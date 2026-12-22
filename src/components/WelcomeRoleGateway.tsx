@@ -173,6 +173,38 @@ export const WelcomeRoleGateway: React.FC<WelcomeRoleGatewayProps> = ({
 
       </div>
 
+      {/* 3B. BANNER NỔI BẬT: KHO ĐỀ CƯƠNG, BÀI TẬP & 94 ĐỀ HSG TIẾNG ANH 8–9 */}
+      {onSelectHsg && (
+        <div
+          onClick={onSelectHsg}
+          className="group cursor-pointer rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-300 text-slate-950 border-2 border-amber-200 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-0.5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-950 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Kho Học Liệu Mới • Tải Đúng Mẫu Word &amp; Làm Online</span>
+            </div>
+            <h3 className="text-lg sm:text-xl font-black text-slate-950">
+              📚 Đề Cương 20 Tuần, 2.940 Bài Tập &amp; 94 Đề Thi HSG Tiếng Anh 8–9
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">
+              Xem đề cương, làm trắc nghiệm &amp; Word Form trực tiếp có giải thích chi tiết, hoặc tải nguyên bộ file Word (.docx) / PDF chuẩn.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectHsg();
+            }}
+            className="px-5 py-3 rounded-2xl bg-[#0f4c81] hover:bg-[#0b3a63] text-white font-black text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>Mở Kho HSG Ngay</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
       {/* 4. LỐI VÀO QUẢN TRỊ ADMIN */}
       <div className="p-3.5 rounded-2xl bg-[#0B1F40] border border-blue-400/35 flex items-center justify-between gap-3 max-w-xl mx-auto w-full shadow-lg text-white">
         <div className="flex items-center gap-2.5">

@@ -31,6 +31,7 @@ interface TeacherCatalogProps {
   viewMode?: 'grid' | 'compact';
   onViewModeChange?: (mode: 'grid' | 'compact') => void;
   onOpenStudentPortal?: () => void;
+  onOpenHsgPortal?: () => void;
   onOpenAuthModal?: (tab: 'teacher' | 'student' | 'lookup' | 'admin') => void;
   isGreenTheme?: boolean;
   deviceLayoutMode?: 'desktop' | 'mobile';
@@ -39,6 +40,12 @@ interface TeacherCatalogProps {
 const CDN_BASE = 'https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls';
 
 export const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> = {
+  'bo-on-thi-hsg-tieng-anh-8-9': {
+    icon: '🏆',
+    shortText: 'Đề cương 20 tuần, 2.940 bài tập & 94 đề HSG Anh 8–9 • Tải Word & Làm Online',
+    tag: 'WORD + ONLINE',
+    theme: 'emerald'
+  },
   'tron-de-kiem-tra-pro': {
     exe: `${CDN_BASE}/Trung_Tam_Tao_De_THCS.exe`,
     zip: `${CDN_BASE}/Trung_Tam_Tao_De_THCS_Pass_123.zip`
@@ -185,6 +192,12 @@ export interface AppHighlightInfo {
 }
 
 export const APP_HIGHLIGHT_BARS: Record<string, AppHighlightInfo> = {
+  'bo-on-thi-hsg-tieng-anh-8-9': {
+    icon: '🏆',
+    shortText: 'Đề cương 20 tuần, 2.940 bài tập & 94 đề HSG Anh 8–9 • Tải Word & Làm Online',
+    tag: 'WORD + ONLINE',
+    theme: 'emerald'
+  },
   'tron-de-kiem-tra-pro': {
     icon: '⚡',
     shortText: 'Giữ 100% MathType & Hình vẽ • Đảo N mã đề & Đáp án đỏ',
@@ -476,10 +489,10 @@ const CATEGORY_CARDS = [
   },
   {
     id: 'HOC_SINH',
-    title: 'Góc Học Sinh & Ôn Thi HSG',
+    title: 'Đề Cương & Ôn Thi HSG',
     image: '/trolygvnn.jpg',
-    filterKey: 'STUDENT_PORTAL',
-    countText: 'Miễn phí 100%'
+    filterKey: 'HSG_PORTAL',
+    countText: 'Word + Online 8–9'
   }
 ];
 
@@ -493,6 +506,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
   viewMode: controlledViewMode,
   onViewModeChange,
   onOpenStudentPortal,
+  onOpenHsgPortal,
   onOpenAuthModal,
   isGreenTheme = true,
   deviceLayoutMode = 'desktop'
@@ -561,6 +575,11 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
   };
 
   const handleCategoryCardClick = (card: (typeof CATEGORY_CARDS)[number]) => {
+    if (card.filterKey === 'HSG_PORTAL') {
+      if (onOpenHsgPortal) onOpenHsgPortal();
+      else if (onOpenStudentPortal) onOpenStudentPortal();
+      return;
+    }
     if (card.filterKey === 'STUDENT_PORTAL') {
       if (onOpenStudentPortal) onOpenStudentPortal();
       return;
@@ -773,7 +792,9 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                 {visibleApps.map((app) => {
                   const downloads = APP_DOWNLOAD_LINKS[app.id] || {};
                   const hl = APP_HIGHLIGHT_BARS[app.id];
-                  const isFree = (app.badge || '').toUpperCase().includes('MIỄN PHÍ');
+                  const isFree =
+                    (app.badge || '').toUpperCase().includes('MIỄN PHÍ') ||
+                    (app.badge || '').toUpperCase().includes('WORD + ONLINE');
                   const isAdminOnly = (app.badge || '').toUpperCase().includes('ADMIN');
 
                   return (
@@ -866,7 +887,9 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>
-                              {app.id === 'hoc-tu-vung-tieng-anh-6-12'
+                              {app.id === 'bo-on-thi-hsg-tieng-anh-8-9'
+                                ? 'Mở Đề Cương & Làm Online'
+                                : app.id === 'hoc-tu-vung-tieng-anh-6-12'
                                 ? 'Vào Học Ngay'
                                 : app.id === 'kho-de-15p-tienganh-online'
                                 ? 'Làm Online / Tải Đề'

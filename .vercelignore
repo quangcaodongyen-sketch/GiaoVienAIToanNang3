@@ -15,3 +15,7 @@ public/*.mp4
 public/*.dotm
 public/*.docx
 public/*.pdf
+
+# Tài liệu ôn thi HSG phải lên web để học sinh tải (các dòng này phải nằm cuối file)
+!public/hsg-on-thi/**/*.docx
+!public/hsg-on-thi/**/*.pdf
