@@ -137,8 +137,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       id: "rev_l2_6",
       num: 6,
       q: "Where does the speaker live?",
-      options: ["A. In a busy city.", "B. In a small village.", "C. Near a large shopping centre."],
-      correct: 1,
+      options: ["A. Near a large shopping centre.", "B. In a busy city.", "C. In a small village."],
+      correct: 2,
       exp: "💡 Nghe chi tiết: Tác giả sống tại một ngôi làng nhỏ (a small village)."
     },
     {
@@ -153,24 +153,24 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       id: "rev_l2_8",
       num: 8,
       q: "How does the speaker's father drive the combine harvester?",
-      options: ["A. More carelessly than other farmers.", "B. As carelessly as other farmers.", "C. More carefully than some other farmers."],
-      correct: 2,
+      options: ["A. As carelessly as other farmers.", "B. More carefully than some other farmers.", "C. More carelessly than other farmers."],
+      correct: 1,
       exp: "💡 Nghe chi tiết: Bố lái máy gặt cẩn thận hơn người khác (more carefully than)."
     },
     {
       id: "rev_l2_9",
       num: 9,
       q: "What does the speaker like most about village life?",
-      options: ["A. The noisy streets.", "B. The peaceful scenery.", "C. The crowded shopping centres."],
-      correct: 1,
+      options: ["A. The peaceful scenery.", "B. The noisy streets.", "C. The crowded shopping centres."],
+      correct: 0,
       exp: "💡 Nghe chi tiết: Tác giả thích cảnh sắc thanh bình (peaceful scenery)."
     },
     {
       id: "rev_l2_10",
       num: 10,
       q: "What is the main idea of the talk?",
-      options: ["A. The difficulties of living in a big city.", "B. The importance of modern technology at school.", "C. The speaker's life and experiences in the countryside."],
-      correct: 2,
+      options: ["A. The importance of modern technology at school.", "B. The speaker's life and experiences in the countryside.", "C. The difficulties of living in a big city."],
+      correct: 1,
       exp: "💡 Ý chính: Bài nói về cuộc sống và trải nghiệm tại miền quê thanh bình."
     }
   ];
@@ -182,8 +182,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 11,
       q: "My sister is fond of ______ paper flowers in her free time.",
-      options: ["A. make", "B. making", "C. to make"],
-      correct: 1,
+      options: ["A. to make", "B. make", "C. making"],
+      correct: 2,
       exp: "💡 Cấu trúc: be fond of + V-ing (thích làm gì) ➔ Chọn 'making'."
     },
     {
@@ -191,8 +191,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 12,
       q: "Farmers use a ______ to harvest rice quickly on the fields.",
-      options: ["A. combine harvester", "B. ferry", "C. lighthouse"],
-      correct: 0,
+      options: ["A. ferry", "B. combine harvester", "C. lighthouse"],
+      correct: 1,
       exp: "💡 Từ vựng: 'combine harvester' = máy gặt đập liên hợp thu hoạch lúa."
     },
     {
@@ -209,8 +209,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 14,
       q: "Lan usually finishes her homework ______ than her younger brother.",
-      options: ["A. careful", "B. more carefully", "C. most carefully"],
-      correct: 1,
+      options: ["A. careful", "B. most carefully", "C. more carefully"],
+      correct: 2,
       exp: "💡 Ngữ pháp: V thường (finishes) + so sánh hơn trạng từ dài: 'more carefully than'."
     },
     {
@@ -227,7 +227,7 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 16,
       q: "My brother can run ______ than I can.",
-      options: ["A. faster", "B. more fast", "C. fastest"],
+      options: ["A. faster", "B. fastest", "C. more fast"],
       correct: 0,
       exp: "💡 Ngữ pháp: 'fast' là trạng từ ngắn đặc biệt ➔ so sánh hơn là 'faster than'."
     },
@@ -245,8 +245,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 18,
       q: "I was tired, ______ I went to bed early last night.",
-      options: ["A. but", "B. or", "C. so"],
-      correct: 2,
+      options: ["A. so", "B. but", "C. or"],
+      correct: 0,
       exp: "💡 Liên từ: 'so' (vì vậy) chỉ kết quả: Bị mệt ➔ vì vậy đi ngủ sớm."
     },
     {
@@ -254,7 +254,7 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 19,
       q: "My cousin speaks English ______ than he did last year.",
-      options: ["A. well", "B. better", "C. best"],
+      options: ["A. best", "B. better", "C. well"],
       correct: 1,
       exp: "💡 Bất quy tắc: So sánh hơn của 'well' là 'better than' (nói tiếng Anh tốt hơn)."
     },
@@ -263,8 +263,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 20,
       q: "You should not share your password online because it may put your ______ at risk.",
-      options: ["A. account", "B. orchard", "C. crop"],
-      correct: 0,
+      options: ["A. orchard", "B. crop", "C. account"],
+      correct: 2,
       exp: "💡 Cụm từ: 'put your account at risk' = làm tài khoản gặp nguy cơ/rủi ro."
     },
     {
@@ -272,8 +272,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 21,
       q: "Mai: “Would you like to join our origami club this afternoon?” - Nam: “______”",
-      options: ["A. I'd love to.", "B. You look great.", "C. Never mind."],
-      correct: 0,
+      options: ["A. Never mind.", "B. I'd love to.", "C. You look great."],
+      correct: 1,
       exp: "💡 Giao tiếp: Đáp lại lời mời 'Would you like...?' ➔ 'I\'d love to.' (Mình rất sẵn lòng)."
     },
     {
@@ -281,8 +281,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "lang",
       num: 22,
       q: "Hoa: “Your countryside photos are beautiful!” - Minh: “______”",
-      options: ["A. Thanks. I'm glad you like them.", "B. Could you help me?", "C. I'm busy right now."],
-      correct: 0,
+      options: ["A. I'm busy right now.", "B. Could you help me?", "C. Thanks. I'm glad you like them."],
+      correct: 2,
       exp: "💡 Giao tiếp: Đáp lại lời khen ➔ 'Thanks. I\'m glad you like them.' (Cảm ơn bạn)."
     },
     // Reading
@@ -291,8 +291,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "read",
       num: 23,
       q: "What is the reading passage mainly about?",
-      options: ["A. The history of social media.", "B. The benefits and risks of teenagers' online activities.", "C. How to become famous online."],
-      correct: 1,
+      options: ["A. The benefits and risks of teenagers' online activities.", "B. How to become famous online.", "C. The history of social media."],
+      correct: 0,
       exp: "💡 Ý chính bài đọc: Cả lợi ích và nguy cơ (benefits and risks) khi dùng Internet."
     },
     {
@@ -300,8 +300,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "read",
       num: 24,
       q: "The word “They” in the first paragraph refers to ______.",
-      options: ["A. teenagers", "B. websites", "C. English lessons"],
-      correct: 0,
+      options: ["A. websites", "B. English lessons", "C. teenagers"],
+      correct: 2,
       exp: "💡 Từ thay thế: 'They' thay cho 'teenagers' ở câu liền trước."
     },
     {
@@ -309,8 +309,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "read",
       num: 25,
       q: "According to the passage, what can teenagers do online to improve their skills?",
-      options: ["A. Stay up late every night.", "B. Compare with others.", "C. Watch English lessons."],
-      correct: 2,
+      options: ["A. Stay up late every night.", "B. Watch English lessons.", "C. Compare with others."],
+      correct: 1,
       exp: "💡 Dẫn chứng đoạn 1: Xem các bài học tiếng Anh (watch English lessons)."
     },
     {
@@ -318,8 +318,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "read",
       num: 26,
       q: "Why can spending too much time online cause problems?",
-      options: ["A. It always improves sleep.", "B. It may reduce sleep time and cause stress.", "C. It makes everyone famous."],
-      correct: 1,
+      options: ["A. It may reduce sleep time and cause stress.", "B. It always improves sleep.", "C. It makes everyone famous."],
+      correct: 0,
       exp: "💡 Dẫn chứng đoạn 2: Lướt mạng khuya làm thiếu ngủ và gây căng thẳng."
     },
     {
@@ -327,8 +327,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "read",
       num: 27,
       q: "Which of the following is NOT mentioned as a safe and healthy online habit?",
-      options: ["A. Protecting online accounts.", "B. Thinking carefully before posting.", "C. Sharing passwords with strangers."],
-      correct: 2,
+      options: ["A. Sharing passwords with strangers.", "B. Protecting online accounts.", "C. Thinking carefully before posting."],
+      correct: 0,
       exp: "💡 Suy luận: Tuyệt đối KHÔNG BAO GIỜ chia sẻ mật khẩu cho người lạ."
     },
     // Cloze
@@ -337,8 +337,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "cloze",
       num: 28,
       q: "They live near a large (28) ______ where they grow rice.",
-      options: ["A. paddy field", "B. forum", "C. account"],
-      correct: 0,
+      options: ["A. forum", "B. paddy field", "C. account"],
+      correct: 1,
       exp: "💡 Từ vựng: 'paddy field' = cánh đồng lúa, nơi trồng lúa (grow rice)."
     },
     {
@@ -346,8 +346,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "cloze",
       num: 29,
       q: "Farmers work (29) ______ than machines did in the past.",
-      options: ["A. careful", "B. more efficiently", "C. most efficient"],
-      correct: 1,
+      options: ["A. careful", "B. most efficient", "C. more efficiently"],
+      correct: 2,
       exp: "💡 Ngữ pháp: Bổ nghĩa cho V thường 'work' ➔ so sánh hơn: 'more efficiently than'."
     },
     {
@@ -355,8 +355,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "cloze",
       num: 30,
       q: "My grandmother is very (30) ______ and always prepares delicious food for visitors.",
-      options: ["A. hospitable", "B. stressful", "C. addictive"],
-      correct: 0,
+      options: ["A. stressful", "B. hospitable", "C. addictive"],
+      correct: 1,
       exp: "💡 Từ vựng: 'hospitable' = mến khách, hiếu khách, luôn nấu món ngon đãi khách."
     },
     {
@@ -364,8 +364,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "cloze",
       num: 31,
       q: "My cousin invited me (31) ______ fishing by the river.",
-      options: ["A. go", "B. going", "C. to go"],
-      correct: 2,
+      options: ["A. to go", "B. going", "C. go"],
+      correct: 0,
       exp: "💡 Cấu trúc: invite someone + to-V (mời ai cùng làm gì) ➔ Chọn 'to go'."
     },
     {
@@ -373,8 +373,8 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       cat: "cloze",
       num: 32,
       q: "We had a wonderful time together, (32) ______ the weather was quite hot.",
-      options: ["A. but", "B. so", "C. or"],
-      correct: 0,
+      options: ["A. or", "B. so", "C. but"],
+      correct: 2,
       exp: "💡 Liên từ: 'but' (nhưng) nối 2 vế đối lập: Rất vui nhưng thời tiết khá nóng."
     },
     // Transform & Reorder
@@ -384,11 +384,11 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       num: 33,
       q: "Sắp xếp: my sister / enjoys / in her free time / making models",
       options: [
-        "A. My sister in her free time enjoys making models.",
-        "B. My sister enjoys making models in her free time.",
-        "C. Enjoys my sister making models in her free time."
+        "A. My sister enjoys making models in her free time.",
+        "B. Enjoys my sister making models in her free time.",
+        "C. My sister in her free time enjoys making models."
       ],
-      correct: 1,
+      correct: 0,
       exp: "💡 Trật tự câu: S (My sister) + V (enjoys) + O (making models) + Time (in her free time)."
     },
     {
@@ -397,11 +397,11 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       num: 34,
       q: "Sắp xếp: more carefully / than / drives / my father / I do",
       options: [
-        "A. My father drives more carefully than I do.",
-        "B. My father more carefully drives than I do.",
-        "C. My father drives more careful than I do."
+        "A. My father more carefully drives than I do.",
+        "B. My father drives more careful than I do.",
+        "C. My father drives more carefully than I do."
       ],
-      correct: 0,
+      correct: 2,
       exp: "💡 Cấu trúc so sánh hơn: S1 + V + more carefully than + S2."
     },
     {
@@ -410,11 +410,11 @@ export const English8RevisionPortal: React.FC<English8RevisionPortalProps> = ({
       num: 35,
       q: "Đồng nghĩa: I enjoy surfing the net in my free time.",
       options: [
-        "A. I am interested in surfing the net in my free time.",
+        "A. I dislike surfing the net in my free time.",
         "B. I detest surfing the net in my free time.",
-        "C. I dislike surfing the net in my free time."
+        "C. I am interested in surfing the net in my free time."
       ],
-      correct: 0,
+      correct: 2,
       exp: "💡 Đồng nghĩa: 'enjoy + V-ing' = 'be interested in + V-ing' (thích thú làm gì)."
     },
     {

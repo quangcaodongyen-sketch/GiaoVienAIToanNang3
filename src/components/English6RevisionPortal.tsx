@@ -105,16 +105,16 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
       id: "rev_l2_6",
       num: 6,
       q: "What school does Phong go to?",
-      options: ["A. An Son Lower Secondary School", "B. Dream Lower Secondary School", "C. Nguyen Hue Lower Secondary School"],
-      correct: 0,
+      options: ["A. Dream Lower Secondary School", "B. An Son Lower Secondary School", "C. Nguyen Hue Lower Secondary School"],
+      correct: 1,
       exp: "💡 Nghe chi tiết: Phong giới thiệu 'I go to An Son Lower Secondary School.'"
     },
     {
       id: "rev_l2_7",
       num: 7,
       q: "How many clubs are there in An's new school?",
-      options: ["A. Four", "B. Five", "C. Six"],
-      correct: 1,
+      options: ["A. Five", "B. Six", "C. Four"],
+      correct: 0,
       exp: "💡 Nghe số lượng: An nói 'There are five clubs in our school: sports, music, art, science, and English.'"
     },
     {
