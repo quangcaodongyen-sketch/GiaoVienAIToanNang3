@@ -1,7 +1,7 @@
 // Service worker cho dekiemtraso.com — chiến lược "mạng trước, cache sau"
 // để học sinh không bao giờ thấy bản cũ sau khi Thầy Đinh Thành cập nhật web.
 // Đổi VERSION mỗi lần build nếu muốn ép xóa cache ngay.
-const VERSION = 'dkt-20261222-nghegoc';
+const VERSION = 'dkt-20261223-nokeytong';
 const OFFLINE_URL = '/';
 
 self.addEventListener('install', (event) => {
@@ -27,7 +27,6 @@ self.addEventListener('fetch', (event) => {
   if (
     url.pathname.startsWith('/api/') ||
     url.pathname === '/admin_activate.html' ||
-    url.pathname === '/keytong.html' ||
     /\.(exe|zip|mp4|dotm|docx|pdf)$/i.test(url.pathname) ||
     /_registrations\.json$|approved_licenses\.json$|trial_anchors\.json$|online_machines\.json$|cloud_registrations\.json$|security_alerts\.json$/.test(url.pathname)
   ) return;

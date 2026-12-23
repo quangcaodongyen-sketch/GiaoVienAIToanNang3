@@ -256,14 +256,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/keytong",
-      "destination": "/keytong.html"
-    },
-    {
-      "source": "/keytong/",
-      "destination": "/keytong.html"
-    },
-    {
       "source": "/admin",
       "destination": "/index.html"
     },
@@ -274,26 +266,6 @@
     {
       "source": "/((?!api/|assets/|tuvung/|eng12_vocab/|.*\\..*).*)",
       "destination": "/index.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/keytong.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
-      ]
-    },
-    {
-      "source": "/version_keytong.json",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
-      ]
-    },
-    {
-      "source": "/manifest-keytong.json",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
-      ]
     }
   ]
 }

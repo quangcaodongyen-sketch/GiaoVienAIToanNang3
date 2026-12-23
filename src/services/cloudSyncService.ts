@@ -137,8 +137,7 @@ ${JSON.stringify(payloadData, null, 2)}
             headers: {
               'Title': `Dang ky moi: ${req.appName}`,
               'Priority': 'high',
-              'Tags': 'key,bell',
-              'Click': 'https://www.dekiemtraso.com/keytong.html'
+              'Tags': 'key,bell'
             },
             body: `GV: ${req.fullName}\nTruong: ${req.schoolUnit}\nSDT: ${req.phoneNumber}\nMa may: ${req.machineId}`
           }).catch(() => {});
