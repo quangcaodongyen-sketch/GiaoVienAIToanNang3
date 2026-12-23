@@ -8,6 +8,7 @@ import { chamBaiNoi, datYeuCau, diemPhuLuc, type DeNoi, type KetQuaNoi, type Tra
 const vn = (n: number) => n.toLocaleString('vi-VN');
 const SRC = () => { const w = window as any; return (w.SpeechRecognition || w.webkitSpeechRecognition) as (new () => any) | undefined; };
 const DAU = '[Kiểm tra nói]';
+type ChuDeNoi = DeNoi & { u: number; khung: string[] };
 export const tenBaiNoi = (khoi: number, hk: 1 | 2, so: number) => `${DAU} Lớp ${khoi} học kì ${hk}, đề ${so}`;
 const loiMic = (h: string) => (h === 'network' ? 'Trình duyệt này không nhận được giọng nói. Em mở web bằng Chrome, Edge hoặc Safari.' : h === 'khong-bat' ? 'Micro chưa bật được. Em bấm nút bên dưới để tiếp tục.' : 'Em cho phép web dùng micro rồi bấm tiếp tục.');
 /** Câu mẫu có nhiều cách trả lời thì chỉ đọc cách đầu tiên */
@@ -27,6 +28,8 @@ interface Props { student: StudentProfile | null; grade: number; onSaved: () => 
 export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   const [kho, setKho] = useState<Record<string, DeNoi[]> | null>(null);
   const [loiTai, setLoiTai] = useState(false);
+  const [chuDe, setChuDe] = useState<ChuDeNoi[]>([]);
+  const [kieu, setKieu] = useState<'chuDe' | 'de'>('chuDe');
   const [hk, setHk] = useState<1 | 2>(() => { const m = new Date().getMonth() + 1; return m >= 8 || m === 1 ? 1 : 2; });
   const [so, setSo] = useState(0);
   const [luyen, setLuyen] = useState(false);
@@ -40,11 +43,13 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   const [kq, setKq] = useState<KetQuaNoi | null>(null);
   const [tl, setTl] = useState<TraLoi[]>([]);
   const phien = useRef(0), may = useRef<any>(null), dungNghe = useRef<(() => void) | null>(null);
-  const tai = () => { setLoiTai(false); fetch('/kiem-tra-noi/de.json?v=20261223b').then(r => (r.ok ? r.json() : Promise.reject())).then(setKho).catch(() => setLoiTai(true)); };
+  const tai = () => { setLoiTai(false); fetch('/kiem-tra-noi/de.json?v=20261223b').then(r => (r.ok ? r.json() : Promise.reject())).then(setKho).catch(() => setLoiTai(true)); fetch('/kiem-tra-noi/chu-de.json?v=1').then(r => (r.ok ? r.json() : {})).then((x: Record<string, ChuDeNoi[]>) => setChuDe(x[String(grade)] || [])).catch(() => { /* chưa có chủ đề thì chỉ hiện đề thi */ }); };
   const ngung = () => { phien.current++; try { may.current?.abort?.(); } catch { /* bỏ qua */ } window.speechSynthesis?.cancel(); };
   useEffect(() => { tai(); return ngung; }, []);
 
-  const ds = kho?.[`${grade}_CK${hk}`] || [], de = ds[so], c = de?.q[i], coMay = !!SRC();
+  const theoChuDe = kieu === 'chuDe' && chuDe.length > 0, ds: DeNoi[] = theoChuDe ? chuDe : kho?.[`${grade}_CK${hk}`] || [];
+  const ten = (k: number) => (theoChuDe ? `${DAU} Lớp ${grade}, chủ đề Unit ${chuDe[k].u}` : tenBaiNoi(grade, hk, k + 1));
+  const de = ds[so], c = de?.q[i], coMay = !!SRC();
   const bai = student ? studentGradebookService.getSubmissions({ studentId: student.id }).filter(s => s.testTitle?.startsWith(DAU)) : [];
 
   /** Giám khảo đọc câu hỏi; chờ đọc xong mới bật micro */
@@ -105,7 +110,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   const xongBai = (d: TraLoi[]) => {
     const k = chamBaiNoi(de, d, grade); setKq(k); setPha('ket');
     if (!student || luyen) return;
-    studentGradebookService.recordSubmission({ studentId: student.id, studentCode: student.studentCode, studentName: student.name, classId: student.classId, className: student.className, grade, testType: 'online_quiz', unitNumber: 0, unitTitle: 'Kiểm tra nói', testTitle: `${tenBaiNoi(grade, hk, so + 1)}: ${vn(k.tong)}/20`, score: k.tong / 2, correctCount: Math.round(k.tong), totalQuestions: 20, timeSpentSeconds: 420 });
+    studentGradebookService.recordSubmission({ studentId: student.id, studentCode: student.studentCode, studentName: student.name, classId: student.classId, className: student.className, grade, testType: 'online_quiz', unitNumber: 0, unitTitle: 'Kiểm tra nói', testTitle: `${ten(so)}: ${vn(k.tong)}/20`, score: k.tong / 2, correctCount: Math.round(k.tong), totalQuestions: 20, timeSpentSeconds: 420 });
     onSaved();
   };
   const chayRef = useRef<() => void>(() => {}); chayRef.current = () => { void chay(); };
@@ -120,9 +125,11 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
       <div><h2 className="text-2xl font-black text-[#10245c]">Kiểm tra nói, thang 20 điểm</h2><p className="text-slate-700">Giám khảo hỏi bằng tiếng Anh, em trả lời vào micro. Bài này chấm riêng, không cộng vào phần trăm chỉ tiêu, để em biết khả năng nói thật của mình.</p></div>
       {KHOI[grade] && <div className="rounded-xl bg-white border border-[#cddcf6] p-4"><p><b>Phase 1.</b> {KHOI[grade][0]}</p><p><b>Phase 2.</b> {KHOI[grade][1]}</p><p className="mt-1"><b>Yêu cầu lớp {grade}:</b> {KHOI[grade][2]}</p></div>}
       {!coMay && <p className="rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950"><b>Trình duyệt này không nhận được giọng nói.</b> Em mở dekiemtraso.com bằng Chrome, Edge hoặc Safari để làm bài.</p>}
-      <div className="flex gap-2" role="group" aria-label="Học kì">{([1, 2] as const).map(h => <button key={h} type="button" aria-pressed={hk === h} onClick={() => { setHk(h); setSo(0); }} className={`min-h-[46px] flex-1 rounded-xl border-2 font-bold cursor-pointer ${hk === h ? 'bg-[#1d4ed8] border-[#1d4ed8] text-white' : 'bg-white border-slate-300'}`}>Học kì {h === 1 ? 'I' : 'II'}</button>)}</div>
-      <ul className="space-y-2" aria-label="Chọn đề">{ds.map((d, k) => { const l = bai.filter(b => b.testTitle.startsWith(tenBaiNoi(grade, hk, k + 1) + ':')), cao = l.length ? Math.max(...l.map(b => Number(b.score) * 2)) : null; return (
-        <li key={k}><button type="button" aria-pressed={so === k} onClick={() => setSo(k)} className={`w-full min-h-[60px] rounded-xl border-2 bg-white px-4 py-2 flex items-center gap-3 text-left cursor-pointer ${so === k ? 'border-[#be185d] ring-2 ring-[#be185d]' : 'border-[#cddcf6]'}`}><span className="flex-1 min-w-0"><b className="block">Đề {k + 1}</b><span className="block text-slate-700" lang="en">{d.ten}</span></span>{cao !== null && <span className="text-right whitespace-nowrap"><b className="text-xl text-[#be185d]">{vn(cao)}/20</b><span className="block text-[14px]">{l.length} lần thi</span></span>}</button></li>); })}</ul>
+      {chuDe.length > 0 && <div className="flex gap-2" role="group" aria-label="Kiểu luyện">{([['chuDe', 'Ôn theo chủ đề'], ['de', 'Đề thi thử']] as const).map(([k, t]) => <button key={k} type="button" aria-pressed={kieu === k} onClick={() => { setKieu(k); setSo(0); }} className={`min-h-[48px] flex-1 rounded-xl border-2 font-bold cursor-pointer ${kieu === k ? 'bg-[#be185d] border-[#be185d] text-white' : 'bg-white border-slate-300'}`}>{t}</button>)}</div>}
+      {theoChuDe ? <p>Học kì 1 có {chuDe.length} chủ đề, mỗi Unit một chủ đề. Em xem mẫu câu, luyện trước rồi vào thi.</p> : <div className="flex gap-2" role="group" aria-label="Học kì">{([1, 2] as const).map(h => <button key={h} type="button" aria-pressed={hk === h} onClick={() => { setHk(h); setSo(0); }} className={`min-h-[46px] flex-1 rounded-xl border-2 font-bold cursor-pointer ${hk === h ? 'bg-[#1d4ed8] border-[#1d4ed8] text-white' : 'bg-white border-slate-300'}`}>Học kì {h === 1 ? 'I' : 'II'}</button>)}</div>}
+      <ul className="space-y-2" aria-label="Chọn đề">{ds.map((d, k) => { const l = bai.filter(b => b.testTitle.startsWith(ten(k) + ':')), cao = l.length ? Math.max(...l.map(b => Number(b.score) * 2)) : null; return (
+        <li key={k}><button type="button" aria-pressed={so === k} onClick={() => setSo(k)} className={`w-full min-h-[60px] rounded-xl border-2 bg-white px-4 py-2 flex items-center gap-3 text-left cursor-pointer ${so === k ? 'border-[#be185d] ring-2 ring-[#be185d]' : 'border-[#cddcf6]'}`}><span className="flex-1 min-w-0"><b className="block">{theoChuDe ? `Unit ${chuDe[k].u}` : `Đề ${k + 1}`}</b><span className="block text-slate-700" lang="en">{d.ten}</span></span>{cao !== null && <span className="text-right whitespace-nowrap"><b className="text-xl text-[#be185d]">{vn(cao)}/20</b><span className="block text-[14px]">{l.length} lần thi</span></span>}</button></li>); })}</ul>
+      {theoChuDe && chuDe[so] && <div className="rounded-xl bg-white border border-[#cddcf6] p-4"><p className="font-bold">Mẫu câu cho Unit {chuDe[so].u}</p><ul className="mt-1 list-disc pl-5" lang="en">{chuDe[so].khung.map(x => <li key={x}>{x}</li>)}</ul></div>}
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={!coMay} onClick={() => { setLuyen(false); window.setTimeout(() => chayRef.current(), 0); }} className={`${nut} flex-1 bg-[#be185d] text-white disabled:opacity-45`}>Vào thi</button>
         <button type="button" disabled={!coMay} onClick={() => { setLuyen(true); window.setTimeout(() => chayRef.current(), 0); }} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d] bg-white disabled:opacity-45`}>Luyện trước, có câu mẫu</button>
@@ -133,7 +140,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
 
   if (pha === 'ket' && kq) return (
     <section className="space-y-5 text-slate-900" role="status">
-      <div className="rounded-2xl border-2 border-[#be185d] bg-white p-5 text-center"><p className="font-bold">{luyen ? 'Kết quả luyện, không lưu điểm' : tenBaiNoi(grade, hk, so + 1).replace(DAU + ' ', '')}</p><p className="text-6xl font-black text-[#be185d] tabular-nums">{vn(kq.tong)}<span className="text-3xl">/20</span></p><p className="text-xl font-extrabold">{kq.muc}</p><p className="mt-2">Tính theo thang 2 điểm của bài cuối kì: <b className="tabular-nums">{vn(kq.tieuChi.reduce((a, t) => a + diemPhuLuc(t.diem), 0))}/2 điểm</b></p></div>
+      <div className="rounded-2xl border-2 border-[#be185d] bg-white p-5 text-center"><p className="font-bold">{luyen ? 'Kết quả luyện, không lưu điểm' : ten(so).replace(DAU + ' ', '')}</p><p className="text-6xl font-black text-[#be185d] tabular-nums">{vn(kq.tong)}<span className="text-3xl">/20</span></p><p className="text-xl font-extrabold">{kq.muc}</p><p className="mt-2">Tính theo thang 2 điểm của bài cuối kì: <b className="tabular-nums">{vn(kq.tieuChi.reduce((a, t) => a + diemPhuLuc(t.diem), 0))}/2 điểm</b></p></div>
       <ul className="grid sm:grid-cols-2 gap-2">{kq.tieuChi.map(t => <li key={t.ten} className="rounded-xl bg-white border border-[#cddcf6] p-3"><p className="flex justify-between"><b>{t.ten}</b><b className="tabular-nums">{vn(t.diem)}/5 <span className="font-normal text-slate-600">({vn(diemPhuLuc(t.diem))})</span></b></p><span className="block h-2 my-1.5 rounded-full bg-slate-200 overflow-hidden"><span className="block h-full" style={{ width: `${t.diem * 20}%`, background: t.diem >= 4 ? '#047857' : t.diem >= 2 ? '#d97706' : '#b91c1c' }} /></span><p className="text-slate-700">{t.nhanXet}</p></li>)}</ul>
       <div><h3 className="text-xl font-extrabold text-[#10245c] mb-2">Xem lại từng câu</h3><ol className="space-y-2">{de.q.map((q, j) => <li key={j} className={`rounded-xl bg-white border-l-8 border p-3 ${kq.cau[j].dat >= 0.7 ? 'border-l-emerald-700' : kq.cau[j].dat >= 0.35 ? 'border-l-amber-500' : 'border-l-red-700'}`}><p className="font-bold" lang="en">{q.s}</p><p><span className="text-slate-600">Em nói: </span><span lang="en">{tl[j]?.nghe || '(chưa trả lời)'}</span></p>{tl[j]?.goiY && <p className="text-amber-800">Câu này em cần gợi ý.</p>}{kq.cau[j].loi.map(l => <p key={l} className="text-red-800">{l}.</p>)}<p><span className="text-slate-600">Tham khảo: </span><span lang="en">{q.m}</span> <button type="button" onClick={() => { const p = ++phien.current; doc(q.m, p); }} aria-label="Nghe câu tham khảo" className="align-middle w-11 h-11 inline-grid place-items-center text-[#1d4ed8] cursor-pointer"><Volume2 className="w-5 h-5" /></button></p></li>)}</ol></div>
       <div className="flex gap-2"><button type="button" onClick={thoat} className={`${nut} flex-1 bg-[#1d4ed8] text-white`}>Chọn đề khác</button><button type="button" onClick={() => chay()} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d] bg-white`}>Làm lại đề này</button></div>

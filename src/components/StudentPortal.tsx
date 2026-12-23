@@ -74,6 +74,7 @@ import { BangChonLoTrinh, ChonLoTrinh, TEN_CT, type ChuongTrinh } from './ChonLo
 import { LyThuyet } from './LyThuyet';
 import { LuyenNoi } from './LuyenNoi';
 import { KiemTraNoi } from './KiemTraNoi';
+import { DeCuongCk1, coDeCuongCk1 } from './DeCuongCk1';
 import { DAU_TU_VUNG, mucCua, type BuocId, type MucId } from '../services/loTrinh';
 import { StudentStudyReminder } from './StudentStudyReminder';
 import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
@@ -3109,6 +3110,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
+  const [kyDeCuong, setKyDeCuong] = useState<'ck' | 'gk'>('ck');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'ly_thuyet' | 'luyen_noi' | 'kt_noi' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh' | 'dau_truong'>(() => {
 
@@ -3889,6 +3891,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   submissions={currentStudent ? studentGradebookService.getSubmissions({ studentId: currentStudent.id }) : []}
                   onBuoc={moBuoc}
                   onNoi={() => { setActiveTab('kt_noi'); window.scrollTo({ top: 0 }); }}
+                  onDeCuong={currentStudent && coDeCuongCk1(currentStudent.grade) ? () => { setKyDeCuong('ck'); setActiveTab(`decuong_e${currentStudent.grade}` as any); window.scrollTo({ top: 0 }); } : undefined}
                   onGoExam={() => setActiveTab('exam')}
                   onGoHsg={(bai) => { try { window.history.replaceState(null, '', `/hocsinh?tab=hsg&bai=${encodeURIComponent(bai)}`); } catch {} setActiveTab('hsg'); window.scrollTo({ top: 0 }); }}
                   onDoiLoTrinh={() => setMoChonLoTrinh(true)}
@@ -4095,9 +4098,30 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
 
 
+      {/* Đề cương lớp 6, 8: chọn cuối kì 1 (mặc định) hoặc giữa kì 1 */}
+      {/^decuong_e[68]$/.test(activeTab) && coDeCuongCk1(Number(activeTab.slice(-1))) && (
+        <>
+          <div className="flex gap-2 mb-4" role="group" aria-label="Chọn đề cương">
+            {([['ck', 'Cuối kì 1'], ['gk', 'Giữa kì 1']] as const).map(([k, ten]) => (
+              <button key={k} type="button" aria-pressed={kyDeCuong === k} onClick={() => setKyDeCuong(k)} className={`min-h-[46px] flex-1 sm:flex-none sm:px-6 rounded-xl border-2 font-bold cursor-pointer ${kyDeCuong === k ? 'bg-[#1d4ed8] border-[#1d4ed8] text-white' : 'bg-white border-slate-300'}`}>{ten}</button>
+            ))}
+          </div>
+          {kyDeCuong === 'ck' && (
+            <DeCuongCk1
+              key={activeTab}
+              student={currentStudent}
+              grade={Number(activeTab.slice(-1))}
+              onNoi={() => { setActiveTab('kt_noi'); window.scrollTo({ top: 0 }); }}
+              onExam={() => { setActiveTab('exam'); window.scrollTo({ top: 0 }); }}
+              onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
+            />
+          )}
+        </>
+      )}
+
       {/* ==================== PHÂN HỆ ĐỀ CƯƠNG ÔN TẬP GIỮA KỲ 1 TIẾNG ANH 8 ==================== */}
 
-      {(!currentStudent || currentStudent.grade === 8) && activeTab === 'decuong_e8' && (
+      {(!currentStudent || currentStudent.grade === 8) && activeTab === 'decuong_e8' && kyDeCuong === 'gk' && (
 
         <English8RevisionPortal
 
@@ -4125,7 +4149,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
       {/* ==================== PHÂN HỆ ĐỀ CƯƠNG ÔN TẬP GIỮA KỲ 1 TIẾNG ANH 6 ==================== */}
 
-      {(!currentStudent || currentStudent.grade === 6) && activeTab === 'decuong_e6' && (
+      {(!currentStudent || currentStudent.grade === 6) && activeTab === 'decuong_e6' && kyDeCuong === 'gk' && (
 
         <English6RevisionPortal
 

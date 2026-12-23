@@ -8,7 +8,6 @@ import {
 } from 'lucide-react';
 import { studentGradebookService, StudentProfile } from '../services/studentGradebookService';
 import { midtermMissionService } from '../services/midtermMissionService';
-import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
 
 export interface English6RevisionPortalProps {
   currentStudent?: StudentProfile | null;
@@ -678,15 +677,13 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      {/* ĐỀ CƯƠNG & BỘ ĐỀ TRỌNG TÂM CUỐI KÌ I (CK1) */}
-      <Ck1StudyGuidePanel grade={6} onGoToExam={onGoToExam || onGoToExams} />
 
       {/* BANNER HEADER — giao diện học thuật 14/12/2026 */}
       <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="border-b border-slate-200 px-5 sm:px-6 py-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0 flex-1 space-y-1.5">
-              <h2 className="text-2xl font-bold text-slate-900">Đề cương Tiếng Anh 6</h2>
+              <h2 className="text-2xl font-bold text-slate-900">Đề cương giữa kì 1, Tiếng Anh 6</h2>
               <p className="text-slate-600">Lý thuyết theo Unit, luyện nghe, trắc nghiệm và viết. Làm lại được nhiều lần.</p>
             </div>
             <div className="flex items-center gap-1 px-1 py-1 rounded-xl border border-slate-200 text-xs" role="group" aria-label="Cỡ chữ">

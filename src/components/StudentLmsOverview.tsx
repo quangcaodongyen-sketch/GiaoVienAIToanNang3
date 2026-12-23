@@ -9,6 +9,7 @@ export interface StudentLmsOverviewProps {
   onBuoc: (b: BuocId, unit: number) => void;
   onGoExam: () => void;
   onNoi: () => void;
+  onDeCuong?: () => void;
   onGoHsg: (bai: string) => void;
   onGoResults: () => void;
   onDoiLoTrinh: () => void;
@@ -18,7 +19,7 @@ export interface StudentLmsOverviewProps {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Trang chủ của học sinh: chỉ hiện lộ trình của chương trình em đã đăng ký */
-export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student, submissions, onBuoc, onGoExam, onNoi, onGoHsg, onGoResults, onDoiLoTrinh, onNang }) => {
+export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student, submissions, onBuoc, onGoExam, onNoi, onDeCuong, onGoHsg, onGoResults, onDoiLoTrinh, onNang }) => {
   const recent = useMemo(() => [...submissions].sort((a, b) => (a.submittedAt < b.submittedAt ? 1 : -1)), [submissions]);
   const now = new Date();
   const today = student?.studyDaily?.[`${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`] || 0;
@@ -32,7 +33,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
       </div>
       {student.studyTrack === 'hsg'
         ? <LoTrinhHsg student={student} submissions={submissions} onMo={onGoHsg} onDoi={onDoiLoTrinh} onNang={onNang} />
-        : <LoTrinhPhoThong student={student} submissions={submissions} onBuoc={onBuoc} onExam={onGoExam} onNoi={onNoi} onDoi={onDoiLoTrinh} onNang={onNang} />}
+        : <LoTrinhPhoThong student={student} submissions={submissions} onBuoc={onBuoc} onExam={onGoExam} onNoi={onNoi} onDeCuong={onDeCuong} onDoi={onDoiLoTrinh} onNang={onNang} />}
       {recent.length > 0 && (
         <section>
           <div className="flex items-baseline justify-between gap-3 mb-2">

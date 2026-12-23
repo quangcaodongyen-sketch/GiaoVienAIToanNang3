@@ -48,12 +48,14 @@ export interface LoTrinhProps {
   onBuoc: (b: BuocId, unit: number) => void;
   onExam: () => void;
   onNoi: () => void;
+  /** mở đề cương cuối kì 1 có bài làm và tệp tải về (lớp đã có) */
+  onDeCuong?: () => void;
   onDoi: () => void;
   onNang: (m: number) => void;
 }
 
 /** Lộ trình Học Phổ thông: việc hôm nay, từng Unit đủ 5 bước, rồi đề thi */
-export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, onBuoc, onExam, onNoi, onDoi, onNang }) => {
+export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, onBuoc, onExam, onNoi, onDeCuong, onDoi, onNang }) => {
   const [ky, setKy] = useState<KyId>(kyHienTai());
   // Số đề yêu cầu không được nhiều hơn số đề đang có trên web cho đúng kì, đúng khối
   const [coDe, setCoDe] = useState<{ ky: KyId; so: number } | null>(null);
@@ -180,6 +182,11 @@ export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, 
         {lt.soDe === 0 && <p className="mt-2 text-slate-700">Chưa có đề {thuong(lt.ky.ten)} lớp {student.grade} trên web nên chưa tính phần này.</p>}
       </section>
 
+      {onDeCuong && ky === 'ck1' && (
+        <button type="button" onClick={onDeCuong} className="w-full min-h-[64px] rounded-xl bg-white border-2 border-[#1d4ed8] px-4 py-3 flex items-center gap-3 text-left cursor-pointer">
+          <span className="min-w-0 flex-1"><b className="block text-lg text-[#10245c]">Đề cương ôn cuối học kì 1</b><span className="block text-slate-700">Kiến thức, 134 câu bài tập máy chấm, đề viết. Tải được Word, PDF.</span></span>
+        </button>
+      )}
       <button type="button" onClick={onNoi} className="w-full min-h-[64px] rounded-xl bg-white border-2 border-[#be185d] px-4 py-3 flex items-center gap-3 text-left cursor-pointer">
         <span className="min-w-0 flex-1"><b className="block text-lg text-[#10245c]">Kiểm tra nói, thang 20 điểm</b><span className="block text-slate-700">Chấm riêng, không tính vào {lt.phanTram}% ở trên, để em biết khả năng nói thật.</span></span>
         <b className="whitespace-nowrap text-[#be185d]">{diemNoi === null ? 'Chưa thi' : `${vn(diemNoi)}/20`}</b>
