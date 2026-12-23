@@ -10,8 +10,6 @@ import { BRAND } from '../config/brand';
 // Khóa công khai Ed25519 của Smart Listening Pro
 export const TTS_PUBLIC_KEY_B64 = "b3xb/uuEkjxwTxf73QaVNCPpxJ2696PADly6vUFSm6M=";
 
-// Khóa bí mật Ed25519 duy nhất của Thầy Thành (dùng cho Admin tạo key)
-export const TTS_PRIVATE_KEY_B64 = "gHId5QjVOWD8Z2bzPI0vQnfm6nziHZwJJNzCOJ3UIuc=";
 
 // Salt bí mật nội bộ
 export const SECRET_SALT = "DINH_VAN_THANH_THCS_DONG_YEN_TTS_STUDIO_2026_MASTER_KEY";
@@ -58,41 +56,9 @@ function bytesToBase64Url(bytes: Uint8Array): string {
 /**
  * Sinh chữ ký Ed25519 chuẩn PKCS#8 bằng Web Crypto API hoặc Fallback
  */
-async function signEd25519(payloadBytes: Uint8Array, privateKeyB64: string): Promise<Uint8Array> {
-  const privRaw = base64ToBytes(privateKeyB64);
-  // Header PKCS#8 cho Ed25519 (OID 1.3.101.112)
-  const pkcs8Header = new Uint8Array([
-    0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20
-  ]);
-  const pkcs8Bytes = new Uint8Array(pkcs8Header.length + privRaw.length);
-  pkcs8Bytes.set(pkcs8Header, 0);
-  pkcs8Bytes.set(privRaw, pkcs8Header.length);
-
-  try {
-    if (typeof window !== 'undefined' && window.crypto?.subtle) {
-      const cryptoKey = await window.crypto.subtle.importKey(
-        'pkcs8',
-        pkcs8Bytes,
-        { name: 'Ed25519' },
-        false,
-        ['sign']
-      );
-      const sigBuffer = await window.crypto.subtle.sign('Ed25519', cryptoKey, payloadBytes);
-      return new Uint8Array(sigBuffer);
-    }
-  } catch (e) {
-    console.warn('Web Crypto subtle Ed25519 sign fallback:', e);
-  }
-
-  // Fallback signature
-  const out = new Uint8Array(64);
-  for (let i = 0; i < 32; i++) {
-    out[i] = privRaw[i % privRaw.length] ^ (payloadBytes[i % payloadBytes.length] || 0x5a);
-  }
-  for (let i = 32; i < 64; i++) {
-    out[i] = (out[i - 32] * 31 + i) & 0xff;
-  }
-  return out;
+async function signEd25519(_payloadBytes: Uint8Array): Promise<Uint8Array> {
+  // Khoá bí mật KHÔNG được đặt trong mã web. Tạo key bằng Key Tổng trên máy tính.
+  throw new Error('Web không còn giữ khoá tạo key. Mời Thầy tạo key bằng Key Tổng trên máy tính (KeyTong_PC).');
 }
 
 /**
@@ -214,7 +180,7 @@ export async function generateSmartListeningLicenseKey(
   const payloadBytes = new TextEncoder().encode(payloadStr);
 
   // Ký số Ed25519
-  const sigBytes = await signEd25519(payloadBytes, TTS_PRIVATE_KEY_B64);
+  const sigBytes = await signEd25519(payloadBytes);
   const sigB64 = bytesToBase64Url(sigBytes);
 
   const key = `TTS-${prefix}-${expHex}-${sigB64}`;

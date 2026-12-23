@@ -825,10 +825,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
           zaloMsg = genRes.zaloMessage;
         }
       } catch (errKey) {
-        console.warn('Lỗi sinh key Ed25519:', errKey);
-        const d = new Date();
-        d.setDate(d.getDate() + durationDays);
-        expDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        // Không có key thì không duyệt, tránh ghi nhận khách đã kích hoạt mà chưa có mã
+        throw errKey;
       }
 
       // 2. Lưu vào CSDL nội bộ (activityTrackingService + licenseService)

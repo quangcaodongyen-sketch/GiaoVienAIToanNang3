@@ -211,7 +211,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
       return;
     }
     // Sinh key Ed25519 trọn đời (99 năm)
-    const keyData = await generateEd25519Key(quickMachineId.trim(), 99, quickAppCode);
+    let keyData;
+    try {
+      keyData = await generateEd25519Key(quickMachineId.trim(), 99, quickAppCode);
+    } catch (err: any) {
+      alert(err?.message || 'Không tạo được key');
+      return;
+    }
     setGeneratedKey(keyData.key);
 
     // Lưu vào hệ thống bản quyền
@@ -568,9 +574,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onBackToHome, onSwitch
                       <td className="py-2.5 px-3 text-right space-x-1">
                         <button
                           onClick={async () => {
-                            const res = await generateEd25519Key(lic.machine_id, 99);
-                            navigator.clipboard.writeText(res.key);
-                            showToast(`Đã sao chép key cho máy ${lic.machine_id}!`);
+                            try {
+                              const res = await generateEd25519Key(lic.machine_id, 99);
+                              navigator.clipboard.writeText(res.key);
+                              showToast(`Đã sao chép key cho máy ${lic.machine_id}!`);
+                            } catch (err: any) {
+                              alert(err?.message || 'Không tạo được key');
+                            }
                           }}
                           className="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold transition"
                           title="Sao chép Key Pro trọn đời"

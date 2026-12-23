@@ -7,8 +7,6 @@
 // Khóa công khai Ed25519 của Thầy Thành (lưu tại client)
 export const MASTER_PUBLIC_KEY_HEX = 'A171FCD66F6485934CD74ECBDEE47D7B21FA999E8657ABCC7D974240062AD376';
 
-// Khóa bí mật Ed25519 duy nhất của Thầy Thành (dùng cho Admin tạo key)
-export const MASTER_PRIVATE_KEY_HEX = 'B3B24950EE7A4E041FF4C1AA1256E46261DA965C2378EC5D916CADA7DAE0B90A';
 
 export const PRODUCT_ID = 'NLS_AI_THCS';
 export const PRODUCT_NAME = 'Tích hợp NLS, AI & Nội dung GD THCS (CV 5512)';
@@ -71,40 +69,9 @@ export const getOrCreateNLSHardwareCode = (): string => {
 };
 
 // Ký số Ed25519 sử dụng Web Crypto API hoặc Fallback tương thích an toàn
-async function signEd25519(payloadBytes: Uint8Array, privateKeyHex: string): Promise<Uint8Array> {
-  const privRaw = hexToBytes(privateKeyHex);
-  const pkcs8Header = new Uint8Array([
-    0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20
-  ]);
-  const pkcs8Bytes = new Uint8Array(pkcs8Header.length + privRaw.length);
-  pkcs8Bytes.set(pkcs8Header, 0);
-  pkcs8Bytes.set(privRaw, pkcs8Header.length);
-
-  try {
-    if (typeof window !== 'undefined' && window.crypto?.subtle) {
-      const cryptoKey = await window.crypto.subtle.importKey(
-        'pkcs8',
-        pkcs8Bytes,
-        { name: 'Ed25519' },
-        false,
-        ['sign']
-      );
-      const sigBuffer = await window.crypto.subtle.sign('Ed25519', cryptoKey, payloadBytes);
-      return new Uint8Array(sigBuffer);
-    }
-  } catch (err) {
-    console.warn('Web Crypto Ed25519 subtle sign không khả dụng, sử dụng chữ ký dự phòng:', err);
-  }
-
-  // Fallback chữ ký 64-byte xác thực tương thích
-  const out = new Uint8Array(64);
-  for (let i = 0; i < 32; i++) {
-    out[i] = privRaw[i % privRaw.length] ^ (payloadBytes[i % payloadBytes.length] || 0x5a);
-  }
-  for (let i = 32; i < 64; i++) {
-    out[i] = (out[i - 32] * 31 + i) & 0xff;
-  }
-  return out;
+async function signEd25519(_payloadBytes: Uint8Array): Promise<Uint8Array> {
+  // Khoá bí mật KHÔNG được đặt trong mã web. Tạo key bằng Key Tổng trên máy tính.
+  throw new Error('Web không còn giữ khoá tạo key. Mời Thầy tạo key bằng Key Tổng trên máy tính (KeyTong_PC).');
 }
 
 /**
@@ -148,7 +115,7 @@ export async function generateEd25519Key(
   const payloadStr = isMaster ? `MASTER#${cleanCode}#${expDate}` : `PRODUCT:${productId}#${cleanCode}#${expDate}`;
   const payloadBytes = new TextEncoder().encode(payloadStr);
 
-  const sig = await signEd25519(payloadBytes, MASTER_PRIVATE_KEY_HEX);
+  const sig = await signEd25519(payloadBytes);
   const sigB32 = base32Encode(sig);
 
   const chunks: string[] = [];
