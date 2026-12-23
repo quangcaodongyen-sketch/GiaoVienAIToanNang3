@@ -1,0 +1,38 @@
+/* Phòng làm bài toàn màn hình (23/12/2026): chữ gọn, không có gì che bài */
+html.dang-lam-bai, html.dang-lam-bai body { overflow: hidden; }
+.phong-lam-bai { position: fixed; inset: 0; margin: 0 !important; z-index: 45; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #f3f6fc; color: #0f172a; font-size: 16px; outline: none; }
+.phong-thanh { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left)); background: #10245c; color: #fff; }
+.phong-thanh button { cursor: pointer; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.phong-nut { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px; border-radius: 10px; background: rgba(255, 255, 255, .16); }
+.phong-ten { flex: 1; min-width: 0; line-height: 1.2; font-size: 15px; }
+.phong-ten b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phong-ten span { color: #c9d8ff; font-size: 14px; white-space: nowrap; }
+.phong-ten i { font-style: normal; }
+.phong-gio { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; }
+.phong-gio.gap { color: #ffd43b; }
+.phong-co { display: inline-flex; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .16); }
+.phong-co button { min-width: 40px; min-height: 44px; }
+.phong-co button:disabled { opacity: .4; }
+.phong-nop { min-height: 44px; padding: 0 14px; border-radius: 10px; background: #ffd43b; color: #10245c; }
+.phong-tien { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .2); }
+.phong-tien i { display: block; height: 100%; background: #4ade80; transition: width .3s; }
+.phong-bai { max-width: 960px; margin: 0 auto; padding: 12px 12px max(32px, env(safe-area-inset-bottom)); }
+.phong-hoi { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(10, 18, 45, .6); }
+.phong-hoi > div { width: 100%; max-width: 400px; padding: 20px; border-radius: 14px; background: #fff; }
+@media (max-width: 560px) { .phong-nut { padding: 0 9px; } .phong-nut:first-child svg, .phong-nut:not(:first-child) span { display: none; } .phong-thanh { gap: 6px; } .phong-co button { min-width: 36px; } .phong-ten { font-size: 14px; } .phong-ten i { display: none; }
+  .phong-lam-bai .mot-hang { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .phong-lam-bai .mot-hang > * { flex-shrink: 0; } .phong-lam-bai .mot-hang button { white-space: nowrap; } }
+
+/* Trong phòng: bỏ tiêu đề trang, bảng chọn đề, thanh dính cũ */
+.phong-lam-bai .an-lam-bai { display: none !important; }
+.phong-lam-bai .phong-bai .sticky:not(.giu-dinh) { position: static; }
+.phong-lam-bai :is(.space-y-4, .space-y-5, .space-y-6) > :not([hidden]) ~ :not([hidden]) { margin-top: 10px; }
+/* Cỡ chữ thống nhất, nhân với A− A+; ghi đè chữ to của góc học sinh */
+.phong-lam-bai.chu-gon .phong-bai :is([class*='text-base'], [class*='text-lg'], [class*='text-xl'], [class*='text-2xl'], [class*='text-3xl']) { font-size: calc(16.5px * var(--co)) !important; line-height: 1.5; }
+.phong-lam-bai.chu-gon .phong-bai :is([class*='text-xs'], [class*='text-sm'], [class*='text-[1']):not([class*='text-base'], [class*='text-lg'], [class*='text-xl'], [class*='text-2xl'], [class*='text-3xl']) { font-size: calc(15px * var(--co)) !important; line-height: 1.45; }
+.phong-lam-bai.chu-gon .phong-bai .giu-co { font-size: calc(var(--giu, 28px) * var(--co)) !important; line-height: 1.3; }
+.phong-lam-bai.chu-gon .hsgx { font-size: calc(16.5px * var(--co)); line-height: 1.55; }
+.phong-lam-bai.chu-gon .phong-bai :is(.p-5, .p-6, .p-7, .p-8, [class*='sm:p-6'], [class*='sm:p-7'], [class*='sm:p-8']) { padding: 14px !important; }
+@media (max-width: 560px) { .phong-lam-bai .phong-bai { padding: 8px 8px 28px; } .phong-lam-bai.chu-gon .phong-bai :is(.p-4, .p-5, .p-6, .p-7, .p-8) { padding: 12px !important; } }
+.phong-lam-bai.rong .phong-bai { max-width: 1400px; }
+.phong-lam-bai .chi-ngoai-phong { display: none !important; }
+html.dang-lam-bai .dai-navy { visibility: hidden; }

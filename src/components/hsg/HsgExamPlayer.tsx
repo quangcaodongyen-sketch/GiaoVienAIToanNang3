@@ -1,3 +1,4 @@
+import { PhongLamBai } from '../PhongLamBai';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Clock, Download, Headphones, Link2, ListChecks, RotateCcw, Send } from 'lucide-react';
 import {
@@ -73,7 +74,6 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
   const [data, setData] = useState<HsgExamData | null>(null);
   const [error, setError] = useState('');
   const [done, setDone] = useState(false);
-  const [timed, setTimed] = useState(true);
   const [count, setCount] = useState(0);
   const [asking, setAsking] = useState(false);
   const [onlyWrong, setOnlyWrong] = useState(false);
@@ -236,7 +236,6 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
       reported.current = true;
       onResult({ title: `[Đề HSG ${info.g}] Đề ${info.n} – ${info.t}`, grade: info.g, correct: r.ok, total: r.total, score: score10(r.ok, r.total), seconds: sec.current });
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const again = () => {
@@ -250,7 +249,6 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
     });
     box.current?.querySelectorAll('.fb').forEach(el => { el.className = 'fb'; el.innerHTML = ''; });
     box.current?.querySelectorAll('[data-r]').forEach(el => el.removeAttribute('data-r'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const tracks = audio?.files[info.id] || [];
@@ -258,8 +256,17 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
   const answered = count, all = data ? Object.keys(data.ans).length : info.q;
 
   return (
-    <div>
-      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+    <PhongLamBai
+      mo
+      rong={!!data?.pages}
+      ten={`Đề ${info.n}. ${info.t}`}
+      daLam={data ? [answered, all] : undefined}
+      conLai={data && !done ? left : null}
+      nut={data && data.nodes.length > 0 ? (done ? { chu: 'Làm lại', bam: again } : { chu: graded ? 'Nộp bài' : 'Làm xong', bam: () => setAsking(true) }) : null}
+      onThoat={onBack}
+      dau={done}
+    >
+      <div className="an-lam-bai flex flex-wrap items-start justify-between gap-3 mb-4">
         <div className="min-w-0">
           <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-lg font-bold text-[#1d4ed8] min-h-[44px]">
             <ArrowLeft className="w-5 h-5" /> Danh sách đề lớp {info.g}
@@ -305,45 +312,21 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
         <p className="mb-3 rounded-xl border-2 border-[#f0c36d] bg-[#fff6e0] px-4 py-2 text-base text-[#7c4a03] font-semibold">File nghe của đề này đang được đưa lên. Em làm trước các phần khác, phần nghe để trống.</p>
       )}
 
-      {data && (
-        <div className="sticky top-14 z-20 -mx-2 sm:mx-0 mb-4 rounded-b-xl bg-[#10245c] text-white px-2 sm:px-4 py-2 shadow-lg">
+      {data && (heads.length > 2 || (info.nghe > 0 && tracks.length > 0)) && (
+        <div className="giu-dinh sticky top-[52px] z-20 -mx-2 -mt-2 sm:-mt-3 sm:mx-0 mb-3 sm:rounded-b-xl bg-[#e3ebfb] text-[#10245c] px-2 sm:px-3 py-1.5">
           <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-4 gap-y-2">
-            {!done && (
-              <button type="button" onClick={() => setTimed(t => !t)} title="Bấm để đổi cách tính giờ" className={`inline-flex items-center gap-1.5 text-base sm:text-lg font-extrabold tabular-nums whitespace-nowrap min-h-[44px] ${timed && left < 600 ? 'text-[#ffb4a9]' : 'text-[#ffd43b]'}`}>
-                <Clock className="w-5 h-5" />{timed ? (left >= 0 ? `Còn ${fmtClock(left)}` : `Quá giờ ${fmtClock(-left)}`) : `Đã làm ${fmtClock(sec.current)}`}
-              </button>
-            )}
-            <span className="text-base font-bold inline-flex items-center gap-1.5 whitespace-nowrap"><ListChecks className="w-5 h-5 hidden sm:block" /> {answered}/{all}<span className="hidden sm:inline"> câu</span></span>
-            {!done && data.nodes.length > 0 && (
-              <button type="button" onClick={() => setAsking(true)} className="ml-auto sm:order-last inline-flex items-center gap-1.5 px-3 sm:px-4 min-h-[46px] rounded-xl bg-[#ffd43b] text-[#10245c] font-extrabold text-base sm:text-lg whitespace-nowrap"><Send className="w-5 h-5 hidden sm:block" /> {graded ? 'Nộp bài' : 'Làm xong'}</button>
-            )}
             {heads.length > 2 && (
-              <select aria-label="Đi tới phần" className="rounded-lg px-2 min-h-[44px] text-base font-bold bg-white text-[#10245c] w-full sm:w-auto sm:max-w-[260px]" value=""
+              <select aria-label="Đi tới phần" className="rounded-lg px-2 min-h-[44px] text-base font-bold bg-white text-[#10245c] flex-1 min-w-0" value=""
                 onChange={e => box.current?.querySelector(`#h${e.target.value}`)?.scrollIntoView({ behavior: 'smooth' })}>
                 <option value="">Đi tới phần…</option>
                 {heads.map(h => <option key={h.i} value={h.i}>{h.t.slice(0, 70)}</option>)}
               </select>
             )}
           </div>
-          {asking && (
-            <div className="mt-2 rounded-xl bg-white text-[#0f172a] p-3 flex flex-wrap items-center gap-3 text-base" role="alertdialog" aria-label="Xác nhận nộp bài">
-              <span className="font-bold">{answered < all ? `Em còn ${all - answered} câu chưa làm. ${graded ? 'Nộp bài' : 'Kết thúc'} luôn?` : graded ? 'Em đã làm hết. Nộp bài để xem điểm?' : 'Em đã làm hết. Kết thúc bài?'}</span>
-              <button type="button" onClick={submit} className="px-4 min-h-[46px] rounded-xl bg-[#c2410c] text-white font-extrabold">{graded ? 'Nộp bài' : 'Làm xong'}</button>
-              <button type="button" onClick={() => setAsking(false)} className="px-4 min-h-[46px] rounded-xl border-2 border-[#c3d3f2] font-bold">Làm tiếp</button>
-            </div>
-          )}
-          {finished && !asking && (
-            <div className="mt-2 rounded-xl bg-white text-[#0f172a] p-3 flex flex-wrap items-center gap-3 text-base" role="status">
-              <span className="font-bold">Đề này chưa có đáp án máy chấm. Em chép bài làm rồi gửi thầy qua Zalo.</span>
-              <button type="button" onClick={copyWork} className="nut-chinh">{sent ? 'Đã chép, dán vào Zalo' : 'Chép bài làm'}</button>
-              <a href={ZALO} target="_blank" rel="noreferrer" className="nut-chinh">Mở Zalo thầy</a>
-              <button type="button" onClick={() => setFinished(false)} className="px-4 min-h-[46px] rounded-xl border-2 border-[#c3d3f2] font-bold">Đóng</button>
-            </div>
-          )}
           {info.nghe > 0 && tracks.length > 0 && (
             <div className="mt-2 flex gap-3 overflow-x-auto">
               {tracks.map((f, i) => (
-                <label key={f} className="flex items-center gap-2 text-base font-bold shrink-0"><Headphones className="w-5 h-5 text-[#ffd43b]" />{tracks.length > 1 ? `Nghe ${i + 1}` : 'Bài nghe'}
+                <label key={f} className="flex items-center gap-2 text-base font-bold shrink-0"><Headphones className="w-5 h-5" />{tracks.length > 1 ? `Nghe ${i + 1}` : 'Bài nghe'}
                   <audio controls preload="none" onTimeUpdate={e => { const s = Math.floor(e.currentTarget.currentTime); if (s % 20 === 0) window.dispatchEvent(new Event('touchmove')); }} src={audio!.base + f} className="h-10 max-w-[260px]" /></label>
               ))}
             </div>
@@ -351,6 +334,25 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
         </div>
       )}
 
+      {asking && (
+        <div className="phong-hoi">
+            <div className="flex flex-wrap items-center gap-3" role="alertdialog" aria-label="Xác nhận nộp bài">
+              <span className="font-bold">{answered < all ? `Em còn ${all - answered} câu chưa làm. ${graded ? 'Nộp bài' : 'Kết thúc'} luôn?` : graded ? 'Em đã làm hết. Nộp bài để xem điểm?' : 'Em đã làm hết. Kết thúc bài?'}</span>
+              <button type="button" onClick={submit} className="px-4 min-h-[46px] rounded-xl bg-[#c2410c] text-white font-extrabold">{graded ? 'Nộp bài' : 'Làm xong'}</button>
+              <button type="button" onClick={() => setAsking(false)} className="px-4 min-h-[46px] rounded-xl border-2 border-[#c3d3f2] font-bold">Làm tiếp</button>
+            </div>
+        </div>
+      )}
+      {finished && !asking && (
+        <div className="phong-hoi">
+            <div className="flex flex-wrap items-center gap-3" role="status">
+              <span className="font-bold">Đề này chưa có đáp án máy chấm. Em chép bài làm rồi gửi thầy qua Zalo.</span>
+              <button type="button" onClick={copyWork} className="nut-chinh">{sent ? 'Đã chép, dán vào Zalo' : 'Chép bài làm'}</button>
+              <a href={ZALO} target="_blank" rel="noreferrer" className="nut-chinh">Mở Zalo thầy</a>
+              <button type="button" onClick={() => setFinished(false)} className="px-4 min-h-[46px] rounded-xl border-2 border-[#c3d3f2] font-bold">Đóng</button>
+            </div>
+        </div>
+      )}
       {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">{error} <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">Tải lại</button></div>}
       {!data && !error && <p className="py-10 text-center text-[#52606d]">Đang mở đề…</p>}
 
@@ -362,7 +364,7 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
               {data.pages.map((p, i) => <img key={p} src={p} alt={`Trang ${i + 1} của đề`} loading={i ? 'lazy' : 'eager'} className="page" />)}
             </div>
           )}
-          <div className={data.pages ? 'lg:sticky lg:top-24 lg:max-h-[calc(100vh-110px)] lg:overflow-y-auto' : '-mx-2 sm:mx-auto rounded-2xl bg-white border border-[#cddcf6] p-3 sm:p-7 max-w-[940px]'}>
+          <div className={data.pages ? 'giu-dinh lg:sticky lg:top-28 lg:max-h-[calc(100vh-124px)] lg:overflow-y-auto' : '-mx-2 sm:mx-auto rounded-2xl bg-white border border-[#cddcf6] p-3 sm:p-7 max-w-[940px]'}>
             {data.nodes.length > 0
               ? <ExamBody html={html} refBox={box} onClick={onClick} onInput={onInput} onlyWrong={onlyWrong} />
               : <p className="rounded-xl bg-white border border-[#dbe4ee] p-4">Bản gốc của đề này không có đáp án nên chưa chấm online được. Em làm vào phiếu trả lời giấy và nộp cho thầy.</p>}
@@ -379,7 +381,7 @@ export const HsgExamPlayer: React.FC<Props> = ({ info, audio, progress, isTeache
       {done && (
         <p className="max-w-[940px] mx-auto mt-6 text-base text-[#334155]"><CheckCircle2 className="inline w-4 h-4 mr-1 text-[#15803d]" />Câu sai đã được ghi vào Sổ lỗi sai. Thấy đáp án nào chưa đúng, em <a className="font-bold text-[#1d4ed8] underline" href={ZALO} target="_blank" rel="noreferrer">báo thầy qua Zalo</a>, ghi rõ “Đề {info.n} lớp {info.g}, câu …”.</p>
       )}
-    </div>
+    </PhongLamBai>
   );
 };
 

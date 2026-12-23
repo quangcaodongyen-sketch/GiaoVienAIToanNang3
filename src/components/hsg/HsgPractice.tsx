@@ -1,3 +1,4 @@
+import { PhongLamBai } from '../PhongLamBai';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { grade, HsgItem, HsgProgress, HsgUnitData, loadJson, score10, vn } from './hsgCore';
@@ -66,12 +67,13 @@ export const HsgPractice: React.FC<Props> = ({ file, unitId, unitTitle, setIndex
     progress.save();
     force(x => x + 1);
   };
-  const go = (p: number) => { setPage(p); top.current?.scrollIntoView({ block: 'start' }); };
+  const go = (p: number) => { setPage(p); };
   const reset = () => { progress.data.sets[pid] = { d: {} }; progress.save(); started.current = Date.now(); go(0); force(x => x + 1); };
 
   return (
-    <div ref={top} className="max-w-[860px] mx-auto scroll-mt-4">
-      <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 text-lg font-bold text-[#1d4ed8] min-h-[44px]"><ArrowLeft className="w-5 h-5" /> {unitTitle}</button>
+    <PhongLamBai mo ten={set?.title || unitTitle} daLam={graded > 0 ? [answered, graded] : undefined} onThoat={onBack} dau={page}>
+    <div ref={top} className="max-w-[860px] mx-auto">
+      <button type="button" onClick={onBack} className="an-lam-bai inline-flex items-center gap-1.5 text-lg font-bold text-[#1d4ed8] min-h-[44px]"><ArrowLeft className="w-5 h-5" /> {unitTitle}</button>
       {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được bài. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">Tải lại</button></div>}
       {!data && !error && <p className="py-10 text-center text-[#52606d]">Đang mở bài…</p>}
       {set && (
@@ -97,6 +99,7 @@ export const HsgPractice: React.FC<Props> = ({ file, unitId, unitTitle, setIndex
         </>
       )}
     </div>
+    </PhongLamBai>
   );
 };
 

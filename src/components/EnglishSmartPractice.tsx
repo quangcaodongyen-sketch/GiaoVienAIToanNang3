@@ -4,6 +4,7 @@
 // · Game ghép từ · Kho từ hay sai · Chuỗi ngày học & XP. Dữ liệu: vocabularyService
 // (bộ từ vựng Global Success sẵn có của web). Tiến độ lưu trên máy (localStorage).
 // ============================================================================
+import { PhongLamBai } from './PhongLamBai';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import vocabularyService, { VocabItem } from '../services/vocabularyService';
 
@@ -102,6 +103,7 @@ export const EnglishSmartPractice: React.FC<EnglishSmartPracticeProps> = ({ curr
   const [grade, setGrade] = useState<number>(lockedGrade || 6);
   const [unit, setUnit] = useState<number>(0);
   const [mode, setMode] = useState<Mode>('flash');
+  const [phong, setPhong] = useState(false);
   const [accent, setAccent] = useState<Accent>('en-US');
   const [slow, setSlow] = useState(false);
   const storeKey = `gvai_eng_smart_v1_${currentStudent?.id || 'khach'}`;
@@ -210,13 +212,14 @@ export const EnglishSmartPractice: React.FC<EnglishSmartPracticeProps> = ({ curr
       {/* Chế độ */}
       <nav className="sticky top-2 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-2 grid grid-cols-3 sm:grid-cols-6 gap-1.5 shadow-md" aria-label="Chế độ luyện tập">
         {MODES.map(m => (
-          <button key={m.id} type="button" onClick={() => setMode(m.id)} aria-pressed={mode === m.id} title={m.hint}
+          <button key={m.id} type="button" onClick={() => { setMode(m.id); setPhong(true); }} aria-pressed={mode === m.id} title={m.hint}
             className={`min-h-11 px-2 rounded-xl text-xs sm:text-sm font-bold transition ${mode === m.id ? 'bg-[#0f4c81] text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
             {m.label}{m.id === 'review' && wrongWords.length > 0 ? ` (${wrongWords.length})` : ''}
           </button>
         ))}
       </nav>
 
+      <PhongLamBai mo={phong} phongTo ten={MODES.find(m => m.id === mode)?.label || 'Luyện từ'} onThoat={() => { window.speechSynthesis?.cancel(); setPhong(false); }} dau={mode}>
       {words.length === 0 ? (
         <Empty text="Bài này chưa có từ vựng. Em chọn Unit khác nhé." />
       ) : mode === 'flash' ? (
@@ -232,6 +235,7 @@ export const EnglishSmartPractice: React.FC<EnglishSmartPracticeProps> = ({ curr
       ) : (
         <ReviewMode items={wrongWords} store={store} say={say} onStudy={() => setMode('flash')} />
       )}
+      </PhongLamBai>
 
       <p className="text-xs text-slate-500 dark:text-slate-400 text-center">Tiến độ được lưu trên chính thiết bị này. Phiên âm và nghĩa lấy từ bộ từ vựng của web; thầy cô rà soát định kỳ.</p>
     </div>

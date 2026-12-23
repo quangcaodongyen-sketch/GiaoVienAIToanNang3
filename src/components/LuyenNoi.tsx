@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Mic, Play, Square, Turtle, Volume2 } from 'lucide-react';
 import vocabularyService from '../services/vocabularyService';
@@ -55,6 +56,7 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
   const [loi, setLoi] = useState('');
   const [ghiAm, setGhiAm] = useState<string | null>(null);
   const [xong, setXong] = useState(false);
+  const [vao, setVao] = useState(false);
   const rec = useRef<any>(null), thu = useRef<MediaRecorder | null>(null), url = useRef<string | null>(null), song = useRef(true);
   const SR = boNghe();
   const c = ds[i], k = kq[i];
@@ -129,7 +131,10 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
             <button type="button" onClick={onHome} className={`${nut} flex-1 bg-[#047857] text-white`}>Về lộ trình</button>
           </div>
         </div>
+      ) : !vao ? (
+        <button type="button" onClick={() => setVao(true)} className={`${nut} w-full bg-[#be185d] text-white text-lg`}>Bắt đầu luyện {ds.length} câu</button>
       ) : (
+        <PhongLamBai mo phongTo ten={`Luyện nói Unit ${unit}`} daLam={[Object.keys(kq).length, ds.length]} hoi={Object.keys(kq).length ? 'Em chưa luyện xong. Thoát thì phần đã đọc không được lưu.' : null} onThoat={() => { setVao(false); setKq({}); sang(0); }} dau={i}>
         <div className="rounded-2xl border-2 border-[#be185d] bg-white p-4 sm:p-6 space-y-4 text-center">
           <div className="flex gap-1" aria-label={`Bài ${i + 1} trên ${ds.length}`}>{ds.map((_, j) => <span key={j} className="h-2 flex-1 rounded-full" style={{ background: kq[j] ? (kq[j].phan >= 80 ? '#047857' : '#d97706') : j === i ? '#be185d' : '#e2e8f0' }} />)}</div>
           <p className="text-3xl sm:text-4xl font-black leading-snug" lang="en">{k ? k.tu.map((t, j) => <span key={j} className={MAU[t.mau]}>{t.chu} </span>) : c.en}</p>
@@ -161,6 +166,7 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
           </div>
           <p className="text-[15px] text-slate-600">Máy chấm theo từ nghe nhận ra được. Giọng đọc được trình duyệt gửi đi để nhận dạng, web không lưu bản ghi âm.</p>
         </div>
+        </PhongLamBai>
       )}
     </section>
   );

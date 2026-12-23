@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useState, useEffect } from 'react';
 import { 
   BookOpen, Headphones, PenTool, Trophy, Star, Volume2, 
@@ -28,6 +29,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
 }) => {
   const currentStudent = propStudent || student;
   const [activeTab, setActiveTab] = useState<'theory' | 'listening' | 'practice' | 'writing' | 'results'>('theory');
+  const [phong, setPhong] = useState(false);
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [showTapescript1, setShowTapescript1] = useState(false);
   const [showTapescript2, setShowTapescript2] = useState(false);
@@ -750,6 +752,8 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
         </div>
       </div>
 
+      <PhongLamBai mo={phong} ten="Đề cương lớp 6" daLam={[answeredCount, allItems.length]} onThoat={() => { window.speechSynthesis?.cancel(); setPhong(false); }} dau={activeTab}>
+      <div className="space-y-6">
       {/* NAVIGATION TABS */}
       <div className="sticky top-2 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur p-2 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md">
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2">
@@ -771,7 +775,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           {/* Tab 2: Luyện Nghe */}
           <button
             type="button"
-            onClick={() => setActiveTab('listening')}
+            onClick={() => { setActiveTab('listening'); setPhong(true); }}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'listening'
                 ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
@@ -786,7 +790,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           {/* Tab 3: Trắc Nghiệm */}
           <button
             type="button"
-            onClick={() => setActiveTab('practice')}
+            onClick={() => { setActiveTab('practice'); setPhong(true); }}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'practice'
                 ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
@@ -801,7 +805,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           {/* Tab 4: Luyện Viết */}
           <button
             type="button"
-            onClick={() => setActiveTab('writing')}
+            onClick={() => { setActiveTab('writing'); setPhong(true); }}
             className={`px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'writing'
                 ? 'bg-[#0f4c81] text-white shadow-md shadow-[#0f4c81]/25 font-black ring-2 ring-[#0f4c81]/20'
@@ -816,7 +820,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           {/* Tab 5: Chấm Chữa & Điểm */}
           <button
             type="button"
-            onClick={() => setActiveTab('results')}
+            onClick={() => { setActiveTab('results'); setPhong(true); }}
             className={`col-span-2 sm:col-span-1 px-2 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'results'
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-md font-black'
@@ -989,7 +993,7 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setActiveTab('practice')}
+                onClick={() => { setActiveTab('practice'); setPhong(true); }}
                 className="px-3 py-2 rounded-xl bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 font-bold text-xs sm:text-sm border border-slate-200 dark:border-slate-600 shadow-xs transition flex items-center gap-1 cursor-pointer"
               >
                 <span>Sang phần trắc nghiệm</span>
@@ -1562,14 +1566,14 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('listening')}
+                  onClick={() => { setActiveTab('listening'); setPhong(true); }}
                   className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-md transition"
                 >
                   Làm tiếp bài nghe
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('practice')}
+                  onClick={() => { setActiveTab('practice'); setPhong(true); }}
                   className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs hover:bg-slate-200 transition"
                 >
                   Làm tiếp trắc nghiệm
@@ -1756,6 +1760,8 @@ export const English6RevisionPortal: React.FC<English6RevisionPortalProps> = ({
           )}
         </div>
       )}
+      </div>
+      </PhongLamBai>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 
 import { 
@@ -485,6 +486,8 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
   const [vocabSearch, setVocabSearch] = useState<string>('');
 
   const [currentMode, setCurrentMode] = useState<PracticeMode>('flashcard');
+  const [phong, setPhong] = useState(false);
+  const vaoLuyen = (m: PracticeMode) => { setCurrentMode(m); setPhong(true); };
 
 
 
@@ -1671,7 +1674,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 1. Flashcard */}
           <button
             type="button"
-            onClick={() => setCurrentMode('flashcard')}
+            onClick={() => vaoLuyen('flashcard')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'flashcard'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1685,7 +1688,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 2. Ghép Cặp */}
           <button
             type="button"
-            onClick={() => setCurrentMode('match')}
+            onClick={() => vaoLuyen('match')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'match'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1699,7 +1702,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 3. Trắc Nghiệm */}
           <button
             type="button"
-            onClick={() => setCurrentMode('quiz')}
+            onClick={() => vaoLuyen('quiz')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'quiz'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1713,7 +1716,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 4. Luyện Nghe */}
           <button
             type="button"
-            onClick={() => setCurrentMode('listen')}
+            onClick={() => vaoLuyen('listen')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'listen'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1727,7 +1730,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 5. Luyện Gõ */}
           <button
             type="button"
-            onClick={() => setCurrentMode('spelling')}
+            onClick={() => vaoLuyen('spelling')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'spelling'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1741,7 +1744,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 6. Bài Chant */}
           <button
             type="button"
-            onClick={() => setCurrentMode('chant')}
+            onClick={() => vaoLuyen('chant')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'chant'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1756,7 +1759,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 7. Xếp Chữ */}
           <button
             type="button"
-            onClick={() => setCurrentMode('scramble')}
+            onClick={() => vaoLuyen('scramble')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'scramble'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1770,7 +1773,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
           {/* 8. Phản Xạ */}
           <button
             type="button"
-            onClick={() => setCurrentMode('blitz')}
+            onClick={() => vaoLuyen('blitz')}
             className={`px-2 py-2.5 rounded-2xl font-black transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer select-none text-center text-xs sm:text-sm active:scale-95 whitespace-nowrap ${
               currentMode === 'blitz'
                 ? 'bg-[#2563EB] text-white font-black shadow-lg border-2 border-sky-300 -translate-y-0.5'
@@ -1784,6 +1787,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
         </div>
       </div>
 
+      <PhongLamBai mo={phong} phongTo ten={`Từ vựng Unit ${selectedUnit}`} onThoat={() => { window.speechSynthesis?.cancel(); setPhong(false); }} dau={currentMode}>
 {/* ==================== 4. NỘI DUNG TỪNG DẠNG BÀI TẬP ==================== */}
 
 
@@ -3942,6 +3946,8 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
       )}
 
 
+
+      </PhongLamBai>
 
       {show3dMiniGames && (
 

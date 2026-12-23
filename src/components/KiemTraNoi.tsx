@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Mic, Square, Volume2 } from 'lucide-react';
 import audioPronunciationService from '../services/audioPronunciationService';
@@ -120,8 +121,9 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
 
   const p1 = !c || c.p === 1, anh = p1 ? de.a1 : de.a2 || de.a1, the = p1 ? de.g1 : de.g2;
   return (
+    <PhongLamBai mo phongTo ten={luyen ? 'Luyện nói' : 'Kiểm tra nói'} daLam={[Object.keys(tl).length, de.q.length]} hoi={luyen ? null : 'Em đang thi nói. Thoát thì bài này không được tính điểm.'} onThoat={thoat} dau={i}>
     <section className="space-y-4 text-slate-900">
-      <div className="flex items-center justify-between gap-3"><button type="button" onClick={thoat} className="inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#1d4ed8] cursor-pointer"><ArrowLeft className="w-5 h-5" /> Dừng bài</button><b>{luyen ? 'Luyện' : 'Thi'}: câu {i + 1}/{de.q.length}</b></div>
+      <div className="flex items-center justify-between gap-3"><button type="button" onClick={thoat} className="an-lam-bai inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#1d4ed8] cursor-pointer"><ArrowLeft className="w-5 h-5" /> Dừng bài</button><b>{luyen ? 'Luyện' : 'Thi'}: câu {i + 1}/{de.q.length}</b></div>
       <div className="flex gap-1">{de.q.map((_, j) => <span key={j} className="h-2 flex-1 rounded-full" style={{ background: tl[j] ? '#be185d' : j === i ? '#f9a8d4' : '#dbe4ee' }} />)}</div>
       <div className="grid lg:grid-cols-2 gap-4 items-start">
         <div className="rounded-2xl bg-white border border-[#cddcf6] overflow-hidden">
@@ -146,5 +148,6 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
         </div>
       </div>
     </section>
+    </PhongLamBai>
   );
 };

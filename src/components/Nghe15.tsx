@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useEffect, useState } from 'react';
 import { Headphones, ChevronDown, ChevronUp } from 'lucide-react';
 import { studentGradebookService } from '../services/studentGradebookService';
@@ -78,7 +79,8 @@ export const Nghe15: React.FC<{ grade: number; unit: number }> = ({ grade, unit 
       </button>
 
       {mo && (
-        <div className="p-4 sm:p-5 space-y-4">
+        <PhongLamBai mo ten={`Luyện nghe Unit ${unit}`} daLam={bai ? [Object.keys(chon).length, bai.qs.length] : undefined} onThoat={() => setMo(false)} dau={nop}>
+        <div className="p-4 sm:p-5 space-y-4 rounded-xl bg-white">
           {loi && <p className="text-sm font-bold text-rose-700">Chưa tải được bài nghe. Em bấm đóng rồi mở lại nhé.</p>}
           {!loi && !bai && <p className="text-sm font-bold text-slate-500">Đang tải bài nghe...</p>}
           {bai && (
@@ -159,6 +161,7 @@ export const Nghe15: React.FC<{ grade: number; unit: number }> = ({ grade, unit 
             </>
           )}
         </div>
+        </PhongLamBai>
       )}
     </div>
   );

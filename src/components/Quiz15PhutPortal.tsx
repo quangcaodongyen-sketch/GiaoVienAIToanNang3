@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Nghe15 } from './Nghe15';
 import {
@@ -328,13 +329,14 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
         const finalCode = pool[Math.floor(Math.random() * pool.length)];
         setSelectedCode(finalCode);
         setIsRollingDice(false);
-        showToast(`🎲 Đã bốc trúng Mã đề ${finalCode}! Bấm "Làm Online Ngay" hoặc "Tải Word" để thực hiện.`);
+        showToast(`🎲 Đã bốc trúng Mã đề ${finalCode}! Em bấm nút làm bài hoặc tải Word.`);
       }
     }, 65);
   };
 
   const startExam = (exam: Quiz15mExamModel, mode: PlayMode) => {
     quizSoundEffects.playSelect();
+    setToastMsg(null);
     setActiveExam(exam);
     setPlayMode(mode);
     setViewLayout('stage');
@@ -352,11 +354,6 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
   };
 
   const handleExitExam = () => {
-    if (activeExam && !isSubmitted && Object.keys(selectedAnswers).length > 0) {
-      if (!window.confirm('Em đang làm dở bài kiểm tra 15 phút. Em có chắc muốn thoát về bảng chọn mã đề không?')) {
-        return;
-      }
-    }
     setActiveExam(null);
     setIsTimerRunning(false);
     setShowConfirmSubmit(false);
@@ -746,47 +743,20 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
           PHẦN A: ĐANG LÀM BÀI KIỂM TRA 15 PHÚT ONLINE SÔI ĐỘNG
          ================================================================= */}
       {activeExam ? (
-        <div className="space-y-5 animate-fadeIn">
-          {/* STICKY TOP ARENA BAR */}
-          <div className="bg-white/95 backdrop-blur-md p-3.5 sm:p-4 rounded-3xl border-2 border-blue-200 shadow-md flex flex-wrap items-center justify-between gap-3 sticky top-14 z-30">
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={handleExitExam}
-                className="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-black transition flex items-center gap-1.5 cursor-pointer border border-slate-200"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Thoát</span>
-              </button>
-
-              <div>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-lg bg-blue-600 text-white font-black text-xs">
-                    Lớp {activeExam.grade}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-black text-xs">
-                    Mã đề: {activeExam.code}
-                  </span>
-                  <span className={`px-2.5 py-0.5 rounded-lg font-black text-xs ${
-                    playMode === 'arena' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                  }`}>
-                    {playMode === 'arena' ? 'Đấu trường sôi động' : 'Thi thử 15 phút'}
-                  </span>
-                  {playMode === 'arena' && currentStreak >= 2 && (
-                    <span className="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-xs animate-pulse flex items-center gap-1 shadow-xs">
-                      <Flame className="w-3.5 h-3.5" />
-                      <span>Combo x{currentStreak}!</span>
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-sm sm:text-base font-black text-slate-900 mt-0.5 line-clamp-1">
-                  {activeExam.unitTitle} (20 câu • 15 phút)
-                </h3>
-              </div>
-            </div>
-
-            {/* Controls: View layout, Font, Sound, Timer, Submit */}
-            <div className="flex flex-wrap items-center gap-2 ml-auto">
+        <PhongLamBai
+          mo
+          ten={`Mã ${activeExam.code}`}
+          daLam={[Object.keys(selectedAnswers).length, activeExam.questions.length]}
+          conLai={isSubmitted ? null : timeLeft}
+          nut={isSubmitted ? { chu: 'Làm lại', bam: () => startExam(activeExam, playMode) } : { chu: 'Nộp bài', bam: handlePromptSubmit }}
+          hoi={!isSubmitted && Object.keys(selectedAnswers).length > 0 ? 'Em đang làm dở. Thoát thì bài này không được tính điểm.' : null}
+          onThoat={handleExitExam}
+          dau={`${activeExam.code}-${isSubmitted}`}
+        >
+        <div className="space-y-5">
+          {/* PROGRESS BAR & 20-QUESTION PALETTE */}
+          <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
               {/* View mode toggle: Stage vs Full 20 */}
               <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-bold">
                 <button
@@ -811,23 +781,13 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 </button>
               </div>
 
-              {/* Font size */}
-              <div className="hidden md:inline-flex items-center gap-0.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                <Type className="w-3.5 h-3.5 text-slate-500 mx-1" />
-                {(['normal', 'large', 'xlarge'] as FontSizeMode[]).map((m, i) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => handleSetFontSize(m)}
-                    className={`px-2 py-1 rounded-lg text-xs font-black cursor-pointer ${
-                      fontSizeMode === m ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-200'
-                    }`}
-                  >
-                    {['A-', 'A', 'A+'][i]}
-                  </button>
-                ))}
-              </div>
-
+              <div className="flex flex-wrap items-center gap-2">
+                  {playMode === 'arena' && currentStreak >= 2 && (
+                    <span className="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 text-white font-black text-xs animate-pulse flex items-center gap-1 shadow-xs">
+                      <Flame className="w-3.5 h-3.5" />
+                      <span>Combo x{currentStreak}!</span>
+                    </span>
+                  )}
               {/* Sound toggle */}
               <button
                 type="button"
@@ -842,49 +802,6 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 {sfxEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
               </button>
 
-              {/* Countdown 15:00 */}
-              <div
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl font-mono text-sm sm:text-base font-black border-2 border-b-4 ${
-                  isSubmitted
-                    ? 'bg-slate-100 text-slate-500 border-slate-300'
-                    : timeLeft <= 120
-                    ? 'bg-rose-50 text-rose-600 border-rose-400 animate-pulse'
-                    : 'bg-blue-50 text-blue-700 border-blue-300'
-                }`}
-              >
-                <Clock className="w-4 h-4" />
-                <span>{formatTime(timeLeft)}</span>
-              </div>
-
-              {!isSubmitted ? (
-                <button
-                  type="button"
-                  onClick={handlePromptSubmit}
-                  className="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer border-b-4 border-emerald-800 flex items-center gap-1.5"
-                >
-                  <FileCheck2 className="w-4 h-4" />
-                  <span>Nộp bài ({Object.keys(selectedAnswers).length}/20)</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => startExam(activeExam, playMode)}
-                  className="px-4 py-2 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer border-b-4 border-blue-800 flex items-center gap-1.5"
-                >
-                  <RotateCw className="w-4 h-4" />
-                  <span>Làm lại</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* PROGRESS BAR & 20-QUESTION PALETTE */}
-          <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
-              <span>
-                Tiến độ làm bài: <strong className="text-blue-600">{Object.keys(selectedAnswers).length}/20 câu</strong>
-              </span>
-              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleToggleAccent(voiceAccent === 'US' ? 'UK' : 'US')}
@@ -907,13 +824,6 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                   Bảng IPA
                 </button>
               </div>
-            </div>
-
-            <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-500 transition-all duration-300"
-                style={{ width: `${(Object.keys(selectedAnswers).length / 20) * 100}%` }}
-              />
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -1038,7 +948,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveExam(null)}
+                  onClick={handleExitExam}
                   className="px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-100 text-slate-900 font-bold text-xs sm:text-sm cursor-pointer border border-sky-200"
                 >
                   Về bảng 50 mã đề
@@ -1145,6 +1055,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
             </div>
           )}
         </div>
+        </PhongLamBai>
       ) : (
         /* =================================================================
            PHẦN B: CỔNG CHỌN KHỐI - UNIT - 50 MÃ ĐỀ 15 PHÚT ĐỘC LẬP

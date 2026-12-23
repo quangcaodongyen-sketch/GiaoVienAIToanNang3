@@ -1,3 +1,4 @@
+import { PhongLamBai } from './PhongLamBai';
 import React, { useState, useEffect, useRef } from 'react';
 import { 
   Award,
@@ -873,6 +874,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   const [selectedExamIndex, setSelectedExamIndex] = useState<number>(0);
   const [currentExam, setCurrentExam] = useState<GeneratedExam | null>(null);
   const [examStartTime, setExamStartTime] = useState<number>(() => Date.now());
+  const [dangLam, setDangLam] = useState(false);
   
   const [activeStudent, setActiveStudent] = useState<StudentProfile | null>(null);
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
@@ -1138,6 +1140,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     };
     
     speakNext();
+  };
+
+  const batDauLam = () => { setExamStartTime(Date.now()); setShuffleNotice(''); setDangLam(true); };
+  const thoatBai = () => {
+    window.speechSynthesis?.cancel(); audioRef.current?.pause(); setIsPlayingAudio(false); setCurrentLineIndex(-1);
+    setDangLam(false); handleResetExam(); setShuffleNotice('');
   };
 
   const handleTogglePlayAudio = () => {
@@ -1614,6 +1622,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     setTimeout(() => {
       setShuffleNotice('');
     }, 4500);
+    setExamStartTime(Date.now());
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1735,7 +1744,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   : 'Mã đề'}
               </span>
               <span className="text-xs sm:text-sm text-amber-800 font-bold">
-                {hasOfficialForCurrent ? `Đang làm: Mã ${currentAvailableCodes[selectedExamIndex % currentAvailableCodes.length]}` : ''}
+                {hasOfficialForCurrent ? `Đang chọn: Mã ${currentAvailableCodes[selectedExamIndex % currentAvailableCodes.length]}` : ''}
               </span>
             </div>
 
@@ -1757,8 +1766,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                           handleResetExam();
                         } else {
                           setSelectedExamIndex(idx);
-                          setShuffleNotice(`🔄 Đã chuyển sang Mã đề ${codeStr} và tự động đảo ngẫu nhiên câu hỏi & đáp án!`);
-                          setTimeout(() => setShuffleNotice(''), 4500);
+                          window.setTimeout(() => document.getElementById('the-bat-dau')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
                         }
                       }}
                       className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-2 active:scale-95 shadow-sm ${
@@ -1783,58 +1791,6 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
         <div className="p-8 text-center bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
           <RotateCw className="w-8 h-8 animate-spin text-sky-600 mx-auto" />
           <p className="font-bold text-slate-700 text-base">Đang mở đề kiểm tra chuẩn Bộ GD&ĐT... Xin chờ giây lát!</p>
-        </div>
-      )}
-
-      {/* THANH TRẠNG THÁI & TIẾN ĐỘ THỜI GIAN THỰC (STICKY MOBILE ACCESSIBLE) */}
-      {currentExam && (
-        <div className="sticky top-2 z-30 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <span className="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs sm:text-sm font-black shrink-0">
-              Lớp {currentExam.grade} • {currentExam.examCode}
-            </span>
-            <div className="text-xs sm:text-sm text-slate-700 truncate">
-              Đã làm: <strong className="text-blue-700 font-black">{answeredCount}</strong> / {currentExam.totalQuestions} câu
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {currentExam.audioScript && (
-              <button
-                type="button"
-                onClick={handleTogglePlayAudio}
-                className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer transition shadow-xs ${
-                  isPlayingAudio
-                    ? 'bg-amber-500 hover:bg-amber-600 text-white animate-pulse'
-                    : 'bg-sky-600 hover:bg-sky-700 text-white'
-                }`}
-                title={isPlayingAudio ? "Tạm dừng bài nghe" : "Bật bài nghe"}
-              >
-                {isPlayingAudio ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                <span className="hidden xs:inline">{isPlayingAudio ? "Dừng nghe" : "Bật nghe"}</span>
-              </button>
-            )}
-
-            {!isSubmitted ? (
-              <button
-                type="button"
-                onClick={handleSubmitExam}
-                className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 text-white font-black text-xs sm:text-sm shadow-md transition cursor-pointer flex items-center gap-1 active:scale-95"
-              >
-                <Award className="w-3.5 h-3.5" />
-                <span>Nộp bài</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResetExam}
-                className="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1"
-              >
-                <RotateCw className="w-3.5 h-3.5" />
-                <span>Làm lại</span>
-              </button>
-            )}
-          </div>
         </div>
       )}
 
@@ -1937,35 +1893,14 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
             )}
           </div>
         </div>
-      ) : (
-        /* GIAO DIỆN LÀM BÀI KIỂM TRA CHÍNH THỨC - MOBILE FIRST */
-        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          {/* HEADER BÀI KIỂM TRA */}
-          <div className="p-4 sm:p-6 bg-slate-50 border-b border-slate-200">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  
-                  
-                </div>
-                <h3 className="text-lg sm:text-2xl font-black text-slate-800 mt-1 uppercase leading-tight">
-                  {currentExam.typeTitle}
-                </h3>
-                <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-slate-600 mt-1 flex-wrap">
-                  <span>Thời gian: <strong>{currentExam.durationMinutes} phút</strong></span>
-                  <span>•</span>
-                  <span>Tổng: <strong>{currentExam.totalQuestions} câu</strong></span>
-                  <span>•</span>
-                  <span>Tác giả: <strong>Thầy Đinh Văn Thành</strong></span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="px-3.5 py-1.5 sm:py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-center shadow-2xs">
-                  <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">Mã đề kiểm tra</div>
-                  <div className="text-base sm:text-lg font-black text-sky-900">{currentExam.examCode}</div>
-                </div>
-
+      ) : !dangLam ? (
+        <div id="the-bat-dau" className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
+          <div>
+            <h3 className="text-xl font-bold text-slate-900">{currentExam.typeTitle}</h3>
+            <p className="text-slate-600">{currentExam.examCode.replace("MÃ ĐỀ", "Mã đề")}, {currentExam.totalQuestions} câu, {currentExam.durationMinutes} phút. Bài mở toàn màn hình, em bấm Thoát để về web.</p>
+          </div>
+          <button type="button" onClick={batDauLam} className="w-full min-h-[52px] rounded-xl bg-blue-600 text-white font-bold text-lg cursor-pointer">Bắt đầu làm bài</button>
+          <div className="flex flex-wrap items-center gap-2">
                 {currentExam.downloadUrl && (
                   <a
                     href={currentExam.downloadUrl}
@@ -1991,19 +1926,26 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   </a>
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleResetExam}
-                  className="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1 cursor-pointer"
-                  title="Làm lại đề này từ đầu"
-                >
-                  <RotateCw className="w-4 h-4" />
-                  <span className="hidden sm:inline">Làm lại</span>
-                </button>
-              </div>
-            </div>
           </div>
-
+        </div>
+      ) : (
+        /* GIAO DIỆN LÀM BÀI KIỂM TRA CHÍNH THỨC - MOBILE FIRST */
+        <PhongLamBai
+          mo
+          ten={currentExam.examCode.replace("MÃ ĐỀ", "Mã đề")}
+          daLam={[answeredCount, currentExam.totalQuestions]}
+          phu={currentExam.audioScript ? (
+            <button type="button" onClick={handleTogglePlayAudio} className="phong-nut" aria-label={isPlayingAudio ? 'Dừng bài nghe' : 'Bật bài nghe'}>
+              {isPlayingAudio ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}<span>{isPlayingAudio ? 'Dừng nghe' : 'Nghe'}</span>
+            </button>
+          ) : null}
+          nut={isSubmitted ? { chu: 'Làm lại', bam: handleResetExam } : { chu: 'Nộp bài', bam: handleSubmitExam }}
+          hoi={!isSubmitted && answeredCount > 0 ? 'Em đang làm dở. Thoát thì bài này không được tính điểm.' : null}
+          hoiNop={!isSubmitted && answeredCount < currentExam.totalQuestions ? `Em còn ${currentExam.totalQuestions - answeredCount} câu chưa làm. Nộp bài luôn?` : null}
+          onThoat={thoatBai}
+          dau={`${currentExam.examCode}-${isSubmitted}`}
+        >
+        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
           {/* BANNER THÔNG BÁO TỰ ĐỘNG ĐẢO CÂU HỎI & ĐÁP ÁN CHỐNG HỌC VẸT */}
           {shuffleNotice && (
             <div className="mx-4 sm:mx-6 mt-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/20 to-emerald-500/15 border border-emerald-500/30 text-emerald-900 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 shadow-xs animate-pulse">
@@ -2035,7 +1977,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                         Thông tư 22/2021/tt-bgdđt
                       </span>
                     </div>
-                    <div className="text-3xl sm:text-5xl font-black tracking-tight text-white flex items-baseline gap-2">
+                    <div className="giu-co text-3xl sm:text-5xl font-black tracking-tight text-white flex items-baseline gap-2">
                       <span>{scoreResult.score}</span>
                       <span className="text-base sm:text-xl font-bold text-white/80">/ 10.0 Điểm</span>
                     </div>
@@ -2638,6 +2580,7 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
             </div>
           </div>
         </div>
+        </PhongLamBai>
       )}
     </div>
   );
