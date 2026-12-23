@@ -30,12 +30,17 @@ export function datYeuCau(de: DeNoi, c: CauNoi, nghe: string, khoi: number): num
   const rong = tuKhoa([c.m, c.b.join(' '), c.p === 1 ? de.canh + ' ' + de.g1.join(' ') : de.g2.join(' ')].join(' '));
   const trung = [...k].filter(w => rong.has(w)).length, mau = tuKhoa(c.m);
   if (c.dai) { const can = khoi === 7 ? 22 : 32; return kep(tu.length / can) * kep(trung / (khoi === 7 ? 4 : 5)); }
+  const co = /^(yes|no)\b/.exec(norm(c.m))?.[1]; // câu hỏi Yes/No, câu mẫu chỉ là "Yes, it is."
+  if (co && norm(c.m).split(' ').length <= 4 && norm(nghe).startsWith(co)) return tu.length >= 3 ? 1 : 0.7;
   const yes = /^(yes|no)\b/.test(norm(nghe)) && tu.length <= 3 ? 0.4 : 1;
   if (c.p === 1) { const dung = [...k].filter(w => mau.has(w)).length; return yes * kep(Math.max(dung / Math.max(1, Math.min(2, mau.size)), (trung / 3) * 0.8)) * (tu.length < 2 ? 0.6 : 1); }
   // Phần nói về bản thân, nêu lựa chọn: mỗi em một ý nên chỉ cần nói thành câu, có nội dung riêng
   const dungDe = trung > 0 || [...k].some(w => hoi.has(w));
   return yes * kep(rieng.length / 2) * kep(tu.length / 4) * (dungDe ? 1 : 0.25) * (DONG_TU.test(tu.join(' ')) ? 1 : 0.5);
 }
+
+/** Thang chính thức của Phụ lục 2 (năm học 2026-2027): mỗi tiêu chí 0,5 (trên 2/3), 0,25 (từ 1/3) hoặc 0, tổng 2 điểm */
+export const diemPhuLuc = (d: number) => (d / 5 > 2 / 3 ? 0.5 : d / 5 >= 1 / 3 ? 0.25 : 0);
 
 export function chamBaiNoi(de: DeNoi, tl: (TraLoi | undefined)[], khoi: number): KetQuaNoi {
   const cau = de.q.map((c, i) => { const n = tl[i]?.nghe || '', t = norm(n); return { dat: datYeuCau(de, c, n, khoi), loi: LOI.filter(l => l[0].test(t)).map(l => l[1]) }; });

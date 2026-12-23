@@ -3,12 +3,22 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Mic, Square, Volume2 } from 'lucide-react';
 import audioPronunciationService from '../services/audioPronunciationService';
 import { studentGradebookService, type StudentProfile } from '../services/studentGradebookService';
-import { chamBaiNoi, datYeuCau, type DeNoi, type KetQuaNoi, type TraLoi } from '../services/chamNoi';
+import { chamBaiNoi, datYeuCau, diemPhuLuc, type DeNoi, type KetQuaNoi, type TraLoi } from '../services/chamNoi';
 
 const vn = (n: number) => n.toLocaleString('vi-VN');
 const SRC = () => { const w = window as any; return (w.SpeechRecognition || w.webkitSpeechRecognition) as (new () => any) | undefined; };
 const DAU = '[Kiểm tra nói]';
 export const tenBaiNoi = (khoi: number, hk: 1 | 2, so: number) => `${DAU} Lớp ${khoi} học kì ${hk}, đề ${so}`;
+const loiMic = (h: string) => (h === 'network' ? 'Trình duyệt này không nhận được giọng nói. Em mở web bằng Chrome, Edge hoặc Safari.' : h === 'khong-bat' ? 'Micro chưa bật được. Em bấm nút bên dưới để tiếp tục.' : 'Em cho phép web dùng micro rồi bấm tiếp tục.');
+/** Câu mẫu có nhiều cách trả lời thì chỉ đọc cách đầu tiên */
+const docMau = (m: string) => m.split(' / ')[0].replace(/([A-Za-z]+)(?:\/[A-Za-z]+)+/g, '$1').replace(/\s*\(or [^)]*\)/g, '');
+/** Dạng bài và yêu cầu từng khối, theo Phụ lục 2: Định dạng đề kiểm tra kỹ năng Nói, năm học 2026-2027 */
+const KHOI: Record<number, [p1: string, p2: string, can: string]> = {
+  6: ['Picture Talk: nhìn tranh, trả lời câu hỏi', 'About You: nói về bản thân', 'Trả lời mỗi câu 1–2 câu, thêm được 1 chi tiết. Nối ý bằng and, because.'],
+  7: ['Describe a Picture: tả tranh theo 3 gợi ý', 'Personal Topic: nói về một chủ đề của em', 'Nói 3–4 câu có liên quan, thêm thông tin và một lý do đơn giản.'],
+  8: ['Short Topic Talk: có 30 giây chuẩn bị, nói 4–5 câu', 'Choose & Say Why: chọn một trong ba và nói lý do', 'Nói có thứ tự, nêu lựa chọn của em và ít nhất 1 lý do.'],
+  9: ['Photo Talk: tả ảnh và nêu ý kiến', 'Compare & Choose: so sánh rồi chọn', 'Nói về ít nhất hai lựa chọn, so sánh đơn giản, chọn một và giải thích.'],
+};
 type Pha = 'chon' | 'mo' | 'chuanBi' | 'hoi' | 'nghe' | 'cho' | 'ket';
 
 interface Props { student: StudentProfile | null; grade: number; onSaved: () => void }
@@ -26,10 +36,11 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   const [dem, setDem] = useState(0);
   const [loi, setLoi] = useState('');
   const [goi, setGoi] = useState('');
+  const [chao, setChao] = useState(false);
   const [kq, setKq] = useState<KetQuaNoi | null>(null);
   const [tl, setTl] = useState<TraLoi[]>([]);
   const phien = useRef(0), may = useRef<any>(null), dungNghe = useRef<(() => void) | null>(null);
-  const tai = () => { setLoiTai(false); fetch('/kiem-tra-noi/de.json?v=20261223').then(r => (r.ok ? r.json() : Promise.reject())).then(setKho).catch(() => setLoiTai(true)); };
+  const tai = () => { setLoiTai(false); fetch('/kiem-tra-noi/de.json?v=20261223b').then(r => (r.ok ? r.json() : Promise.reject())).then(setKho).catch(() => setLoiTai(true)); };
   const ngung = () => { phien.current++; try { may.current?.abort?.(); } catch { /* bỏ qua */ } window.speechSynthesis?.cancel(); };
   useEffect(() => { tai(); return ngung; }, []);
 
@@ -41,7 +52,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
     let roi = false; const ra = () => { if (!roi) { roi = true; xong(); } };
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(s.replace(/_{2,}/g, '')); const v = audioPronunciationService.getBestVoice('UK'); if (v) u.voice = v; u.lang = v?.lang || 'en-GB'; u.rate = grade <= 7 ? 0.82 : 0.9; u.onend = ra; u.onerror = ra;
+      const u = new SpeechSynthesisUtterance(s.replace(/\s*\/\s*/g, ' or ')); const v = audioPronunciationService.getBestVoice('UK'); if (v) u.voice = v; u.lang = v?.lang || 'en-GB'; u.rate = grade <= 7 ? 0.82 : 0.9; u.onend = ra; u.onerror = ra;
       window.speechSynthesis.speak(u); window.setTimeout(ra, 2500 + s.length * 110);
     } catch { ra(); }
     const t = window.setInterval(() => { if (phien.current !== p) { window.clearInterval(t); ra(); } if (roi) window.clearInterval(t); }, 200);
@@ -49,12 +60,12 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
 
   /** Nghe một câu trả lời. Câu dài cho nói đến 60 giây, câu ngắn 25 giây; im lặng một lúc thì tự dừng */
   const nghe = (dai: boolean, p: number) => new Promise<{ chu: string; ro: number | null; cho: number; hong?: string }>(xong => {
-    const SR = SRC()!, bd = Date.now(), han = dai ? 60 : 25; let chu = '', gom = '', diem: [number, number][] = [], dau = 0, cuoi = Date.now(), het = false, hong = '';
-    const ket = () => { if (het) return; het = true; window.clearInterval(t); dungNghe.current = null; try { may.current?.stop(); } catch { /* đã dừng */ } const n = diem.reduce((a, d) => a + d[1], 0); xong({ chu: (chu + ' ' + gom).trim(), ro: n ? diem.reduce((a, d) => a + d[0] * d[1], 0) / n : null, cho: dau ? (dau - bd) / 1000 : 99, hong }); };
+    const SR = SRC()!, bd = Date.now(), han = dai ? 60 : 25; let chu = '', xongDoan = '', gom = '', diem: [number, number][] = [], dau = 0, cuoi = Date.now(), het = false, hong = '';
+    const ket = () => { if (het) return; het = true; window.clearInterval(t); dungNghe.current = null; try { may.current?.stop(); } catch { /* đã dừng */ } const n = diem.reduce((a, d) => a + d[1], 0); xong({ chu: `${chu} ${xongDoan} ${gom}`.replace(/\s+/g, ' ').trim(), ro: n ? diem.reduce((a, d) => a + d[0] * d[1], 0) / n : null, cho: dau ? (dau - bd) / 1000 : 99, hong }); };
     dungNghe.current = () => { try { may.current?.stop(); } catch { /* bỏ qua */ } window.setTimeout(ket, 700); };
     const chay = () => {
       if (het || phien.current !== p) return ket();
-      const r = new SR(); may.current = r; r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; let xongDoan = '';
+      const r = new SR(); may.current = r; r.lang = 'en-US'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1; xongDoan = '';
       r.onresult = (e: any) => { let a = '', b = ''; diem = diem.filter(d => d.length === 2); for (const x of Array.from(e.results as ArrayLike<any>)) { if (x.isFinal) a += ' ' + x[0].transcript; else b += ' ' + x[0].transcript; } const moi = e.results[e.resultIndex]; if (moi?.isFinal && moi[0].confidence > 0) diem.push([moi[0].confidence, moi[0].transcript.trim().split(/\s+/).length]); xongDoan = a; gom = b; if (!dau) dau = Date.now(); cuoi = Date.now(); if (phien.current === p) setTam(`${chu} ${a} ${b}`.trim()); };
       r.onerror = (e: any) => { if (['not-allowed', 'service-not-allowed', 'network', 'audio-capture'].includes(e.error)) hong = e.error; };
       r.onend = () => { chu = `${chu} ${xongDoan} ${gom}`.replace(/\s+/g, ' ').trim(); xongDoan = gom = ''; if (hong || het) return ket(); window.setTimeout(chay, 120); };
@@ -66,14 +77,23 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
 
   const chay = async (tu = 0, cu: TraLoi[] = []) => {
     const p = ++phien.current, song = () => phien.current === p; setLoi(''); setKq(null); let ds2 = [...cu]; setTl(ds2);
-    if (tu === 0) { setI(0); setPha('mo'); await doc(`Hello. I'm your examiner today. We will start the speaking test now. Are you ready?`, p); if (!song()) return; await new Promise(r => setTimeout(r, 900)); }
+    // Opening: chào hỏi cho em quen, không tính điểm, không tính là một phase
+    if (tu === 0) {
+      setI(0); setTam(''); setChao(true);
+      for (const cau of luyen ? [] : ["Hello. I'm your examiner today. What's your name?", 'Nice to meet you. How are you today?']) {
+        setGoi(cau); setTam(''); setPha('mo'); await doc(cau, p); if (!song()) return;
+        setPha('nghe'); const a = await nghe(false, p); if (!song()) return;
+        if (a.hong) { setPha('cho'); setLoi(loiMic(a.hong)); return; }
+      }
+      const vao = "Good. Let's start now."; setGoi(vao); setPha('mo'); await doc(vao, p); if (!song()) return; setChao(false);
+    }
     for (let j = tu; j < de.q.length; j++) {
       if (!song()) return; const q = de.q[j]; setI(j); setTam(''); setGoi('');
       if (q.d) { setPha('hoi'); await doc(q.d, p); if (!song()) return; }
       if (grade === 8 && j === 0) { setPha('chuanBi'); for (let g = 30; g > 0; g--) { if (!song()) return; setDem(g); await new Promise(r => setTimeout(r, 1000)); } }
       setPha('hoi'); await doc(q.s, p); if (!song()) return;
       setPha('nghe'); let a = await nghe(!!q.dai, p); if (!song()) return;
-      if (a.hong) { setPha('cho'); setTl(ds2); setLoi(a.hong === 'network' ? 'Trình duyệt này không nhận được giọng nói. Em mở web bằng Chrome, Edge hoặc Safari.' : a.hong === 'khong-bat' ? 'Micro chưa bật được. Em bấm nút bên dưới để tiếp tục.' : 'Em cho phép web dùng micro rồi bấm tiếp tục.'); return; }
+      if (a.hong) { setPha('cho'); setTl(ds2); setLoi(loiMic(a.hong)); return; }
       let goiY = false, chu = a.chu;
       // Giống giám khảo thật: im lặng hoặc trả lời chưa tới ý thì hỏi gợi ý một lần
       if (q.b.length && datYeuCau(de, q, chu, grade) < 0.35) { goiY = true; const b = q.b[0]; setGoi(b); setPha('hoi'); await doc(b, p); if (!song()) return; setPha('nghe'); const a2 = await nghe(!!q.dai, p); if (!song()) return; chu = `${chu} ${a2.chu}`.trim(); a = { ...a2, ro: a2.ro ?? a.ro }; }
@@ -89,7 +109,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
     onSaved();
   };
   const chayRef = useRef<() => void>(() => {}); chayRef.current = () => { void chay(); };
-  const thoat = () => { ngung(); setPha('chon'); };
+  const thoat = () => { ngung(); setChao(false); setPha('chon'); };
 
   const nut = 'min-h-[52px] px-5 rounded-xl font-extrabold text-lg cursor-pointer';
   if (loiTai) return <p className="rounded-xl bg-white border border-red-700 p-4 font-semibold">Chưa tải được đề nói. <button type="button" onClick={tai} className="ml-2 min-h-[44px] px-4 rounded-xl bg-[#1d4ed8] text-white cursor-pointer">Tải lại</button></p>;
@@ -98,6 +118,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   if (pha === 'chon') return (
     <section className="space-y-5 text-slate-900">
       <div><h2 className="text-2xl font-black text-[#10245c]">Kiểm tra nói, thang 20 điểm</h2><p className="text-slate-700">Giám khảo hỏi bằng tiếng Anh, em trả lời vào micro. Bài này chấm riêng, không cộng vào phần trăm chỉ tiêu, để em biết khả năng nói thật của mình.</p></div>
+      {KHOI[grade] && <div className="rounded-xl bg-white border border-[#cddcf6] p-4"><p><b>Phase 1.</b> {KHOI[grade][0]}</p><p><b>Phase 2.</b> {KHOI[grade][1]}</p><p className="mt-1"><b>Yêu cầu lớp {grade}:</b> {KHOI[grade][2]}</p></div>}
       {!coMay && <p className="rounded-xl border-2 border-amber-500 bg-amber-50 px-4 py-3 text-amber-950"><b>Trình duyệt này không nhận được giọng nói.</b> Em mở dekiemtraso.com bằng Chrome, Edge hoặc Safari để làm bài.</p>}
       <div className="flex gap-2" role="group" aria-label="Học kì">{([1, 2] as const).map(h => <button key={h} type="button" aria-pressed={hk === h} onClick={() => { setHk(h); setSo(0); }} className={`min-h-[46px] flex-1 rounded-xl border-2 font-bold cursor-pointer ${hk === h ? 'bg-[#1d4ed8] border-[#1d4ed8] text-white' : 'bg-white border-slate-300'}`}>Học kì {h === 1 ? 'I' : 'II'}</button>)}</div>
       <ul className="space-y-2" aria-label="Chọn đề">{ds.map((d, k) => { const l = bai.filter(b => b.testTitle.startsWith(tenBaiNoi(grade, hk, k + 1) + ':')), cao = l.length ? Math.max(...l.map(b => Number(b.score) * 2)) : null; return (
@@ -112,8 +133,8 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
 
   if (pha === 'ket' && kq) return (
     <section className="space-y-5 text-slate-900" role="status">
-      <div className="rounded-2xl border-2 border-[#be185d] bg-white p-5 text-center"><p className="font-bold">{luyen ? 'Kết quả luyện, không lưu điểm' : tenBaiNoi(grade, hk, so + 1).replace(DAU + ' ', '')}</p><p className="text-6xl font-black text-[#be185d] tabular-nums">{vn(kq.tong)}<span className="text-3xl">/20</span></p><p className="text-xl font-extrabold">{kq.muc}</p></div>
-      <ul className="grid sm:grid-cols-2 gap-2">{kq.tieuChi.map(t => <li key={t.ten} className="rounded-xl bg-white border border-[#cddcf6] p-3"><p className="flex justify-between"><b>{t.ten}</b><b className="tabular-nums">{vn(t.diem)}/5</b></p><span className="block h-2 my-1.5 rounded-full bg-slate-200 overflow-hidden"><span className="block h-full" style={{ width: `${t.diem * 20}%`, background: t.diem >= 4 ? '#047857' : t.diem >= 2 ? '#d97706' : '#b91c1c' }} /></span><p className="text-slate-700">{t.nhanXet}</p></li>)}</ul>
+      <div className="rounded-2xl border-2 border-[#be185d] bg-white p-5 text-center"><p className="font-bold">{luyen ? 'Kết quả luyện, không lưu điểm' : tenBaiNoi(grade, hk, so + 1).replace(DAU + ' ', '')}</p><p className="text-6xl font-black text-[#be185d] tabular-nums">{vn(kq.tong)}<span className="text-3xl">/20</span></p><p className="text-xl font-extrabold">{kq.muc}</p><p className="mt-2">Tính theo thang 2 điểm của bài cuối kì: <b className="tabular-nums">{vn(kq.tieuChi.reduce((a, t) => a + diemPhuLuc(t.diem), 0))}/2 điểm</b></p></div>
+      <ul className="grid sm:grid-cols-2 gap-2">{kq.tieuChi.map(t => <li key={t.ten} className="rounded-xl bg-white border border-[#cddcf6] p-3"><p className="flex justify-between"><b>{t.ten}</b><b className="tabular-nums">{vn(t.diem)}/5 <span className="font-normal text-slate-600">({vn(diemPhuLuc(t.diem))})</span></b></p><span className="block h-2 my-1.5 rounded-full bg-slate-200 overflow-hidden"><span className="block h-full" style={{ width: `${t.diem * 20}%`, background: t.diem >= 4 ? '#047857' : t.diem >= 2 ? '#d97706' : '#b91c1c' }} /></span><p className="text-slate-700">{t.nhanXet}</p></li>)}</ul>
       <div><h3 className="text-xl font-extrabold text-[#10245c] mb-2">Xem lại từng câu</h3><ol className="space-y-2">{de.q.map((q, j) => <li key={j} className={`rounded-xl bg-white border-l-8 border p-3 ${kq.cau[j].dat >= 0.7 ? 'border-l-emerald-700' : kq.cau[j].dat >= 0.35 ? 'border-l-amber-500' : 'border-l-red-700'}`}><p className="font-bold" lang="en">{q.s}</p><p><span className="text-slate-600">Em nói: </span><span lang="en">{tl[j]?.nghe || '(chưa trả lời)'}</span></p>{tl[j]?.goiY && <p className="text-amber-800">Câu này em cần gợi ý.</p>}{kq.cau[j].loi.map(l => <p key={l} className="text-red-800">{l}.</p>)}<p><span className="text-slate-600">Tham khảo: </span><span lang="en">{q.m}</span> <button type="button" onClick={() => { const p = ++phien.current; doc(q.m, p); }} aria-label="Nghe câu tham khảo" className="align-middle w-11 h-11 inline-grid place-items-center text-[#1d4ed8] cursor-pointer"><Volume2 className="w-5 h-5" /></button></p></li>)}</ol></div>
       <div className="flex gap-2"><button type="button" onClick={thoat} className={`${nut} flex-1 bg-[#1d4ed8] text-white`}>Chọn đề khác</button><button type="button" onClick={() => chay()} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d] bg-white`}>Làm lại đề này</button></div>
     </section>
@@ -123,16 +144,16 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   return (
     <PhongLamBai mo phongTo ten={luyen ? 'Luyện nói' : 'Kiểm tra nói'} daLam={[Object.keys(tl).length, de.q.length]} hoi={luyen ? null : 'Em đang thi nói. Thoát thì bài này không được tính điểm.'} onThoat={thoat} dau={i}>
     <section className="space-y-4 text-slate-900">
-      <div className="flex items-center justify-between gap-3"><button type="button" onClick={thoat} className="an-lam-bai inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#1d4ed8] cursor-pointer"><ArrowLeft className="w-5 h-5" /> Dừng bài</button><b>{luyen ? 'Luyện' : 'Thi'}: câu {i + 1}/{de.q.length}</b></div>
+      <div className="flex items-center justify-between gap-3"><button type="button" onClick={thoat} className="an-lam-bai inline-flex items-center gap-1.5 min-h-[44px] font-bold text-[#1d4ed8] cursor-pointer"><ArrowLeft className="w-5 h-5" /> Dừng bài</button><b>{chao ? 'Opening: chào hỏi, không tính điểm' : `${luyen ? 'Luyện' : 'Thi'}: câu ${i + 1}/${de.q.length}`}</b></div>
       <div className="flex gap-1">{de.q.map((_, j) => <span key={j} className="h-2 flex-1 rounded-full" style={{ background: tl[j] ? '#be185d' : j === i ? '#f9a8d4' : '#dbe4ee' }} />)}</div>
-      <div className="grid lg:grid-cols-2 gap-4 items-start">
-        <div className="rounded-2xl bg-white border border-[#cddcf6] overflow-hidden">
+      <div className={chao ? 'max-w-[520px] mx-auto' : 'grid lg:grid-cols-2 gap-4 items-start'}>
+        {!chao && <div className="rounded-2xl bg-white border border-[#cddcf6] overflow-hidden">
           <p className="bg-[#10245c] text-white font-bold px-4 py-2" lang="en">{p1 ? 'Phase 1' : 'Phase 2'}: {p1 ? de.t1 : de.t2}</p>
           {anh && <img src={`/kiem-tra-noi/${anh}`} alt="Tranh của đề nói" className="w-full max-h-[46vh] object-contain bg-slate-50" />}
           {(the.length > 0 || (p1 && de.c1)) && <div className="px-4 py-3" lang="en">{p1 && de.c1 && <p className="font-bold">{de.c1.replace(/^Topic Card:\s*/, '')}</p>}<ul className="list-disc pl-5">{the.map(x => <li key={x}>{x}</li>)}</ul></div>}
-        </div>
+        </div>}
         <div className="rounded-2xl bg-white border-2 border-[#be185d] p-4 text-center space-y-3">
-          <p className="text-xl font-extrabold leading-snug" lang="en">{pha === 'mo' ? 'Hello. Are you ready?' : goi || c.s}</p>
+          <p className="text-xl font-extrabold leading-snug" lang="en">{goi || c.s}</p>
           <div className={`w-24 h-24 rounded-full mx-auto grid place-items-center text-white ${pha === 'nghe' ? 'bg-red-600 ring-8 ring-red-200' : 'bg-slate-400'}`}>{pha === 'nghe' ? <Mic className="w-11 h-11" /> : <Volume2 className="w-11 h-11" />}</div>
           <p className="font-bold" role="status">{pha === 'nghe' ? `Em trả lời đi, còn ${dem} giây` : pha === 'chuanBi' ? `Em chuẩn bị trong ${dem} giây` : pha === 'cho' ? 'Đang tạm dừng' : 'Giám khảo đang hỏi, em lắng nghe'}</p>
           {(pha === 'nghe' || pha === 'cho') && <p className="min-h-[3em] rounded-xl bg-[#f5f8ff] p-3" lang="en">{tam || '…'}</p>}
@@ -143,7 +164,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
             : <div className="space-y-3">
                 <p className="font-bold" style={{ color: datYeuCau(de, c, tl[i]?.nghe || '', grade) >= 0.7 ? '#047857' : '#b45309' }}>{datYeuCau(de, c, tl[i]?.nghe || '', grade) >= 0.7 ? 'Em trả lời đúng ý rồi.' : 'Em nói thêm cho đủ ý nhé.'}</p>
                 <p className="text-left rounded-xl border border-emerald-700 bg-emerald-50 p-3"><b>Câu mẫu: </b><span lang="en">{c.m}</span></p>
-                <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { const p = ++phien.current; doc(c.m, p); }} className={`${nut} flex-1 border-2 border-[#1d4ed8] text-[#1d4ed8]`}>Nghe mẫu</button><button type="button" onClick={() => chay(i, tl.slice(0, i))} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d]`}>Nói lại</button><button type="button" onClick={() => (i < de.q.length - 1 ? chay(i + 1, tl) : (ngung(), xongBai(tl)))} className={`${nut} w-full bg-[#047857] text-white`}>{i < de.q.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả'}</button></div>
+                <div className="flex flex-wrap gap-2"><button type="button" onClick={() => { const p = ++phien.current; doc(docMau(c.m), p); }} className={`${nut} flex-1 border-2 border-[#1d4ed8] text-[#1d4ed8]`}>Nghe mẫu</button><button type="button" onClick={() => chay(i, tl.slice(0, i))} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d]`}>Nói lại</button><button type="button" onClick={() => (i < de.q.length - 1 ? chay(i + 1, tl) : (ngung(), xongBai(tl)))} className={`${nut} w-full bg-[#047857] text-white`}>{i < de.q.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả'}</button></div>
               </div>)}
         </div>
       </div>
