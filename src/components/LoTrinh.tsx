@@ -184,7 +184,7 @@ export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, 
 
       {onDeCuong && ky === 'ck1' && (
         <button type="button" onClick={onDeCuong} className="w-full min-h-[64px] rounded-xl bg-white border-2 border-[#1d4ed8] px-4 py-3 flex items-center gap-3 text-left cursor-pointer">
-          <span className="min-w-0 flex-1"><b className="block text-lg text-[#10245c]">Đề cương ôn cuối học kì 1</b><span className="block text-slate-700">Kiến thức, 134 câu bài tập máy chấm, đề viết. Tải được Word, PDF.</span></span>
+          <span className="min-w-0 flex-1"><b className="block text-lg text-[#10245c]">Đề cương ôn cuối học kì 1</b><span className="block text-slate-700">Lý thuyết từng Unit, 318 câu máy chấm, đề viết, bài nói. Tải được Word, PDF.</span></span>
         </button>
       )}
       <button type="button" onClick={onNoi} className="w-full min-h-[64px] rounded-xl bg-white border-2 border-[#be185d] px-4 py-3 flex items-center gap-3 text-left cursor-pointer">
