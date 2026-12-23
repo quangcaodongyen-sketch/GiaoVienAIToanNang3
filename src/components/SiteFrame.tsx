@@ -8,11 +8,12 @@ interface HeaderProps {
   isAdmin: boolean;
   onHome: () => void;
   onStudents: () => void;
+  onTeachers: () => void;
   onLogin: () => void;
   onAdmin: () => void;
 }
 
-export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStudents, onLogin, onAdmin }) => {
+export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStudents, onTeachers, onLogin, onAdmin }) => {
   return (
     <header className="dai-navy sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-2 sm:gap-6">
@@ -21,8 +22,8 @@ export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStu
           <span className="hidden sm:block font-extrabold text-lg text-white">Giáo Viên AI</span>
         </button>
         <nav className="flex items-center gap-1" aria-label="Khu vực">
-          <button type="button" onClick={onHome} aria-current={area === 'teacher' ? 'page' : undefined} className="tab-dau">Giáo viên</button>
           <button type="button" onClick={onStudents} aria-current={area === 'student' ? 'page' : undefined} className="tab-dau">Học sinh</button>
+          <button type="button" onClick={onTeachers} aria-current={area === 'teacher' ? 'page' : undefined} className="tab-dau">Giáo viên</button>
           {isAdmin && <button type="button" onClick={onAdmin} aria-current={area === 'admin' ? 'page' : undefined} className="tab-dau">Quản trị</button>}
         </nav>
         {area !== 'student' && !isAdmin && (

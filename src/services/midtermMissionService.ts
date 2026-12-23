@@ -219,6 +219,9 @@ export class MidtermMissionService {
     accuracyPercent: number,
     details?: { score?: number; totalQuestions?: number; note?: string }
   ): { state: MidtermMissionState; passedQuality: boolean; message: string } {
+    // Báo cho lộ trình học tập biết em vừa làm xong một lượt từ vựng (mọi Unit)
+    try { window.dispatchEvent(new CustomEvent('gvai_tu_vung_xong', { detail: { studentId, grade, unitNumber, modeId, accuracyPercent, total: details?.totalQuestions || 0 } })); } catch { /* bỏ qua */ }
+
     const state = this.getMissionState(studentId, studentName, className, grade);
     
     // Chỉ áp dụng cho Unit 1, 2, 3 của nhiệm vụ GK1

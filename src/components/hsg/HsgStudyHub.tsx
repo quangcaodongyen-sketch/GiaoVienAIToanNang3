@@ -8,7 +8,7 @@ import { HsgPractice } from './HsgPractice';
 import { StudyArcade } from './StudyArcade';
 import { hsgProgressService } from '../../services/hsgProgressService';
 import { studentGradebookService, type StudentSubmission } from '../../services/studentGradebookService';
-import { HSG_DIEM_DAT, loTrinhHsg } from '../../services/loTrinh';
+import { loTrinhHsg } from '../../services/loTrinh';
 import './hsg.css';
 
 /**
@@ -133,6 +133,7 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
     );
   }
 
+  const hs = studentId ? studentGradebookService.getStudents().find(s => s.id === studentId) : undefined;
   const tab = tabOf(bai);
   const [unitKey, setNo] = bai.split('~');
   const kind = unitKey.slice(0, 2) as Kind;
@@ -147,7 +148,7 @@ export const HsgStudyHub: React.FC<HsgStudyHubProps> = ({ studentId, isTeacher =
     else if (unit && setNo !== undefined && unit.s[+setNo]) {
       body = <HsgPractice key={bai} file={`${DIR[kind]}/${unit.id}.json`} unitId={unitKey} unitTitle={unitName(kind, unit)} setIndex={+setNo} progress={progress} onBack={() => open(unitKey)} onResult={record('hsg_practice')} />;
     } else if (unit) body = <UnitView kind={kind} unit={unit} progress={progress} isTeacher={isTeacher} open={open} />;
-    else if (tab === 'lo-trinh') body = <Plan index={index} progress={progress} submissions={studentId ? studentGradebookService.getSubmissions({ studentId }) : []} open={open} />;
+    else if (tab === 'lo-trinh') body = <Plan index={index} progress={progress} submissions={studentId ? studentGradebookService.getSubmissions({ studentId }) : []} mucId={hs?.targetLevel} khoi={hs?.grade} open={open} />;
     else if (tab === 'de-cuong') body = <Outline files={index.decuong} />;
     else if (tab === 'chuyen-de') body = <Units index={index} progress={progress} open={open} />;
     else if (tab === 'word-form') body = <UnitList title="Word form" note="Ba bộ từ dễ đến khó. Gõ dạng đúng của từ in hoa, bấm Enter để kiểm tra." kind="wf" units={index.wf} progress={progress} open={open} />;
@@ -193,16 +194,16 @@ const unitTotals = (k: Kind, u: HsgUnit, p: HsgProgress) => {
 };
 
 /* ---------- Lộ trình ---------- */
-const Plan: React.FC<{ index: HsgIndex; progress: HsgProgress; submissions: StudentSubmission[]; open: (v: string) => void }> = ({ index, progress, submissions, open }) => {
+const Plan: React.FC<{ index: HsgIndex; progress: HsgProgress; submissions: StudentSubmission[]; mucId?: number; khoi?: number; open: (v: string) => void }> = ({ index, progress, submissions, mucId, khoi, open }) => {
   const units = (id: string) => index[id.slice(0, 2) as Kind].find(u => u.id === id.slice(3))!;
-  const lt = loTrinhHsg(index, progress, submissions);
+  const lt = loTrinhHsg(index, progress, submissions, mucId, khoi);
   const next = lt.tiep?.w.w;
   return (
     <section>
       <div className="rounded-2xl bg-white border border-[#cddcf6] p-4 sm:p-5">
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#10245c]">Mỗi tuần học một phần, làm hai đề</h2>
-        <p className="mt-1 text-base sm:text-lg max-w-[70ch]">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Mục tiêu mỗi tuần là 100%: làm từ 80% số câu mỗi bài tập và đạt từ {HSG_DIEM_DAT} điểm mỗi đề. Đề dưới {HSG_DIEM_DAT} điểm chỉ được tính một nửa.</p>
-        <p className="mt-2 text-lg font-extrabold text-[#1d4ed8]">Cả lộ trình: {lt.phanTram}% ({lt.xong}/{index.plan.length} tuần đạt chỉ tiêu)</p><Bar v={lt.phanTram} max={100} />
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#10245c]">{khoi === 6 || khoi === 7 ? 'Mỗi tuần học một chuyên đề' : 'Mỗi tuần học một phần, làm hai đề'}</h2>
+        <p className="mt-1 text-base sm:text-lg max-w-[70ch]">Đọc lý thuyết, làm bài tập, rồi làm đề có bấm giờ. Mục tiêu mỗi tuần là 100%: làm từ 80% số câu mỗi bài tập và đạt từ {vn(lt.dat)} điểm mỗi đề. Đề dưới {vn(lt.dat)} điểm chỉ được tính một nửa.</p>
+        <p className="mt-2 text-lg font-extrabold text-[#1d4ed8]">Cả lộ trình: {lt.phanTram}% ({lt.xong}/{lt.tuan.length} tuần đạt chỉ tiêu)</p><Bar v={lt.phanTram} max={100} />
       </div>
       <ol className="mt-4 space-y-3">
         {lt.tuan.map(({ w, phanTram, de }) => {

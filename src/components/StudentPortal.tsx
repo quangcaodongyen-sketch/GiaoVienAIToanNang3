@@ -70,6 +70,11 @@ import { BRAND } from '../config/brand';
 
 import { OnlineExamPortal } from './OnlineExamPortal';
 import { StudentLmsOverview } from './StudentLmsOverview';
+import { BangChonLoTrinh, ChonLoTrinh, TEN_CT, type ChuongTrinh } from './ChonLoTrinh';
+import { LyThuyet } from './LyThuyet';
+import { LuyenNoi } from './LuyenNoi';
+import { KiemTraNoi } from './KiemTraNoi';
+import { DAU_TU_VUNG, mucCua, type BuocId, type MucId } from '../services/loTrinh';
 import { StudentStudyReminder } from './StudentStudyReminder';
 import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
 
@@ -348,8 +353,8 @@ export interface StudentPortalProps {
 
 
 
-const LEARN_TABS = ['vocab', 'sgk', 'decuong_e6', 'decuong_e7', 'decuong_e8', 'decuong_e9', 'missions', 'luyen_anh', 'dau_truong'];
-const TEST_TABS = ['exam', 'quiz', 'quiz15m'];
+const LEARN_TABS = ['ly_thuyet', 'luyen_noi', 'vocab', 'sgk', 'decuong_e6', 'decuong_e7', 'decuong_e8', 'decuong_e9', 'missions', 'luyen_anh', 'dau_truong'];
+const TEST_TABS = ['kt_noi', 'exam', 'quiz', 'quiz15m'];
 
 export const StudentPortal: React.FC<StudentPortalProps> = ({
 
@@ -375,10 +380,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   });
   const activeDeviceMode = deviceLayoutMode || localDeviceMode;
   const isMobileLayout = activeDeviceMode === 'mobile';
-  const setTrack = (studyTrack: 'standard' | 'hsg') => {
-    if (!currentStudent || currentStudent.studyTrack === studyTrack) return;
-    studentGradebookService.updateStudent(currentStudent.id, { studyTrack });
-    setCurrentStudent({ ...currentStudent, studyTrack });
+  // Chương trình em đăng ký và chỉ tiêu điểm. Đăng ký gì học nấy: chỉ đổi được ở bảng chọn, không tự đổi khi bấm mục khác.
+  const [moChonLoTrinh, setMoChonLoTrinh] = useState(false);
+  const luuLoTrinh = (studyTrack: ChuongTrinh, targetLevel: number) => {
+    if (!currentStudent) return;
+    const moi = { studyTrack, targetLevel, targetAt: Date.now() };
+    studentGradebookService.updateStudent(currentStudent.id, moi);
+    const next = { ...currentStudent, ...moi };
+    setCurrentStudent(next);
+    saveStudentToDevice(next);
+    setMoChonLoTrinh(false);
+    if (studyTrack !== (currentStudent.studyTrack || 'standard')) setActiveTab('dashboard');
+    window.scrollTo({ top: 0 });
   };
 
   const handleSelectDeviceMode = (mode: 'desktop' | 'mobile') => {
@@ -969,6 +982,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   const [anonTrack, setAnonTrack] = useState<'standard' | 'hsg'>(() =>
     requestedTab === 'hsg' ? 'hsg' : 'standard'
   );
+  const [anonMuc, setAnonMuc] = useState<MucId | 0>(0);
   const [anonGrade, setAnonGrade] = useState<number>(8);
   const [anonClassName, setAnonClassName] = useState<string>('8A1');
   const [anonNickname, setAnonNickname] = useState<string>('');
@@ -1072,6 +1086,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     const cleanPass = anonPin.trim();
     const cleanPhone = anonPhone.trim();
 
+    if (!anonMuc) {
+      setAnonError('Em chọn chỉ tiêu điểm muốn đạt trước nhé.');
+      return;
+    }
     if (cleanName.length < 2) {
       setAnonError('Vui lòng nhập đầy đủ Họ và tên học sinh!');
       return;
@@ -1111,6 +1129,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         return;
       }
 
+      studentGradebookService.updateStudent(res.student.id, { studyTrack: anonTrack, targetLevel: anonMuc, targetAt: Date.now() });
+      res.student = studentGradebookService.getStudents().find(s => s.id === res.student!.id) || res.student;
       if (anonTrack === 'hsg') {
         await hsgRegistrationService.submitRegistration({
           student: res.student,
@@ -1121,15 +1141,14 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           phone: cleanPhone,
           goalNote: 'Đăng ký lộ trình Bồi dưỡng HSG (6-9)'
         });
-        setActiveTab('hsg');
-      } else {
-        setActiveTab('dashboard');
       }
+      setActiveTab('dashboard');
 
       setCurrentStudent(res.student);
       saveStudentToDevice(res.student);
       setShowAuthModal(false);
       triggerWelcomeModal(res.student, false, 0, 0, true);
+      window.scrollTo({ top: 0 });
     } finally {
       setIsAuthBusy(false);
     }
@@ -1148,10 +1167,9 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       setCurrentStudent(res.student);
       saveStudentToDevice(res.student);
       setShowAuthModal(false);
-      if (res.student.studyTrack === 'hsg') {
-        setActiveTab('hsg');
-      }
+      setActiveTab('dashboard');
       triggerWelcomeModal(res.student, true, 0, 0, false);
+      window.scrollTo({ top: 0 });
     } finally {
       setIsAuthBusy(false);
     }
@@ -3092,7 +3110,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh' | 'dau_truong'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'ly_thuyet' | 'luyen_noi' | 'kt_noi' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh' | 'dau_truong'>(() => {
 
     try {
 
@@ -3175,6 +3193,41 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       setActiveTab('vocab');
     }
   }, [requestedTab, requestedTabSeq]);
+
+  const hocHsg = currentStudent?.studyTrack === 'hsg';
+  // Mở đúng bài của lộ trình
+  const moBuoc = (b: BuocId, unit: number) => {
+    setVocabTargetUnit(unit);
+    if (b === 'nghe' || b === 'bai15') { try { sessionStorage.setItem('gvai_q15_unit', String(unit)); } catch {} setActiveTab('quiz15m'); }
+    else setActiveTab(b === 'lyThuyet' ? 'ly_thuyet' : b === 'tuVung' ? 'vocab' : b === 'noi' ? 'luyen_noi' : 'sgk');
+    window.scrollTo({ top: 0 });
+  };
+  // Đăng ký chương trình nào chỉ học chương trình đó, kể cả khi mở bằng đường dẫn cũ
+  useEffect(() => {
+    if (!currentStudent || isAdminUnlocked || systemMaintenanceService.isSessionAuthenticated()) return;
+    const sai = hocHsg ? [...LEARN_TABS, ...TEST_TABS, 'downloads'].includes(activeTab) : activeTab === 'hsg';
+    if (!sai) return;
+    if (activeTab !== 'dashboard') setInviteSuccessNotification(hocHsg ? 'Em đang học Ôn thi HSG nên web đưa em về lộ trình HSG.' : 'Em đang học Phổ thông nên web đưa em về lộ trình của mình.');
+    setActiveTab('dashboard');
+    try { window.history.replaceState(null, '', '/hocsinh'); } catch {}
+  }, [currentStudent?.id, hocHsg, activeTab, isAdminUnlocked]);
+  // Làm xong một lượt từ vựng: lưu vào sổ điểm nếu cao hơn lần trước, để lộ trình tính phần trăm và thầy xem được
+  useEffect(() => {
+    const onXong = (e: Event) => {
+      const d = (e as CustomEvent).detail as { studentId: string; grade: number; unitNumber: number; accuracyPercent: number; total: number };
+      if (!currentStudent || d.studentId !== currentStudent.id || d.grade !== currentStudent.grade || d.total < 5) return;
+      const score = Math.round(d.accuracyPercent) / 10;
+      const cu = studentGradebookService.getSubmissions({ studentId: d.studentId, unitNumber: d.unitNumber }).filter(s => s.testTitle?.startsWith(DAU_TU_VUNG));
+      if (cu.some(s => Number(s.score) >= score)) return;
+      studentGradebookService.recordSubmission({
+        studentId: currentStudent.id, studentCode: currentStudent.studentCode, studentName: currentStudent.name, classId: currentStudent.classId, className: currentStudent.className,
+        grade: d.grade, testType: 'sgk_exercise', unitNumber: d.unitNumber, unitTitle: `Unit ${d.unitNumber}`, testTitle: `${DAU_TU_VUNG}${d.unitNumber}`,
+        score, correctCount: Math.round((d.accuracyPercent / 100) * d.total), totalQuestions: d.total, timeSpentSeconds: 180,
+      });
+    };
+    window.addEventListener('gvai_tu_vung_xong', onXong);
+    return () => window.removeEventListener('gvai_tu_vung_xong', onXong);
+  }, [currentStudent]);
 
   useEffect(() => {
     const syncHsg = () => {
@@ -3427,10 +3480,10 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             
             
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Vào góc học tập
+              Học Tiếng Anh theo lộ trình
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Tiếng Anh lớp 6 đến 9, miễn phí
+              Lớp 6 đến 9, miễn phí. Em chọn chương trình và mức điểm muốn đạt, web chỉ việc cần làm mỗi ngày.
             </p>
 {onOpenQuiz15m && (
               <button type="button" onClick={onOpenQuiz15m} className="min-h-[36px] text-[15px] font-semibold text-[#0f4c81] underline underline-offset-4 cursor-pointer">
@@ -3513,34 +3566,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
           {authMode === 'register' ? (
             <form onSubmit={handleAnonRegisterSubmit} autoComplete="off" className="space-y-3">
-              {/* Chọn lộ trình gọn 2 nút */}
-              <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1">Chương trình học</label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAnonTrack('standard')}
-                    className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black border transition cursor-pointer ${
-                      anonTrack === 'standard'
-                        ? 'bg-sky-400 text-slate-950 border-sky-200 shadow'
-                        : 'bg-white text-slate-600 border-sky-200 hover:bg-sky-100'
-                    }`}
-                  >
-                    Phổ thông
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAnonTrack('hsg')}
-                    className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black border transition cursor-pointer ${
-                      anonTrack === 'hsg'
-                        ? 'bg-sky-400 text-slate-950 border-sky-200 shadow'
-                        : 'bg-white text-slate-600 border-sky-200 hover:bg-sky-100'
-                    }`}
-                  >
-                    Ôn thi HSG
-                  </button>
-                </div>
-              </div>
+              {/* Chương trình và chỉ tiêu điểm */}
+              <ChonLoTrinh track={anonTrack} muc={anonMuc} onTrack={setAnonTrack} onMuc={setAnonMuc} />
 
               {/* Hàng 1: Họ tên + Khối/Lớp */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3804,10 +3831,11 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-4 text-[15px]">
           <p className="min-w-0 text-slate-600">
-            <b className="text-slate-900">{currentStudent.name}</b>, lớp {currentStudent.className}
+            <b className="text-slate-900">{currentStudent.name}</b>, lớp {currentStudent.className}, {TEN_CT[hocHsg ? 'hsg' : 'standard']}
             <span className="whitespace-nowrap">, {(currentStudent.totalMeritPoints || 0).toLocaleString('vi-VN')} điểm</span>
           </p>
           <div className="flex gap-4">
+            <button type="button" onClick={() => setMoChonLoTrinh(true)} className="min-h-[40px] font-semibold text-[#0f4c81] hover:underline cursor-pointer">Đổi chương trình</button>
             <button type="button" onClick={openProfileModal} className="min-h-[40px] font-semibold text-[#0f4c81] hover:underline cursor-pointer">Tài khoản</button>
             <button type="button" onClick={handleSwitchOtherStudent} className="min-h-[40px] text-slate-600 hover:underline cursor-pointer">Đăng xuất</button>
           </div>
@@ -3822,18 +3850,19 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           <div className={`grid gap-4 items-start ${isMobileLayout ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-12'}`}>
             <aside className={isMobileLayout ? '' : 'lg:col-span-3 xl:col-span-2 lg:sticky lg:top-20'}>
               <nav aria-label="Mục học" className={isMobileLayout ? 'grid grid-cols-4 gap-2' : 'grid grid-cols-4 gap-2 lg:flex lg:flex-col'}>
-                {([
-                  ['Trang chủ', LayoutDashboard, ['dashboard'], () => setActiveTab('dashboard'), '#1d4ed8'],
+                {(([
+                  ['Lộ trình', LayoutDashboard, ['dashboard'], () => setActiveTab('dashboard'), '#1d4ed8'],
                   ['Học bài', BookOpen, LEARN_TABS, () => {
-                    if (!LEARN_TABS.includes(activeTab)) setActiveTab('vocab');
-                    setTrack('standard');
+                    if (!LEARN_TABS.includes(activeTab)) setActiveTab('ly_thuyet');
                   }, '#0f766e'],
                   ['Kiểm tra', Award, TEST_TABS, () => { if (!TEST_TABS.includes(activeTab)) setActiveTab('exam'); }, '#c2410c'],
-                  ['Ôn thi HSG', Trophy, ['hsg'], () => { setActiveTab('hsg'); setTrack('hsg'); }, '#b91c1c'],
+                  ['Ôn thi HSG', Trophy, ['hsg'], () => setActiveTab('hsg'), '#b91c1c'],
                   ['Kết quả', BarChart3, ['teams', 'leaderboard', 'tracking'], () => { setActiveTab('leaderboard'); setCompetitionSubTab('all'); }, '#6d28d9'],
                   ['Tài liệu', Download, ['downloads'], () => setActiveTab('downloads'), '#047857'],
                   ['Hỏi thầy', MessageSquare, ['forum', 'messages'], () => setActiveTab('forum'), '#be185d'],
-                ] as [string, React.ElementType, string[], () => void, string][]).map(([label, Icon, tabs, go, mau]) => {
+                ] as [string, React.ElementType, string[], () => void, string][])
+                  // Học Phổ thông không thấy khu HSG, Ôn thi HSG không thấy bài phổ thông. Thầy (Admin) thấy hết.
+                  .filter(([label]) => !currentStudent || (hocHsg ? !['Học bài', 'Kiểm tra', 'Tài liệu'].includes(label) : label !== 'Ôn thi HSG'))).map(([label, Icon, tabs, go, mau]) => {
                   const on = tabs.includes(activeTab);
                   return (
                     <button
@@ -3858,12 +3887,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 <StudentLmsOverview
                   student={currentStudent}
                   submissions={currentStudent ? studentGradebookService.getSubmissions({ studentId: currentStudent.id }) : []}
-                  onGoVocab={() => { setActiveTab('vocab'); setTrack('standard'); }}
-                  onGoDecuong={() => { setActiveTab(`decuong_e${currentStudent?.grade || 8}` as any); setTrack('standard'); }}
+                  onBuoc={moBuoc}
+                  onNoi={() => { setActiveTab('kt_noi'); window.scrollTo({ top: 0 }); }}
                   onGoExam={() => setActiveTab('exam')}
-                  onGoUnitTest={(unit) => { try { sessionStorage.setItem('gvai_q15_unit', String(unit)); } catch {} setActiveTab('quiz15m'); window.scrollTo({ top: 0 }); }}
-                  onGoGames={() => setActiveTab('dau_truong')}
-                  onGoHsg={() => { setActiveTab('hsg'); setTrack('hsg'); }}
+                  onGoHsg={(bai) => { try { window.history.replaceState(null, '', `/hocsinh?tab=hsg&bai=${encodeURIComponent(bai)}`); } catch {} setActiveTab('hsg'); window.scrollTo({ top: 0 }); }}
+                  onDoiLoTrinh={() => setMoChonLoTrinh(true)}
+                  onNang={(muc) => luuLoTrinh(currentStudent?.studyTrack || 'standard', muc)}
                   onGoResults={() => { setActiveTab('leaderboard'); setCompetitionSubTab('all'); }}
                 />
               )}
@@ -3873,15 +3902,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
         <div className="flex flex-wrap gap-2 mb-5">
           {(LEARN_TABS.includes(activeTab)
             ? [
+                ['ly_thuyet', 'Lý thuyết'],
                 ['vocab', 'Từ vựng'],
+                ['luyen_noi', 'Luyện nói'],
                 ['sgk', 'Bài tập SGK'],
                 ...[6, 7, 8, 9].filter(g => !currentStudent || currentStudent.grade === g).map(g => [`decuong_e${g}`, currentStudent ? 'Đề cương' : `Đề cương lớp ${g}`]),
-                ['luyen_anh', 'Luyện nghe, nói'],
+                ['luyen_anh', 'Thẻ nhớ, chính tả'],
                 ['dau_truong', 'Trò chơi'],
               ]
             : [
                 ['exam', 'Giữa kì, cuối kì'],
                 ['quiz15m', '15 phút'],
+                ['kt_noi', 'Nói (20 điểm)'],
                 ['quiz', 'Theo từng Unit'],
               ]
           ).map(([id, label], k) => (
@@ -3956,6 +3988,37 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
       {/* ==================== PHÂN HỆ 1: HỌC TỪ VỰNG TIẾNG ANH 6 - 12 ==================== */}
 
       {/* ==================== PHÂN HỆ 1: TỔNG HỢP HỌC TỪ VỰNG SIÊU TRÍ NHỚ (TỰ ĐỘNG KHÓA ĐÚNG KHỐI LỚP) ==================== */}
+
+      {activeTab === 'ly_thuyet' && (
+        <LyThuyet
+          student={currentStudent}
+          grade={currentStudent?.grade || selectedGrade}
+          unit={vocabTargetUnit}
+          onUnit={setVocabTargetUnit}
+          onHome={() => { setActiveTab('dashboard'); window.scrollTo({ top: 0 }); }}
+          onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
+        />
+      )}
+
+      {activeTab === 'kt_noi' && (
+        <KiemTraNoi
+          key={currentStudent?.grade || selectedGrade}
+          student={currentStudent}
+          grade={currentStudent?.grade || selectedGrade}
+          onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
+        />
+      )}
+
+      {activeTab === 'luyen_noi' && (
+        <LuyenNoi
+          student={currentStudent}
+          grade={currentStudent?.grade || selectedGrade}
+          unit={vocabTargetUnit}
+          onUnit={setVocabTargetUnit}
+          onHome={() => { setActiveTab('dashboard'); window.scrollTo({ top: 0 }); }}
+          onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
+        />
+      )}
 
       {activeTab === 'vocab' && (
 
@@ -4368,11 +4431,6 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             <Ck1StudyGuidePanel grade={8} onGoToExam={() => setActiveTab('exam')} />
           )}
 
-          {!isAdminUnlocked && (
-            <p className="text-slate-600">
-              Đề và đề cương học sinh giỏi tải ở mục <button type="button" onClick={() => setActiveTab('hsg')} className="font-semibold text-[#0f4c81] underline underline-offset-4 cursor-pointer">Ôn thi HSG</button>, đề 15 phút tải ở mục <button type="button" onClick={() => setActiveTab('quiz15m')} className="font-semibold text-[#0f4c81] underline underline-offset-4 cursor-pointer">Kiểm tra</button>.
-            </p>
-          )}
 
           {/* Danh sách tệp tin */}
 
@@ -5223,29 +5281,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
 
             {authMode === 'register' ? (
               <form onSubmit={handleAnonRegisterSubmit} autoComplete="off" className="space-y-3 text-xs">
-                <div>
-                  <label className="block font-bold text-slate-900 mb-1">1. Lộ trình học tập:</label>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setAnonTrack('standard')}
-                      className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
-                        anonTrack === 'standard' ? 'bg-sky-400 text-slate-950 border-sky-200' : 'bg-white text-slate-600 border-sky-200'
-                      }`}
-                    >
-                      Ôn luyện Phổ thông
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAnonTrack('hsg')}
-                      className={`py-2 px-2 rounded-xl font-black border cursor-pointer ${
-                        anonTrack === 'hsg' ? 'bg-sky-400 text-slate-950 border-sky-200' : 'bg-white text-slate-600 border-sky-200'
-                      }`}
-                    >
-                      Ôn thi HSG (6-9)
-                    </button>
-                  </div>
-                </div>
+                <ChonLoTrinh track={anonTrack} muc={anonMuc} onTrack={setAnonTrack} onMuc={setAnonMuc} />
                 <div className="grid grid-cols-2 gap-2">
                   <div>
                     <label className="block font-bold text-slate-900 mb-1">2. Họ và tên (*):</label>
@@ -7233,6 +7269,18 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* CHỌN CHƯƠNG TRÌNH VÀ CHỈ TIÊU: tài khoản cũ chọn một lần, về sau đổi khi cần */}
+      {currentStudent && (moChonLoTrinh || (!currentStudent.targetLevel && !welcomeModalData?.isOpen)) && (
+        <BangChonLoTrinh
+          ten={currentStudent.name}
+          track={currentStudent.studyTrack}
+          muc={currentStudent.targetLevel}
+          batBuoc={!currentStudent.targetLevel}
+          onLuu={luuLoTrinh}
+          onDong={currentStudent.targetLevel ? () => setMoChonLoTrinh(false) : undefined}
+        />
       )}
 
       {/* MODAL TÙY CHỈNH TÀI KHOẢN HỌC SINH (ẢNH ĐẠI DIỆN, HỌ TÊN, LỚP, NGÀY SINH, ĐỔI MẬT KHẨU) */}

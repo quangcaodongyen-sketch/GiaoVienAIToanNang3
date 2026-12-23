@@ -939,7 +939,14 @@ export default async function handler(req, res) {
               if (incoming.avatar && !existing.avatar) existing.avatar = incoming.avatar;
             }
             if (incoming.studentCode && !existing.studentCode) existing.studentCode = incoming.studentCode;
-            if (incoming.studyTrack) existing.studyTrack = incoming.studyTrack;
+            // Chuong trinh va chi tieu diem: ban em chon sau cung duoc giu, may cu khong ghi de
+            if (incoming.studyTrack && Number(incoming.targetAt || 0) >= Number(existing.targetAt || 0)) {
+              existing.studyTrack = incoming.studyTrack;
+              if ([5, 6, 8, 9].includes(Number(incoming.targetLevel))) {
+                existing.targetLevel = Number(incoming.targetLevel);
+                existing.targetAt = Math.min(Number(incoming.targetAt || 0), Date.now());
+              }
+            }
             if (incoming.rosterVerified !== undefined) existing.rosterVerified = Boolean(incoming.rosterVerified);
             if (incoming.studyDaily) existing.studyDaily = mergeStudyDaily(existing.studyDaily, incoming.studyDaily);
             if (incoming.lastLoginDate && (!existing.lastLoginDate || incoming.lastLoginDate > existing.lastLoginDate)) {
@@ -1045,6 +1052,7 @@ export default async function handler(req, res) {
             totalMeritPoints: pts,
             isSelfRegistered: true
           };
+          if ([5, 6, 8, 9].includes(Number(s.targetLevel))) { c.targetLevel = Number(s.targetLevel); c.targetAt = Number(s.targetAt || 0); }
           if (s.username) c.username = s.username;
           if (s.password) c.password = s.password;
           if (s.recoverablePassword) c.recoverablePassword = s.recoverablePassword;

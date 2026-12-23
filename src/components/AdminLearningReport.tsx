@@ -1,3 +1,4 @@
+import { kyHienTai, mucCua, tinhLoTrinh } from '../services/loTrinh';
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Download, RefreshCw, Search } from 'lucide-react';
 import type { StudentProfile, StudentSubmission } from '../services/studentGradebookService';
@@ -49,6 +50,13 @@ const Bars: React.FC<{ data: { d: string; v: number }[]; unit: string }> = ({ da
       </div>
     </div>
   );
+};
+
+/** Chỉ tiêu em đăng ký và phần trăm đã đạt ở kì hiện tại. HSG tính trên máy của em nên ở đây chỉ hiện chỉ tiêu. */
+const chiTieu = (s: StudentProfile, subs: StudentSubmission[]) => {
+  if (!s.targetLevel) return 'chưa chọn chỉ tiêu';
+  const ten = `chỉ tiêu ${mucCua(s.targetLevel).ten}`;
+  return s.studyTrack === 'hsg' ? ten : `${ten}, đạt ${tinhLoTrinh(kyHienTai(), s, subs.filter(x => x.studentId === s.id), s.targetLevel).phanTram}%`;
 };
 
 export const AdminLearningReport: React.FC<Props> = ({ students, submissions, loading, onRefresh }) => {
@@ -107,8 +115,8 @@ export const AdminLearningReport: React.FC<Props> = ({ students, submissions, lo
 
   const exportCsv = () => {
     const c = (v: unknown) => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
-    const head = ['STT', 'Họ và tên', 'Lớp', 'Mã HS', 'Lộ trình', 'Vào học gần nhất', 'Phút học hôm nay', `Phút học ${label}`, `Số ngày học ${label}`, 'Tổng phút học', `Số bài ${label}`, 'Điểm trung bình', 'Điểm cao nhất', 'Ghi chú'];
-    const body = table.map((r, i) => [i + 1, r.name, r.cls, r.s.studentCode, r.s.studyTrack === 'hsg' ? 'HSG' : 'Phổ thông', r.last ? new Date(r.last).toLocaleString('vi-VN') : '', r.today, r.mins, r.days, r.total, r.subs, r.avg === null ? '' : vn(r.avg), r.best === null ? '' : vn(r.best), r.flag]);
+    const head = ['STT', 'Họ và tên', 'Lớp', 'Mã HS', 'Lộ trình', 'Chỉ tiêu và tiến độ', 'Vào học gần nhất', 'Phút học hôm nay', `Phút học ${label}`, `Số ngày học ${label}`, 'Tổng phút học', `Số bài ${label}`, 'Điểm trung bình', 'Điểm cao nhất', 'Ghi chú'];
+    const body = table.map((r, i) => [i + 1, r.name, r.cls, r.s.studentCode, r.s.studyTrack === 'hsg' ? 'HSG' : 'Phổ thông', chiTieu(r.s, submissions), r.last ? new Date(r.last).toLocaleString('vi-VN') : '', r.today, r.mins, r.days, r.total, r.subs, r.avg === null ? '' : vn(r.avg), r.best === null ? '' : vn(r.best), r.flag]);
     const url = URL.createObjectURL(new Blob(['\ufeffsep=;\r\n' + [head, ...body].map(l => l.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a'); a.href = url; a.download = `Bao cao hoc tap ${key(Date.now())}.csv`; a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -169,7 +177,7 @@ export const AdminLearningReport: React.FC<Props> = ({ students, submissions, lo
               <tr key={r.s.id} className="hover:bg-blue-50">
                 <td className="px-3 py-2.5 min-w-[190px]">
                   <button type="button" onClick={() => setOpenId(r.s.id)} className="text-left font-extrabold text-blue-800 underline underline-offset-2 cursor-pointer min-h-[32px]">{r.name}</button>
-                  <span className="block text-[13px] text-slate-600">{r.s.studyTrack === 'hsg' ? 'Ôn thi HSG' : 'Phổ thông'}{r.s.rosterVerified === false ? ', chưa khớp danh sách lớp' : ''}</span>
+                  <span className="block text-[13px] text-slate-600">{r.s.studyTrack === 'hsg' ? 'Ôn thi HSG' : 'Phổ thông'}, {chiTieu(r.s, submissions)}{r.s.rosterVerified === false ? ', chưa khớp danh sách lớp' : ''}</span>
                   {r.flag && <span className="block text-[13px] font-bold text-amber-800">{r.flag}</span>}
                 </td>
                 <td className="px-3 whitespace-nowrap">{r.cls}</td>
@@ -199,7 +207,7 @@ const Detail: React.FC<{ r: Row; label: string; onBack: () => void }> = ({ r, la
       <div>
         <button type="button" onClick={onBack} className="inline-flex items-center gap-1.5 min-h-[42px] font-bold text-blue-800 cursor-pointer"><ArrowLeft className="w-4 h-4" /> Tất cả học sinh</button>
         <h3 className="text-2xl font-extrabold">{r.name}, lớp {r.cls}</h3>
-        <p className="text-slate-600">{r.s.studyTrack === 'hsg' ? 'Ôn thi HSG' : 'Phổ thông'}, mã {r.s.studentCode}. Vào học gần nhất: {r.last ? new Date(r.last).toLocaleString('vi-VN') : 'chưa có'}.{r.flag && <b className="text-amber-800"> {r.flag}.</b>}</p>
+        <p className="text-slate-600">{r.s.studyTrack === 'hsg' ? 'Ôn thi HSG' : 'Phổ thông'}{r.s.targetLevel ? `, chỉ tiêu ${mucCua(r.s.targetLevel).ten}` : ''}, mã {r.s.studentCode}. Vào học gần nhất: {r.last ? new Date(r.last).toLocaleString('vi-VN') : 'chưa có'}.{r.flag && <b className="text-amber-800"> {r.flag}.</b>}</p>
       </div>
       <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 border-y border-slate-200 py-4">
         {[['Tổng thời gian học', hm(r.total)], [`Thời gian học ${label}`, hm(r.mins)], [`Bài nộp ${label}`, vn(r.subs)], ['Điểm trung bình', r.avg === null ? 'Chưa có' : vn(r.avg)]].map(([a, b]) => <div key={a}><dt className="text-sm text-slate-600">{a}</dt><dd className="text-2xl font-extrabold tabular-nums">{b}</dd></div>)}

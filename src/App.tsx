@@ -343,7 +343,9 @@ export default function App() {
       rawHash === '#giao-vien' ||
       rawHash === '#gv' ||
       rawHash === '#teachers' ||
-      rawHash === '#apps'
+      rawHash === '#apps' ||
+      // Liên kết mở thẳng một phần mềm (dekiemtraso.com/#tao-de-toan…) thuộc khu Giáo viên
+      (rawHash.length > 1 && !['#home', '#top'].includes(rawHash))
     );
   };
 
@@ -415,8 +417,8 @@ export default function App() {
     if (isQuiz15mRoute()) return 'quiz15m';
     if (isStudentRoute()) return 'students';
     if (isTeacherRoute()) return 'teachers';
-    // Mặc định khi truy cập dekiemtraso.com: Vào thẳng Trang Chủ Tổng Quan Đầy Đủ (phong cách hiện đại)
-    return 'teachers';
+    // Mặc định khi vào dekiemtraso.com: giao diện Học sinh trước, Giáo viên ở tab bên cạnh (thầy yêu cầu 23/12/2026)
+    return 'students';
   });
   const [requestedStudentTab, setRequestedStudentTab] = useState<string | undefined>(() =>
     isHsgRoute() ? 'hsg' : undefined
@@ -493,7 +495,7 @@ export default function App() {
       } else if (isTeacherRoute()) {
         setMainViewTab('teachers');
       } else {
-        setMainViewTab('teachers');
+        setMainViewTab('students');
       }
     };
 
@@ -1283,8 +1285,9 @@ export default function App() {
       <SiteHeader
         area={mainViewTab === 'students' || mainViewTab === 'quiz15m' ? 'student' : mainViewTab === 'admin' ? 'admin' : 'teacher'}
         isAdmin={isAdminSession}
-        onHome={() => goTo('teachers', '/')}
+        onHome={() => goTo('students', '/')}
         onStudents={() => goTo('students', '/hocsinh')}
+        onTeachers={() => goTo('teachers', '/giaovien')}
         onAdmin={() => goTo('admin', '/admin')}
         onLogin={() => openAuthModal('teacher')}
       />
@@ -1301,7 +1304,7 @@ export default function App() {
           onAdminLogout={() => {
             systemMaintenanceService.logoutAdminSession();
             setIsAdminSession(false);
-            setMainViewTab('welcome');
+            setMainViewTab('students');
             window.history.pushState(null, '', '/');
           }}
         />
@@ -1352,7 +1355,7 @@ export default function App() {
           <AdminPortal 
             onBackToHome={() => {
               setMainViewTab('teachers');
-              window.history.pushState(null, '', '/');
+              window.history.pushState(null, '', '/giaovien');
             }} 
             onSwitchToStudents={() => {
               setMainViewTab('students');
@@ -1371,7 +1374,7 @@ export default function App() {
             onOpenQuiz15m={openQuiz15mPortal}
             onSwitchToTeachers={() => {
               setMainViewTab('teachers');
-              window.history.pushState(null, '', '/');
+              window.history.pushState(null, '', '/giaovien');
             }}
             onOpenAdminPortal={() => {
               setMainViewTab('admin');
@@ -1385,7 +1388,7 @@ export default function App() {
           <div className={`${deviceLayoutMode === 'mobile' ? 'max-w-[480px]' : 'max-w-6xl'} mx-auto px-4 py-6`}>
             <Quiz15PhutPortal
               onBackHome={() => {
-                setMainViewTab('teachers');
+                setMainViewTab('students');
                 window.history.pushState(null, '', '/');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}

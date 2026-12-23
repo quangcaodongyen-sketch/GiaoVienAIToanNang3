@@ -220,7 +220,10 @@ function mergeStudentRecords(existing: any, incoming: any): any {
   }
 
   if (incoming.studentCode && !existing.studentCode) merged.studentCode = incoming.studentCode;
-  if (incoming.studyTrack) merged.studyTrack = incoming.studyTrack;
+  if (incoming.studyTrack && Number(incoming.targetAt || 0) >= Number(existing.targetAt || 0)) {
+    merged.studyTrack = incoming.studyTrack;
+    if (incoming.targetLevel) { merged.targetLevel = incoming.targetLevel; merged.targetAt = incoming.targetAt; }
+  }
   if (incoming.isSelfRegistered) merged.isSelfRegistered = true;
   if (incoming.rosterVerified !== undefined) merged.rosterVerified = incoming.rosterVerified;
   if (incoming.studyDaily && typeof incoming.studyDaily === 'object') {

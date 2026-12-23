@@ -1344,6 +1344,8 @@ export interface StudentProfile {
   rosterVerified?: boolean;          // Tên có trong danh sách lớp của trường hay không
   studyDaily?: Record<string, number>; // Số phút học thực tế theo ngày (YYYY-MM-DD → phút, giữ 60 ngày)
   studyTrack?: 'standard' | 'hsg';   // Lộ trình học tập: Chương trình Phổ thông (standard) hoặc Bồi dưỡng HSG (hsg)
+  targetLevel?: number;               // Chỉ tiêu điểm em đăng ký: 5, 6 (6–7 điểm), 8, 9 (9–10 điểm)
+  targetAt?: number;                  // Lúc chọn chương trình và chỉ tiêu gần nhất, bản mới hơn được giữ
   avatar?: string;                   // Ảnh đại diện (emoji hoặc data URL ảnh tải lên)
   recoverablePassword?: string;      // Mật khẩu đơn giản phục vụ khôi phục qua số điện thoại
   passwordPrev?: string;            // [Bảo mật] Mã băm mật khẩu cũ, gửi kèm khi đổi mật khẩu để máy chủ xác minh chủ tài khoản
@@ -5519,6 +5521,11 @@ class StudentGradebookService {
               existing.lastEnteredAt = cStu.lastEnteredAt;
             }
             if (cStu.studyDaily) existing.studyDaily = mergeStudyDaily(existing.studyDaily, cStu.studyDaily);
+            if (cStu.targetLevel && (cStu.targetAt || 0) > (existing.targetAt || 0)) {
+              existing.targetLevel = cStu.targetLevel;
+              existing.targetAt = cStu.targetAt;
+              if (cStu.studyTrack) existing.studyTrack = cStu.studyTrack;
+            }
             if (cStu.rosterVerified !== undefined) existing.rosterVerified = cStu.rosterVerified;
             if (cStu.className && (cStu.profileUpdatedAt || 0) >= (existing.profileUpdatedAt || 0)) {
               existing.className = cStu.className;
