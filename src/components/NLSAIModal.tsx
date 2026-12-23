@@ -204,14 +204,19 @@ export const NLSAIModal: React.FC<NLSAIModalProps> = ({ isOpen, onClose, onOpenA
       }
 
       const savedKey = localStorage.getItem('gvai_nls_active_key');
-      const isAdmin = code.includes('DVT') || code === 'GV-0DAD-F76C';
       if (savedKey) {
         setInputKey(savedKey);
-        const res = verifyKeyFormat(savedKey, code);
-        if (res.isValid || (isAdmin && savedKey.includes('MASTER'))) {
-          setIsProActive(true);
-          setVerifyResult(res);
-        }
+        if (savedKey.includes('CLOUD-APPROVED')) {
+          // Duyệt qua Cloud: hỏi lại Cloud mỗi lần mở, không tin dữ liệu lưu trên trình duyệt
+          cloudSyncService.checkCurrentMachineCloudStatus(code, 'tich-hop-nls-ai').then((st) => {
+            if (st.isApproved) setIsProActive(true);
+          }).catch(() => {});
+        } else verifyKeyFormat(savedKey, code).then((res) => {
+          if (res.isValid) {
+            setIsProActive(true);
+            setVerifyResult(res);
+          }
+        });
       }
     }
   }, [isOpen]);
@@ -577,12 +582,12 @@ ${exportDisabilityProc}
   };
 
   // Kích hoạt key bản quyền Ed25519
-  const handleActivateKey = () => {
+  const handleActivateKey = async () => {
     if (!inputKey.trim()) {
       setVerifyResult({ isValid: false, message: 'Vui lòng dán mã Key kích hoạt (dạng KEY-YYYYMMDD-...).' });
       return;
     }
-    const res = verifyKeyFormat(inputKey, detectedMid);
+    const res = await verifyKeyFormat(inputKey, detectedMid);
     setVerifyResult(res);
     if (res.isValid) {
       setIsProActive(true);

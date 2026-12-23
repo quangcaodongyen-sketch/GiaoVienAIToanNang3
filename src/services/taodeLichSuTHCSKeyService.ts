@@ -6,6 +6,8 @@
  * Tuân thủ Quy chuẩn Độc lập Bản quyền & Anti-Crack Pro 2026
  */
 
+import { verifySignedKey } from './ed25519Verify';
+
 export const MASTER_PUBLIC_KEY_HEX = 'A171FCD66F6485934CD74ECBDEE47D7B21FA999E8657ABCC7D974240062AD376';
 
 export const APP_TAG = 'LSTHCS';
@@ -134,46 +136,22 @@ export async function verifyLSTHCSLicenseKey(
   keyInput: string,
   machineId?: string
 ): Promise<{ isValid: boolean; message: string; expDate?: string; daysRemaining?: number }> {
-  const key = keyInput.trim().toUpperCase().replace(/\s+/g, '');
-  if (!key) return { isValid: false, message: 'Vui lòng nhập mã kích hoạt' };
+  return verifySignedKey(
+    keyInput,
+    machineId || getOrCreateLSTHCSHardwareCode(),
+    ['LSTHCS', 'LS', 'TAODE', 'DVT'],
+    ['LSTHCS', 'LS', 'TAODE', 'DVT']
+  );
+}
 
-  const parts = key.split('-');
-  if (parts.length < 4 || parts[0] !== 'KEY') {
-    return { isValid: false, message: 'Định dạng mã bản quyền không hợp lệ (Phải bắt đầu bằng KEY-...)' };
+// Key đã lưu mà không đúng chữ ký thì bỏ, đưa về dùng thử
+if (typeof window !== 'undefined') {
+  const saved = localStorage.getItem(ACTIVE_KEY_STORAGE);
+  if (saved) {
+    verifyLSTHCSLicenseKey(saved).then((r) => {
+      if (!r.isValid) localStorage.removeItem(ACTIVE_KEY_STORAGE);
+    });
   }
-
-  const tag = parts[1];
-  if (tag !== 'LSTHCS' && tag !== 'LS' && tag !== 'TAODE' && tag !== 'DVT') {
-    return {
-      isValid: false,
-      message: `Mã kích hoạt này thuộc về ứng dụng khác (${tag}), không thể dùng cho Tạo Đề Lịch Sử THCS!`
-    };
-  }
-
-  const dateCompact = parts[2];
-  if (dateCompact.length !== 8) {
-    return { isValid: false, message: 'Ngày hết hạn trong key không hợp lệ' };
-  }
-
-  const expDate = `${dateCompact.slice(0, 4)}-${dateCompact.slice(4, 6)}-${dateCompact.slice(6, 8)}`;
-  const expDt = new Date(expDate);
-  const now = new Date();
-  if (isNaN(expDt.getTime())) {
-    return { isValid: false, message: 'Ngày hết hạn không đúng định dạng' };
-  }
-
-  if (expDt < now) {
-    return { isValid: false, message: `Bản quyền đã hết hạn vào ngày ${expDate}` };
-  }
-
-  const daysRemaining = Math.max(0, Math.ceil((expDt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
-
-  return {
-    isValid: true,
-    message: `Kích hoạt thành công bản quyền Pro môn Lịch sử THCS (Còn ${daysRemaining} ngày - Hạn: ${expDate})`,
-    expDate,
-    daysRemaining
-  };
 }
 
 /**

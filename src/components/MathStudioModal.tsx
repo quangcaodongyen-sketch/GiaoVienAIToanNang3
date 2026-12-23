@@ -35,7 +35,7 @@ import {
   Lock
 } from 'lucide-react';
 import { BRAND, MATHSTUDIO_RESOURCES } from '../config/brand';
-import { verifyKeyFormat } from '../services/nlsKeyService';
+import { verifyMathStudioKey } from '../services/nlsKeyService';
 import { cloudSyncService } from '../services/cloudSyncService';
 import { ADMIN_WHITELIST_MACHINES } from '../services/activityTrackingService';
 import { webSecurityGuard } from '../services/webSecurityGuard';
@@ -191,11 +191,17 @@ export const MathStudioModal: React.FC<MathStudioModalProps> = ({ isOpen, onClos
         const savedKey = localStorage.getItem('gvai_mathstudio_active_key');
         if (savedKey) {
           setInputKey(savedKey);
-          const res = verifyKeyFormat(savedKey, code);
-          if (res.isValid || savedKey.includes('APPROVED')) {
-            setIsProActive(true);
-            setVerifyResult(res.isValid ? res : { isValid: true, message: 'Đã hỗ trợ cài đặt bản Pro đầy đủ từ Cloud' });
-          }
+          if (savedKey.includes('CLOUD-APPROVED')) {
+            // Duyệt qua Cloud: hỏi lại Cloud mỗi lần mở, không tin dữ liệu lưu trên trình duyệt
+            cloudSyncService.checkCurrentMachineCloudStatus(code, 'mathstudio').then((st) => {
+              if (st.isApproved) setIsProActive(true);
+            }).catch(() => {});
+          } else verifyMathStudioKey(savedKey, code).then((res) => {
+            if (res.isValid) {
+              setIsProActive(true);
+              setVerifyResult(res);
+            }
+          });
         }
       }
     }
@@ -258,12 +264,12 @@ export const MathStudioModal: React.FC<MathStudioModalProps> = ({ isOpen, onClos
   };
 
   // Kích hoạt Key Ed25519
-  const handleActivateKey = () => {
+  const handleActivateKey = async () => {
     if (!inputKey.trim()) {
       setVerifyResult({ isValid: false, message: 'Vui lòng nhập mã Key kích hoạt (dạng KEY-MATH-...).' });
       return;
     }
-    const res = verifyKeyFormat(inputKey, detectedMid);
+    const res = await verifyMathStudioKey(inputKey, detectedMid);
     setVerifyResult(res);
     if (res.isValid) {
       setIsProActive(true);

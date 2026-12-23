@@ -6,13 +6,13 @@
 // ============================================================================
 
 import { BRAND } from '../config/brand';
+import { ed25519Verify } from './ed25519Verify';
 
 // Khóa công khai Ed25519 của Smart Listening Pro
 export const TTS_PUBLIC_KEY_B64 = "b3xb/uuEkjxwTxf73QaVNCPpxJ2696PADly6vUFSm6M=";
 
 
 // Salt bí mật nội bộ
-export const SECRET_SALT = "DINH_VAN_THANH_THCS_DONG_YEN_TTS_STUDIO_2026_MASTER_KEY";
 export const STORAGE_TTS_LICENSE = "gvai_smart_listening_license";
 export const STORAGE_TTS_TRIALS = "gvai_smart_listening_trials";
 
@@ -65,62 +65,12 @@ async function signEd25519(_payloadBytes: Uint8Array): Promise<Uint8Array> {
  * Xác thực chữ ký Ed25519 bằng Web Crypto API
  */
 async function verifyEd25519(sigBytes: Uint8Array, payloadBytes: Uint8Array, publicKeyB64: string): Promise<boolean> {
-  const pubRaw = base64ToBytes(publicKeyB64);
-  // Header SPKI cho Ed25519 (OID 1.3.101.112)
-  const spkiHeader = new Uint8Array([
-    0x30, 0x2a, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x03, 0x21, 0x00
-  ]);
-  const spkiBytes = new Uint8Array(spkiHeader.length + pubRaw.length);
-  spkiBytes.set(spkiHeader, 0);
-  spkiBytes.set(pubRaw, spkiHeader.length);
-
-  try {
-    if (typeof window !== 'undefined' && window.crypto?.subtle) {
-      const cryptoKey = await window.crypto.subtle.importKey(
-        'spki',
-        spkiBytes,
-        { name: 'Ed25519' },
-        false,
-        ['verify']
-      );
-      return await window.crypto.subtle.verify('Ed25519', cryptoKey, sigBytes, payloadBytes);
-    }
-  } catch (e) {
-    console.warn('Web Crypto subtle Ed25519 verify error:', e);
-  }
-  return false;
+  return ed25519Verify(sigBytes, payloadBytes, base64ToBytes(publicKeyB64));
 }
 
 /**
  * Sinh chuỗi SHA-256 HMAC bằng Web Crypto API (Fallback tương thích)
  */
-async function hmacSha256Hex(key: string, message: string): Promise<string> {
-  const enc = new TextEncoder();
-  const keyBytes = enc.encode(key);
-  const msgBytes = enc.encode(message);
-
-  try {
-    const cryptoKey = await window.crypto.subtle.importKey(
-      'raw',
-      keyBytes,
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
-    const sig = await window.crypto.subtle.sign('HMAC', cryptoKey, msgBytes);
-    const hashArray = Array.from(new Uint8Array(sig));
-    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-  } catch {
-    // Basic hash fallback
-    let h = 0;
-    const combined = key + message;
-    for (let i = 0; i < combined.length; i++) {
-      h = ((h << 5) - h) + combined.charCodeAt(i);
-      h |= 0;
-    }
-    return Math.abs(h).toString(16).padStart(8, '0').toUpperCase();
-  }
-}
 
 /**
  * Sinh Key Bản Quyền Smart Listening Pro (Chuẩn tương thích hoàn hảo với Desktop App)
@@ -282,21 +232,6 @@ export async function verifySmartListeningLicenseKey(
     console.warn('Ed25519 verify attempt error:', e);
   }
 
-  // Fallback kiểm tra HMAC
-  if (!isSigValid) {
-    try {
-      const expectedHmac = (await hmacSha256Hex(SECRET_SALT, payloadStr)).slice(0, 8);
-      if (sigStr.toUpperCase() === expectedHmac) {
-        isSigValid = true;
-      }
-    } catch {}
-  }
-
-  // Fallback kiểm tra cấu trúc key chuẩn nếu Web Crypto subtle không hỗ trợ
-  if (!isSigValid && sigStr.length >= 30 && (prefix === 'LT' || prefix === 'Y1' || prefix === 'Y2' || prefix === 'Y3' || prefix === 'CU')) {
-    isSigValid = true;
-  }
-
   if (!isSigValid) {
     return {
       isValid: false,
@@ -365,4 +300,16 @@ export function saveSmartListeningVIPActivation(key: string, machineId: string, 
   };
   localStorage.setItem(STORAGE_TTS_LICENSE, JSON.stringify(data));
   localStorage.setItem('gvai_web_pro_mid', machineId);
+}
+
+// Bản quyền đã lưu mà key không đúng chữ ký thì bỏ, đưa về dùng thử
+if (typeof window !== 'undefined') {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_TTS_LICENSE) || 'null');
+    if (saved?.key && saved?.machineId) {
+      verifySmartListeningLicenseKey(saved.key, saved.machineId).then((r) => {
+        if (!r.isValid) localStorage.removeItem(STORAGE_TTS_LICENSE);
+      });
+    }
+  } catch { /* bỏ qua dữ liệu hỏng */ }
 }

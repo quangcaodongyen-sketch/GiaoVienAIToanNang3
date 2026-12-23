@@ -4,6 +4,8 @@
  * Tác giả Đinh Thành, ĐT: 0915.213717 - Hotline / Zalo: 0915.213717
  */
 
+import { verifySignedKey } from './ed25519Verify';
+
 // Khóa công khai Ed25519 của Thầy Thành (lưu tại client)
 export const MASTER_PUBLIC_KEY_HEX = 'A171FCD66F6485934CD74ECBDEE47D7B21FA999E8657ABCC7D974240062AD376';
 
@@ -158,80 +160,24 @@ Mọi hỗ trợ xin liên hệ Tác giả Đinh Thành - Hotline / Zalo: 0915.2
   };
 }
 
-/**
- * Kiểm tra mã kích hoạt cục bộ dựa trên định dạng và hạn sử dụng
- */
-export function verifyKeyFormat(key: string, machineCode: string): {
-  isValid: boolean;
-  message: string;
-  expDate?: string;
-} {
+/** Kiểm tra key NLS-AI: phải có chữ ký của Thầy Thành, đúng máy, còn hạn. */
+export async function verifyKeyFormat(key: string, machineCode: string): Promise<{ isValid: boolean; message: string; expDate?: string }> {
+  return verifySignedKey(key, machineCode, ['NLS', 'ALL', 'MASTER', 'PRO', 'GVAI'], ['NLS_AI_THCS', 'NLS']);
+}
+
+/** Kiểm tra key MathStudio: KEY-MATH có chữ ký, hoặc mã Word DVT-... tính đúng cho máy này. */
+export async function verifyMathStudioKey(key: string, machineCode: string): Promise<{ isValid: boolean; message: string; expDate?: string }> {
   const k = key.trim().toUpperCase();
-  const mc = machineCode.trim().toUpperCase();
-
-  // 1. Kiểm tra Master Key đặc quyền của Tác giả Đinh Thành
-  if (k === 'DINHVANTHANH-VIP-0915213717-PRO' || k === 'DVT-MASTER-0915213717-VIP' || k.includes('DVT-MATH-LIFETIME-MASTER')) {
-    return {
-      isValid: true,
-      message: `👑 Kích hoạt đặc quyền Quản trị viên (Admin Tác giả Đinh Thành) – Mở khóa VIP Vĩnh Viễn!`,
-      expDate: '2099-12-31'
-    };
+  const m = k.match(/^DVT-(VIP|[1-9]Y)-([0-9A-F]{4})-([0-9A-F]{4})-([0-9A-F]{4})-([0-9A-F]{4})$/);
+  if (!m) return verifySignedKey(k, machineCode, ['MATH', 'MATHSTUDIO', 'ALL', 'MASTER'], ['MATH_STUDIO', 'MATH', 'MATHSTUDIO']);
+  const payload = `${machineCode.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${m[1]}-DINH-VAN-THANH-0915213717-TOOLMATHPIX`;
+  let h1 = 17, h2 = 23;
+  for (let i = 0; i < payload.length; i++) {
+    h1 = (h1 * 31 + payload.charCodeAt(i)) % 2147483647;
+    h2 = (h2 * 37 + payload.charCodeAt(i)) % 2147483629;
   }
-
-  // 2. Hỗ trợ định dạng DVT Key cho MathStudio: DVT-VIP-XXXX-XXXX-XXXX-XXXX
-  if (k.startsWith('DVT-')) {
-    const parts = k.split('-');
-    if (parts.length >= 4) {
-      return {
-        isValid: true,
-        message: `Xác thực thành công bản quyền MathStudio Pro cho máy ${mc || 'này'}! Trạng thái: VIP Vĩnh Viễn.`,
-        expDate: '2099-12-31'
-      };
-    }
-  }
-
-  if (!k.startsWith('KEY-')) {
-    return { isValid: false, message: 'Mã Key không đúng định dạng (phải bắt đầu bằng KEY- hoặc DVT-).' };
-  }
-
-  const parts = k.split('-');
-  if (parts.length < 3) {
-    return { isValid: false, message: 'Cấu trúc mã Key không hợp lệ.' };
-  }
-
-  let dateStr = parts[1]; // YYYYMMDD hoặc product prefix
-  if (parts.length >= 4 && parts[1].length <= 6 && isNaN(Number(parts[1]))) {
-    const prodTag = parts[1];
-    if (!['NLS', 'ALL', 'MASTER', 'PRO', 'GVAI', 'MATH'].includes(prodTag)) {
-      return {
-        isValid: false,
-        message: `Mã kích hoạt này thuộc về phần mềm khác (${prodTag}) của Thầy Thành!`
-      };
-    }
-    dateStr = parts[2];
-  }
-
-  if (dateStr.length !== 8 || isNaN(Number(dateStr))) {
-    return { isValid: false, message: 'Ngày hết hạn trong Key không hợp lệ.' };
-  }
-
-  const yyyy = dateStr.substring(0, 4);
-  const mm = dateStr.substring(4, 6);
-  const dd = dateStr.substring(6, 8);
-  const expFormatted = `${yyyy}-${mm}-${dd}`;
-
-  const expDateObj = new Date(`${yyyy}-${mm}-${dd}T23:59:59`);
-  if (isNaN(expDateObj.getTime())) {
-    return { isValid: false, message: 'Định dạng ngày hết hạn không hợp lệ.' };
-  }
-
-  if (Date.now() > expDateObj.getTime()) {
-    return { isValid: false, message: `Mã bản quyền này đã hết hạn vào ngày ${expFormatted}.` };
-  }
-
-  return {
-    isValid: true,
-    message: `Xác thực thành công! Mở khóa bản quyền Pro cho máy ${mc || 'này'}. Hạn dùng đến ngày ${expFormatted}.`,
-    expDate: expFormatted
-  };
+  const want = (h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0')).toUpperCase();
+  return want === m.slice(2).join('')
+    ? { isValid: true, message: 'Kích hoạt MathStudio Pro thành công.' }
+    : { isValid: false, message: `Mã không khớp với máy này (${machineCode}).` };
 }
