@@ -39,6 +39,8 @@ jobs:
       - name: Build project with Vite
         env:
           NODE_OPTIONS: "--max-old-space-size=4096"
+          VITE_ADMIN_PASS_SHA256: ${{ vars.VITE_ADMIN_PASS_SHA256 }}
+          VITE_SUBADMIN_PASS_SHA256: ${{ vars.VITE_SUBADMIN_PASS_SHA256 }}
         run: |
           npm run build
           cp dist/index.html dist/404.html
