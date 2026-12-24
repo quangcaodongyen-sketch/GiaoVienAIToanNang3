@@ -1,16 +1,17 @@
 /**
- * TRỘN ĐỀ KIỂM TRA CÁC MÔN PRO – BẢN WEB: điều khiển giao diện 3 bước
+ * TRỘN ĐỀ KIỂM TRA CÁC MÔN PRO, bản 7.0: điều khiển giao diện 3 bước
  * Nguyên tắc: mỗi bước một việc; nút chính luôn ở góc phải thanh dưới; câu cần xem lại luôn nổi bật.
  * Tác giả: Thầy giáo Đinh Văn Thành – Hotline/Zalo: 0915.213717
  */
 document.addEventListener('DOMContentLoaded', () => {
   const KIND_LABEL = SmartExamEngine.KIND_LABEL;
-  const LETTERS = ['A', 'B', 'C', 'D'];
+  const LETTERS = SmartExamEngine.LETTERS;
   let engine = null, model = null, result = null, salt = '', step = 0, running = false, filter = 'all';
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const qs = () => (engine ? engine.questions() : []);
-  const needsReview = (q) => (q.kind === 'MCQ' && !q.correct) || (q.kind === 'TF' && (!q.tfKey || q.tfKey.includes('?')));
+  const needsReview = (q) => engine.needsReview(q);
+  const BO_MA = 'https://dekiemtraso.com/tron-de/cham.html';
 
   // ============================================================ ĐIỀU HƯỚNG
   const steps = [...document.querySelectorAll('.step')];
@@ -35,11 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (step === 1) {
       const miss = qs().filter(needsReview).length;
       next.textContent = 'Tiếp tục: Trộn đề ▶';
-      hint.innerHTML = miss ? `<b>Bước 2/3</b> – còn <b style="color:#B45309">${miss} câu cần xem lại</b> (vẫn có thể trộn, file đáp án sẽ ghi “?”)` : '<b>Bước 2/3</b> – ✓ tất cả câu đã có đáp án';
+      hint.innerHTML = miss ? `<b>Bước 2/3</b> – còn <b style="color:#B45309">${miss} câu cần xem lại</b> (vẫn trộn được, tệp đáp án sẽ ghi “?”)` : '<b>Bước 2/3</b> – ✓ tất cả câu đã có đáp án';
     } else {
       next.textContent = running ? '⏳ Đang trộn…' : (result ? '🔁 Trộn lại' : '⚡ TRỘN ĐỀ');
       const n = getCodes().length;
-      hint.innerHTML = result ? `<b>✓ Xong</b> – đã tải file .zip về máy (thư mục Tải xuống)` : `<b>Bước 3/3</b> – ${n} mã đề, ${countFiles()} file Word`;
+      hint.innerHTML = result ? `<b>✓ Xong</b> – đã tải file .zip về máy (thư mục Tải xuống)` : `<b>Bước 3/3</b> – ${n} mã đề, ${countFiles()} tệp`;
     }
   }
   $('btn-back').addEventListener('click', () => !running && go(step - 1));
@@ -68,8 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!/\.docx$/i.test(file.name)) { setStatus('err', 'Vui lòng chọn file Word .docx'); return; }
     setStatus('busy', `⏳ Đang đọc đề: ${file.name}…`);
     try {
-      engine = new SmartExamEngine();
-      model = await engine.load(await file.arrayBuffer(), file.name);
+      const eng = new SmartExamEngine(); model = await eng.load(await file.arrayBuffer(), file.name); engine = eng;
       result = null; salt = ''; filter = 'all';
       const s = engine.summary();
       setStatus('ok', `✓ ${file.name} – ${s.total} câu`);
@@ -93,16 +93,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (m) return m[0].replace(/[ .\-]+$/, '');
     return (t.split(/[(:]/)[0].trim().replace(/[ .]+$/, '') || `Phần ${i + 1}`).slice(0, 26);
   }
-  function renderStep2() { renderStats(); renderParts(); renderMap(); renderQuestions(); updateBar(); }
+  function renderStep2() { renderExamPick(); renderNotes(); renderStats(); renderParts(); renderMap(); renderQuestions(); updateBar(); }
 
+  function renderExamPick() {
+    const box = $('exam-pick'), ds = engine.exams; box.hidden = ds.length < 2; if (box.hidden) return;
+    box.innerHTML = `<b>Tệp này có ${ds.length} đề.</b> <label>Lấy đề gốc là <select id="exam-sel" class="input">${ds.map((x, i) => `<option value="${i}" ${i === model.examIndex ? 'selected' : ''}>${esc(x.label)}, ${x.count} câu</option>`).join('')}</select></label> <span class="muted small">Các đề còn lại không đưa vào đề học sinh.</span>`;
+    $('exam-sel').addEventListener('change', (e) => { model = engine.pick(+e.target.value); result = null; resetStep3(); setFilter('all'); renderStep2(); });
+  }
+  function renderNotes() {
+    const w = engine.summary().warnings.filter((x) => !/^Tệp có \d+ đề/.test(x)); $('notes').hidden = !w.length;
+    $('notes').innerHTML = w.length ? `<b>App lưu ý</b><ul>${w.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${w.length > 8 ? `<span class="small">và ${w.length - 8} lưu ý khác.</span>` : ''}` : '';
+  }
   function renderStats() {
     const s = engine.summary(); const miss = qs().filter(needsReview).length;
     const tile = (v, k, cls) => `<div class="stat ${cls || ''}"><div class="v">${v}</div><div class="k">${k}</div></div>`;
     $('stats').innerHTML =
       tile(s.total, (s.subject ? esc(s.subject) + ' • ' : '') + 'tổng số câu') +
-      tile(`${s.mcq}`, `trắc nghiệm A–D (có đáp án ${s.mcqWithAnswer})`) +
-      tile(`${s.tf}`, `Đúng/Sai (có đáp án ${s.tfWithAnswer})`) +
-      tile(`${s.short + s.essay}`, 'trả lời ngắn / tự luận – giữ nguyên') +
+      (s.mcq ? tile(`${s.mcq}`, `trắc nghiệm (có đáp án ${s.mcqWithAnswer})`) : '') +
+      (s.tf ? tile(`${s.tf}`, `Đúng/Sai (có đáp án ${s.tfWithAnswer})`) : '') +
+      (s.short + s.essay ? tile(`${s.short + s.essay}`, s.short ? `trả lời ngắn ${s.short}, tự luận ${s.essay}` : 'tự luận, giữ nguyên') : '') +
       (miss ? tile(miss, 'câu cần xem lại', 'warn') : tile('✓', 'đủ đáp án', 'good'));
     $('warn-count').textContent = miss;
   }
@@ -111,13 +120,17 @@ document.addEventListener('DOMContentLoaded', () => {
     model.parts.forEach((part, i) => {
       if (!part.questions.length) return;
       const div = document.createElement('div'); div.className = 'part';
-      const movable = part.kind === 'MCQ' || part.kind === 'TF';
-      div.innerHTML = `<div class="part-title">${esc(partName(part, i))} <span class="badge ${part.kind}">${KIND_LABEL[part.kind]}</span> <span class="muted small">${part.questions.length} câu</span></div>
-        <label><input type="checkbox" data-k="q" ${part.shuffleQuestions ? 'checked' : ''}> Đảo thứ tự câu</label>
-        ${part.kind === 'MCQ' ? `<label><input type="checkbox" data-k="o" ${part.shuffleOptions ? 'checked' : ''}> Đảo A–B–C–D</label>` : ''}
-        ${!movable ? '<span class="fixed">(thường giữ nguyên)</span>' : ''}`;
-      div.querySelector('[data-k="q"]').addEventListener('change', (e) => { part.shuffleQuestions = e.target.checked; });
-      const o = div.querySelector('[data-k="o"]'); if (o) o.addEventListener('change', (e) => { part.shuffleOptions = e.target.checked; });
+      const N = part.questions.length, movable = part.kind !== 'ESSAY';
+      const lv = SmartExamEngine.LEVELS.map((k) => [k, part.questions.filter((q) => q.level === k).length]).filter((x) => x[1]);
+      div.innerHTML = `<div class="part-title">${esc(partName(part, i))} <span class="badge ${part.kind}">${KIND_LABEL[part.kind]}</span> <span class="muted small">${N} câu</span></div>
+        ${movable ? `<label><input type="checkbox" data-k="q" ${part.shuffleQuestions ? 'checked' : ''}> Đảo thứ tự câu</label>` : ''}
+        ${part.kind === 'MCQ' ? `<label><input type="checkbox" data-k="o" ${part.shuffleOptions ? 'checked' : ''}> Đảo phương án</label>` : ''}
+        ${part.kind === 'TF' ? `<label><input type="checkbox" data-k="i" ${part.shuffleItems ? 'checked' : ''}> Đảo ý a, b, c, d</label>` : ''}
+        ${part.keepWhy ? `<div class="fixed">${esc(part.keepWhy[0].toUpperCase() + part.keepWhy.slice(1))}.</div>` : ''}
+        ${!movable ? '<span class="fixed">Giữ nguyên thứ tự.</span>' : N > 3 ? `<div class="take">Mỗi mã đề lấy <input type="number" class="input" min="1" max="${N}" value="${part.take || N}" aria-label="Số câu lấy cho mỗi mã đề"> / ${N} câu${lv.length ? `<div class="fixed">Chia theo mức độ: ${lv.map(([k, n]) => `${k} ${n}`).join(', ')}</div>` : ''}</div>` : ''}`;
+      const doi = (k, f) => { const x = div.querySelector(`[data-k="${k}"]`); if (x) x.addEventListener('change', (e) => { f(e.target.checked); invalidate(); }); };
+      doi('q', (v) => { part.shuffleQuestions = v; }); doi('o', (v) => { part.shuffleOptions = v; }); doi('i', (v) => { part.shuffleItems = v; });
+      const tk = div.querySelector('.take input'); if (tk) tk.addEventListener('change', () => { const v = Math.max(1, Math.min(N, Math.round(+tk.value) || N)); tk.value = v; part.take = v < N ? v : 0; if (part.take && !part.shuffleQuestions && !part.keepWhy) part.shuffleQuestions = true; invalidate(); renderParts(); });
       box.appendChild(div);
     });
   }
@@ -164,17 +177,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.createElement('div');
     el.className = 'q' + (needsReview(q) ? ' warn' : ''); el.dataset.seq = q.seq;
     let ctrl = '';
-    if (q.kind === 'MCQ') ctrl = `<span class="small muted">Đáp án</span><span class="abcd" role="group" aria-label="Đáp án đúng">${LETTERS.map((L) => `<button type="button" data-a="${L}" class="${q.correct === L ? 'on' : ''}" aria-pressed="${q.correct === L}">${L}</button>`).join('')}</span>`;
+    if (q.kind === 'SHORT') ctrl = `<label class="small muted">Đáp án <input class="input short-key" data-s value="${esc(q.shortKey)}" placeholder="ví dụ 12,5"></label>`;
+    if (q.kind === 'MCQ') ctrl = `<span class="small muted">Đáp án</span><span class="abcd" role="group" aria-label="Đáp án đúng">${LETTERS.slice(0, q.n).map((L) => `<button type="button" data-a="${L}" class="${q.correct === L ? 'on' : ''}" aria-pressed="${q.correct === L}">${L}</button>`).join('')}</span>`;
     if (q.kind === 'TF') { const k = q.tfKey || ['?', '?', '?', '?']; ctrl = `<span class="small muted">Đáp án</span><span class="tf">${k.map((v, i) => `<button type="button" data-t="${i}" class="${v}" title="Bấm để đổi Đúng/Sai">${'abcd'[i]}) ${v}</button>`).join('')}</span>`; }
     const warnTxt = q.kind === 'MCQ' && !q.correct ? 'Chưa có đáp án – bấm A, B, C hoặc D để chọn.' : (q.kind === 'TF' && needsReview(q) ? 'Chưa đủ đáp án – bấm từng ô a) b) c) d) để chọn Đ/S.' : '');
     el.innerHTML = `<div class="q-top"><span class="q-no">${esc(q.prefix || 'Câu')} ${q.number}</span><span class="badge ${q.kind}">${KIND_LABEL[q.kind]}</span>
-        ${q.hasMath ? '<span class="tag">∑ công thức</span>' : ''}${q.hasImage ? '<span class="tag">🖼 hình</span>' : ''}
+        ${q.level ? `<span class="tag">${q.level}</span>` : ''}${q.hasMath ? '<span class="tag">∑ công thức</span>' : ''}${q.hasImage ? '<span class="tag">có hình</span>' : ''}
         <span class="q-ctrl">${ctrl}<label class="lock" title="Câu này giữ nguyên vị trí ở mọi mã đề"><input type="checkbox" ${q.lockPosition ? 'checked' : ''}> Giữ chỗ</label></span></div>
       ${warnTxt ? `<div class="q-warn">⚠ ${warnTxt}</div>` : ''}
       <div class="q-stem">${esc(q.stem.length > 240 ? q.stem.slice(0, 240) + '…' : q.stem)}</div>
       ${q.kind === 'MCQ' ? `<div class="q-opts">${q.optionTexts.map((t, i) => `<span class="${q.correct === LETTERS[i] ? 'ok' : ''}">${q.correct === LETTERS[i] ? '✔ ' : ''}${LETTERS[i]}. ${esc(t.slice(0, 80))}${q.pinned.includes(i) ? ' <i>(cố định)</i>' : ''}</span>`).join('')}</div>` : ''}
       ${q.kind === 'TF' ? `<div class="q-tf">${q.tfStatements.map((s) => esc(s.slice(0, 160))).join('<br>')}</div>` : ''}`;
     el.querySelector('.lock input').addEventListener('change', (e) => { q.lockPosition = e.target.checked; });
+    const sk = el.querySelector('[data-s]'); if (sk) sk.addEventListener('change', () => { q.shortKey = sk.value.trim(); invalidate(); });
     el.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
       q.correct = b.dataset.a; q.correctSource = 'user';
       q.warnings = q.warnings.filter((w) => !/đáp án/.test(w));
@@ -189,6 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return el;
   }
   function afterEdit(el, q) {
+    invalidate();
     const fresh = questionCard(q);
     if (filter === 'warn' && !needsReview(q)) { el.remove(); $('no-warn').hidden = qs().some(needsReview); }
     else el.replaceWith(fresh);
@@ -200,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
   segBtns.forEach((b) => b.addEventListener('click', () => { segBtns.forEach((x) => x.classList.toggle('on', x === b)); genCodes(); }));
   $('start-code').addEventListener('input', genCodes);
   $('codes').addEventListener('input', () => { invalidate(); refreshStep3(); });
-  ['cb-student', 'cb-teacher', 'cb-key'].forEach((id) => $(id).addEventListener('change', () => { invalidate(); refreshStep3(); }));
+  ['cb-student', 'cb-teacher', 'cb-key', 'cb-sheet'].forEach((id) => $(id).addEventListener('change', () => { invalidate(); refreshStep3(); }));
   function genCodes() {
     const n = +(segBtns.find((b) => b.classList.contains('on')) || { dataset: { v: 4 } }).dataset.v;
     const st = $('start-code').value.trim() || '101';
@@ -209,8 +225,8 @@ document.addEventListener('DOMContentLoaded', () => {
     invalidate(); refreshStep3();
   }
   function getCodes() { return [...new Set($('codes').value.split(/[,;\s]+/).map((s) => s.trim()).filter(Boolean))]; }
-  function opts() { return { student: $('cb-student').checked, teacher: $('cb-teacher').checked, key: $('cb-key').checked }; }
-  function countFiles() { const o = opts(), n = getCodes().length; return n * ((o.student ? 1 : 0) + (o.teacher ? 1 : 0)) + (o.key && n ? 1 : 0); }
+  function opts() { return { student: $('cb-student').checked, teacher: $('cb-teacher').checked, key: $('cb-key').checked, sheet: $('cb-sheet').checked && qs().some((q) => q.kind === 'MCQ' || q.kind === 'TF') }; }
+  function countFiles() { const o = opts(), n = getCodes().length; return n * ((o.student ? 1 : 0) + (o.teacher ? 1 : 0)) + (o.key && n ? 2 : 0) + (o.sheet && n ? 1 : 0); }
   function plannedFiles() {
     if (!model) return [];
     const base = SmartExamEngine.safeName(model.baseName).slice(0, 60), o = opts(), out = [];
@@ -218,14 +234,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (o.student) out.push({ name: `${base} - Mã đề ${c}.docx`, t: 's', d: `Mã đề ${c} – đề học sinh` });
       if (o.teacher) out.push({ name: `${base} - Mã đề ${c} - bản giáo viên.docx`, t: 't', d: `Mã đề ${c} – đáp án tô đỏ` });
     });
-    if (o.key && getCodes().length) out.push({ name: `${base} - Đáp án ${getCodes().length} mã đề.docx`, t: 'k', d: 'Bảng đáp án + đối chiếu + hướng dẫn chấm' });
+    const n = getCodes().length;
+    if (o.sheet && n) out.push({ name: `${base} - Phiếu trả lời.pdf`, t: 'p', d: 'Phiếu trả lời, in sẵn mã đề' });
+    if (o.key && n) out.push({ name: `${base} - Đáp án ${n} mã đề.docx`, t: 'k', d: 'Đáp án, đối chiếu, hướng dẫn chấm' }, { name: `${base} - Đáp án ${n} mã đề.xlsx`, t: 'k', d: 'Đáp án dạng Excel' });
     return out;
   }
-  const fileHtml = (f, btn) => `<div class="file ${f.t}"><span class="ic">${f.t === 'k' ? '📋' : '📄'}</span><span class="nm">${esc(f.d)}<small>${esc(f.name)}</small></span>${btn ? `<button type="button" data-dl="${esc(f.name)}">Tải</button>` : ''}</div>`;
+  const fileHtml = (f, btn) => `<div class="file ${f.t}"><span class="ic">${f.t === 'k' ? '📋' : f.t === 'p' ? '📝' : '📄'}</span><span class="nm">${esc(f.d)}<small>${esc(f.name)}</small></span>${btn ? `<button type="button" data-dl="${esc(f.name)}">Tải</button>` : ''}</div>`;
   function refreshStep3() {
     if (!model) return;
     const parts = model.parts.filter((p) => p.questions.length).map((p, i) => {
-      const act = []; if (p.shuffleQuestions) act.push('đảo câu'); if (p.kind === 'MCQ' && p.shuffleOptions) act.push('đảo A–D');
+      const act = []; if (p.take) act.push(`lấy ${p.take}/${p.questions.length} câu`); if (p.shuffleQuestions) act.push('đảo câu'); if (p.kind === 'MCQ' && p.shuffleOptions) act.push('đảo phương án'); if (p.kind === 'TF' && p.shuffleItems) act.push('đảo ý');
       return `<div>• <b>${esc(partName(p, i))}</b>: ${act.length ? act.join(', ') : 'giữ nguyên'}</div>`;
     });
     const locked = qs().filter((q) => q.lockPosition).length;
@@ -250,19 +268,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const codes = getCodes();
     if (!codes.length) { alert('Thầy/Cô hãy nhập ít nhất 1 mã đề.'); return; }
     const o = opts();
-    if (!o.student && !o.teacher && !o.key) { alert('Thầy/Cô hãy tích ít nhất 1 loại file cần tạo.'); return; }
+    if (!o.student && !o.teacher && !o.key && !o.sheet) { alert('Thầy/Cô hãy tích ít nhất 1 loại file cần tạo.'); return; }
     running = true; updateBar();
     $('preview').hidden = true; $('done').hidden = true; $('running').hidden = false;
-    const total = codes.length + (o.key ? 1 : 0); let doneN = 0;
+    const total = codes.length + 1; let doneN = 0;
     $('bar').style.width = '3%'; $('run-msg').textContent = '';
     log(`Bắt đầu trộn ${codes.length} mã đề: ${codes.join(', ')}`);
     try {
-      result = await engine.generateZip(codes, Object.assign({ salt }, o), (m) => {
+      result = await engine.generateZip(codes, Object.assign({ salt, extra: async (base, grade, eng) => { const x = []; if (grade.s.length) Phieu.chiaDiem(grade, 10 - eng.model.parts.filter((p) => p.kind === 'ESSAY').reduce((a, p) => a + p.points, 0)); if (o.sheet && grade.s.length) x.push([`${base} - Phiếu trả lời.pdf`, await Phieu.taoPdf(grade, eng.model.subject && eng.model.subject.length > 3 ? `${eng.model.subject}. ${grade.t}`.slice(0, 80) : grade.t)]); if (o.key) x.push([`${base} - Đáp án ${codes.length} mã đề.xlsx`, await taoXlsx(eng.answerSheets(codes))]); return x; } }, o), (m) => {
         log(m); $('run-msg').textContent = m;
         doneN++; $('bar').style.width = Math.min(96, Math.round((doneN / total) * 100)) + '%';
       });
       $('bar').style.width = '100%';
-      log(`✓ Xong! Đã tạo ${result.files.length} file Word.`);
+      log(`✓ Xong! Đã tạo ${result.files.length} tệp.`);
       showDone(codes);
       downloadZip();
     } catch (err) {
@@ -272,18 +290,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function showDone(codes) {
     $('running').hidden = true; $('done').hidden = false;
-    $('done-title').textContent = `✓ Trộn xong ${codes.length} mã đề – ${result.files.length} file Word`;
+    $('done-title').textContent = `✓ Trộn xong ${codes.length} mã đề, ${result.files.length} tệp`;
     const pf = plannedFiles().filter((f) => result.files.includes(f.name));
     $('done-files').innerHTML = pf.map((f) => fileHtml(f, true)).join('');
-    $('done-files').querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => saveBlob(new Blob([result.blobs[b.dataset.dl]], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), b.dataset.dl)));
+    $('done-files').querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => saveBlob(new Blob([result.blobs[b.dataset.dl]], { type: /pdf$/.test(b.dataset.dl) ? 'application/pdf' : /xlsx$/.test(b.dataset.dl) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), b.dataset.dl)));
+    showGrade();
     // bảng đáp án trắc nghiệm nhanh
-    const mcqParts = model.parts.map((p, i) => ({ p, i })).filter((x) => x.p.kind === 'MCQ');
+    const mcqParts = model.parts.map((p, i) => ({ p, i })).filter((x) => x.p.kind === 'MCQ' && result.answers[codes[0]][x.i].items.length);
     if (mcqParts.length) {
-      const { i } = mcqParts[0]; const n = model.parts[i].questions.length;
-      let h = `<h4>Đáp án trắc nghiệm (${esc(partName(model.parts[i], i))})</h4><table><tr><th>Mã</th>${[...Array(n).keys()].map((k) => `<th>${k + 1}</th>`).join('')}</tr>`;
-      codes.forEach((c) => { h += `<tr><td>${esc(c)}</td>${result.answers[c][i].items.map((it) => `<td>${it.answer || '?'}</td>`).join('')}</tr>`; });
+      const ds = (c) => mcqParts.flatMap(({ i }) => result.answers[c][i].items);
+      let h = `<h4>Đáp án trắc nghiệm</h4><table><tr><th>Mã</th>${ds(codes[0]).map((it) => `<th>${it.no}</th>`).join('')}</tr>`;
+      codes.forEach((c) => { h += `<tr><td>${esc(c)}</td>${ds(c).map((it) => `<td>${it.answer || '?'}</td>`).join('')}</tr>`; });
       $('answers').innerHTML = h + '</table>';
     } else $('answers').innerHTML = '';
+  }
+  async function showGrade() {
+    const box = $('grade-box'); box.hidden = !result.grade.s.length; if (box.hidden) return;
+    const goi = await Goi.nen(result.grade); const link = `${/^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? new URL('cham.html', location.href).href : BO_MA}#${goi}`; const qr = link.length < 2300 ? Goi.qr(link, 190) : null;
+    try { const k = JSON.parse(localStorage.getItem('tronde_goi') || '[]').filter((x) => x.g !== goi); k.unshift({ t: result.grade.t, n: Date.now(), g: goi, m: result.codes.join(', ') }); localStorage.setItem('tronde_goi', JSON.stringify(k.slice(0, 20))); } catch (e) { /* bộ nhớ đầy hoặc bị chặn */ }
+    box.innerHTML = `${qr ? `<div class="qr">${qr}</div>` : ''}<div><h3>Chấm bài bằng điện thoại</h3><p>${qr ? 'Mở camera điện thoại, quét mã này là vào trang chấm đã có sẵn đáp án.' : 'Đề nhiều câu nên mã QR quá dày. Thầy/cô chép đường dẫn rồi gửi sang điện thoại của mình.'} Phiếu trả lời đi kèm bộ đề đã in sẵn mã đề.</p><p class="muted small">Đường dẫn có chứa đáp án, chỉ dùng trên máy của thầy/cô, không gửi cho học sinh.</p><div class="row"><a class="btn btn-primary" href="cham.html#${goi}" target="_blank" rel="noopener">Chấm trên máy này</a><button type="button" class="btn btn-light" id="btn-link">Chép đường dẫn</button></div></div>`;
+    $('btn-link').addEventListener('click', async (e) => { const b = e.target; try { await navigator.clipboard.writeText(link); b.textContent = 'Đã chép'; } catch (er) { prompt('Chép đường dẫn này:', link); } });
   }
   function saveBlob(blob, name) {
     const url = URL.createObjectURL(blob); const a = document.createElement('a');

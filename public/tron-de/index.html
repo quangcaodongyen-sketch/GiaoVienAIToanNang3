@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <script src="lib/jszip.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224b">
 </head>
 <body>
   <header class="top-header">
@@ -27,7 +27,7 @@
         <p>Chuẩn BGD&amp;ĐT • Giữ nguyên công thức &amp; hình vẽ • Hotline/Zalo: <b>0915.213717</b></p>
       </div>
     </div>
-    <a href="https://dekiemtraso.com" target="_blank" rel="noopener" class="btn-ghost">🌐 dekiemtraso.com</a>
+    <nav class="top-links"><a href="cham.html" class="btn-ghost">Chấm bài</a><a href="https://dekiemtraso.com" target="_blank" rel="noopener" class="btn-ghost">dekiemtraso.com</a></nav>
   </header>
 
   <nav class="stepper" aria-label="Các bước">
@@ -52,18 +52,19 @@
         <div class="card tips">
           <h3>Đề gốc cần có</h3>
           <ol class="checklist">
-            <li><b>Câu hỏi</b> bắt đầu bằng “Câu 1.”, “Câu 2:”… (hoặc “Question 1.”)</li>
-            <li><b>Các phần</b> ghi rõ “PHẦN I…”, “PHẦN II…”</li>
-            <li><b>Đáp án trắc nghiệm</b>: phương án đúng <b class="red">tô đỏ</b>, hoặc có bảng đáp án trong Hướng dẫn chấm</li>
-            <li><b>Đáp án Đúng/Sai</b>: bảng trong Hướng dẫn chấm (thiếu thì chọn ở Bước 2)</li>
+            <li><b>Câu hỏi</b> bắt đầu bằng “Câu 1.”, “Question 1:” hoặc “1.”. Trắc nghiệm có 2 đến 5 lựa chọn, viết cùng dòng hay khác dòng đều được.</li>
+            <li><b>Đáp án</b>: phương án đúng <b class="red">tô đỏ</b>, gạch chân chữ cái, hoặc có bảng đáp án ở Hướng dẫn chấm. Thiếu thì chọn ở Bước 2.</li>
+            <li><b>Bài đọc, bài nghe, điền từ</b>: app giữ câu hỏi đi cùng đoạn văn, bài nghe và điền từ không đảo thứ tự câu.</li>
+            <li><b>Muốn bốc câu ngẫu nhiên</b>: soạn dư câu trong một phần, ghi mức độ như [NB], [TH], [VD] sau số câu nếu muốn chia đều.</li>
           </ol>
-          <div class="note">Ma trận, bản đặc tả, hướng dẫn chấm nằm cùng file cũng được – app tự tách ra, không đưa vào đề học sinh.</div>
+          <div class="note">Tệp có sẵn ma trận, nhiều mã đề, hướng dẫn chấm cũng được. App tự tách ra và chỉ lấy một đề làm gốc.</div>
         </div>
       </div>
     </section>
 
     <!-- ======================= BƯỚC 2: KIỂM TRA ======================= -->
     <section class="page" id="page-1">
+      <div class="card exam-pick" id="exam-pick" hidden></div>
       <div class="stats" id="stats"></div>
       <div class="two-col">
         <aside class="side">
@@ -85,7 +86,8 @@
               <button type="button" data-f="warn">Cần xem lại <span id="warn-count" class="pill">0</span></button>
             </div>
           </div>
-          <p class="muted small hint">Bấm <b>A B C D</b> để sửa đáp án • bấm <b>a b c d</b> để đổi Đúng/Sai • tích <b>Giữ chỗ</b> để câu không bị đảo</p>
+          <p class="muted small hint">Bấm <b>A B C D</b> để sửa đáp án, bấm <b>a b c d</b> để đổi Đúng/Sai, tích <b>Giữ chỗ</b> để câu không bị đảo.</p>
+          <div id="notes" class="notes" hidden></div>
           <div id="questions"></div>
           <div id="no-warn" class="empty" hidden>✓ Không có câu nào cần xem lại.</div>
         </div>
@@ -102,7 +104,7 @@
               <button type="button" data-v="2">2</button><button type="button" data-v="3">3</button>
               <button type="button" data-v="4" class="on">4</button><button type="button" data-v="5">5</button>
               <button type="button" data-v="6">6</button><button type="button" data-v="8">8</button>
-              <button type="button" data-v="10">10</button>
+              <button type="button" data-v="12">12</button><button type="button" data-v="24">24</button>
             </div>
             <div class="field-row">
               <label>Mã đầu <input id="start-code" class="input short" value="101" inputmode="numeric"></label>
@@ -111,9 +113,10 @@
           </div>
           <div class="card">
             <h3><span class="badge-n">2</span> File cần tạo</h3>
-            <label class="check"><input type="checkbox" id="cb-student" checked> <span><b>Đề học sinh</b><small>Sạch, không lộ đáp án – in phát ngay</small></span></label>
+            <label class="check"><input type="checkbox" id="cb-student" checked> <span><b>Đề học sinh</b><small>Sạch, không lộ đáp án, in phát ngay</small></span></label>
             <label class="check"><input type="checkbox" id="cb-teacher" checked> <span><b>Đề giáo viên</b><small>Đáp án tô đỏ ngay trong đề</small></span></label>
-            <label class="check"><input type="checkbox" id="cb-key" checked> <span><b>File đáp án</b><small>Bảng đáp án các mã, đối chiếu câu gốc, hướng dẫn chấm</small></span></label>
+            <label class="check"><input type="checkbox" id="cb-key" checked> <span><b>File đáp án</b><small>Word và Excel: đáp án các mã, đối chiếu câu gốc, hướng dẫn chấm</small></span></label>
+            <label class="check"><input type="checkbox" id="cb-sheet" checked> <span><b>Phiếu trả lời trắc nghiệm</b><small>PDF, in sẵn mã đề, chấm được bằng camera điện thoại</small></span></label>
           </div>
           <div class="card">
             <h3><span class="badge-n">3</span> Thiết lập đã chọn</h3>
@@ -122,7 +125,7 @@
         </aside>
         <div class="card out-panel">
           <div id="preview">
-            <h3>Sẽ tạo <span id="preview-count">0</span> file Word</h3>
+            <h3>Sẽ tạo <span id="preview-count">0</span> tệp</h3>
             <div id="preview-files" class="files"></div>
           </div>
           <div id="running" hidden>
@@ -136,7 +139,8 @@
               <button type="button" class="btn btn-green" id="btn-download">💾 Tải trọn bộ (.zip)</button>
               <button type="button" class="btn btn-light" id="btn-again">🔁 Trộn bộ khác</button>
             </div>
-            <h4>Hoặc tải từng file</h4>
+            <div id="grade-box" class="grade-box" hidden></div>
+            <h4>Hoặc tải từng tệp</h4>
             <div id="done-files" class="files"></div>
             <div id="answers" class="answers"></div>
           </div>
@@ -160,7 +164,11 @@
     <span class="ai-note">⚠️ Sản phẩm do AI hỗ trợ – hãy kiểm tra lại đề trước khi in</span>
   </footer>
 
-  <script src="docx-engine.js?v=20261220b"></script>
-  <script src="app.js?v=20261220b"></script>
+  <script src="docx-engine.js?v=20261224b"></script>
+  <script src="phieu.js?v=20261224b"></script>
+  <script src="xlsx.js?v=20261224b"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="goi.js?v=20261224b"></script>
+  <script src="app.js?v=20261224b"></script>
 </body>
 </html>

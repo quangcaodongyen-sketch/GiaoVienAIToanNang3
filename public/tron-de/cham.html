@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm bài trắc nghiệm bằng camera</title>
+  <meta name="description" content="Chấm phiếu trả lời trắc nghiệm bằng camera điện thoại, ra điểm ngay, thống kê câu sai và xuất bảng điểm Excel.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" href="./app_logo.png">
+  <link rel="apple-touch-icon" href="./app_logo.png">
+  <script src="lib/jszip.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261224b">
+  <link rel="stylesheet" href="cham.css?v=20261224b">
+</head>
+<body class="cham">
+  <header class="top-header">
+    <div class="brand"><img src="./app_logo.png" alt="" class="brand-logo"><div><h1>Chấm bài trắc nghiệm</h1><p id="ten-de">Chưa mở đề nào</p></div></div>
+    <nav class="top-links"><button type="button" class="btn-ghost" id="b-doi" hidden>Đổi đề</button><a href="./" class="btn-ghost">Trộn đề</a></nav>
+  </header>
+
+  <main id="chon-de">
+    <div class="card mo-de">
+      <h2>Chọn đề cần chấm</h2>
+      <p class="muted">Đề phải được trộn bằng app này để có phiếu trả lời khớp với đáp án. Cách nhanh nhất là quét mã QR hiện ra sau khi trộn đề.</p>
+      <div id="ds-de" class="ds-de"></div>
+      <p id="mo-loi" class="status err" role="alert"></p>
+    </div>
+  </main>
+
+  <main id="cham" hidden>
+    <nav class="tabs" role="tablist">
+      <button type="button" class="on" data-t="quet">Chấm bài</button><button type="button" data-t="bang">Bảng điểm <span id="dem" class="pill">0</span></button><button type="button" data-t="tk">Thống kê</button><button type="button" data-t="cd">Cài đặt</button>
+    </nav>
+
+    <section id="t-quet" class="tab on">
+      <div class="quet">
+        <div class="card khung-may">
+          <div class="may" id="may"><video id="video" playsinline muted></video><canvas id="phu"></canvas><canvas id="anh" hidden></canvas>
+            <div class="may-cho" id="may-cho"><p>Đặt phiếu trên mặt phẳng, để cả 4 ô vuông đen nằm trong khung hình.</p></div><div class="may-bao" id="may-bao" aria-live="polite"></div></div>
+          <div class="row nut-may"><button type="button" class="btn btn-primary" id="b-cam">Bật camera</button><button type="button" class="btn btn-light" id="b-anh">Chọn ảnh chụp</button><button type="button" class="btn btn-light" id="b-tay">Nhập tay</button><input type="file" id="f-anh" accept="image/*" multiple hidden></div>
+        </div>
+        <div class="card ket" id="ket"><p class="muted">Kết quả từng bài hiện ở đây.</p></div>
+      </div>
+    </section>
+
+    <section id="t-bang" class="tab">
+      <div class="card">
+        <div class="q-head"><h3>Bảng điểm</h3><div class="row"><button type="button" class="btn btn-green" id="b-xl">Tải Excel</button><button type="button" class="btn btn-light" id="b-lop">Danh sách lớp</button></div></div>
+        <div id="lop" hidden><label for="ds-lop" class="muted small">Dán họ tên học sinh, mỗi em một dòng. Dòng thứ nhất là số báo danh 001. Danh sách chỉ lưu trên máy này.</label><textarea id="ds-lop" rows="8" class="input"></textarea><button type="button" class="btn btn-primary" id="b-luu-lop">Lưu danh sách</button></div>
+        <div class="cuon"><table class="bang" id="bang"></table></div>
+      </div>
+    </section>
+
+    <section id="t-tk" class="tab"><div id="tk"></div></section>
+
+    <section id="t-cd" class="tab"><div class="card" id="cd"></div></section>
+  </main>
+
+  <footer class="page-footer"><span>Tác giả: <b>Thầy giáo Đinh Văn Thành (0915.213717)</b></span><span>Ảnh và điểm chỉ nằm trên máy này, không gửi lên mạng.</span></footer>
+  <script src="phieu.js?v=20261224b"></script><script src="xlsx.js?v=20261224b"></script><script src="goi.js?v=20261224b"></script><script src="cham.js?v=20261224b"></script>
+</body>
+</html>
