@@ -12,32 +12,32 @@
     },
     {
       "source": "/TaoDe_HDTN_THCS_Pass_123.zip",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_GDCD_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/TaoDe_HDTN_THCS_Pass_123.zip",
       "permanent": false
     },
     {
       "source": "/TaoDe_HDTN_THCS.exe",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_GDCD_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Cai_Dat_TaoDe_HDTN_THCS.exe",
       "permanent": false
     },
     {
       "source": "/Cai_Dat_TaoDe_HDTN_THCS.exe",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_GDCD_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Cai_Dat_TaoDe_HDTN_THCS.exe",
       "permanent": false
     },
     {
       "source": "/TaoDe_GDDP_THCS_Pass_123.zip",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_Cong_Nghe_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/TaoDe_GDDP_THCS_Pass_123.zip",
       "permanent": false
     },
     {
       "source": "/TaoDe_GDDP_THCS.exe",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_Cong_Nghe_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Cai_Dat_TaoDe_GDDP_THCS.exe",
       "permanent": false
     },
     {
       "source": "/Cai_Dat_TaoDe_GDDP_THCS.exe",
-      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Tao_De_Cong_Nghe_THCS_Pass_123.zip",
+      "destination": "https://github.com/quangcaodongyen-sketch/GiaoVienAIToanNang3/releases/download/v3.0-nls/Cai_Dat_TaoDe_GDDP_THCS.exe",
       "permanent": false
     },
     {

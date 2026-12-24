@@ -69,12 +69,12 @@ export const APP_DOWNLOAD_LINKS: Record<string, { exe?: string; zip?: string }> 
     zip: `${CDN_BASE}/Tao_De_Tin_Hoc_THCS_Pass_123.zip`
   },
   'tao-de-gddp-thcs': {
-    exe: `${CDN_BASE}/Cai_Dat_TaoDe_CN_THCS.exe`,
-    zip: `${CDN_BASE}/Tao_De_Cong_Nghe_THCS_Pass_123.zip`
+    exe: `${CDN_BASE}/Cai_Dat_TaoDe_GDDP_THCS.exe`,
+    zip: `${CDN_BASE}/TaoDe_GDDP_THCS_Pass_123.zip`
   },
   'tao-de-hdtn-thcs': {
-    exe: `${CDN_BASE}/Cai_Dat_TaoDe_GDCD_THCS.exe`,
-    zip: `${CDN_BASE}/Tao_De_GDCD_THCS_Pass_123.zip`
+    exe: `${CDN_BASE}/Cai_Dat_TaoDe_HDTN_THCS.exe`,
+    zip: `${CDN_BASE}/TaoDe_HDTN_THCS_Pass_123.zip`
   },
   'tao-de-cn-thcs': {
     exe: `${CDN_BASE}/Cai_Dat_TaoDe_CN_THCS.exe`,

@@ -406,7 +406,7 @@ export const UnifiedVocabPortal: React.FC<UnifiedVocabPortalProps> = ({
   // Nhận diện Quản trị viên (Admin) để mở khóa Lớp 10, 11, 12
   const isAdmin = useMemo(() => {
     if (typeof window === 'undefined') return false;
-    if (currentStudent && (currentStudent.role === 'admin' || (currentStudent.username || '').toLowerCase() === 'admin')) return true;
+    if (currentStudent && ((currentStudent as { role?: string }).role === 'admin' || (currentStudent.username || '').toLowerCase() === 'admin')) return true;
     try {
       if (sessionStorage.getItem('ENG_ADMIN_AUTH') === 'true' || 
           localStorage.getItem('ADMIN_AUTH') === 'true' || 

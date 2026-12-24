@@ -4403,25 +4403,14 @@ class StudentGradebookService {
         className: student.className
       }) || Boolean(baseInfo);
 
-      let targetTotal = 0;
-      if (!isStudying) {
-        targetTotal = 0;
-        finalAtt = 0;
-        finalVoc = 0;
-        finalExm = 0;
-        finalPrc = 0;
-        recTime = 0;
-        recBonus = 0;
-        finalTeacher = 0;
-        student.studyProgressPercent = 0;
-        student.vocabUnitsCompletedCount = 0;
-      } else {
-        const calculatedSum = finalAtt + finalVoc + finalExm + finalPrc + recTime + recBonus + finalTeacher;
-        const vaultMax = getStudentVaultMaxPoints(student.id, student.name, student.className);
-        targetTotal = Math.max(origTotal, vaultMax, calculatedSum, baseTotal);
-        if (targetTotal > calculatedSum) {
-          finalPrc += (targetTotal - calculatedSum);
-        }
+      // Học sinh chưa vào học: giữ nguyên hồ sơ, không xoá điểm đã lưu (bảng xếp hạng vẫn hiện 0đ qua getAuthenticStudentScore)
+      if (!isStudying) return;
+
+      const calculatedSum = finalAtt + finalVoc + finalExm + finalPrc + recTime + recBonus + finalTeacher;
+      const vaultMax = getStudentVaultMaxPoints(student.id, student.name, student.className);
+      const targetTotal = Math.max(origTotal, vaultMax, calculatedSum, baseTotal);
+      if (targetTotal > calculatedSum) {
+        finalPrc += (targetTotal - calculatedSum);
       }
 
       // Khôi phục % tiến độ học tập thực tế đã hoàn thành:
