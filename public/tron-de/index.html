@@ -1,34 +1,87 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <script>
-    if (!window.location.protocol.startsWith('file:') && window.location.pathname.endsWith('/tron-de')) {
-      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
-    }
-  </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'sha256-dP2LnDZKP/SDnZYdKCqFg7FojsAHyHWzBYgs2XBgK2A=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://nghe.dekiemtraso.com https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+  <script>if(!/^file:/.test(location.protocol)&&/\/tron-de$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trộn Đề Kiểm Tra Các Môn Pro – Bản Web</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Trộn đề kiểm tra mọi môn THCS, THPT ngay trên trình duyệt: đảo câu, đảo đáp án, xuất đề học sinh, đề giáo viên và đáp án. Giữ nguyên công thức, hình vẽ. Tác giả: Thầy giáo Đinh Văn Thành.">
   <link rel="icon" type="image/png" href="./app_logo.png">
   <link rel="apple-touch-icon" href="./app_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="lib/jszip.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
 </head>
-<body>
+<body class="khoa">
   <header class="top-header">
     <div class="brand">
-      <img src="./app_logo.png" alt="" class="brand-logo" onerror="this.style.display='none'">
+      <img src="./app_logo.png" alt="" class="brand-logo">
       <div>
-        <h1>TRỘN ĐỀ KIỂM TRA CÁC MÔN PRO</h1>
+        <h1>TRỘN ĐỀ <span class="an-dt">KIỂM TRA CÁC MÔN </span>PRO</h1>
         <p>Chuẩn BGD&amp;ĐT • Giữ nguyên công thức &amp; hình vẽ • Hotline/Zalo: <b>0915.213717</b></p>
       </div>
     </div>
-    <nav class="top-links"><a href="cham.html" class="btn-ghost">Chấm bài</a><a href="https://dekiemtraso.com" target="_blank" rel="noopener" class="btn-ghost">dekiemtraso.com</a></nav>
+    <nav class="top-links"><a href="cham.html" class="btn-ghost">Chấm bài</a><a href="https://dekiemtraso.com" target="_blank" rel="noopener" class="btn-ghost an-dt">dekiemtraso.com</a><button type="button" id="nut-tk" class="btn-ghost tk" hidden></button></nav>
   </header>
+
+  <!-- CỔNG TÀI KHOẢN: chỉ hiện ở bản web khi chưa đăng nhập hoặc hết hạn -->
+  <section id="cong" class="cong">
+    <div class="gioi">
+      <h2>Trộn đề Word, in phiếu, chấm bằng camera</h2>
+      <p>Đăng ký một lần, dùng thử đủ tính năng trong 30 ngày.</p>
+      <ul>
+        <li><b>Trộn tới 30 mã đề</b> từ file Word, giữ nguyên công thức và hình vẽ</li>
+        <li><b>Bốc câu ngẫu nhiên</b> theo mức độ, đảo câu, đảo đáp án</li>
+        <li><b>Phiếu trả lời in sẵn mã đề</b>, chấm bằng camera điện thoại, xuất điểm Excel</li>
+        <li><b>Nội dung đề không rời khỏi máy</b> của thầy/cô</li>
+      </ul>
+      <p class="thuong">Mời đồng nghiệp nâng Pro, thầy/cô được thêm 30 ngày dùng.</p>
+    </div>
+    <div class="card o-cong">
+      <div id="cong-tai"><p class="muted">Đang kiểm tra tài khoản…</p></div>
+      <p id="cong-cho" class="note" role="status" hidden></p>
+      <div id="cong-vao" hidden>
+        <div class="tab-tk" role="tablist"><button type="button" id="t-dk">Đăng ký</button><button type="button" id="t-dn">Đăng nhập</button></div>
+        <form id="f-dn" class="mau" hidden>
+          <label>Tên đăng nhập hoặc số điện thoại<input class="input" name="login" autocomplete="username" required maxlength="40"></label>
+          <label>Mật khẩu<input class="input" name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+          <button type="submit" class="btn btn-primary btn-lg">Đăng nhập</button>
+          <button type="button" class="nut-chu" id="b-quen">Quên mật khẩu?</button>
+          <p class="muted small">Đã có tài khoản Tạo bài nghe thì dùng luôn tài khoản đó.</p>
+        </form>
+        <form id="f-dk" class="mau" hidden>
+          <label>Họ và tên<input class="input" name="name" autocomplete="name" required maxlength="80"></label>
+          <label>Số điện thoại (Zalo)<input class="input" name="phone" inputmode="tel" autocomplete="tel" required maxlength="15"></label>
+          <label>Trường<input class="input" name="school" autocomplete="organization" required maxlength="150"></label>
+          <label>Tên đăng nhập<input class="input" name="username" autocomplete="username" required maxlength="30" pattern="[A-Za-z0-9._]{3,30}" title="Chữ không dấu, số, dấu chấm, từ 3 đến 30 ký tự"></label>
+          <div class="hai"><label>Mật khẩu<input class="input" name="password" type="password" minlength="8" autocomplete="new-password" required maxlength="200"></label><label>Nhập lại<input class="input" name="password2" type="password" minlength="8" autocomplete="new-password" required maxlength="200"></label></div>
+          <label>Mã giới thiệu (nếu có)<input class="input" name="referral_code" maxlength="20" autocomplete="off"></label><p id="ma-kq" class="small"></p>
+          <button type="submit" class="btn btn-primary btn-lg">Đăng ký, dùng thử 30 ngày</button>
+        </form>
+        <form id="f-qm" class="mau" hidden>
+          <p class="muted small">Trên máy thầy/cô vẫn dùng thì đặt được mật khẩu mới ngay. Trên máy lạ, yêu cầu sẽ gửi tới thầy Thành.</p>
+          <label>Tên đăng nhập<input class="input" name="login" required maxlength="40"></label>
+          <label>Số điện thoại đã đăng ký<input class="input" name="phone" inputmode="tel" required maxlength="15"></label>
+          <label>Mật khẩu mới<input class="input" name="new_password" type="password" minlength="8" autocomplete="new-password" required maxlength="200"></label>
+          <button type="submit" class="btn btn-primary btn-lg">Đặt lại mật khẩu</button>
+          <button type="button" class="nut-chu" id="b-ve">Quay lại đăng nhập</button>
+        </form>
+        <p id="vao-loi" class="status err" role="alert"></p>
+      </div>
+      <div id="cong-may" hidden>
+        <h2>Máy này đang chờ duyệt</h2>
+        <p class="muted">Mỗi tài khoản dùng trên một máy. Muốn dùng thêm máy, thầy/cô nhắn thầy Thành mã máy bên dưới, duyệt xong là đăng nhập được.</p>
+        <p class="ma-may" id="ma-may"></p>
+        <div class="row"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://zalo.me/0915213717">Nhắn Zalo thầy Thành</a><button type="button" class="btn btn-light" data-lam-lai>Đăng nhập lại</button></div>
+      </div>
+      <div id="cong-het" hidden><div id="het-noi"></div><button type="button" class="nut-chu" data-thoat>Đăng xuất</button></div>
+    </div>
+  </section>
+  <dialog id="hop-tk" class="hop"><button type="button" id="dong-tk" class="dong" aria-label="Đóng">×</button><div id="tk-noi"></div></dialog>
 
   <nav class="stepper" aria-label="Các bước">
     <button type="button" class="step active" data-step="0"><span class="num">1</span><span class="lbl"><b>Chọn đề</b><small>Tải file Word lên</small></span></button>
@@ -164,11 +217,10 @@
     <span class="ai-note">⚠️ Sản phẩm do AI hỗ trợ – hãy kiểm tra lại đề trước khi in</span>
   </footer>
 
-  <script src="docx-engine.js?v=20261224c"></script>
-  <script src="phieu.js?v=20261224c"></script>
-  <script src="xlsx.js?v=20261224c"></script>
+  <script src="phieu.js?v=20261224d"></script>
+  <script src="xlsx.js?v=20261224d"></script>
   <script src="lib/qrcode.js"></script>
-  <script src="goi.js?v=20261224c"></script>
-  <script src="app.js?v=20261224c"></script>
+  <script src="goi.js?v=20261224d"></script>
+  <script src="tai-khoan.js?v=20261224d"></script>
 </body>
 </html>

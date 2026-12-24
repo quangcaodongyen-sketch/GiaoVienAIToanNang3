@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dP2LnDZKP/SDnZYdKCqFg7FojsAHyHWzBYgs2XBgK2A=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chấm bài trắc nghiệm bằng camera</title>
   <meta name="description" content="Chấm phiếu trả lời trắc nghiệm bằng camera điện thoại, ra điểm ngay, thống kê câu sai và xuất bảng điểm Excel.">
@@ -10,10 +11,10 @@
   <link rel="icon" type="image/png" href="./app_logo.png">
   <link rel="apple-touch-icon" href="./app_logo.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="lib/jszip.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=20261224c">
-  <link rel="stylesheet" href="cham.css?v=20261224c">
+  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <link rel="stylesheet" href="cham.css?v=20261224d">
 </head>
 <body class="cham">
   <header class="top-header">
@@ -60,6 +61,6 @@
   </main>
 
   <footer class="page-footer"><span>Tác giả: <b>Thầy giáo Đinh Văn Thành (0915.213717)</b></span><span>Ảnh và điểm chỉ nằm trên máy này, không gửi lên mạng.</span></footer>
-  <script src="phieu.js?v=20261224c"></script><script src="xlsx.js?v=20261224c"></script><script src="goi.js?v=20261224c"></script><script src="cham.js?v=20261224c"></script>
+  <script src="phieu.js?v=20261224d"></script><script src="xlsx.js?v=20261224d"></script><script src="goi.js?v=20261224d"></script><script src="cham.js?v=20261224d"></script>
 </body>
 </html>

@@ -467,14 +467,14 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
   };
   const actions = (a: AppCard, mau: string) => {
     const file = APP_DOWNLOAD_LINKS[a.id]?.zip || APP_DOWNLOAD_LINKS[a.id]?.exe;
-    const chiTai = a.id === 'tron-de-kiem-tra-pro' && !!file;
+    const trangWeb = a.id === 'tron-de-kiem-tra-pro' ? '/tron-de/' : '';
     return (
       <span className="flex items-center gap-1 shrink-0">
         {isAdmin && <button type="button" onClick={() => share(a)} className="h-11 px-2 text-[15px] text-slate-700 hover:underline cursor-pointer">{copied === a.id ? 'Đã chép' : 'Chép link'}</button>}
         {a.id === 'smart-listening-pro' && <a href="https://nghe.dekiemtraso.com" target="_blank" rel="noopener noreferrer" className="h-11 px-2 inline-flex items-center text-[15px] font-bold text-[#1d4ed8] hover:underline">Bản web</a>}
-        {file && !chiTai && <a href={file} aria-label={`Tải ${nameOf(a)} về máy`} title="Tải về máy" className="w-11 h-11 grid place-items-center rounded-lg border-2 border-slate-300 bg-white text-[#10245c] hover:border-[#1d4ed8]"><Download className="w-5 h-5" /></a>}
-        {/* Công cụ chỉ có bản cài máy tính thì ghi rõ "Tải về"; công cụ ở địa chỉ khác thì mở tab mới */}
-        {chiTai ? <a href={file} style={{ background: mau }} className="h-11 px-4 inline-flex items-center rounded-lg text-white text-base font-bold hover:brightness-110 cursor-pointer whitespace-nowrap">Tải về</a>
+        {file && <a href={file} aria-label={`Tải ${nameOf(a)} về máy`} title="Tải về máy" className="w-11 h-11 grid place-items-center rounded-lg border-2 border-slate-300 bg-white text-[#10245c] hover:border-[#1d4ed8]"><Download className="w-5 h-5" /></a>}
+        {/* Công cụ có trang web riêng hoặc ở địa chỉ khác thì mở tab mới */}
+        {trangWeb ? <a href={trangWeb} target="_blank" rel="noopener noreferrer" aria-label={`Mở ${nameOf(a)}`} style={{ background: mau }} className="h-11 px-4 inline-flex items-center rounded-lg text-white text-base font-bold hover:brightness-110 cursor-pointer whitespace-nowrap">Mở</a>
           : ['trolyGVCN', 'studio-ai-anh-the-hang-loat'].includes(a.id) ? <a href={a.url} target="_blank" rel="noopener noreferrer" aria-label={`Mở ${nameOf(a)}`} style={{ background: mau }} className="h-11 px-4 inline-flex items-center rounded-lg text-white text-base font-bold hover:brightness-110 cursor-pointer whitespace-nowrap">Mở</a>
           : <button type="button" onClick={() => onOpenAppModal(a)} aria-label={`Mở ${nameOf(a)}`} style={{ background: mau }} className="h-11 px-4 rounded-lg text-white text-base font-bold hover:brightness-110 cursor-pointer">Mở</button>}
       </span>
