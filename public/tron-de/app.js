@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const qs = () => (engine ? engine.questions() : []);
   const needsReview = (q) => engine.needsReview(q);
   const BO_MA = 'https://dekiemtraso.com/tron-de/cham.html';
+  const PC = window.MAY_TINH || null;   // bản cài trên máy tính: lưu thẳng vào thư mục, xem may-tinh.js
 
   // ============================================================ ĐIỀU HƯỚNG
   const steps = [...document.querySelectorAll('.step')];
@@ -40,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       next.textContent = running ? '⏳ Đang trộn…' : (result ? '🔁 Trộn lại' : '⚡ TRỘN ĐỀ');
       const n = getCodes().length;
-      hint.innerHTML = result ? `<b>✓ Xong</b> – đã tải file .zip về máy (thư mục Tải xuống)` : `<b>Bước 3/3</b> – ${n} mã đề, ${countFiles()} tệp`;
+      hint.innerHTML = result ? `<b>✓ Xong</b> – ${PC ? 'đã lưu vào máy, bấm Mở thư mục để xem' : 'đã tải file .zip về máy (thư mục Tải xuống)'}` : `<b>Bước 3/3</b> – ${n} mã đề, ${countFiles()} tệp`;
     }
   }
   $('btn-back').addEventListener('click', () => !running && go(step - 1));
@@ -239,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (o.key && n) out.push({ name: `${base} - Đáp án ${n} mã đề.docx`, t: 'k', d: 'Đáp án, đối chiếu, hướng dẫn chấm' }, { name: `${base} - Đáp án ${n} mã đề.xlsx`, t: 'k', d: 'Đáp án dạng Excel' });
     return out;
   }
-  const fileHtml = (f, btn) => `<div class="file ${f.t}"><span class="ic">${f.t === 'k' ? '📋' : f.t === 'p' ? '📝' : '📄'}</span><span class="nm">${esc(f.d)}<small>${esc(f.name)}</small></span>${btn ? `<button type="button" data-dl="${esc(f.name)}">Tải</button>` : ''}</div>`;
+  const fileHtml = (f, btn) => `<div class="file ${f.t}"><span class="ic">${f.t === 'k' ? '📋' : f.t === 'p' ? '📝' : '📄'}</span><span class="nm">${esc(f.d)}<small>${esc(f.name)}</small></span>${btn ? `<button type="button" data-dl="${esc(f.name)}">${PC ? 'Mở' : 'Tải'}</button>` : ''}</div>`;
   function refreshStep3() {
     if (!model) return;
     const parts = model.parts.filter((p) => p.questions.length).map((p, i) => {
@@ -269,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!codes.length) { alert('Thầy/Cô hãy nhập ít nhất 1 mã đề.'); return; }
     const o = opts();
     if (!o.student && !o.teacher && !o.key && !o.sheet) { alert('Thầy/Cô hãy tích ít nhất 1 loại file cần tạo.'); return; }
+    if (PC && !(await PC.luot())) return;
     running = true; updateBar();
     $('preview').hidden = true; $('done').hidden = true; $('running').hidden = false;
     const total = codes.length + 1; let doneN = 0;
@@ -282,7 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
       $('bar').style.width = '100%';
       log(`✓ Xong! Đã tạo ${result.files.length} tệp.`);
       showDone(codes);
-      downloadZip();
+      await downloadZip();
     } catch (err) {
       console.error(err); log('✗ Lỗi: ' + err.message); alert('Có lỗi khi trộn đề:\n' + err.message);
       $('running').hidden = true; $('preview').hidden = false;
@@ -293,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('done-title').textContent = `✓ Trộn xong ${codes.length} mã đề, ${result.files.length} tệp`;
     const pf = plannedFiles().filter((f) => result.files.includes(f.name));
     $('done-files').innerHTML = pf.map((f) => fileHtml(f, true)).join('');
-    $('done-files').querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => saveBlob(new Blob([result.blobs[b.dataset.dl]], { type: /pdf$/.test(b.dataset.dl) ? 'application/pdf' : /xlsx$/.test(b.dataset.dl) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), b.dataset.dl)));
+    $('done-files').querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => PC ? PC.mo(b.dataset.dl) : saveBlob(new Blob([result.blobs[b.dataset.dl]], { type: /pdf$/.test(b.dataset.dl) ? 'application/pdf' : /xlsx$/.test(b.dataset.dl) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), b.dataset.dl)));
     showGrade();
     // bảng đáp án trắc nghiệm nhanh
     const mcqParts = model.parts.map((p, i) => ({ p, i })).filter((x) => x.p.kind === 'MCQ' && result.answers[codes[0]][x.i].items.length);
@@ -316,8 +318,8 @@ document.addEventListener('DOMContentLoaded', () => {
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
-  function downloadZip() { if (result) { saveBlob(result.zip, `${result.baseName} - ${result.codes.length} mã đề.zip`); log('✓ Đã tải file .zip về máy (thư mục Tải xuống).'); } }
-  $('btn-download').addEventListener('click', downloadZip);
+  async function downloadZip() { if (!result) return; if (PC) { const d = await PC.luu(result, `${result.baseName} - ${result.codes.length} mã đề`); log(d ? `✓ Đã lưu vào ${d}` : '✗ Chưa lưu được tệp.'); updateBar(); } else { saveBlob(result.zip, `${result.baseName} - ${result.codes.length} mã đề.zip`); log('✓ Đã tải file .zip về máy (thư mục Tải xuống).'); } }
+  $('btn-download').addEventListener('click', () => (PC ? PC.mo('') : downloadZip()));
   $('btn-again').addEventListener('click', () => { salt = String(Math.floor(Math.random() * 1e9)); result = null; run(); });
 
   genCodes();
