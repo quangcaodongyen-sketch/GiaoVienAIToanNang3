@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { StudentProfile, StudentSubmission } from '../services/studentGradebookService';
 import type { BuocId } from '../services/loTrinh';
 import { LoTrinhHsg, LoTrinhPhoThong } from './LoTrinh';
+import { ThongKe } from './ThongKe';
 
 export interface StudentLmsOverviewProps {
   student: StudentProfile | null;
@@ -50,6 +51,7 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
           </ul>
         </section>
       )}
+      <ThongKe loai="hs" />
     </div>
   );
 };

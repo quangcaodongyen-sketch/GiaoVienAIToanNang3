@@ -476,10 +476,10 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
     }
   };
 
-  const handleDownloadAll50Docx = async () => {
+  const handleDownloadAllDocx = async () => {
     if (!unitData) return;
     try {
-      setExportBusyMsg(`Đang đóng gói trọn bộ 50 mã đề Unit ${unitData.u} (Lớp ${unitData.g})...`);
+      setExportBusyMsg(`Đang đóng gói trọn bộ ${unitData.exams.length} mã đề Unit ${unitData.u} (Lớp ${unitData.g})...`);
       const allExams = unitData.exams.map((raw) => hydrateQuiz15mExam(unitData, raw));
       const blob = await generateMulti15mUnitDocxBlob(allExams, {
         schoolName,
@@ -492,7 +492,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
       showToast(`📦 Đã tải trọn bộ ${allExams.length} mã đề Word (.docx): ${filename}`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Lỗi không xác định';
-      alert(`Không thể xuất trọn bộ 50 mã đề: ${msg}`);
+      alert(`Không thể xuất trọn bộ mã đề: ${msg}`);
     } finally {
       setExportBusyMsg(null);
     }
@@ -710,7 +710,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
     );
   };
 
-  // Current unit stats across 50 codes
+  // Current unit stats across all codes
   const unitCompletedCount = useMemo(() => {
     if (!unitData) return 0;
     return unitData.exams.filter((e) => Boolean(attemptsMap[`${selectedGrade}_${selectedUnit}_${e.c}`])).length;
@@ -726,7 +726,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
         </div>
       )}
 
-      {/* Busy Overlay while generating 50-code DOCX */}
+      {/* Busy Overlay while generating the DOCX pack */}
       {exportBusyMsg && (
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-6 max-w-sm w-full text-center space-y-3 shadow-2xl border border-blue-200">
@@ -951,7 +951,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                   onClick={handleExitExam}
                   className="px-4 py-2.5 rounded-2xl bg-sky-100 hover:bg-sky-100 text-slate-900 font-bold text-xs sm:text-sm cursor-pointer border border-sky-200"
                 >
-                  Về bảng 50 mã đề
+                  Về bảng mã đề
                 </button>
               </div>
             </div>
@@ -1058,7 +1058,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
         </PhongLamBai>
       ) : (
         /* =================================================================
-           PHẦN B: CỔNG CHỌN KHỐI - UNIT - 50 MÃ ĐỀ 15 PHÚT ĐỘC LẬP
+           PHẦN B: CỔNG CHỌN KHỐI - UNIT - 10 MÃ ĐỀ 15 PHÚT
            ================================================================= */
         <div className="space-y-5 animate-fadeIn">
           {/* HERO HEADER BANNER */}
@@ -1082,7 +1082,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                 </div>
 
                 <h1 className="text-2xl font-bold">Đề kiểm tra 15 phút</h1>
-                <p className="text-slate-600">Mỗi Unit có 50 đề, mỗi đề 20 câu. Làm trên web hoặc tải Word.</p>
+                <p className="text-slate-600">Mỗi Unit có 10 mã đề, mỗi đề 20 câu. Làm trên web hoặc tải Word.</p>
               </div>
 
               {onOpenStudentPortal && !embeddedInStudentPortal && (
@@ -1124,7 +1124,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-md font-mono font-bold ${
                         active ? 'bg-white text-slate-950' : 'bg-sky-100 text-sky-800'
                       }`}>
-                        {g}01–{g}50
+                        {g}01–{g}10
                       </span>
                     </button>
                   );
@@ -1182,7 +1182,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                           </span>
                           {doneInUnit > 0 && (
                             <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-md">
-                              {doneInUnit}/50
+                              {doneInUnit}/{u.codes.length}
                             </span>
                           )}
                         </div>
@@ -1202,9 +1202,9 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
 
           <Nghe15 key={`${selectedGrade}_${selectedUnit}`} grade={selectedGrade} unit={selectedUnit} />
 
-          {/* STEP 3: 50 INDEPENDENT EXAM CODES GRID & ACTION DECK */}
+          {/* STEP 3: EXAM CODES GRID & ACTION DECK */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            {/* LEFT 7 COLS: 50 CODES GRID */}
+            {/* LEFT 7 COLS: CODES GRID */}
             <div className="lg:col-span-7 bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -1213,7 +1213,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
                     <span>Chọn đề, Unit {selectedUnit}</span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Đã hoàn thành <strong className="text-emerald-600">{unitCompletedCount}/50</strong> mã đề trong Unit này
+                    Đã hoàn thành <strong className="text-emerald-600">{unitCompletedCount}/{unitData?.exams.length || 10}</strong> mã đề trong Unit này
                   </p>
                 </div>
 
@@ -1239,7 +1239,7 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
 
               {isLoadingUnit ? (
                 <div className="py-12 text-center text-sm text-slate-500 font-bold">
-                  Đang nạp 50 mã đề Lớp {selectedGrade} - Unit {selectedUnit}...
+                  Đang nạp mã đề Lớp {selectedGrade} - Unit {selectedUnit}...
                 </div>
               ) : (
                 <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
@@ -1411,11 +1411,11 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
 
                     <button
                       type="button"
-                      onClick={handleDownloadAll50Docx}
+                      onClick={handleDownloadAllDocx}
                       className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-800 text-amber-800 font-black text-xs transition cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                     >
                       <Package className="w-4 h-4 shrink-0" />
-                      <span>Tải cả 50 đề của Unit {selectedUnit}</span>
+                      <span>Tải cả 10 đề của Unit {selectedUnit}</span>
                     </button>
                   </div>
 </div>

@@ -75,6 +75,7 @@ import { LyThuyet } from './LyThuyet';
 import { LuyenNoi } from './LuyenNoi';
 import { KiemTraNoi } from './KiemTraNoi';
 import { DeCuongCk1, coDeCuongCk1 } from './DeCuongCk1';
+import { ThongKe } from './ThongKe';
 import { DAU_TU_VUNG, mucCua, type BuocId, type MucId } from '../services/loTrinh';
 import { StudentStudyReminder } from './StudentStudyReminder';
 import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
@@ -3492,6 +3493,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 Làm đề 15 phút không cần tài khoản
               </button>
             )}
+            <ThongKe loai="gon" />
           </div>
 
           {/* Thanh tiếp tục 1-chạm gọn nhẹ nếu đã lưu trên máy */}

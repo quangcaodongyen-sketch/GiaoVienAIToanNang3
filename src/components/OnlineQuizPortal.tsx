@@ -326,11 +326,11 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
           dau={`${activeTest.testNumber}-${isSubmitted}`}
         >
         <div className="space-y-6">
-          {/* PALETTE 20 CÂU HỎI */}
+          {/* BẢNG SỐ CÂU */}
           <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-wrap items-center gap-3">
             <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
               <span>Bảng câu hỏi:</span>
-              <span className="font-mono text-blue-600 dark:text-blue-400">({Object.keys(selectedAnswers).length}/20 đã làm)</span>
+              <span className="font-mono text-blue-600 dark:text-blue-400">({Object.keys(selectedAnswers).length}/{activeTest.questions.length} đã làm)</span>
             </span>
 
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
@@ -376,7 +376,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                 <div className="space-y-2 text-center md:text-left">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 text-xs sm:text-sm font-black uppercase tracking-wider">
                     <Trophy className="w-4 h-4 text-amber-300" />
-                    <span>Kết quả đánh giá tức thì • 20 câu trắc nghiệm</span>
+                    <span>Kết quả, {activeTest.questions.length} câu trắc nghiệm</span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight">
                     {submittedResult.score >= 9.0 ? 'XUẤT SẮC (9.0 - 10.0đ)' :
@@ -403,11 +403,11 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                   <div className="text-left space-y-1.5 text-xs sm:text-sm font-semibold">
                     <div className="text-emerald-300 font-black flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
-                      <span>Đúng: {submittedResult.correctCount} / 20 câu</span>
+                      <span>Đúng: {submittedResult.correctCount} / {activeTest.questions.length} câu</span>
                     </div>
                     <div className="text-rose-300 font-bold flex items-center gap-1.5">
                       <XCircle className="w-4 h-4" />
-                      <span>Sai: {20 - submittedResult.correctCount} câu</span>
+                      <span>Sai: {activeTest.questions.length - submittedResult.correctCount} câu</span>
                     </div>
                     <div className="text-cyan-300 font-mono">
                       ⏱ {formatTime(submittedResult.timeSpentSeconds)}
@@ -513,7 +513,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
             </div>
           </div>
 
-          {/* DANH SÁCH 20 CÂU HỎI TRẮC NGHIỆM */}
+          {/* DANH SÁCH CÂU HỎI */}
           <div className="space-y-7">
             {activeTest.questions.map((q, idx) => {
               const selected = selectedAnswers[q.id];
@@ -521,8 +521,15 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
               const isCorrect = selected === q.correctAnswer;
 
               return (
+                <React.Fragment key={q.id}>
+                {/* Đoạn đọc hiện một lần, trước câu đầu tiên của đoạn */}
+                {q.passage && q.passage !== activeTest.questions[idx - 1]?.passage && (
+                  <div className="rounded-3xl bg-white border-2 border-[#1d4ed8] p-5 sm:p-7">
+                    <p className="font-black text-[#10245c]">Đọc đoạn văn rồi trả lời câu {idx + 1} đến câu {idx + activeTest.questions.filter(x => x.passage === q.passage).length}</p>
+                    <p className={`${getOptionSizeClass()} mt-2 leading-relaxed text-slate-900`} lang="en">{q.passage}</p>
+                  </div>
+                )}
                 <div
-                  key={q.id}
                   ref={el => (questionRefs.current[q.id] = el)}
                   className={`p-5 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border-2 transition-all duration-200 shadow-sm hover:shadow-md space-y-4 ${
                     isSubmitted
@@ -545,7 +552,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     <div className="flex items-center justify-between gap-3 mb-3 relative z-10 flex-wrap">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-[#0f4c81]">
-                          Câu {idx + 1} / 20
+                          Câu {idx + 1} / {activeTest.questions.length}
                         </span>
                         {q.level && (
                           <span className="text-sm text-slate-600">
@@ -571,7 +578,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                             {isCorrect ? (
                               <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-emerald-700">
                                 <CheckCircle2 className="w-4 h-4" />
-                                <span>Đúng, +0,5 điểm</span>
+                                <span>Đúng, +{(10 / activeTest.questions.length).toFixed(2).replace(/0$/, '').replace('.', ',')} điểm</span>
                               </div>
                             ) : (
                               <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-500 text-white font-black text-xs sm:text-sm shadow-md border-b-2 border-rose-700">
@@ -697,6 +704,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     </div>
                   )}
                 </div>
+                </React.Fragment>
               );
             })}
           </div>
@@ -705,7 +713,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
           {!isSubmitted && (
             <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border-2 border-slate-200 dark:border-slate-800 shadow-md flex flex-wrap items-center justify-between gap-4">
               <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
-                Đã hoàn thành <strong className="text-blue-600">{Object.keys(selectedAnswers).length}</strong> trên tổng số 20 câu hỏi.
+                Đã hoàn thành <strong className="text-blue-600">{Object.keys(selectedAnswers).length}</strong> trên tổng số {activeTest.questions.length} câu hỏi.
               </span>
               <button
                 type="button"
@@ -761,7 +769,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
         <div className="space-y-6 animate-fadeIn">
           {/* BANNER GIỚI THIỆU PHÂN HỆ KIỂM TRA ONLINE */}
           <div className="text-slate-900">
-            <div className="mb-3"><h2 className="text-2xl font-bold text-slate-900">Kiểm tra theo từng Unit</h2><p className="text-slate-600">Mỗi Unit có 5 bài, mỗi bài 20 câu, chấm điểm và giải thích ngay.</p></div>
+            <div className="mb-3"><h2 className="text-2xl font-bold text-slate-900">Kiểm tra theo từng Unit</h2><p className="text-slate-600">{selectedGradeNum < 10 ? 'Mỗi Unit có 5 bài với 54 câu không trùng nhau: từ vựng, ngữ pháp, đọc hiểu và giao tiếp.' : 'Mỗi Unit có 5 bài, chấm điểm và giải thích ngay.'}</p></div>
 
             {/* BẢNG CHỌN KHỐI LỚP HOẶC KHÓA THEO LỚP HỌC SINH */}
             {!studentGrade && (
@@ -880,7 +888,7 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
                     <div>
                       {/* Badge bài kiểm tra & Điểm số đã đạt */}
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-sm text-slate-600">20 câu, 20 phút</span>
+                        <span className="text-sm text-slate-600">{test.questions.length} câu, {test.timeMinutes} phút</span>
                         
                         {pastAttempt ? (
                           <span className={`px-2.5 py-1 rounded-xl text-xs font-black border flex items-center gap-1 ${

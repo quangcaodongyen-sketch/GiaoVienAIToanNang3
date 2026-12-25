@@ -3,7 +3,6 @@ import { ArrowLeft, Flame, Heart, Star, Timer, Volume2, VolumeX } from 'lucide-r
 import { HsgProgress, HsgUnitData, loadJson, score10, stripHtml } from './hsgCore';
 import type { HsgResult } from './HsgExamPlayer';
 import { quizSoundEffects as quizSounds } from '../../utils/quizSoundEffects';
-import { TRO_3D, TroChoi3D, type Kq3D, type Tro3D } from './TroChoi3D';
 import './hsg.css';
 
 /**
@@ -68,7 +67,7 @@ async function loadStandardPool(grade: number): Promise<Pool> {
   const [{ getQuizUnitsByGrade }, vocab] = await Promise.all([import('../../data/onlineQuizData'), import('../../data/vocabularyData.json')]);
   const mc: ArcadeQuestion[] = [];
   getQuizUnitsByGrade(grade).forEach(u => u.tests.forEach(t => t.questions.forEach(q => {
-    if (q.question.length > 200 || q.options.length < 3 || !q.options[q.correctAnswer] || q.options.some(o => o.length > 60)) return;
+    if (q.passage || q.question.length > 200 || q.options.length < 3 || !q.options[q.correctAnswer] || q.options.some(o => o.length > 60)) return;
     mc.push({
       id: `u${u.unitNumber}-${t.testNumber}-${q.id}`, q: esc(q.question).replace(/\n/g, '<br>'),
       o: q.options.map((o, i) => ['ABCD'[i], esc(o.replace(/^[A-D][.)]\s*/, ''))] as [string, string]), a: 'ABCD'[q.correctAnswer], e: esc(q.explanation || ''), src: `Lớp ${grade}, ${u.title}`, link: '',
@@ -97,7 +96,6 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
   const [pool, setPool] = useState<Pool | null>(null);
   const [error, setError] = useState(false);
   const [game, setGame] = useState<Game | null>(null);
-  const [tro3D, setTro3D] = useState<Tro3D | null>(null);
   const [round, setRound] = useState(0);
   const [sound, setSound] = useState(quizSounds.isEnabled());
   const [save, setSave] = useState<Save>(() => {
@@ -134,12 +132,6 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
     progress.save();
   }, [progress]);
 
-  const ket3D = (k: Kq3D) => {
-    setSave(s => { const n = { ...s, stars: s.stars + Math.round((k.dung / (k.tong || 1)) * 3), play: s.play + 1 }; try { localStorage.setItem(key, JSON.stringify(n)); } catch { /* bỏ qua */ } return n; });
-    if (k.tong > 0) onResult?.({ title: `[Đấu trường] ${k.tro} 3D`, grade: mode === 'hsg' ? 9 : grade, correct: k.dung, total: k.tong, score: score10(k.dung, k.tong), seconds: k.giay });
-    k.sai.forEach(id => { const q = pool?.mc.find(x => x.id === id); if (q) wrong(q, ''); });
-  };
-
   const cur = GAMES.find(g => g.id === game);
   const back = () => setGame(null);
   const again = () => setRound(r => r + 1);
@@ -160,17 +152,6 @@ export const StudyArcade: React.FC<Props> = ({ mode, grade = 8, studentId, progr
       {error && <div className="rounded-xl border border-[#b91c1c] bg-white p-4 font-semibold">Chưa tải được câu hỏi. <button type="button" onClick={load} className="ml-2 px-4 min-h-[44px] rounded-xl bg-[#1d4ed8] text-white font-bold">Tải lại</button></div>}
       {!pool && !error && <p className="py-12 text-center text-[#52606d]">Đang chuẩn bị câu hỏi…</p>}
 
-      {pool && tro3D && <TroChoi3D tro={tro3D} cau={pool.mc} onKet={ket3D} onDong={() => setTro3D(null)} />}
-      {pool && !game && (
-        <ul className="grid sm:grid-cols-3 gap-3 mb-5" aria-label="Trò chơi 3D">
-          {TRO_3D.map(t => (
-            <li key={t.id}><button type="button" onClick={() => setTro3D(t.id)} className="w-full h-full text-left rounded-xl overflow-hidden bg-white border-2 cursor-pointer" style={{ borderColor: t.c }}>
-              <img src={`/tro-choi-3d/${t.id}.jpg`} alt="" width="640" height="360" loading="lazy" className="w-full aspect-video object-cover" />
-              <span className="block p-3"><span className="block text-xl font-extrabold" style={{ color: t.c }}>{t.t}</span><span className="block text-[#334155]">{t.d}</span></span>
-            </button></li>
-          ))}
-        </ul>
-      )}
       {pool && !game && (
         <ul className="grid sm:grid-cols-2 gap-4">
           {GAMES.filter(g => g.id !== 'ghep' || pool.pairs.length >= 12).map(g => {

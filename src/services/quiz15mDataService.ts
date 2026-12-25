@@ -1,6 +1,6 @@
 /**
  * DỊCH VỤ DỮ LIỆU ĐỀ KIỂM TRA 15 PHÚT TIẾNG ANH THCS (GLOBAL SUCCESS 6 - 9)
- * 48 Units × 50 Mã Đề Độc Lập = 2.400 Mã Đề (601-650, 701-750, 801-850, 901-950)
+ * 48 Units × 10 mã đề = 480 mã đề (601-610, 701-710, 801-810, 901-910), rút gọn từ 50 mã ngày 25/12/2026
  * Trích xuất chính xác 100% từ kho đề De_Kiem_Tra_15Phut_TiengAnh_THCS
  * Tác giả: Thầy giáo Đinh Văn Thành (Hotline/Zalo: 0915.213717)
  */
@@ -23,7 +23,7 @@ export type RawQuiz15mQuestionTuple = [
 ];
 
 export interface RawQuiz15mExam {
-  c: string;  // code: "601".."650"
+  c: string;  // code: "601".."610"
   p1: string; // Part I full header line
   p2: string; // Part II full header line
   qs: RawQuiz15mQuestionTuple[];
@@ -107,7 +107,7 @@ const cachedUnitFiles: Record<string, RawQuiz15mUnitFile> = {};
 
 export async function loadQuiz15mIndex(): Promise<Quiz15mIndex> {
   if (cachedIndex) return cachedIndex;
-  const res = await fetch('/data/quiz15m/index.json');
+  const res = await fetch('/data/quiz15m/index.json?v=10ma');
   if (!res.ok) {
     throw new Error(`Không thể tải danh mục đề 15 phút (HTTP ${res.status})`);
   }
@@ -118,7 +118,7 @@ export async function loadQuiz15mIndex(): Promise<Quiz15mIndex> {
 export async function loadQuiz15mUnit(grade: number, unitNumber: number): Promise<RawQuiz15mUnitFile> {
   const key = `g${grade}_u${unitNumber}`;
   if (cachedUnitFiles[key]) return cachedUnitFiles[key];
-  const res = await fetch(`/data/quiz15m/${key}.json`);
+  const res = await fetch(`/data/quiz15m/${key}.json?v=10ma`);
   if (!res.ok) {
     throw new Error(`Không thể tải dữ liệu Đề 15 phút Lớp ${grade} Unit ${unitNumber} (HTTP ${res.status})`);
   }

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Download, Search } from 'lucide-react';
 import { apps, AppCard } from '../data/apps';
 import { BRAND } from '../config/brand';
+import { ThongKe } from './ThongKe';
 
 interface TeacherCatalogProps {
   onOpenAppModal: (app: AppCard) => void;
@@ -527,7 +528,8 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
       ))}
       {!groups.length && <p className="py-12 text-slate-700 text-lg">Không có công cụ nào khớp “{searchQuery}”. <button type="button" onClick={() => onSearchQueryChange('')} className="text-[#1d4ed8] font-bold underline cursor-pointer">Xem tất cả</button></p>}
 
-      <section className="mt-12 rounded-2xl bg-white border-2 border-[#1d4ed8] p-5">
+      <ThongKe loai="gv" className="mt-12" />
+      <section className="mt-6 rounded-2xl bg-white border-2 border-[#1d4ed8] p-5">
         <h2 className="text-xl font-extrabold text-[#10245c]">Dùng lâu dài</h2>
         <p className="mt-1 text-lg text-slate-700 max-w-[75ch]">Tải bản cài về máy, giải nén bằng mật khẩu <b className="text-slate-900">123</b>, rồi gửi mã máy để kích hoạt. Cần giúp thì nhắn Zalo <a href={BRAND.zaloUrl} target="_blank" rel="noopener noreferrer" className="text-[#1d4ed8] font-bold hover:underline">{BRAND.phone}</a>.</p>
         <button type="button" onClick={() => onOpenAuthModal('teacher')} className="nut-chinh mt-3">Đăng ký, kích hoạt</button>

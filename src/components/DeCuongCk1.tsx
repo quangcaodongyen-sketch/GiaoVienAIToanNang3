@@ -54,12 +54,12 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
   const [xemMau, setXemMau] = useState<Record<number, boolean>>({});
   const [tam, setTam] = useState<Record<string, number>>({});
   const khoaViet = `gvai_viet_ck1_${grade}_${student?.id || 'khach'}`;
-  const tai = () => { setLoi(false); fetch(`/de-cuong/ck1-${grade}.json?v=2`).then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setLoi(true)); };
+  const tai = () => { setLoi(false); fetch(`/de-cuong/ck1-${grade}.json?v=3`).then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setLoi(true)); };
   useEffect(tai, [grade]);
   useEffect(() => { try { setViet(JSON.parse(localStorage.getItem(khoaViet) || '{}')); } catch { setViet({}); } }, [khoaViet]);
 
   const theoUnit = useMemo<Phan[][]>(() => !d ? [] : d.units.map(u => {
-    const n = d.nghe[u.u - 1], nh = (ids: string[]): Nhom[] => u.bt.filter(b => ids.includes(b.id)).map(b => ({ ten: b.ten, hd: b.loai === 'viet' ? `${b.hd} Máy so với đáp án mẫu.` : b.hd, khung: b.khung, viet: b.loai === 'viet', cau: b.cau }));
+    const n = d.nghe[u.u - 1], nh = (ids: string[]): Nhom[] => u.bt.filter(b => ids.includes(b.id)).map(b => ({ ten: b.khung ? 'Điền từ vào câu' : b.ten, hd: b.khung ? 'Choose the correct word to complete each sentence.' : b.loai === 'viet' ? `${b.hd} Máy so với đáp án mẫu.` : b.hd, khung: b.khung, viet: b.loai === 'viet', cau: b.cau }));
     return [
       { id: `u${u.u}tv`, ten: `Unit ${u.u}: Từ vựng, ngữ pháp`, nho: 'Phát âm, điền từ, trắc nghiệm', nhom: nh(['pa', 'kc', 'tn']) },
       { id: `u${u.u}vc`, ten: `Unit ${u.u}: Dạng từ, viết lại câu`, nho: 'Em tự gõ câu trả lời', nhom: nh(['dt', 'vl']) },
@@ -90,7 +90,7 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
 
   if (loi) return <p className="rounded-xl bg-white border border-red-700 p-4 font-semibold">Chưa tải được đề cương. <button type="button" onClick={tai} className={`${nut} ml-2 bg-[#1d4ed8] text-white`}>Tải lại</button></p>;
   if (!d) return <p className="py-10 text-center">Đang mở đề cương…</p>;
-  const tep = (dau: string, duoi: string) => `/de-cuong/${dau}-CK1-Tieng-Anh-${grade}.${duoi}?v=2`;
+  const tep = (dau: string, duoi: string) => `/de-cuong/${dau}-CK1-Tieng-Anh-${grade}.${duoi}?v=3`;
   const hang = (x: Phan) => { const c = cao(x); return (
     <li key={x.id} className="flex items-center gap-3 py-2">
       <span className={`w-6 h-6 shrink-0 rounded grid place-items-center border-2 ${(c ?? 0) >= 7 ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-slate-400'}`}>{(c ?? 0) >= 7 && <Check className="w-4 h-4" />}</span>

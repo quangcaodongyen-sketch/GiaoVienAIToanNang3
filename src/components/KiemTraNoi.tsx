@@ -1,7 +1,7 @@
 import { PhongLamBai } from './PhongLamBai';
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Mic, Square, Volume2 } from 'lucide-react';
-import audioPronunciationService from '../services/audioPronunciationService';
+import { docMau as docGiong, dungDoc, napGiong } from '../services/giongMau';
 import { studentGradebookService, type StudentProfile } from '../services/studentGradebookService';
 import { chamBaiNoi, datYeuCau, diemPhuLuc, type DeNoi, type KetQuaNoi, type TraLoi } from '../services/chamNoi';
 
@@ -44,22 +44,23 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
   const [tl, setTl] = useState<TraLoi[]>([]);
   const phien = useRef(0), may = useRef<any>(null), dungNghe = useRef<(() => void) | null>(null);
   const tai = () => { setLoiTai(false); fetch('/kiem-tra-noi/de.json?v=20261223b').then(r => (r.ok ? r.json() : Promise.reject())).then(setKho).catch(() => setLoiTai(true)); fetch('/kiem-tra-noi/chu-de.json?v=1').then(r => (r.ok ? r.json() : {})).then((x: Record<string, ChuDeNoi[]>) => setChuDe(x[String(grade)] || [])).catch(() => { /* chưa có chủ đề thì chỉ hiện đề thi */ }); };
-  const ngung = () => { phien.current++; try { may.current?.abort?.(); } catch { /* bỏ qua */ } window.speechSynthesis?.cancel(); };
-  useEffect(() => { tai(); return ngung; }, []);
+  const ngung = () => { phien.current++; try { may.current?.abort?.(); } catch { /* bỏ qua */ } dungDoc(); };
+  useEffect(() => { tai(); void napGiong('chung'); return ngung; }, []);
 
   const theoChuDe = kieu === 'chuDe' && chuDe.length > 0, ds: DeNoi[] = theoChuDe ? chuDe : kho?.[`${grade}_CK${hk}`] || [];
   const ten = (k: number) => (theoChuDe ? `${DAU} Lớp ${grade}, chủ đề Unit ${chuDe[k].u}` : tenBaiNoi(grade, hk, k + 1));
   const de = ds[so], c = de?.q[i], coMay = !!SRC();
+  // Tải trước giọng giám khảo của đề đang chọn
+  useEffect(() => { if (de) void napGiong(theoChuDe ? `cd-${grade}-${so}` : `kt-${grade}_CK${hk}-${so}`); }, [de, theoChuDe, grade, hk, so]);
   const bai = student ? studentGradebookService.getSubmissions({ studentId: student.id }).filter(s => s.testTitle?.startsWith(DAU)) : [];
 
   /** Giám khảo đọc câu hỏi; chờ đọc xong mới bật micro */
   const doc = (s: string, p: number) => new Promise<void>(xong => {
     let roi = false; const ra = () => { if (!roi) { roi = true; xong(); } };
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(s.replace(/\s*\/\s*/g, ' or ')); const v = audioPronunciationService.getBestVoice('UK'); if (v) u.voice = v; u.lang = v?.lang || 'en-GB'; u.rate = grade <= 7 ? 0.82 : 0.9; u.onend = ra; u.onerror = ra;
-      window.speechSynthesis.speak(u); window.setTimeout(ra, 2500 + s.length * 110);
-    } catch { ra(); }
+    const cau = s.replace(/\s*\/\s*/g, ' or ');
+    void docGiong(cau).then(ra);
+    // Phòng khi máy không báo đọc xong: chờ theo độ dài câu, dư khoảng gấp rưỡi thời gian đọc
+    window.setTimeout(ra, 7000 + s.length * 130);
     const t = window.setInterval(() => { if (phien.current !== p) { window.clearInterval(t); ra(); } if (roi) window.clearInterval(t); }, 200);
   });
 
@@ -142,7 +143,7 @@ export const KiemTraNoi: React.FC<Props> = ({ student, grade, onSaved }) => {
     <section className="space-y-5 text-slate-900" role="status">
       <div className="rounded-2xl border-2 border-[#be185d] bg-white p-5 text-center"><p className="font-bold">{luyen ? 'Kết quả luyện, không lưu điểm' : ten(so).replace(DAU + ' ', '')}</p><p className="text-6xl font-black text-[#be185d] tabular-nums">{vn(kq.tong)}<span className="text-3xl">/20</span></p><p className="text-xl font-extrabold">{kq.muc}</p><p className="mt-2">Tính theo thang 2 điểm của bài cuối kì: <b className="tabular-nums">{vn(kq.tieuChi.reduce((a, t) => a + diemPhuLuc(t.diem), 0))}/2 điểm</b></p></div>
       <ul className="grid sm:grid-cols-2 gap-2">{kq.tieuChi.map(t => <li key={t.ten} className="rounded-xl bg-white border border-[#cddcf6] p-3"><p className="flex justify-between"><b>{t.ten}</b><b className="tabular-nums">{vn(t.diem)}/5 <span className="font-normal text-slate-600">({vn(diemPhuLuc(t.diem))})</span></b></p><span className="block h-2 my-1.5 rounded-full bg-slate-200 overflow-hidden"><span className="block h-full" style={{ width: `${t.diem * 20}%`, background: t.diem >= 4 ? '#047857' : t.diem >= 2 ? '#d97706' : '#b91c1c' }} /></span><p className="text-slate-700">{t.nhanXet}</p></li>)}</ul>
-      <div><h3 className="text-xl font-extrabold text-[#10245c] mb-2">Xem lại từng câu</h3><ol className="space-y-2">{de.q.map((q, j) => <li key={j} className={`rounded-xl bg-white border-l-8 border p-3 ${kq.cau[j].dat >= 0.7 ? 'border-l-emerald-700' : kq.cau[j].dat >= 0.35 ? 'border-l-amber-500' : 'border-l-red-700'}`}><p className="font-bold" lang="en">{q.s}</p><p><span className="text-slate-600">Em nói: </span><span lang="en">{tl[j]?.nghe || '(chưa trả lời)'}</span></p>{tl[j]?.goiY && <p className="text-amber-800">Câu này em cần gợi ý.</p>}{kq.cau[j].loi.map(l => <p key={l} className="text-red-800">{l}.</p>)}<p><span className="text-slate-600">Tham khảo: </span><span lang="en">{q.m}</span> <button type="button" onClick={() => { const p = ++phien.current; doc(q.m, p); }} aria-label="Nghe câu tham khảo" className="align-middle w-11 h-11 inline-grid place-items-center text-[#1d4ed8] cursor-pointer"><Volume2 className="w-5 h-5" /></button></p></li>)}</ol></div>
+      <div><h3 className="text-xl font-extrabold text-[#10245c] mb-2">Xem lại từng câu</h3><ol className="space-y-2">{de.q.map((q, j) => <li key={j} className={`rounded-xl bg-white border-l-8 border p-3 ${kq.cau[j].dat >= 0.7 ? 'border-l-emerald-700' : kq.cau[j].dat >= 0.35 ? 'border-l-amber-500' : 'border-l-red-700'}`}><p className="font-bold" lang="en">{q.s}</p><p><span className="text-slate-600">Em nói: </span><span lang="en">{tl[j]?.nghe || '(chưa trả lời)'}</span></p>{tl[j]?.goiY && <p className="text-amber-800">Câu này em cần gợi ý.</p>}{kq.cau[j].loi.map(l => <p key={l} className="text-red-800">{l}.</p>)}<p><span className="text-slate-600">Tham khảo: </span><span lang="en">{q.m}</span> <button type="button" onClick={() => { const p = ++phien.current; doc(docMau(q.m), p); }} aria-label="Nghe câu tham khảo" className="align-middle w-11 h-11 inline-grid place-items-center text-[#1d4ed8] cursor-pointer"><Volume2 className="w-5 h-5" /></button></p></li>)}</ol></div>
       <div className="flex gap-2"><button type="button" onClick={thoat} className={`${nut} flex-1 bg-[#1d4ed8] text-white`}>Chọn đề khác</button><button type="button" onClick={() => chay()} className={`${nut} flex-1 border-2 border-[#be185d] text-[#be185d] bg-white`}>Làm lại đề này</button></div>
     </section>
   );

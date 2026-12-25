@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Mic, Play, Square, Turtle, Volume2 } from 'lucide-react';
 import vocabularyService from '../services/vocabularyService';
 import audioPronunciationService from '../services/audioPronunciationService';
+import { docMau, dungDoc, napGiong } from '../services/giongMau';
 import { lyThuyetCua } from '../data/lyThuyet';
 import { DAU_NOI, mucCua } from '../services/loTrinh';
 import { studentGradebookService, type StudentProfile } from '../services/studentGradebookService';
@@ -62,20 +63,16 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
   const c = ds[i], k = kq[i];
   const dung = () => { try { rec.current?.stop(); } catch { /* đã dừng */ } };
   const boGhi = () => { if (url.current) URL.revokeObjectURL(url.current); url.current = null; setGhiAm(null); };
-  useEffect(() => { song.current = true; return () => { song.current = false; try { rec.current?.abort?.(); thu.current?.stop(); } catch { /* bỏ qua */ } window.speechSynthesis?.cancel(); if (url.current) URL.revokeObjectURL(url.current); }; }, []);
+  useEffect(() => { song.current = true; void napGiong(`${grade}-${unit}`); return () => { song.current = false; try { rec.current?.abort?.(); thu.current?.stop(); } catch { /* bỏ qua */ } dungDoc(); if (url.current) URL.revokeObjectURL(url.current); }; }, []);
 
   const mau = (cham: boolean) => {
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(c.en), giong = window.speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)), nuoc = audioPronunciationService.getAccent() === 'UK' ? /GB/ : /US/;
-      u.lang = nuoc.source === 'GB' ? 'en-GB' : 'en-US'; u.voice = giong.find(v => nuoc.test(v.lang) && /natural|google|samantha|aria|jenny|libby/i.test(v.name)) || giong.find(v => nuoc.test(v.lang)) || giong[0] || null; u.rate = cham ? 0.6 : 0.92;
-      window.speechSynthesis.speak(u);
-    } catch { setLoi('Máy này chưa có giọng đọc mẫu.'); }
+    setLoi(''); const cua = i;
+    void docMau(c.en, cham).then(ok => { if (!ok && song.current && cua === i) setLoi('Câu này chưa đọc mẫu được trên máy của em. Em xem phiên âm hoặc mở web bằng Chrome, Edge nhé.'); });
   };
 
   const noi = async () => {
     if (!SR) return;
-    window.speechSynthesis?.cancel(); setLoi(''); setTam(''); boGhi();
+    dungDoc(); setLoi(''); setTam(''); boGhi();
     // Vừa chấm vừa ghi âm để nghe lại: chỉ làm trên máy tính, điện thoại không cho hai việc dùng micro cùng lúc
     if (!diDong && navigator.mediaDevices && window.MediaRecorder) {
       try {
@@ -110,7 +107,7 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
     });
     onSaved();
   };
-  const sang = (n: number) => { try { rec.current?.abort?.(); } catch { /* bỏ qua */ } setI(n); setTam(''); setLoi(''); boGhi(); };
+  const sang = (n: number) => { try { rec.current?.abort?.(); } catch { /* bỏ qua */ } dungDoc(); setI(n); setTam(''); setLoi(''); boGhi(); };
   const nut = 'min-h-[50px] px-4 rounded-xl font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer';
 
   return (
@@ -141,7 +138,7 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
           <p className="text-slate-700">{[c.ipa, c.vi].filter(Boolean).join('  ')}</p>
           <div className="flex justify-center gap-2">
             <button type="button" onClick={() => mau(false)} className={`${nut} border-2 border-[#1d4ed8] text-[#1d4ed8]`}><Volume2 className="w-5 h-5" /> Nghe mẫu</button>
-            <button type="button" onClick={() => mau(true)} className={`${nut} border-2 border-[#1d4ed8] text-[#1d4ed8]`}><Turtle className="w-5 h-5" /> Chậm</button>
+            <button type="button" onClick={() => mau(true)} className={`${nut} border-2 border-[#1d4ed8] text-[#1d4ed8]`}><Turtle className="w-5 h-5" /> Chậm hơn</button>
           </div>
           {SR && (
             <div>
