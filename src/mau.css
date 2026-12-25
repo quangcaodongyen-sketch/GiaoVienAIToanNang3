@@ -5,10 +5,12 @@
 
 /* Thanh đầu trang và chân trang: navy đậm, chữ trắng */
 .dai-navy { background: linear-gradient(100deg, #0d1d4f 0%, #14327f 55%, #1d4ed8 100%); color: #fff; }
-.tab-dau { min-height: 42px; padding: 0 1.05em; border-radius: 999px; font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; cursor: pointer; }
+.dau-trang { min-height: 56px; padding-top: 6px; padding-bottom: 6px; }
+.tab-dau { display: inline-flex; align-items: center; text-decoration: none; min-height: 42px; padding: 0 .85em; border-radius: 999px; font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; cursor: pointer; }
 .tab-dau:hover { background: rgba(255, 255, 255, .16); }
 .tab-dau[aria-current] { background: var(--vang); color: var(--navy); font-weight: 800; }
-@media (max-width: 420px) { .tab-dau { padding: 0 .7em; font-size: 16px; } }
+/* Điện thoại: biểu trưng, các tab và nút đăng nhập nằm chung hai hàng */
+@media (max-width: 640px) { .dau-trang { gap: 2px; } .dau-trang nav { display: contents; } .dau-trang > button:first-child > span { width: 32px; height: 32px; } .tab-dau { min-height: 40px; padding: 0 .5em; font-size: 15px; } }
 
 /* Nhãn vàng (giống huy hiệu trong mẫu) */
 .nhan-vang { display: inline-block; background: var(--vang); color: var(--navy); font-weight: 800; font-size: 15px; line-height: 1.3; border-radius: 999px; padding: .35em 1em; }

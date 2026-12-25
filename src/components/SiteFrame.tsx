@@ -13,17 +13,25 @@ interface HeaderProps {
   onAdmin: () => void;
 }
 
+/** Các web soạn bài chạy ở địa chỉ riêng: bấm tab là mở web đó */
+const WEB_SOAN = [
+  { ten: 'Soạn Giáo Án', url: 'https://giaoan.dekiemtraso.com/' },
+  { ten: 'Soạn KHBD', url: 'https://khbd.dekiemtraso.com/' },
+  { ten: 'Tạo file nghe', url: 'https://nghe.dekiemtraso.com/' },
+];
+
 export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStudents, onTeachers, onLogin, onAdmin }) => {
   return (
-    <header className="dai-navy sticky top-0 z-40">
-      <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-2 sm:gap-6">
+    <header className="dai-navy lg:sticky top-0 z-40">
+      <div className="dau-trang max-w-6xl mx-auto px-3 sm:px-4 flex flex-wrap items-center gap-x-3 xl:gap-x-6">
         <button type="button" onClick={onHome} className="flex items-center gap-2 cursor-pointer shrink-0" aria-label="Trang chủ dekiemtraso.com">
           <span className="w-9 h-9 rounded-lg bg-white text-[#14327f] grid place-items-center"><GraduationCap className="w-6 h-6" /></span>
-          <span className="hidden sm:block font-extrabold text-lg text-white">Giáo Viên AI</span>
+          <span className="hidden xl:block font-extrabold text-lg text-white">Giáo Viên AI</span>
         </button>
-        <nav className="flex items-center gap-1" aria-label="Khu vực">
+        <nav className="flex flex-wrap items-center gap-x-0.5 sm:gap-x-1" aria-label="Các mục">
           <button type="button" onClick={onStudents} aria-current={area === 'student' ? 'page' : undefined} className="tab-dau">Học sinh</button>
-          <button type="button" onClick={onTeachers} aria-current={area === 'teacher' ? 'page' : undefined} className="tab-dau">Giáo viên</button>
+          {WEB_SOAN.map(w => <a key={w.url} href={w.url} target="_blank" rel="noopener" className="tab-dau">{w.ten}</a>)}
+          <button type="button" onClick={onTeachers} aria-current={area === 'teacher' ? 'page' : undefined} className="tab-dau">Các Tiện ích</button>
           {isAdmin && <button type="button" onClick={onAdmin} aria-current={area === 'admin' ? 'page' : undefined} className="tab-dau">Quản trị</button>}
         </nav>
         {area !== 'student' && !isAdmin && (

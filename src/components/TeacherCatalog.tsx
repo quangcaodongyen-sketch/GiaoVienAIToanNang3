@@ -441,7 +441,7 @@ const GROUPS: { id: string; tab: string; title: string; mau: string; note?: stri
   { id: 'THCS', tab: 'Đề THCS', title: 'Tạo đề THCS', mau: '#047857', note: 'Theo Công văn 7991, có ma trận, bản đặc tả và đáp án', rows: true },
   { id: 'THPT', tab: 'Đề THPT', title: 'Tạo đề THPT', mau: '#6d28d9', note: 'Theo Quyết định 764, dạng đề từ 2025', rows: true },
   { id: 'TIỂU HỌC', tab: 'Đề tiểu học', title: 'Tạo đề tiểu học', mau: '#c2410c', note: 'Theo Thông tư 27', rows: true },
-  { id: 'TIỆN ÍCH', tab: 'Tiện ích', title: 'Tiện ích', mau: '#0e7490' },
+  { id: 'TIỆN ÍCH', tab: 'Công cụ khác', title: 'Công cụ khác', mau: '#0e7490' },
   { id: 'HOC_SINH', tab: 'Cho học sinh', title: 'Cho học sinh', mau: '#b91c1c', note: 'Miễn phí, làm ngay trên web' },
 ];
 const color = (c: string) => ({ '--c': c } as React.CSSProperties);
@@ -485,7 +485,7 @@ export const TeacherCatalog: React.FC<TeacherCatalogProps> = ({
   return (
     <div id="kho-cong-cu-section" className="max-w-6xl mx-auto px-4 py-6 sm:py-9 text-slate-900">
       <div className="rounded-2xl border border-[#cddcf6] bg-gradient-to-br from-white via-[#eef4ff] to-[#dbe8ff] p-5 sm:p-8">
-        <span className="nhan-vang">PHẦN MỀM CHO GIÁO VIÊN</span>
+        <span className="nhan-vang">CÁC TIỆN ÍCH CHO GIÁO VIÊN</span>
         <h1 className="mt-3 text-[32px] sm:text-5xl font-black leading-tight"><span className="text-[#10245c]">Công cụ soạn đề</span> <span className="text-[#1d4ed8]">và giáo án</span></h1>
         <p className="mt-2 text-lg text-[#1e293b] max-w-[62ch]">Tạo đề, trộn đề và soạn giáo án rồi xuất ra Word. Dùng thử 5 lượt trên web, chưa cần cài đặt.</p>
 
