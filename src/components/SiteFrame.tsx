@@ -18,6 +18,7 @@ const WEB_SOAN = [
   { ten: 'Soạn Giáo Án', url: 'https://giaoan.dekiemtraso.com/' },
   { ten: 'Soạn KHBD', url: 'https://khbd.dekiemtraso.com/' },
   { ten: 'Tạo file nghe', url: 'https://nghe.dekiemtraso.com/' },
+  { ten: 'Trộn đề', url: '/tron-de/' },
 ];
 
 export const SiteHeader: React.FC<HeaderProps> = ({ area, isAdmin, onHome, onStudents, onTeachers, onLogin, onAdmin }) => {

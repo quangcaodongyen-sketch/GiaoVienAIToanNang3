@@ -10,6 +10,7 @@
 .tab-dau:hover { background: rgba(255, 255, 255, .16); }
 .tab-dau[aria-current] { background: var(--vang); color: var(--navy); font-weight: 800; }
 /* Điện thoại: biểu trưng, các tab và nút đăng nhập nằm chung hai hàng */
+@media (min-width: 641px) and (max-width: 1023px) { .dau-trang nav { gap: 0; } .tab-dau { font-size: 15.5px; padding: 0 .5em; } }
 @media (max-width: 640px) { .dau-trang { gap: 2px; } .dau-trang nav { display: contents; } .dau-trang > button:first-child > span { width: 32px; height: 32px; } .tab-dau { min-height: 40px; padding: 0 .5em; font-size: 15px; } }
 
 /* Nhãn vàng (giống huy hiệu trong mẫu) */
