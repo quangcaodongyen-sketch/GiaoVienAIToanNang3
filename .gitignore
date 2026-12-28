@@ -39,3 +39,15 @@ _sao_luu_*/
 # Danh sach hoc sinh: khong bao gio dua len GitHub, Admin nap trong trang quan tri
 public/data/officialStudentRoster.json
 **/Danh sach lop*/
+
+# [BAO MAT 28/12/2026] Khong bao gio dua du lieu dang ky, key, may tinh len GitHub / public
+**/cloud_registrations.json
+**/kidodesk_registrations.json
+**/approved_licenses.json
+**/online_machines.json
+**/trial_anchors.json
+**/security_alerts.json
+_va_bao_mat_*/
+scripts/*Băm*
+scripts/*Bam*
+scripts/Mã Băm.txt

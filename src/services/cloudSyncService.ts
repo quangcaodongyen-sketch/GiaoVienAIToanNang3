@@ -268,33 +268,7 @@ ${JSON.stringify(payloadData, null, 2)}
         });
       }
 
-      // Tự động kéo thêm từ public/cloud_registrations.json (ghi từ Add-in Word & App Desktop)
-      try {
-        const staticResp = await fetch('/cloud_registrations.json?t=' + Date.now());
-        if (staticResp.ok) {
-          const staticList = await staticResp.json();
-          if (Array.isArray(staticList)) {
-            for (const item of staticList) {
-              const existingIdx = results.findIndex(r => r.machineId === item.machineId && (isAppMatching(r.appId, r.appName, item.appId) || r.appId === item.appId));
-              if (existingIdx === -1) {
-                results.unshift(item);
-              } else {
-                if (item.status === 'APPROVED' || item.status === 'REJECTED') {
-                  results[existingIdx].status = item.status;
-                }
-                if ((item as any).licenseKey && !results[existingIdx].licenseKey) {
-                  results[existingIdx].licenseKey = (item as any).licenseKey;
-                }
-                if (item.key && !results[existingIdx].licenseKey) {
-                  results[existingIdx].licenseKey = item.key;
-                }
-              }
-            }
-          }
-        }
-      } catch (e) {
-        console.warn('Lỗi đọc static cloud_registrations.json:', e);
-      }
+      // [BAO MAT 28/12/2026] Khong doc file tinh cong khai /cloud_registrations.json; chi dong bo qua API/GitHub co xac thuc token Admin.
 
       // Khử trùng lặp thông minh:
       // Mỗi cặp (machineId + appId) chỉ giữ 1 bản ghi mới nhất hoặc đã duyệt
@@ -685,24 +659,11 @@ ${JSON.stringify(payloadData, null, 2)}
   // HỆ THỐNG GIÁM SÁT AN NINH & CẢNH BÁO XÂM NHẬP (ANTI-TAMPER TELEMETRY)
   // =========================================================================
 
-  // Đọc danh sách cảnh báo xâm nhập từ GitHub Issues & /security_alerts.json
+  // Đọc danh sách cảnh báo xâm nhập từ GitHub Issues (có token Admin; không đọc file tĩnh công khai)
   public async fetchSecurityAlertsFromCloud(): Promise<SecurityAlertItem[]> {
     const alerts: SecurityAlertItem[] = [];
 
-    // 1. Tải từ static /security_alerts.json
-    try {
-      const resp = await fetch('/security_alerts.json?t=' + Date.now());
-      if (resp.ok) {
-        const data = await resp.json();
-        if (Array.isArray(data)) {
-          alerts.push(...data);
-        }
-      }
-    } catch (e) {
-      console.warn('Lỗi đọc security_alerts.json:', e);
-    }
-
-    // 2. Tải từ GitHub Issues có nhãn security:alert hoặc tiêu đề [CẢNH BÁO XÂM NHẬP]
+    // 1. Tải từ GitHub Issues có nhãn security:alert hoặc tiêu đề [CẢNH BÁO XÂM NHẬP]
     try {
       const ghResp = await fetch(`${GITHUB_API_URL}/issues?state=all&per_page=50`, {
         headers: getHeaders()
