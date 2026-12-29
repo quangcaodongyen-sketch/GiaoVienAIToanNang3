@@ -1078,7 +1078,9 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
   // Reset per-question ephemeral state when switching question or step
   useEffect(() => {
     try {
-      recRef.current?.abort?.();
+      const cur = recRef.current;
+      recRef.current = null;
+      cur?.abort?.();
     } catch {
       /* bỏ qua */
     }
@@ -1104,7 +1106,10 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
   const doneCountAll = de.cauHoi.filter((_, idx) => isQDone(idx)).length;
   const allDone = doneCountAll === de.cauHoi.length;
 
+  // HS tự bấm nút vuông để dừng: không tự ngắt khi em ngừng giữa các câu
+  const manualStopRef = useRef(false);
   const stopMic = () => {
+    manualStopRef.current = true;
     try {
       recRef.current?.stop();
     } catch {
@@ -1210,49 +1215,93 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
     stopSpeech();
     setMicErr('');
     setInterim('');
-    const r = new SR();
-    recRef.current = r;
-    r.lang = accent === 'UK' ? 'en-GB' : 'en-US';
-    r.interimResults = true;
-    r.maxAlternatives = 3;
-    r.continuous = step === 3 && grade === 8 && q.phase === 1;
+    manualStopRef.current = false;
+    const lang = accent === 'UK' ? 'en-GB' : 'en-US';
+    const startedAt = Date.now();
+    // Giới hạn an toàn: HS quên bấm dừng thì máy tự dừng
+    const maxMs = step === 3 && grade === 8 && q.phase === 1 ? 90000 : 60000;
 
-    let bestText = '';
-    let bestConf: number | null = null;
+    let finalJoined = ''; // các đoạn đã chốt từ những lần nghe trước
+    let segFinal = '';
+    let segInterim = '';
+    const confs: number[] = [];
     let hasErr = false;
+    let fatalErr = false;
 
-    r.onresult = (e: any) => {
-      const results = Array.from(e.results as ArrayLike<any>);
-      const liveText = results.map(x => x[0].transcript).join(' ').trim();
-      setInterim(liveText);
-      if (results.every(x => x.isFinal)) {
-        bestText = liveText;
-        const confs = results.map(x => Number(x[0].confidence || 0)).filter(c => c > 0);
-        bestConf = confs.length ? confs.reduce((a, b) => a + b, 0) / confs.length : null;
-      }
-    };
+    const joinAll = () => `${finalJoined} ${segFinal} ${segInterim}`.replace(/\s+/g, ' ').trim();
 
-    r.onerror = (e: any) => {
-      hasErr = true;
-      if (aliveRef.current) setMicErr(loiMic(e.error));
-    };
-
-    r.onend = () => {
-      if (!aliveRef.current) return;
+    const finish = (r: any) => {
+      if (recRef.current === r) recRef.current = null;
       setListening(false);
-      if (bestText) {
-        handleSpoken(bestText, bestConf);
+      const text = joinAll();
+      if (text) {
+        const conf = confs.length ? confs.reduce((x, y) => x + y, 0) / confs.length : null;
+        handleSpoken(text, conf);
       } else if (!hasErr) {
         setMicErr('Máy chưa nghe thấy gì. Em bấm micro rồi nói ngay nhé.');
       }
     };
 
-    try {
+    const startSegment = () => {
+      const r = new SR();
+      recRef.current = r;
+      r.lang = lang;
+      r.interimResults = true;
+      r.maxAlternatives = 3;
+      r.continuous = true;
+      segFinal = '';
+      segInterim = '';
+
+      r.onresult = (e: any) => {
+        let fin = '';
+        let itm = '';
+        for (let i = 0; i < e.results.length; i++) {
+          const res = e.results[i];
+          if (res.isFinal) {
+            fin += ' ' + res[0].transcript;
+            const c = Number(res[0].confidence || 0);
+            if (c > 0 && i >= e.resultIndex) confs.push(c);
+          } else itm += ' ' + res[0].transcript;
+        }
+        segFinal = fin.trim();
+        segInterim = itm.trim();
+        if (aliveRef.current) setInterim(joinAll());
+      };
+
+      r.onerror = (e: any) => {
+        // 'no-speech' / 'aborted' khi em ngừng nói: không coi là lỗi, cứ nghe tiếp
+        if (e.error === 'no-speech' || e.error === 'aborted') return;
+        hasErr = true;
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') fatalErr = true;
+        if (aliveRef.current) setMicErr(loiMic(e.error));
+      };
+
+      r.onend = () => {
+        if (!aliveRef.current || recRef.current !== r) return; // đã chuyển câu/bước
+        finalJoined = joinAll();
+        segFinal = '';
+        segInterim = '';
+        const timeUp = Date.now() - startedAt >= maxMs;
+        if (manualStopRef.current || fatalErr || timeUp) {
+          finish(r);
+          return;
+        }
+        // Trình duyệt tự ngắt sau một quãng im lặng: mở lại micro, giữ nguyên phần đã nói
+        try {
+          startSegment();
+        } catch {
+          finish(r);
+        }
+      };
+
       r.start();
+    };
+
+    try {
+      startSegment();
       setListening(true);
-      const maxMs = step === 3 && grade === 8 && q.phase === 1 ? 35000 : 14000;
       window.setTimeout(() => {
-        if (recRef.current === r) stopMic();
+        if (recRef.current) stopMic();
       }, maxMs);
     } catch {
       setMicErr('Chưa bật được micro, em thử lại nhé.');
@@ -1605,6 +1654,11 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
                         : step === 2
                           ? 'Bấm micro và đọc cả câu (gồm cả từ bị che)'
                           : 'Bấm micro và tự trả lời bằng khung câu'}
+                  </p>
+                  <p className="text-xs font-semibold text-slate-500">
+                    {listening
+                      ? 'Đọc hết cả đoạn, xong bấm nút vuông đỏ để dừng và chấm điểm.'
+                      : 'Máy sẽ nghe đến khi em bấm nút dừng – em cứ đọc thong thả từng câu.'}
                   </p>
                 </>
               )}
