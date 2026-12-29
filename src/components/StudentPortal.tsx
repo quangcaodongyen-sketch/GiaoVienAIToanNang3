@@ -3871,6 +3871,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   // Học Phổ thông không thấy khu HSG, Ôn thi HSG không thấy bài phổ thông. Thầy (Admin) thấy hết.
                   .filter(([label]) => !currentStudent || (hocHsg ? !['Học bài', 'Kiểm tra', 'Tài liệu'].includes(label) : label !== 'Ôn thi HSG'))).map(([label, Icon, tabs, go, mau]) => {
                   const on = tabs.includes(activeTab);
+                  const showNewNoi = label === 'Học bài' && (!currentStudent || (!hocHsg && (currentStudent.grade === 6 || currentStudent.grade === 8)));
                   return (
                     <button
                       key={label}
@@ -3878,10 +3879,15 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                       onClick={go}
                       aria-current={on ? 'page' : undefined}
                       style={{ '--c': mau } as React.CSSProperties}
-                      className={`tab-mau ${isMobileLayout ? '!flex-col !gap-1 !px-1 !text-[14px]' : 'max-lg:!flex-col max-lg:!gap-1 max-lg:!px-1 max-lg:!text-[14px] lg:!justify-start'}`}
+                      className={`tab-mau relative ${isMobileLayout ? '!flex-col !gap-1 !px-1 !text-[14px]' : 'max-lg:!flex-col max-lg:!gap-1 max-lg:!px-1 max-lg:!text-[14px] lg:!justify-start'}`}
                     >
                       <Icon className="w-5 h-5 shrink-0" />
                       {label}
+                      {showNewNoi && (
+                        <span className="nhan-moi absolute -top-1.5 -right-1 lg:static lg:ml-auto px-1.5 py-0.5 rounded-full bg-[#ea580c] text-white text-[10px] font-black leading-none">
+                          MỚI
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -3935,7 +3941,12 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
               style={{ '--c': ['#1d4ed8', '#0f766e', '#6d28d9', '#c2410c', '#047857', '#be185d', '#b91c1c', '#0e7490'][k % 8] } as React.CSSProperties}
               className="tab-mau"
             >
-              {label}
+              <span>{label}</span>
+              {id === 'on_noi_ck1' && (
+                <span className={`nhan-moi px-1.5 py-0.5 rounded-full text-[11px] font-black leading-none ${activeTab === 'on_noi_ck1' ? 'bg-amber-300 text-amber-950' : 'bg-[#ea580c] text-white'}`}>
+                  MỚI
+                </span>
+              )}
             </button>
           ))}
         </div>

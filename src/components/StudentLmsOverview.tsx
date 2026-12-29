@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { ChevronRight, Mic } from 'lucide-react';
 import { StudentProfile, StudentSubmission } from '../services/studentGradebookService';
 import type { BuocId } from '../services/loTrinh';
 import { LoTrinhHsg, LoTrinhPhoThong } from './LoTrinh';
@@ -33,6 +34,29 @@ export const StudentLmsOverview: React.FC<StudentLmsOverviewProps> = ({ student,
         <h2 className="text-2xl sm:text-3xl font-black text-[#10245c]">Chào {student.name}</h2>
         <p className="text-lg text-[#334155]">{today ? `Hôm nay em đã học ${today} phút.` : 'Hôm nay em chưa học.'}</p>
       </div>
+      {onNoiCk1 && (
+        <button
+          type="button"
+          onClick={onNoiCk1}
+          className="w-full rounded-2xl border-2 border-[#ea580c] bg-[#fef3c7] hover:bg-[#fde68a] p-4 sm:p-5 flex items-center gap-3.5 text-left transition cursor-pointer"
+        >
+          <span className="w-12 h-12 rounded-2xl bg-[#ea580c] text-white grid place-items-center shrink-0">
+            <Mic className="w-6 h-6" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <b className="block text-base sm:text-xl font-black text-[#9a3412] leading-snug">
+              🎤 Ôn luyện Nói cuối HK1 –{' '}
+              <span className="nhan-moi inline-block px-2 py-0.5 rounded-full bg-[#ea580c] text-white text-xs sm:text-sm font-black align-middle">
+                MỚI
+              </span>
+            </b>
+            <span className="block text-xs sm:text-sm font-semibold text-[#7c2d12] mt-1">
+              Đọc theo gợi ý • Tự kiểm tra nói • Tải đề Word
+            </span>
+          </span>
+          <ChevronRight className="w-6 h-6 text-[#c2410c] shrink-0" />
+        </button>
+      )}
       {student.studyTrack === 'hsg'
         ? <LoTrinhHsg student={student} submissions={submissions} onMo={onGoHsg} onDoi={onDoiLoTrinh} onNang={onNang} />
         : <LoTrinhPhoThong student={student} submissions={submissions} onBuoc={onBuoc} onExam={onGoExam} onNoi={onNoi} onNoiCk1={onNoiCk1} onDeCuong={onDeCuong} onDoi={onDoiLoTrinh} onNang={onNang} />}

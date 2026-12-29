@@ -8,6 +8,8 @@ Ngày hoàn thành: 29/12/2026
 - **Mục "Ôn luyện Nói cuối HK1"** hiển thị cho học sinh **Lớp 6** và **Lớp 8** chương trình Phổ thông (ẩn với học sinh Ôn thi HSG và khối 7, 9; Admin vẫn xem và chuyển được cả 2 khối).
 - **Đầu trang**: có 2 nút **Tải đề Word về học (Lớp 6)** (`/exams_ck1/grade6/On_Noi_CK1_Anh6_2de_co_dap_an.docx`) và **Tải đề Word về học (Lớp 8)** (`/exams_ck1/grade8/On_Noi_CK1_Anh8_2de_co_dap_an.docx`), làm nổi bật đúng khối của học sinh.
 - **Danh sách 2 đề của mỗi khối**: mỗi thẻ hiển thị ảnh minh họa, chủ điểm, tên đề, thanh tiến độ `%` (theo 4 bước) và 2 nút mở nhanh **Ôn luyện nói** / **Kiểm tra nói**.
+- **Banner nổi bật ngay đầu trang chủ Học sinh (Lớp 6, 8) (`StudentLmsOverview.tsx`)**: thẻ màu vàng cam (`#fef3c7` / viền `#ea580c`), biểu tượng micro, tiêu đề **"🎤 Ôn luyện Nói cuối HK1 – MỚI"** kèm dòng phụ *"Đọc theo gợi ý • Tự kiểm tra nói • Tải đề Word"*, bấm vào mở thẳng mục Ôn luyện Nói CK1.
+- **Nhãn "MỚI" nhấp nháy nhẹ (`mau.css` `.nhan-moi`, `StudentPortal.tsx`)**: hiển thị ở nút **Học bài** (khi HS thuộc lớp 6, 8 Phổ thông) và tab **Ôn Nói CK1**, không hiện cho lớp 7, 9 hoặc HS Ôn thi HSG.
 - **Tích hợp vào Lộ trình ôn cuối kỳ (`loTrinh.ts`, `LoTrinh.tsx`)**: bổ sung nhiệm vụ **Ôn luyện Nói cuối HK1** vào kỳ `ck1` cho cả 4 mức mục tiêu (5, 6–7, 8, 9–10 điểm); tiến độ `%` tăng theo số bước đã đạt (`0/8` → `8/8` bước trên 2 đề) và đồng bộ về **Báo cáo học tập Admin**.
 
 ### A2. Chia 2 TAB trong mỗi đề
@@ -27,8 +29,9 @@ Ngày hoàn thành: 29/12/2026
 - Cập nhật:
   - `src/services/loTrinh.ts` (thêm `DAU_NOI_CK1`, `tienDoNoiCk1`, tính phần trăm nhiệm vụ Ôn Nói CK1 vào `tinhLoTrinh` và `viecTiep`)
   - `src/components/LoTrinh.tsx` (hiển thị thẻ Ôn luyện Nói cuối HK1 trong lộ trình cuối kỳ 1)
-  - `src/components/StudentLmsOverview.tsx` (truyền callback `onNoiCk1`)
-  - `src/components/StudentPortal.tsx` (thêm tab `on_noi_ck1` cho lớp 6 & 8 phổ thông)
+  - `src/components/StudentLmsOverview.tsx` (thêm banner vàng cam nổi bật ở đầu trang chủ HS lớp 6, 8 và truyền callback `onNoiCk1`)
+  - `src/components/StudentPortal.tsx` (thêm tab `on_noi_ck1` cho lớp 6 & 8 phổ thông và nhãn `MỚI` ở menu/tab)
+  - `src/mau.css` (thêm lớp `.nhan-moi` nhấp nháy nhẹ tôn trọng `prefers-reduced-motion`)
   - `src/components/AdminLearningReport.tsx` (phân loại `[Ôn nói CK1]` thành `Ôn nói cuối HK1` trong thống kê Admin)
 - Dữ liệu & file Word giữ nguyên nội dung gốc (đưa kèm lên repo để deploy):
   - `public/kiem-tra-noi/on-tap-ck1.json`
