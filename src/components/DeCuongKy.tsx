@@ -23,7 +23,7 @@ export const DeCuongKy: React.FC<Props> = ({ lt, khoi, yeuCau, onBuoc, onExam, o
         <table className="w-full text-left tabular-nums">
           <thead className="bg-[#10245c] text-white"><tr><th className="px-3 py-2">Nội dung</th><th className="px-2 py-2 text-right">Khối lượng</th><th className="px-3 py-2 text-right">Đã đạt</th></tr></thead>
           <tbody className="divide-y divide-[#e2eaf8]">
-            {lt.units.map(u => <tr key={u.unit}><td className="px-3 py-1"><button type="button" onClick={() => toi(`dc-${u.unit}`)} className="min-h-[44px] text-left font-bold text-[#1d4ed8] underline underline-offset-4 cursor-pointer">Unit {u.unit}: {u.ten}</button></td><td className="px-2 text-right">{vn(u.chiem)}%</td><td className="px-3 text-right font-bold">{u.phanTram}%</td></tr>)}
+            {lt.units.map(u => <tr key={u.unit}><td className="px-3 py-1"><button type="button" onClick={() => toi(`dc-${u.unit}`)} className="min-h-[44px] text-left font-bold text-[#1d4ed8] underline underline-offset-4 cursor-pointer">Unit {u.unit}: {u.ten}{lt.ky.id === 'ck1' ? (u.unit >= 4 ? ' (Trọng tâm)' : ' (Ôn lại)') : ''}</button></td><td className="px-2 text-right">{vn(u.chiem)}%</td><td className="px-3 text-right font-bold">{u.phanTram}%</td></tr>)}
             {lt.phan.filter(p => p.id === 'de' || p.id === 'ngay').map(p => <tr key={p.id}><td className="px-3 py-2.5 font-bold">{p.ten}</td><td className="px-2 text-right">{vn(p.chiem)}%</td><td className="px-3 text-right font-bold">{Math.round(p.v * 100)}%</td></tr>)}
           </tbody>
         </table>
@@ -44,7 +44,7 @@ export const DeCuongKy: React.FC<Props> = ({ lt, khoi, yeuCau, onBuoc, onExam, o
           <div>
             <h4 className="text-lg font-extrabold">Việc cần làm</h4>
             <ul className="mt-1 divide-y divide-[#e2eaf8]">
-              {BUOC.map(b => { const o = u.buoc[b.id]; return (
+              {BUOC.filter(b => u.buoc[b.id].active !== false).map(b => { const o = u.buoc[b.id]; return (
                 <li key={b.id} className="py-1.5 flex items-center gap-3">
                   <span className={`w-6 h-6 shrink-0 rounded grid place-items-center border-2 ${o.xong ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-slate-400'}`}>{o.xong && <Check className="w-4 h-4" />}</span>
                   <span className="flex-1 min-w-0"><b>{b.ten}</b> <span className="text-slate-600">{vn(o.chiem)}%</span><span className="block text-[15px] text-slate-600">{o.xong ? `Đã đạt${o.ghi ? ` (${o.ghi})` : ''}` : o.ghi ? `Mới được ${o.ghi}, cần ${yeuCau[b.id]}` : `Chưa học, cần ${yeuCau[b.id]}`}</span></span>

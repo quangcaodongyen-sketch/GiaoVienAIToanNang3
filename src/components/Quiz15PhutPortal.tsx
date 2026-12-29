@@ -39,6 +39,7 @@ import audioPronunciationService, { VoiceAccent } from '../services/audioPronunc
 import { IpaChartPronunciationModal } from './IpaChartPronunciationModal';
 import { studentGradebookService } from '../services/studentGradebookService';
 import { quizSoundEffects } from '../utils/quizSoundEffects';
+import { hashQuestionContent, pickLeastSeenCode, recordSeenQuestions } from '../services/questionHistoryService';
 import {
   loadQuiz15mIndex,
   loadQuiz15mUnit,
@@ -315,9 +316,17 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
     if (!unitData || unitData.exams.length === 0) return;
     quizSoundEffects.playDiceRoll();
     setIsRollingDice(true);
+    const curStudent = studentGradebookService.getActiveStudent();
+    const scopeKey = `q15_g${selectedGrade}_u${selectedUnit}`;
     const allCodes = unitData.exams.map((e) => e.c);
     const unattempted = allCodes.filter((c) => !attemptsMap[`${selectedGrade}_${selectedUnit}_${c}`]);
-    const pool = unattempted.length > 0 ? unattempted : allCodes;
+    const candidateExams = (unattempted.length > 0 ? unitData.exams.filter(e => unattempted.includes(e.c)) : unitData.exams).map(ex => ({
+      code: ex.c,
+      keys: ex.qs.map(t => hashQuestionContent(t[2], t[3])),
+      data: ex.c,
+    }));
+    const picked = pickLeastSeenCode(curStudent?.id, scopeKey, candidateExams);
+    const finalCode = picked?.code || allCodes[0];
 
     let step = 0;
     const rollTimer = setInterval(() => {
@@ -326,10 +335,9 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
       step++;
       if (step >= 6) {
         clearInterval(rollTimer);
-        const finalCode = pool[Math.floor(Math.random() * pool.length)];
         setSelectedCode(finalCode);
         setIsRollingDice(false);
-        showToast(`🎲 Đã bốc trúng Mã đề ${finalCode}! Em bấm nút làm bài hoặc tải Word.`);
+        showToast(`🎲 Đã bốc trúng Mã đề ${finalCode} (ưu tiên câu chưa gặp 30 lần gần nhất)!`);
       }
     }, 65);
   };
@@ -432,6 +440,11 @@ export const Quiz15PhutPortal: React.FC<Quiz15PhutPortalProps> = ({
 
     // Sync to studentGradebookService if a student is logged in
     const curStudent = studentGradebookService.getActiveStudent();
+    recordSeenQuestions(
+      curStudent?.id,
+      `q15_g${activeExam.grade}_u${activeExam.unitNumber}`,
+      activeExam.questions.map(q => hashQuestionContent(q.question, q.options))
+    );
     if (curStudent) {
       try {
         studentGradebookService.recordSubmission({

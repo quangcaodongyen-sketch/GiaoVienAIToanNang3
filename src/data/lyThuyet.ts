@@ -505,16 +505,29 @@ export const CHU_DIEM: Record<string, ChuDiem> = {
     ],
   },
   cumDongTu: {
-    ten: 'Cụm động từ thường gặp (Phrasal verbs)',
+    ten: 'Cụm động từ thường gặp – Unit 1 (Phrasal verbs)',
     dung: ['Động từ + giới từ hoặc trạng từ, mang nghĩa mới.'],
-    cong: ['get around: đi lại; hang out with: đi chơi cùng; come down with: mắc bệnh', 'cut down on: cắt giảm; hand down: truyền lại; look around: xem quanh', 'pass down: truyền lại; take care of: chăm sóc; get on with: hòa hợp'],
-    vd: [['It is easy to get around the city by bus.', 'Đi lại trong thành phố bằng xe buýt rất dễ.'], ['The skill was handed down to him.', 'Nghề được truyền lại cho ông.']],
+    cong: ['hand down / pass down: truyền lại; find out: tìm hiểu, phát hiện', 'look around: tham quan xung quanh; run out of: hết; take care of: chăm sóc'],
+    vd: [['The craft was handed down through generations.', 'Nghề thủ công được truyền qua nhiều thế hệ.'], ['Let us look around the craft village.', 'Hãy đi tham quan quanh làng nghề.']],
     cau: [
-      ['You should _______ on sugar to stay healthy.', ['cut down', 'hand down', 'come down', 'look around']],
-      ['My grandfather _______ this skill to my father.', ['handed down', 'cut down on', 'got around', 'came down with']],
-      ['She came down _______ a bad cold last week.', ['with', 'on', 'of', 'at']],
-      ['The easiest way to _______ the city is by metro.', ['get around', 'get on with', 'hand down', 'take care of']],
-      ['I often hang out _______ my friends at weekends.', ['with', 'for', 'on', 'down']],
+      ['My grandfather _______ this pottery skill to my father.', ['handed down', 'ran out of', 'came down with', 'got around']],
+      ['We should _______ around the old village before lunch.', ['look', 'hand', 'pass', 'cut']],
+      ['The artisans are worried they may _______ out of clay.', ['run', 'find', 'look', 'get']],
+      ['She wants to _______ out more about the history of silk weaving.', ['find', 'hand', 'take', 'carry']],
+      ['Traditional stories are often _______ down from parents to children.', ['passed', 'looked', 'carried', 'turned']],
+    ],
+  },
+  cumDongTu2: {
+    ten: 'Cụm động từ về đời sống đô thị – Unit 2 (Phrasal verbs)',
+    dung: ['Các cụm động từ thường gặp khi nói về giao thông, sức khỏe và sinh hoạt ở thành phố.'],
+    cong: ['get around: đi lại; carry out: tiến hành; hang out with: đi chơi cùng', 'come down with: mắc bệnh; cut down on: cắt giảm; get on with: hòa hợp'],
+    vd: [['It is easy to get around the city by metro.', 'Đi lại trong thành phố bằng tàu điện rất dễ.'], ['The city carried out a green transport project.', 'Thành phố đã thực hiện một dự án giao thông xanh.']],
+    cau: [
+      ['You should _______ on sugar and fast food to stay healthy.', ['cut down', 'hand down', 'come down', 'carry out']],
+      ['She came down _______ a bad cold after walking in the rain.', ['with', 'on', 'of', 'at']],
+      ['The easiest way to _______ a crowded city is by metro.', ['get around', 'get on with', 'hand down', 'take care of']],
+      ['I often hang out _______ my classmates at the mall on Sundays.', ['with', 'for', 'on', 'down']],
+      ['The local council plans to _______ out a new metro line next year.', ['carry', 'hang', 'come', 'cut']],
     ],
   },
   soSanhKep: {
@@ -659,7 +672,7 @@ export const LY_THUYET_UNIT: Record<string, string[]> = {
   '7_7': ['khoangCach', 'should'], '7_8': ['althoughHowever'], '7_9': ['yesNoWh'], '7_10': ['httd', 'tltd'], '7_11': ['tld', 'soHuu'], '7_12': ['maoTu'],
   '8_1': ['thichVing'], '8_2': ['soSanhTrangTu'], '8_3': ['cauGhep'], '8_4': ['yesNoWh', 'danhTuDemDuoc'], '8_5': ['maoTu'], '8_6': ['tld', 'dk1'],
   '8_7': ['mdThoiGian'], '8_8': ['trangTuTanSuat', 'htdTuongLai'], '8_9': ['qktd'], '8_10': ['gioiTuTgNoi', 'soHuu'], '8_11': ['tuongThuatCauKe'], '8_12': ['tuongThuatCauHoi'],
-  '9_1': ['whToV', 'cumDongTu'], '9_2': ['soSanhKep', 'cumDongTu'], '9_3': ['dk1KhuyetThieu'], '9_4': ['qktd', 'wish', 'usedTo'], '9_5': ['htht'], '9_6': ['dongTuToVIng'],
+  '9_1': ['whToV', 'cumDongTu'], '9_2': ['soSanhKep', 'cumDongTu2'], '9_3': ['dk1KhuyetThieu'], '9_4': ['qktd', 'wish', 'usedTo'], '9_5': ['htht'], '9_6': ['dongTuToVIng'],
   '9_7': ['tuongThuatCauHoi'], '9_8': ['daiTuQuanHe'], '9_9': ['mdqhXacDinh'], '9_10': ['mdqhKhongXacDinh'], '9_11': ['goiYVing'], '9_12': ['mdLyDo'],
 };
 export const lyThuyetCua = (khoi: number, unit: number) => (LY_THUYET_UNIT[`${khoi}_${unit}`] || []).map(k => CHU_DIEM[k]).filter(Boolean);

@@ -83,10 +83,47 @@ export const BUOC: { id: BuocId; ten: string; ngan: string }[] = [
   { id: 'nghe', ten: 'Luyện nghe', ngan: 'Nghe' },
   { id: 'bai15', ten: 'Bài 15 phút', ngan: '15 phút' },
 ];
-/** kl = khối lượng kiến thức (số câu, số từ phải nắm); chiem = phần trăm của cả chỉ tiêu mà bước này đóng góp */
-export interface O { diem: number | null; phan: number; xong: boolean; ghi: string; kl: number; chiem: number }
-export type UnitLt = { unit: number; ten: string; soTu: number; chuDiem: string[]; phanTram: number; chiem: number; buoc: Record<BuocId, O> };
+/** kl = khối lượng kiến thức (số câu, số từ phải nắm); chiem = phần trăm của cả chỉ tiêu mà bước này đóng góp; active = bước có nằm trong lộ trình kì này không */
+export interface O { diem: number | null; phan: number; xong: boolean; ghi: string; kl: number; chiem: number; active?: boolean }
+export type UnitLt = { unit: number; ten: string; soTu: number; chuDiem: string[]; phanTram: number; chiem: number; trongTam?: boolean; buoc: Record<BuocId, O> };
 const vn = (n: number) => n.toLocaleString('vi-VN');
+
+/* Tỉ trọng CK1 chuẩn: 75% Unit 4–6 (trọng tâm), 25% Unit 1–3 (ôn lại) theo cả số nhiệm vụ lẫn khối lượng %. */
+export const CK1_UNIT_ORDER = [4, 5, 1, 6, 2, 3];
+export const CK1_ACTIVE_STEPS: Record<MucId, Record<number, BuocId[]>> = {
+  5: {
+    4: ['lyThuyet', 'tuVung', 'bai15'],
+    5: ['lyThuyet', 'tuVung', 'bai15'],
+    6: ['lyThuyet', 'tuVung', 'bai15'],
+    1: ['lyThuyet'],
+    2: ['lyThuyet'],
+    3: ['lyThuyet'],
+  },
+  6: {
+    4: ['lyThuyet', 'tuVung', 'baiTap', 'bai15'],
+    5: ['lyThuyet', 'tuVung', 'baiTap', 'bai15'],
+    6: ['lyThuyet', 'tuVung', 'baiTap', 'bai15'],
+    1: ['lyThuyet'],
+    2: ['lyThuyet'],
+    3: ['lyThuyet', 'bai15'],
+  },
+  8: {
+    4: ['lyThuyet', 'tuVung', 'baiTap', 'nghe', 'bai15'],
+    5: ['lyThuyet', 'tuVung', 'baiTap', 'nghe', 'bai15'],
+    6: ['lyThuyet', 'tuVung', 'baiTap', 'nghe', 'bai15'],
+    1: ['lyThuyet', 'tuVung'],
+    2: ['lyThuyet'],
+    3: ['lyThuyet', 'bai15'],
+  },
+  9: {
+    4: ['lyThuyet', 'tuVung', 'noi', 'baiTap', 'nghe', 'bai15'],
+    5: ['lyThuyet', 'tuVung', 'noi', 'baiTap', 'nghe', 'bai15'],
+    6: ['lyThuyet', 'tuVung', 'noi', 'baiTap', 'nghe', 'bai15'],
+    1: ['lyThuyet', 'bai15'],
+    2: ['lyThuyet', 'bai15'],
+    3: ['lyThuyet', 'bai15'],
+  },
+};
 
 /* Phần trăm chia theo khối lượng kiến thức thật của từng bài: Unit nhiều từ, nhiều chủ điểm ngữ pháp thì chiếm nhiều hơn.
    Lý thuyết 10 cho mỗi chủ điểm, từ vựng tính theo số từ của Unit, còn lại tính theo số câu phải làm. */
@@ -105,7 +142,8 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
     const d = cao(l), xong = d !== null && d >= nguong;
     return { diem: d, xong, phan: xong ? 1 : 0, ghi: d === null ? '' : chu(d), kl, chiem: 0 };
   };
-  const units: UnitLt[] = ky.units.map(u => {
+  const unitOrder = kyId === 'ck1' ? CK1_UNIT_ORDER : ky.units;
+  const units: UnitLt[] = unitOrder.map(u => {
     const sgk = subs.filter(s => s.testType === 'sgk_exercise' && s.unitNumber === u);
     const quiz = subs.filter(s => s.testType === 'online_quiz' && s.unitNumber === u && !ten(s).startsWith('['));
     const dau = (d: string) => sgk.filter(s => ten(s).startsWith(d));
@@ -114,6 +152,7 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
     const phanDat = new Set(baiTap.filter(s => Number(s.score) >= muc.diem).map(ten));
     const soPhan = [...phanDat].some(t => t.includes('Toàn bộ')) ? muc.baiTap : Math.min(muc.baiTap, phanDat.size);
     const chuDiem = lyThuyetCua(khoi, u).map(c => c.ten), tv = unitTuVung(khoi, u), soTu = tv?.wordCount || 0;
+    const activeSet = kyId === 'ck1' ? new Set(CK1_ACTIVE_STEPS[muc.id][u] || []) : null;
     const buoc: Record<BuocId, O> = {
       lyThuyet: chuDiem.length ? oDiem(dau(DAU_LY_THUYET), muc.lyThuyet * 2, chuDiem.length * KL.chuDiem, d => `${Math.round(d / 2)}/5`) : { diem: null, phan: 1, xong: true, ghi: '', kl: 0, chiem: 0 },
       tuVung: oDiem(dau(DAU_TU_VUNG), muc.tuVung, soTu || 15, d => `${Math.round(d * 10)}%`),
@@ -122,9 +161,48 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
       nghe: oDiem(quiz.filter(s => ten(s).startsWith('Luyện nghe')), muc.nghe, KL.nghe, vn),
       bai15: oDiem(quiz.filter(s => !ten(s).startsWith('Luyện nghe')), muc.diem, KL.bai15, vn),
     };
+    if (activeSet) {
+      for (const b of BUOC) {
+        const isActive = activeSet.has(b.id);
+        buoc[b.id].active = isActive;
+        if (!isActive) {
+          buoc[b.id].kl = 0;
+          buoc[b.id].xong = true;
+          buoc[b.id].phan = 1;
+        }
+      }
+    } else {
+      for (const b of BUOC) buoc[b.id].active = true;
+    }
     const kl = BUOC.reduce((a, b) => a + buoc[b.id].kl, 0);
-    return { unit: u, ten: (tv?.title || '').replace(/^Unit \d+:\s*/, ''), soTu, chuDiem, buoc, chiem: kl, phanTram: Math.round((BUOC.reduce((a, b) => a + buoc[b.id].phan * buoc[b.id].kl, 0) / kl) * 100) };
+    return {
+      unit: u,
+      ten: (tv?.title || '').replace(/^Unit \d+:\s*/, ''),
+      soTu,
+      chuDiem,
+      trongTam: kyId === 'ck1' ? u >= 4 : undefined,
+      buoc,
+      chiem: kl,
+      phanTram: kl ? Math.round((BUOC.reduce((a, b) => a + buoc[b.id].phan * buoc[b.id].kl, 0) / kl) * 100) : 100,
+    };
   });
+  // Chuẩn hóa tỉ trọng khối lượng CK1: đúng 75% Unit 4-6 và 25% Unit 1-3
+  if (kyId === 'ck1') {
+    const sum46 = units.filter(u => u.unit >= 4).reduce((a, u) => a + u.chiem, 0) || 1;
+    const sum13 = units.filter(u => u.unit <= 3).reduce((a, u) => a + u.chiem, 0) || 1;
+    for (const u of units) {
+      const targetGroupKl = u.unit >= 4 ? 225 : 75;
+      const baseGroupKl = u.unit >= 4 ? sum46 : sum13;
+      const scale = targetGroupKl / baseGroupKl;
+      for (const b of BUOC) {
+        if (u.buoc[b.id].active !== false) {
+          u.buoc[b.id].kl = u.buoc[b.id].kl * scale;
+        }
+      }
+      u.chiem = BUOC.reduce((a, b) => a + u.buoc[b.id].kl, 0);
+      u.phanTram = u.chiem ? Math.round((BUOC.reduce((a, b) => a + u.buoc[b.id].phan * u.buoc[b.id].kl, 0) / u.chiem) * 100) : 100;
+    }
+  }
   const deThi = subs.filter(s => s.testType === 'gk_ck_exam' && dungKy(ten(s), ky.loai, ky.hk));
   // Làm lại cùng một mã đề chỉ tính một lần
   const deDat = Math.min(soDe, new Set(deThi.filter(s => Number(s.score) >= muc.diem).map(ten)).size);
@@ -146,14 +224,27 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
   const on = Math.round(units.reduce((a, u) => a + u.phanTram * u.chiem, 0) / klUnit);
   for (const u of units) { for (const b of BUOC) u.buoc[b.id].chiem = pt(u.buoc[b.id].kl); u.chiem = pt(u.chiem); }
   const noiCk1 = noiCk1Info ? { completed: noiCk1Info.completed, total: noiCk1Info.total, ratio: noiCk1Info.ratio, chiem: pt(klNoiCk1) } : null;
-  return { ky, muc, units, soDe, deDat, deCao: cao(deThi), ngay, phan, phanTram, on, noiCk1 };
+  const u46Tasks = units.filter(u => u.unit >= 4).reduce((a, u) => a + BUOC.filter(b => u.buoc[b.id].active !== false).length, 0);
+  const u13Tasks = units.filter(u => u.unit <= 3).reduce((a, u) => a + BUOC.filter(b => u.buoc[b.id].active !== false).length, 0);
+  const u46W = units.filter(u => u.unit >= 4).reduce((a, u) => a + u.chiem, 0);
+  const u13W = units.filter(u => u.unit <= 3).reduce((a, u) => a + u.chiem, 0);
+  const totW = u46W + u13W || 1;
+  const ck1Stats = kyId === 'ck1' ? {
+    u46Tasks,
+    u13Tasks,
+    u46TaskPct: Math.round((u46Tasks / ((u46Tasks + u13Tasks) || 1)) * 1000) / 10,
+    u13TaskPct: Math.round((u13Tasks / ((u46Tasks + u13Tasks) || 1)) * 1000) / 10,
+    u46WeightPct: Math.round((u46W / totW) * 1000) / 10,
+    u13WeightPct: Math.round((u13W / totW) * 1000) / 10,
+  } : null;
+  return { ky, muc, units, soDe, deDat, deCao: cao(deThi), ngay, phan, phanTram, on, noiCk1, ck1Stats };
 }
 export type LoTrinhKq = ReturnType<typeof tinhLoTrinh>;
 
-/** Việc nên làm tiếp: đi lần lượt từng Unit, đủ các bước của Unit này mới sang Unit sau; ôn nói CK1; cuối cùng là đề thi */
+/** Việc nên làm tiếp: đi lần lượt từng Unit (CK1 ưu tiên Unit 4–6 trước, xen kẽ Unit 1–3), rồi ôn nói CK1, cuối cùng là đề thi */
 export function viecTiep(lt: LoTrinhKq, soViec = 3): { unit: number; buoc: BuocId | 'de' | 'noiCk1' }[] {
   const ra: { unit: number; buoc: BuocId | 'de' | 'noiCk1' }[] = [];
-  for (const u of lt.units) for (const b of BUOC) if (!u.buoc[b.id].xong) ra.push({ unit: u.unit, buoc: b.id });
+  for (const u of lt.units) for (const b of BUOC) if (u.buoc[b.id].active !== false && !u.buoc[b.id].xong) ra.push({ unit: u.unit, buoc: b.id });
   if (lt.noiCk1 && lt.noiCk1.ratio < 1) ra.push({ unit: 0, buoc: 'noiCk1' });
   if (lt.deDat < lt.soDe) {
     if (lt.on >= NEN_LAM_DE) ra.unshift({ unit: 0, buoc: 'de' }); else ra.push({ unit: 0, buoc: 'de' });
@@ -163,11 +254,11 @@ export function viecTiep(lt: LoTrinhKq, soViec = 3): { unit: number; buoc: BuocI
 
 /** Bài đã làm nhưng điểm còn thấp: chưa đạt chỉ tiêu thì phải học lại, đạt sát mức (dưới 8) thì nên ôn thêm cho chắc */
 export function canHocLai(lt: LoTrinhKq): { unit: number; buoc: BuocId; ghi: string; chuaDat: boolean; chiem: number }[] {
-  const ra = lt.units.flatMap(u => BUOC.filter(b => u.buoc[b.id].diem !== null && (!u.buoc[b.id].xong || u.buoc[b.id].diem! < 8)).map(b => ({ unit: u.unit, buoc: b.id, ghi: b.id === 'baiTap' ? `cao nhất ${vn(u.buoc.baiTap.diem!)} điểm` : u.buoc[b.id].ghi, chuaDat: !u.buoc[b.id].xong, chiem: u.buoc[b.id].chiem })));
+  const ra = lt.units.flatMap(u => BUOC.filter(b => u.buoc[b.id].active !== false && u.buoc[b.id].diem !== null && (!u.buoc[b.id].xong || u.buoc[b.id].diem! < 8)).map(b => ({ unit: u.unit, buoc: b.id, ghi: b.id === 'baiTap' ? `cao nhất ${vn(u.buoc.baiTap.diem!)} điểm` : u.buoc[b.id].ghi, chuaDat: !u.buoc[b.id].xong, chiem: u.buoc[b.id].chiem })));
   return ra.sort((a, b) => Number(b.chuaDat) - Number(a.chuaDat) || b.chiem - a.chiem);
 }
 /** Bài chưa học lần nào, gom theo Unit */
-export const chuaHoc = (lt: LoTrinhKq) => lt.units.map(u => ({ unit: u.unit, buoc: BUOC.filter(b => u.buoc[b.id].diem === null && !u.buoc[b.id].xong).map(b => b.id), chiem: BUOC.reduce((a, b) => a + (u.buoc[b.id].diem === null && !u.buoc[b.id].xong ? u.buoc[b.id].chiem : 0), 0) })).filter(x => x.buoc.length);
+export const chuaHoc = (lt: LoTrinhKq) => lt.units.map(u => ({ unit: u.unit, buoc: BUOC.filter(b => u.buoc[b.id].active !== false && u.buoc[b.id].diem === null && !u.buoc[b.id].xong).map(b => b.id), chiem: BUOC.reduce((a, b) => a + (u.buoc[b.id].active !== false && u.buoc[b.id].diem === null && !u.buoc[b.id].xong ? u.buoc[b.id].chiem : 0), 0) })).filter(x => x.buoc.length);
 
 /** Lời động viên theo phần trăm, không khen khi chưa làm gì */
 export function loiDongVien(p: number, tenMuc: string): string {

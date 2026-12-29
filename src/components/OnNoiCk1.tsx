@@ -87,6 +87,39 @@ const WORD_FILES: Record<6 | 8, { href: string; label: string }> = {
   8: { href: '/exams_ck1/grade8/On_Noi_CK1_Anh8_2de_co_dap_an.docx', label: 'Tải đề Word lớp 8' },
 };
 
+const CachOnNoiHieuQua: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen = true }) => (
+  <details open={defaultOpen} className="rounded-2xl bg-[#f5f8ff] border-2 border-[#bfd4f8] p-4 text-slate-900">
+    <summary className="font-black text-base sm:text-lg text-[#10245c] cursor-pointer flex items-center justify-between gap-2 list-none">
+      <span>💡 Cách ôn Nói hiệu quả (10 phút mỗi ngày)</span>
+      <ChevronDown className="w-5 h-5 text-[#1d4ed8] shrink-0" />
+    </summary>
+    <ul className="mt-2.5 space-y-1.5 text-sm text-slate-800 list-disc pl-5">
+      <li>
+        <b>Mỗi ngày 10 phút:</b> 3 phút nghe – đọc theo (Bước 1), 4 phút đọc có gợi ý (Bước 2), 3 phút tự nói (Bước 3 ở tab <b>Ôn luyện nói</b>); cuối tuần làm 1 lần tab <b>Kiểm tra nói</b>.
+      </li>
+      <li>
+        <b>Công thức trả lời:</b> <b>Trả lời + 1 chi tiết + lý do (because…)</b>.{' '}
+        <span className="italic text-slate-600" lang="en">
+          VD: &ldquo;I like Tet. I get lucky money. It&apos;s fun because my family is together.&rdquo;
+        </span>
+      </li>
+      <li>
+        <b>Câu &ldquo;mua thời gian&rdquo; khi quên:</b>{' '}
+        <span className="font-semibold text-[#10245c]" lang="en">
+          &ldquo;Let me think…&rdquo;, &ldquo;Well, …&rdquo;, &ldquo;Can you repeat, please?&rdquo;
+        </span>
+      </li>
+      <li>
+        <b>Mẹo nói trôi chảy:</b> Nói chậm, rõ; sai thì nói lại câu đó; nhìn tranh – nói cái thấy trước{' '}
+        <span className="italic text-slate-600" lang="en">(He is… / They are…)</span>.
+      </li>
+      <li>
+        <b>Mục tiêu:</b> Theo dõi điểm từng lần ở tab <b>Kiểm tra nói</b>, phấn đấu đạt <b>≥ 1,5/2 điểm</b>.
+      </li>
+    </ul>
+  </details>
+);
+
 const STOP_WORDS = new Set(
   'a an the and or but so because of in on at to for from with by is are am was were be been do does did have has had can could will would should may might must i you he she it we they my your his her its our their me him them us this that these those there here what where when who why how which not no yes very too also as if than then about into up down out look one some any first second however usually sometimes often always never much many lot more most'.split(' ')
 );
@@ -783,6 +816,8 @@ export const OnNoiCk1: React.FC<Props> = ({ student, grade, onHome, onSaved }) =
             </div>
 
             {/* Lịch sử các lần kiểm tra nói */}
+            <CachOnNoiHieuQua defaultOpen={false} />
+
             <div className="rounded-2xl bg-white border border-[#cddcf6] p-4 space-y-2.5">
               <h4 className="font-extrabold text-[#10245c] flex items-center gap-2">
                 <History className="w-4 h-4 text-[#be185d]" />
@@ -898,6 +933,8 @@ export const OnNoiCk1: React.FC<Props> = ({ student, grade, onHome, onSaved }) =
           })}
         </div>
       </div>
+
+      <CachOnNoiHieuQua defaultOpen />
 
       {/* Danh sách 2 đề của khối */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

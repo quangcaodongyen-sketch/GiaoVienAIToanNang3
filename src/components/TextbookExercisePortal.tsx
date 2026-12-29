@@ -24,6 +24,7 @@ import {
   Lightbulb
 } from 'lucide-react';
 import { studentGradebookService, StudentProfile } from '../services/studentGradebookService';
+import { hashQuestionContent, recordSeenQuestions, selectNonRepeatingQuestions } from '../services/questionHistoryService';
 import { 
   TEXTBOOK_UNITS_DATA, 
   SGKUnit, 
@@ -113,7 +114,7 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
     setSelectedAnswers({});
     setIsSubmitted(false);
     setScoreResult(null);
-    showToast('Đã xáo trộn đề thành công! Bạn có bộ câu hỏi và đáp án tươi mới.');
+    showToast('Đã tạo bộ câu hỏi mới (ưu tiên câu chưa gặp trong 30 lần gần nhất)!');
   };
 
   const [isFullUnitMode, setIsFullUnitMode] = useState<boolean>(false);
@@ -200,15 +201,21 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
     });
   };
 
-  // Current active questions
+  // Current active questions (ưu tiên câu chưa gặp trong 30 lần gần nhất khi xáo trộn làm lại)
   const activeQuestions: SGKExerciseQuestion[] = React.useMemo(() => {
     if (!currentUnit || !currentUnit.sections) return [];
-    if (isFullUnitMode) {
-      return currentUnit.sections.flatMap(s => s.questions);
-    }
-    const sec = currentUnit.sections.find(s => s.sectionId === activeSectionId);
-    return sec ? sec.questions : currentUnit.sections[0]?.questions || [];
-  }, [currentUnit, activeSectionId, isFullUnitMode]);
+    const base = isFullUnitMode
+      ? currentUnit.sections.flatMap(s => s.questions)
+      : (currentUnit.sections.find(s => s.sectionId === activeSectionId)?.questions || currentUnit.sections[0]?.questions || []);
+    if (shuffleSeed === 0) return base;
+    return selectNonRepeatingQuestions(
+      activeStudent?.id,
+      `sgk_g${selectedGrade}_u${selectedUnitNum}`,
+      base,
+      base.length,
+      q => hashQuestionContent(q.question, q.options)
+    ).items;
+  }, [currentUnit, activeSectionId, isFullUnitMode, shuffleSeed, activeStudent?.id, selectedGrade, selectedUnitNum]);
 
   // Reset exercise when changing section or unit
   const handleSelectSection = (sectionId: string) => {
@@ -263,8 +270,13 @@ export const TextbookExercisePortal: React.FC<TextbookExercisePortalProps> = ({ 
       localStorage.setItem('sgk_completed_sections', JSON.stringify(updated));
     } catch {}
 
-        // Lưu vào Sổ Điểm Trực Tuyến Toàn Diện
+        // Lưu lịch sử 30 lần gần nhất & Sổ Điểm Trực Tuyến Toàn Diện
     const curStudent = studentGradebookService.getActiveStudent();
+    recordSeenQuestions(
+      curStudent?.id,
+      `sgk_g${selectedGrade}_u${selectedUnitNum}`,
+      activeQuestions.map(q => hashQuestionContent(q.question, q.options))
+    );
     if (curStudent) {
       const sectionName = isFullUnitMode 
         ? 'Toàn bộ 7 phần SGK' 

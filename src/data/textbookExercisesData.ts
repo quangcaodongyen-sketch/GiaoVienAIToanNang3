@@ -47,67 +47,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u1-gs-1",
-            "question": "I need a _______ to draw a circle in my math class.",
+            "question": "Look! Mai is putting on her new school _______ before leaving home.",
             "options": [
+              "rubber",
               "compass",
               "uniform",
-              "rubber",
-              "calculator"
+              "board"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đồ dùng học tập): \"draw a circle\" (vẽ hình tròn) -> cần dùng compass (com-pa).",
+            "correctAnswer": 2,
+            "explanation": "Đồng phục học sinh là uniform.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u1-gs-2",
-            "question": "Students in my school always wear a _______ on Mondays.",
+            "question": "Every morning, Duy packs his books and notebooks into his _______.",
             "options": [
-              "towel",
-              "uniform",
-              "coat",
-              "calculator"
+              "playground",
+              "school bag",
+              "blackboard",
+              "classroom"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Trường học): \"wear\" (mặc) vào các ngày thứ Hai -> dùng uniform (đồng phục).",
+            "explanation": "Cặp sách đi học là school bag.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u1-gs-3",
-            "question": "Do you have a _______? I want to erase this pencil mistake.",
+            "question": "We study maps, rivers, and mountains in our _______ class.",
             "options": [
-              "pencil sharpener",
-              "rubber",
-              "calculator",
-              "ruler"
+              "Biology",
+              "History",
+              "Physics",
+              "Geography"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đồ dùng học tập): \"erase\" (tẩy, xoá) vết bút chì -> dùng rubber (cục tẩy).",
+            "correctAnswer": 3,
+            "explanation": "Môn Địa lí học về bản đồ, sông núi là Geography.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u1-gs-4",
-            "question": "My favourite subject is _______. I love learning about living things and plants.",
+            "question": "My classmates and I often eat hot lunches in the school _______.",
             "options": [
-              "calculator",
-              "History",
-              "Science",
-              "English"
+              "office",
+              "canteen",
+              "gym",
+              "library"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Môn học): \"living things and plants\" (sinh vật và thực vật) -> môn Science (Khoa học).",
+            "correctAnswer": 1,
+            "explanation": "Căn-tin trường học là canteen.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u1-gs-5",
-            "question": "There are lots of interesting books in our school _______.",
+            "question": "Students in a _______ live at school during the week and go home at weekends.",
             "options": [
-              "gym",
-              "playground",
-              "calculator",
-              "library"
+              "primary school",
+              "boarding school",
+              "language centre",
+              "nursery school"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Khu vực trường): Nơi có nhiều sách \"books\" -> dùng library (thư viện).",
+            "correctAnswer": 1,
+            "explanation": "Trường nội trú là boarding school.",
             "section": "1. Getting Started"
           }
         ]
@@ -191,67 +191,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u1-cl2-1",
-            "question": "Phong usually _______ football with his classmates on Friday afternoon.",
+            "question": "Our English teacher _______ us new songs every Friday afternoon.",
             "options": [
-              "is playing",
-              "plays",
-              "calculator",
-              "play"
+              "to teach",
+              "teaches",
+              "teaching",
+              "teach"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn): Dấu hiệu \"usually\". Chủ ngữ \"Phong\" (ngôi 3 số ít) -> động từ thêm -s: plays.",
+            "explanation": "Chủ ngữ số ít 'Our English teacher' + every Friday -> thì hiện tại đơn: teaches.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u1-cl2-2",
-            "question": "_______ your school have a large swimming pool?",
+            "question": "Where _______ your cousins live? - They live in Hue.",
             "options": [
-              "Is",
-              "Do",
-              "calculator",
-              "Does"
+              "does",
+              "are",
+              "do",
+              "is"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn - Câu hỏi): Chủ ngữ \"your school\" (số ít), động từ thường \"have\" -> mượn trợ động từ Does.",
+            "correctAnswer": 2,
+            "explanation": "Chủ ngữ số nhiều 'your cousins' dùng trợ động từ do.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u1-cl2-3",
-            "question": "We _______ English on Tuesdays and Thursdays.",
+            "question": "Phong _______ walk to school; he rides his bike every day.",
             "options": [
-              "studies",
-              "are studying",
-              "study",
-              "calculator"
+              "isn't",
+              "doesn't",
+              "don't",
+              "aren't"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn): Thói quen lịch học, chủ ngữ \"We\" (số nhiều) -> giữ nguyên động từ: study.",
+            "correctAnswer": 1,
+            "explanation": "Phủ định thì hiện tại đơn với chủ ngữ số ít Phong: doesn't + V.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u1-cl2-4",
-            "question": "My sister never _______ to school late.",
+            "question": "My best friend _______ late for morning assembly.",
             "options": [
-              "goes",
-              "calculator",
-              "going",
-              "go"
+              "rarely are",
+              "is rarely",
+              "rarely is",
+              "are rarely"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn): Dấu hiệu \"never\". Chủ ngữ \"My sister\" (ngôi 3 số ít) -> goes.",
+            "correctAnswer": 1,
+            "explanation": "Trạng từ tần suất đứng sau động từ to be (is rarely).",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u1-cl2-5",
-            "question": "Listen! The teacher _______ the new English lesson.",
+            "question": "We _______ have IT lessons on Wednesdays and Saturdays.",
             "options": [
-              "explains",
-              "calculator",
-              "is explaining",
-              "explain"
+              "are usually",
+              "usually",
+              "to usually",
+              "do usually"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu mệnh lệnh \"Listen!\" -> dùng thì HTTD: is explaining.",
+            "correctAnswer": 1,
+            "explanation": "Trạng từ tần suất đứng trước động từ thường: usually have.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -315,15 +315,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g6-u1-comm-5",
-            "question": "I _______ not like eating spicy food.",
+            "question": "Nam: 'Hi, Phong. How is your first week at secondary school?' - Phong: '_______'",
             "options": [
-              "do",
-              "am",
-              "does",
-              "calculator"
+              "My bag is blue.",
+              "I go to school at 6.30.",
+              "It's great! I have many new friends.",
+              "Yes, I am a student."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Hiện tại đơn - Phủ định): Chủ ngữ \"I\", động từ thường \"like\" -> mượn trợ động từ do not.",
+            "correctAnswer": 2,
+            "explanation": "Hỏi thăm tuần học đầu tiên thế nào -> trả lời cảm nhận tích cực.",
             "section": "4. Communication"
           }
         ]
@@ -335,67 +335,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u1-sk1-1",
-            "question": "Choose the word CLOSEST in meaning to 'calm and peaceful'.",
+            "question": "In an international school, students learn subjects in English and join many _______.",
             "options": [
-              "noisy",
-              "crowded",
-              "quiet",
-              "narrow"
+              "school clubs",
+              "school uniforms",
+              "school buses",
+              "textbooks"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'quiet' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 0,
+            "explanation": "Tham gia các câu lạc bộ trường học: join school clubs.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u1-sk1-2",
-            "question": "Choose the word OPPOSITE in meaning to 'hard-working'.",
+            "question": "The school library has comfortable chairs and a quiet _______ area.",
             "options": [
-              "active",
-              "friendly",
-              "kind",
-              "lazy"
+              "swimming",
+              "driving",
+              "reading",
+              "cooking"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'lazy' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Khu vực đọc sách yên tĩnh trong thư viện: reading area.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u1-sk1-3",
-            "question": "Phong's brother is very ________. He always shares his toys and snacks with everyone.",
+            "question": "Our school has a modern _______ where students do science experiments.",
             "options": [
-              "generous",
-              "selfish",
-              "careless",
-              "shy"
+              "kitchen",
+              "bedroom",
+              "lab",
+              "garage"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'generous' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Phòng thí nghiệm khoa học là lab.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u1-sk1-4",
-            "question": "Minh is a ________ student. He learns things quickly and gets good marks in Maths.",
+            "question": "All students at Sunrise School must _______ smart uniforms on Mondays.",
             "options": [
-              "clever",
-              "noisy",
-              "boring",
-              "lazy"
+              "wore",
+              "wears",
+              "wear",
+              "wearing"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'clever' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Sau must là động từ nguyên thể: wear.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u1-sk1-5",
-            "question": "You can use a _______ to calculate difficult math problems.",
+            "question": "I like doing maths exercises, so I always carry my _______ to class.",
             "options": [
-              "rubber",
+              "frying pan",
+              "wardrobe",
               "calculator",
-              "compass",
-              "pencil case"
+              "pillow"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đồ dùng học tập): \"calculate\" (tính toán) bài toán khó -> dùng calculator (máy tính bỏ túi).",
+            "correctAnswer": 2,
+            "explanation": "Máy tính bỏ túi giúp làm toán là calculator.",
             "section": "5. Skills 1"
           }
         ]
@@ -407,15 +407,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u1-sk2-1",
-            "question": "There is a modern air-conditioner ________ the wall above the bed.",
+            "question": "In my letter to my pen friend, I describe my school's green _______.",
             "options": [
-              "at",
-              "to",
-              "in",
-              "on"
+              "playground",
+              "notebook",
+              "eraser",
+              "pencil"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'on'.",
+            "correctAnswer": 0,
+            "explanation": "Sân chơi xanh của trường: green playground.",
             "section": "6. Skills 2"
           },
           {
@@ -433,41 +433,41 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g6-u1-sk2-3",
-            "question": "They _______ breakfast at 6:30 every morning.",
+            "question": "My school has thirty classrooms, a music room, and a large _______.",
             "options": [
-              "calculator",
-              "have",
-              "has",
-              "are having"
+              "swimming pool",
+              "dining table",
+              "washing machine",
+              "living room"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hiện tại đơn): Dấu hiệu \"every morning\". Chủ ngữ \"They\" -> dùng have.",
+            "correctAnswer": 0,
+            "explanation": "Bể bơi trong trường học là swimming pool.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u1-sk2-4",
-            "question": "Mai and Lan _______ badminton right now.",
+            "question": "Classes start at 7.15 a.m. and _______ at 11.30 a.m. every weekday.",
             "options": [
-              "are playing",
-              "play",
-              "is playing",
-              "calculator"
+              "finishes",
+              "finished",
+              "finishing",
+              "finish"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu \"right now\". Chủ ngữ \"Mai and Lan\" (2 người) -> are playing.",
+            "correctAnswer": 3,
+            "explanation": "Chủ ngữ số nhiều 'Classes' -> động từ nguyên thể finish.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u1-sk2-5",
-            "question": "Where _______ Mr. Nam live?",
+            "question": "After school, Hung often _______ homework with his study group.",
             "options": [
-              "do",
-              "calculator",
-              "is",
-              "does"
+              "does",
+              "plays",
+              "makes",
+              "takes"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hiện tại đơn - Câu hỏi Wh-): Chủ ngữ \"Mr. Nam\" (số ít), động từ \"live\" -> mượn trợ động từ does.",
+            "correctAnswer": 0,
+            "explanation": "Làm bài tập về nhà: do homework.",
             "section": "6. Skills 2"
           }
         ]
@@ -479,67 +479,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u1-lb-1",
-            "question": "I need a _______ to draw a circle in my math class.",
+            "question": "How _______ your brother go to school every morning? - By bicycle.",
             "options": [
-              "uniform",
-              "rubber",
-              "compass",
-              "calculator"
+              "do",
+              "is",
+              "does",
+              "are"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Đồ dùng học tập): \"draw a circle\" (vẽ hình tròn) -> cần dùng compass (com-pa).",
+            "explanation": "Hỏi phương tiện với chủ ngữ số ít 'your brother' dùng does.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u1-lb-2",
-            "question": "We _______ English on Tuesdays and Thursdays.",
+            "question": "Look! Our new timetable is on the notice _______.",
             "options": [
-              "study",
-              "studies",
-              "calculator",
-              "are studying"
+              "pencil",
+              "board",
+              "eraser",
+              "ruler"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Hiện tại đơn): Thói quen lịch học, chủ ngữ \"We\" (số nhiều) -> giữ nguyên động từ: study.",
+            "correctAnswer": 1,
+            "explanation": "Bảng thông báo là notice board.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u1-lb-3",
-            "question": "There are lots of interesting books in our school _______.",
+            "question": "My little sister _______ breakfast at home before going to class.",
             "options": [
-              "calculator",
-              "gym",
-              "playground",
-              "library"
+              "always have",
+              "has always",
+              "always has",
+              "have always"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Khu vực trường): Nơi có nhiều sách \"books\" -> dùng library (thư viện).",
+            "correctAnswer": 2,
+            "explanation": "Trạng từ tần suất đứng trước động từ thường, sister số ít -> always has.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u1-lb-4",
-            "question": "Mai and Lan _______ badminton right now.",
+            "question": "You can use a _______ to check the meaning of new English words.",
             "options": [
-              "is playing",
-              "are playing",
-              "play",
-              "calculator"
+              "dictionary",
+              "schoolbag",
+              "compass",
+              "rubber"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu \"right now\". Chủ ngữ \"Mai and Lan\" (2 người) -> are playing.",
+            "correctAnswer": 0,
+            "explanation": "Từ điển tra nghĩa từ mới là dictionary.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u1-lb-5",
-            "question": "We often _______ judo in the gym after school.",
+            "question": "We _______ have school on Sundays, so we can visit our grandparents.",
             "options": [
-              "have",
-              "calculator",
-              "do",
-              "play"
+              "often",
+              "never",
+              "usually",
+              "always"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Cụm từ cố định): Môn võ judo đi với động từ do -> dùng do judo.",
+            "correctAnswer": 1,
+            "explanation": "Chủ nhật không đi học -> never have school on Sundays.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -560,67 +560,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-gs-1",
-            "question": "We cook delicious meals and wash dishes in the _______.",
+            "question": "My family lives in a small _______ in the countryside with a big garden.",
             "options": [
-              "wardrobe",
-              "living room",
-              "bedroom",
-              "kitchen"
+              "department store",
+              "post office",
+              "railway station",
+              "country house"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Các phòng): Nơi nấu ăn \"cook meals\" -> kitchen (nhà bếp).",
+            "explanation": "Nhà ở vùng nông thôn là country house.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u2-gs-2",
-            "question": "My parents keep their clothes neatly in a large _______.",
+            "question": "In the kitchen, we keep milk, fruit, and vegetables fresh inside the _______.",
             "options": [
-              "bedroom",
+              "bookcase",
               "wardrobe",
-              "fridge",
-              "cooker"
+              "sofa",
+              "fridge"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đồ đạc): Nơi đựng quần áo \"clothes\" -> wardrobe (tủ quần áo).",
+            "correctAnswer": 3,
+            "explanation": "Tủ lạnh để bảo quản thực phẩm là fridge.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u2-gs-3",
-            "question": "Put the milk and vegetables into the _______ to keep them fresh.",
+            "question": "Every morning, my mum cooks soup on the new electric _______.",
             "options": [
-              "bedroom",
-              "microwave",
-              "dishwasher",
-              "fridge"
+              "chair",
+              "lamp",
+              "cooker",
+              "television"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đồ gia dụng): Giữ lạnh thực phẩm tươi \"keep fresh\" -> fridge (tủ lạnh).",
+            "correctAnswer": 2,
+            "explanation": "Bếp nấu ăn là cooker.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u2-gs-4",
-            "question": "My grandfather lives in a peaceful _______ house in the countryside.",
+            "question": "After dinner, my dad puts the dirty bowls into the _______.",
             "options": [
-              "country",
-              "bedroom",
-              "apartment",
-              "town"
+              "air conditioner",
+              "wardrobe",
+              "dishwasher",
+              "ceiling fan"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Loại nhà): Nhà ở vùng quê \"in the countryside\" -> country house.",
+            "correctAnswer": 2,
+            "explanation": "Máy rửa bát là dishwasher.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u2-gs-5",
-            "question": "There is a comfortable _______ in the living room for four people to sit on.",
+            "question": "Please hang your clean shirts inside the wooden _______.",
             "options": [
-              "chair",
-              "sofa",
-              "bedroom",
-              "stool"
+              "sink",
+              "microwave",
+              "wardrobe",
+              "pillow"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nội thất): Ghế bọc nệm cho nhiều người ngồi -> sofa (ghế sô-pha).",
+            "correctAnswer": 2,
+            "explanation": "Tủ đựng quần áo là wardrobe.",
             "section": "1. Getting Started"
           }
         ]
@@ -632,67 +632,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? watch<u>es</u>, class<u>es</u>, appl<u>es</u>, box<u>es</u>",
+            "question": "Which word has the final sound /z/: lamp[s], sink[s], table[s], clock[s]?",
             "options": [
-              "watches",
-              "classes",
-              "apples",
-              "boxes"
+              "sink[s]",
+              "table[s]",
+              "lamp[s]",
+              "clock[s]"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'apples' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "tables kết thúc bằng âm hữu thanh /l/ nên -s phát âm là /z/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u2-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? l<u>i</u>sten, st<u>u</u>dy, m<u>u</u>sic, s<u>u</u>nny",
+            "question": "Which word has the final sound /s/: bed[s], chair[s], flat[s], sofa[s]?",
             "options": [
-              "study",
-              "listen",
-              "sunny",
-              "music"
+              "bed[s]",
+              "flat[s]",
+              "sofa[s]",
+              "chair[s]"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'listen' theo quy tắc phát âm SGK.",
+            "explanation": "flats kết thúc bằng âm vô thanh /t/ nên -s phát âm là /s/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u2-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? h<u>ou</u>se, r<u>ou</u>nd, c<u>ou</u>sin, m<u>ou</u>th",
+            "question": "Which word has the final sound /ɪz/: room[s], dish[es], window[s], wall[s]?",
             "options": [
-              "mouth",
-              "house",
-              "round",
-              "cousin"
+              "window[s]",
+              "room[s]",
+              "wall[s]",
+              "dish[es]"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'cousin' theo quy tắc phát âm SGK.",
+            "explanation": "dishes kết thúc bằng sh nên -es phát âm là /ɪz/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u2-cl1-4",
-            "question": "Which word has the underlined part pronounced differently? r<u>oo</u>m, b<u>oo</u>k, f<u>oo</u>t, l<u>oo</u>k",
+            "question": "There is a colourful _______ on the floor in the middle of the living room.",
             "options": [
-              "room",
-              "look",
-              "foot",
-              "book"
+              "chimney",
+              "ceiling",
+              "roof",
+              "carpet"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'room' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Tấm thảm trải sàn là carpet.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u2-cl1-5",
-            "question": "Which word has a different stress pattern? 'uniform, 'compass, 'pencil, a'round",
+            "question": "In summer, we turn on the _______ to keep the bedroom cool.",
             "options": [
-              "around",
-              "uniform",
-              "compass",
-              "pencil"
+              "chest of drawers",
+              "cupboard",
+              "cooker",
+              "air conditioner"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'around' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Điều hòa không khí là air conditioner.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -704,67 +704,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-cl2-1",
-            "question": "This is _______ bedroom. It is painted light blue.",
+            "question": "This is _______ bicycle. She rides it to school every morning.",
             "options": [
-              "Nam's",
-              "Nams'",
-              "Nam",
-              "bedroom"
+              "Mai's",
+              "Mai",
+              "Mais",
+              "Mais'"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Sở hữu cách): Phòng ngủ của Nam -> danh từ số ít thêm 's: Nam's.",
+            "explanation": "Sở hữu cách với danh từ số ít: Mai's.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u2-cl2-2",
-            "question": "The cat is sleeping peacefully _______ the table.",
+            "question": "My _______ room is on the second floor. Both of them love painting.",
             "options": [
-              "between",
-              "among",
-              "under",
-              "bedroom"
+              "sister",
+              "sisters",
+              "sisters'",
+              "sister is"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Giới từ vị trí): Nằm ngủ bên dưới gầm bàn -> dùng under.",
+            "explanation": "Hai chị em gái (số nhiều có s) -> sở hữu cách thêm dấu nháy đơn: sisters'.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u2-cl2-3",
-            "question": "There _______ a large mirror and two lamps in the bedroom.",
+            "question": "There is a round clock hanging _______ the wall above the sofa.",
             "options": [
-              "are",
-              "have",
-              "bedroom",
-              "is"
+              "inside",
+              "on",
+              "under",
+              "between"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (There is/are): Danh từ ngay sau động từ là \"a large mirror\" (số ít) -> chia there is.",
+            "correctAnswer": 1,
+            "explanation": "Đồng hồ treo trên tường dùng giới từ on: on the wall.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u2-cl2-4",
-            "question": "There _______ four chairs around the dining table.",
+            "question": "Our dog often hides _______ the big armchair when it rains.",
             "options": [
-              "has",
-              "are",
-              "is",
-              "bedroom"
+              "between",
+              "on",
+              "behind",
+              "above"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (There is/are): Danh từ theo sau \"four chairs\" (số nhiều) -> chia there are.",
+            "correctAnswer": 2,
+            "explanation": "Trốn đằng sau ghế bành: behind.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u2-cl2-5",
-            "question": "The bookstore is _______ the bakery and the pharmacy.",
+            "question": "The post office is right _______ the bank and the cinema.",
             "options": [
-              "behind",
               "between",
-              "next",
-              "bedroom"
+              "front",
+              "under",
+              "next"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Giới từ vị trí): Cấu trúc \"between A and B\" (ở giữa A và B) -> chọn between.",
+            "correctAnswer": 0,
+            "explanation": "Cấu trúc between A and B: ở giữa A và B.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -776,67 +776,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-comm-1",
-            "question": "Phong: 'Hello, Duy. What are you doing?' - Duy: '________'",
+            "question": "Mi: 'How many rooms are there in your new flat?' - Nick: '_______'",
             "options": [
-              "I am twelve years old.",
-              "It is on Monday.",
-              "Yes, I like English.",
-              "I am reading a book in the library."
+              "It is on the second floor.",
+              "I like my bedroom.",
+              "There are five rooms.",
+              "Yes, there is."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I am reading a book in the library.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Trả lời câu hỏi số lượng phòng: There are five rooms.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u2-comm-2",
-            "question": "Mai: 'Can you pass me the rubber, please?' - Nam: '________'",
+            "question": "Tom: 'Where do you put your books?' - An: '_______'",
             "options": [
-              "Thank you very much.",
-              "You are welcome.",
-              "Sure, here you are.",
-              "No, I don't."
+              "They are very interesting.",
+              "I read books every night.",
+              "My desk is brown.",
+              "I put them on the bookshelf above my desk."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Sure, here you are.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Hỏi vị trí đặt sách -> trả lời vị trí trên giá sách.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u2-comm-3",
-            "question": "Lan: 'Would you like to come to my house for lunch?' - Hoa: '________'",
+            "question": "Hoa: 'Why do you like your bedroom?' - Lan: '_______'",
             "options": [
-              "It is delicious.",
-              "Yes, I'd love to. Thanks!",
-              "I have lunch.",
-              "No, I am not."
+              "It is next to the bathroom.",
+              "My sister sleeps there.",
+              "Because it is bright and has a big window.",
+              "There is a bed in it."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, I'd love to. Thanks!' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Hỏi Why trả lời bằng Because.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u2-comm-4",
-            "question": "Teacher: 'Welcome to our new school year, class!' - Students: '________'",
+            "question": "Nam: 'Let's put the sofa next to the window.' - Mum: '_______'",
             "options": [
-              "Good morning, teacher! We are excited.",
-              "Not at all.",
-              "Goodbye, see you later.",
-              "Never mind."
+              "No, there aren't.",
+              "I'm sitting on it.",
+              "That's a great idea!",
+              "It is a blue sofa."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Good morning, teacher! We are excited.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Đáp lại lời đề nghị Let's...: That's a great idea!",
             "section": "4. Communication"
           },
           {
             "id": "g6-u2-comm-5",
-            "question": "The wardrobe is _______ to the bed.",
+            "question": "Guest: 'What a lovely living room you have!' - Host: '_______'",
             "options": [
-              "next",
-              "near",
-              "bedroom",
-              "behind"
+              "You're welcome.",
+              "Thank you very much!",
+              "I clean it on Sunday.",
+              "Yes, it is big."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Cụm giới từ vị trí): Đi với giới từ \"to\" tạo thành cụm \"next to\" (bên cạnh).",
+            "correctAnswer": 1,
+            "explanation": "Đáp lại lời khen: Thank you very much!",
             "section": "4. Communication"
           }
         ]
@@ -848,67 +848,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-sk1-1",
-            "question": "Choose the word CLOSEST in meaning to 'calm and peaceful'.",
+            "question": "In Da Lat, the Crazy House has rooms named after animals like the tiger and _______.",
             "options": [
-              "quiet",
-              "noisy",
-              "crowded",
-              "narrow"
+              "cupboard",
+              "wardrobe",
+              "balcony",
+              "kangaroo"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'quiet' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Phòng được đặt tên theo loài vật (con chuột túi kangaroo).",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u2-sk1-2",
-            "question": "Choose the word OPPOSITE in meaning to 'hard-working'.",
+            "question": "From the balcony of our apartment, we can enjoy a view of the _______.",
             "options": [
-              "active",
-              "friendly",
-              "kind",
-              "lazy"
+              "bathroom",
+              "microwave",
+              "city park",
+              "cupboard"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'lazy' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Ngắm cảnh công viên thành phố từ ban công: city park.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u2-sk1-3",
-            "question": "Phong's brother is very ________. He always shares his toys and snacks with everyone.",
+            "question": "A _______ is built on high wooden posts to keep away from water and wild animals.",
             "options": [
-              "shy",
-              "generous",
-              "careless",
-              "selfish"
+              "villa",
+              "town house",
+              "stilt house",
+              "flat"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'generous' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Nhà sàn làm trên cột gỗ cao là stilt house.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u2-sk1-4",
-            "question": "Minh is a ________ student. He learns things quickly and gets good marks in Maths.",
+            "question": "We need a soft _______ on the bed so we can sleep comfortably.",
             "options": [
-              "noisy",
-              "boring",
-              "clever",
-              "lazy"
+              "sink",
+              "pillow",
+              "shower",
+              "cooker"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'clever' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 1,
+            "explanation": "Gối nằm trên giường là pillow.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u2-sk1-5",
-            "question": "Can you heat up this bowl of soup in the _______, please?",
+            "question": "The dining room has a long wooden _______ with six matching chairs.",
             "options": [
-              "cupboard",
-              "bedroom",
-              "sink",
-              "microwave"
+              "table",
+              "lamp",
+              "fridge",
+              "toilet"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đồ gia dụng): Dùng để hâm nóng thức ăn \"heat up\" -> microwave (lò vi sóng).",
+            "correctAnswer": 0,
+            "explanation": "Bàn ăn bằng gỗ đi với sáu chiếc ghế: table.",
             "section": "5. Skills 1"
           }
         ]
@@ -920,67 +920,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-sk2-1",
-            "question": "There is a modern air-conditioner ________ the wall above the bed.",
+            "question": "In the bathroom, we wash our hands and faces at the _______.",
             "options": [
-              "to",
-              "in",
-              "at",
-              "on"
+              "sofa",
+              "hall",
+              "sink",
+              "shelf"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'on'.",
+            "correctAnswer": 2,
+            "explanation": "Bồn rửa mặt/rửa tay là sink.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u2-sk2-2",
-            "question": "The cat is sleeping peacefully ________ the sofa.",
+            "question": "My grandparents keep old family albums in the _______ of drawers.",
             "options": [
-              "at",
-              "among",
-              "between",
-              "under"
+              "hall",
+              "chest",
+              "wall",
+              "floor"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'under'.",
+            "correctAnswer": 1,
+            "explanation": "Tủ ngăn kéo là chest of drawers.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u2-sk2-3",
-            "question": "The dog is sitting _______ front of the television.",
+            "question": "Look! The cat is sitting _______ the TV and the bookshelf.",
             "options": [
-              "on",
-              "in",
-              "at",
-              "bedroom"
+              "under of",
+              "between",
+              "next",
+              "in front"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm giới từ): Cụm từ cố định chỉ vị trí \"in front of\" (ở phía trước).",
+            "explanation": "between A and B: ở giữa hai vật.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u2-sk2-4",
-            "question": "My school bag is _______ the desk.",
+            "question": "Are there _______ posters on your bedroom wall?",
             "options": [
-              "on",
-              "bedroom",
-              "to",
-              "at"
+              "much",
+              "an",
+              "any",
+              "a"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Giới từ vị trí): Ở trên mặt bàn học -> dùng on the desk.",
+            "correctAnswer": 2,
+            "explanation": "Câu hỏi với danh từ đếm được số nhiều 'posters' dùng any.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u2-sk2-5",
-            "question": "Where are my keys? - They are _______ the drawer.",
+            "question": "There _______ a big mirror and two small lamps in my room.",
             "options": [
-              "underneath",
-              "between",
-              "bedroom",
-              "in"
+              "is",
+              "have",
+              "are",
+              "has"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Giới từ vị trí): Bên trong ngăn kéo -> dùng in the drawer.",
+            "correctAnswer": 0,
+            "explanation": "Danh từ đầu tiên sau There là số ít 'a big mirror' -> dùng There is.",
             "section": "6. Skills 2"
           }
         ]
@@ -992,67 +992,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u2-lb-1",
-            "question": "We cook delicious meals and wash dishes in the _______.",
+            "question": "Whose shoes are near the door? - They are _______.",
             "options": [
-              "living room",
-              "wardrobe",
-              "bedroom",
-              "kitchen"
+              "Trung's",
+              "Trungs",
+              "Trungs is",
+              "Trung"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Các phòng): Nơi nấu ăn \"cook meals\" -> kitchen (nhà bếp).",
+            "correctAnswer": 0,
+            "explanation": "Trả lời câu hỏi sở hữu Whose -> Trung's.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u2-lb-2",
-            "question": "There _______ a large mirror and two lamps in the bedroom.",
+            "question": "The hall is _______ the front door and the living room.",
             "options": [
-              "have",
-              "is",
-              "are",
-              "bedroom"
+              "next",
+              "between",
+              "on",
+              "under"
             ],
             "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (There is/are): Danh từ ngay sau động từ là \"a large mirror\" (số ít) -> chia there is.",
+            "explanation": "between A and B.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u2-lb-3",
-            "question": "There is a comfortable _______ in the living room for four people to sit on.",
+            "question": "My parents' room is spacious and has a sunny _______.",
             "options": [
-              "stool",
-              "sofa",
-              "bedroom",
-              "chair"
+              "chopstick",
+              "fridge",
+              "cooker",
+              "balcony"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nội thất): Ghế bọc nệm cho nhiều người ngồi -> sofa (ghế sô-pha).",
+            "correctAnswer": 3,
+            "explanation": "Ban công đầy nắng là sunny balcony.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u2-lb-4",
-            "question": "My school bag is _______ the desk.",
+            "question": "There are four chairs _______ the dining table.",
             "options": [
-              "bedroom",
-              "at",
-              "on",
-              "to"
+              "in front",
+              "between",
+              "under of",
+              "around"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Giới từ vị trí): Ở trên mặt bàn học -> dùng on the desk.",
+            "correctAnswer": 3,
+            "explanation": "Xung quanh bàn ăn: around the dining table.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u2-lb-5",
-            "question": "My house has a small _______ on the top floor to store old things.",
+            "question": "Let's _______ the new furniture before guests arrive.",
             "options": [
-              "basement",
-              "bedroom",
-              "attic",
-              "hall"
+              "clean",
+              "cleans",
+              "cleaned",
+              "cleaning"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Các phần của nhà): Tầng áp mái để chứa đồ cũ -> attic (gác xép / gác mái).",
+            "correctAnswer": 0,
+            "explanation": "Let's + V nguyên thể: Let's clean.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -1073,67 +1073,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-gs-1",
-            "question": "An is a new student. She is very _______ because she doesn't know anyone.",
+            "question": "My classmate Binh is very _______; he always helps new students.",
             "options": [
-              "confident",
-              "friendly",
-              "kind",
-              "shy"
+              "shy",
+              "helpful",
+              "careless",
+              "lazy"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính cách): \"new student\" (HS mới), \"doesn't know anyone\" (không quen ai) -> dùng tính từ shy (nhút nhát).",
+            "correctAnswer": 1,
+            "explanation": "Hay giúp đỡ người khác là helpful.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u3-gs-2",
-            "question": "My best friend is very _______. He is good at drawing pictures and creating new things.",
+            "question": "Lan has a round face, rosy cheeks, and _______ black hair.",
             "options": [
-              "shy",
-              "creative",
-              "kind",
-              "friendly"
+              "curly",
+              "friendly",
+              "tall",
+              "clever"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính cách): \"drawing pictures\" (vẽ tranh) và \"creating\" (sáng tạo) -> dùng tính từ creative (sáng tạo).",
+            "correctAnswer": 0,
+            "explanation": "Tóc đen xoăn là curly black hair.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u3-gs-3",
-            "question": "Nam is very _______. He often makes people laugh.",
+            "question": "Phong loves telling jokes and makes everybody laugh. He is very _______.",
             "options": [
-              "boring",
+              "shy",
               "funny",
-              "serious",
-              "friendly"
+              "strict",
+              "quiet"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính cách): \"makes people laugh\" (làm người khác cười) -> dùng tính từ funny (vui tính, hài hước).",
+            "explanation": "Vui tính, hay kể chuyện cười là funny.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u3-gs-4",
-            "question": "A _______ person always helps other people.",
+            "question": "My deskmate is _______; she finishes all her homework before playing.",
             "options": [
-              "kind",
-              "clever",
-              "active",
-              "friendly"
+              "hard-working",
+              "boring",
+              "talkative",
+              "careless"
             ],
             "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Định nghĩa): \"helps other people\" (giúp người khác) là định nghĩa của người kind (tốt bụng).",
+            "explanation": "Chăm chỉ là hard-working.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u3-gs-5",
-            "question": "My new shoes look very _______.",
+            "question": "Hoa never hides her feelings or tells lies. Everyone trusts her because she is _______.",
             "options": [
+              "lazy",
               "shy",
-              "kind",
-              "nice",
-              "friendly"
+              "noisy",
+              "honest"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Miêu tả): Chỉ có \"nice\" (đẹp, tốt) là phù hợp để miêu tả \"shoes\" (giày). Các từ còn lại chỉ tính cách người.",
+            "correctAnswer": 3,
+            "explanation": "Trung thực là honest.",
             "section": "1. Getting Started"
           }
         ]
@@ -1145,67 +1145,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? watch<u>es</u>, class<u>es</u>, appl<u>es</u>, box<u>es</u>",
+            "question": "Which word starts with /p/: [b]ook, [b]ig, [p]icnic, [b]est?",
             "options": [
-              "boxes",
-              "apples",
-              "classes",
-              "watches"
+              "[p]icnic",
+              "[b]ig",
+              "[b]est",
+              "[b]ook"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'apples' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "picnic bắt đầu bằng âm /p/, các từ còn lại bắt đầu bằng /b/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u3-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? l<u>i</u>sten, st<u>u</u>dy, m<u>u</u>sic, s<u>u</u>nny",
+            "question": "Which word starts with /b/: [p]arty, [b]iscuit, [p]encil, [p]aper?",
             "options": [
-              "music",
-              "study",
-              "sunny",
-              "listen"
+              "[p]aper",
+              "[b]iscuit",
+              "[p]arty",
+              "[p]encil"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'listen' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "biscuit bắt đầu bằng /b/, các từ còn lại bắt đầu bằng /p/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u3-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? h<u>ou</u>se, r<u>ou</u>nd, c<u>ou</u>sin, m<u>ou</u>th",
+            "question": "Which word contains /p/: [b]rown, [b]lack, ha[pp]y, [b]lue?",
             "options": [
-              "mouth",
-              "house",
-              "cousin",
-              "round"
+              "[b]rown",
+              "[b]lue",
+              "ha[pp]y",
+              "[b]lack"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'cousin' theo quy tắc phát âm SGK.",
+            "explanation": "happy chứa âm /p/, các từ kia bắt đầu bằng /b/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u3-cl1-4",
-            "question": "Which word has the underlined part pronounced differently? r<u>oo</u>m, b<u>oo</u>k, f<u>oo</u>t, l<u>oo</u>k",
+            "question": "Tuan is very _______; he can solve difficult puzzles very quickly.",
             "options": [
-              "room",
-              "look",
-              "book",
-              "foot"
+              "clever",
+              "lazy",
+              "shy",
+              "blonde"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'room' theo quy tắc phát âm SGK.",
+            "explanation": "Thông minh, giải câu đố nhanh là clever.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u3-cl1-5",
-            "question": "Which word has a different stress pattern? 'uniform, 'compass, 'pencil, a'round",
+            "question": "Mai is quite _______ when she meets strangers, so she rarely speaks first.",
             "options": [
-              "compass",
-              "uniform",
-              "around",
-              "pencil"
+              "shy",
+              "talkative",
+              "active",
+              "confident"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'around' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "Ngại ngùng, rụt rè trước người lạ là shy.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -1217,67 +1217,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-cl2-1",
-            "question": "My best friend _______ long black hair.",
+            "question": "Be quiet! The baby _______ in the next room.",
             "options": [
-              "is",
-              "friendly",
-              "have",
-              "has"
+              "is sleeping",
+              "sleeping",
+              "sleep",
+              "sleeps"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn): Miêu tả sự sở hữu (có tóc) dùng \"have/has\". Chủ ngữ \"My best friend\" (ngôi 3 số ít) -> dùng has.",
+            "correctAnswer": 0,
+            "explanation": "Be quiet! là dấu hiệu thì hiện tại tiếp diễn: is sleeping.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u3-cl2-2",
-            "question": "They _______ new students in my class.",
+            "question": "What _______ your friends doing in the school garden right now?",
             "options": [
-              "have",
-              "are",
               "is",
-              "friendly"
+              "does",
+              "are",
+              "do"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn - To be): Chủ ngữ \"They\" (số nhiều) -> dùng are.",
+            "correctAnswer": 2,
+            "explanation": "right now -> hiện tại tiếp diễn; your friends số nhiều -> are.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u3-cl2-3",
-            "question": "Look! The girls _______ football in the schoolyard.",
+            "question": "Look! Nam and Minh _______ posters for the English club.",
             "options": [
-              "play",
-              "friendly",
-              "is playing",
-              "are playing"
+              "make",
+              "is making",
+              "makes",
+              "are making"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu \"Look!\" (Nhìn kìa!) -> dùng thì HTTD. Chủ ngữ \"The girls\" (số nhiều) -> dùng are playing.",
+            "explanation": "Look! + chủ ngữ số nhiều -> are making.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u3-cl2-4",
-            "question": "What _______ you doing, Phong?",
+            "question": "She _______ watching TV at the moment; she is reading a comic.",
             "options": [
-              "are",
-              "friendly",
-              "is",
-              "do"
+              "isn't",
+              "don't",
+              "aren't",
+              "doesn't"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại tiếp diễn): Cấu trúc câu hỏi HTTD: \"Wh- + are + you + V-ing?\".",
+            "explanation": "Phủ định hiện tại tiếp diễn với She: isn't.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u3-cl2-5",
-            "question": "I _______ my homework at the moment.",
+            "question": "_______ you preparing snacks for the class picnic now?",
             "options": [
-              "do",
-              "friendly",
-              "am doing",
-              "is doing"
+              "Are",
+              "Does",
+              "Is",
+              "Do"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu \"at the moment\" (ngay lúc này) -> dùng thì HTTD. Chủ ngữ \"I\" -> dùng am doing.",
+            "correctAnswer": 0,
+            "explanation": "Câu hỏi hiện tại tiếp diễn với you: Are you preparing...?",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -1289,67 +1289,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-comm-1",
-            "question": "Phong: 'Hello, Duy. What are you doing?' - Duy: '________'",
+            "question": "An: 'What does your cousin look like?' - Vy: '_______'",
             "options": [
-              "I am twelve years old.",
-              "I am reading a book in the library.",
-              "Yes, I like English.",
-              "It is on Monday."
+              "He is tall with short brown hair.",
+              "He lives in Ha Noi.",
+              "He likes playing football.",
+              "He is very kind and patient."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I am reading a book in the library.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "What does he look like? hỏi về ngoại hình.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u3-comm-2",
-            "question": "Mai: 'Can you pass me the rubber, please?' - Nam: '________'",
+            "question": "Vy: 'What is your new classmate like?' - Hung: '_______'",
             "options": [
-              "No, I don't.",
-              "Thank you very much.",
-              "You are welcome.",
-              "Sure, here you are."
+              "She has long wavy hair.",
+              "She is wearing a blue dress.",
+              "She comes from Da Nang.",
+              "She is friendly and generous."
             ],
             "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Sure, here you are.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "What is she like? hỏi về tính cách.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u3-comm-3",
-            "question": "Lan: 'Would you like to come to my house for lunch?' - Hoa: '________'",
+            "question": "Nick: 'Would you like to join our camping trip this Sunday?' - Duy: '_______'",
             "options": [
-              "No, I am not.",
-              "Yes, I'd love to. Thanks!",
-              "It is delicious.",
-              "I have lunch."
+              "I'd love to! Thanks.",
+              "He is clever.",
+              "No, I don't have hair.",
+              "I'm wearing glasses."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, I'd love to. Thanks!' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Đáp lại lời mời Would you like to...: I'd love to! Thanks.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u3-comm-4",
-            "question": "Teacher: 'Welcome to our new school year, class!' - Students: '________'",
+            "question": "Mai: 'Let's buy some biscuits and fruit for the camp.' - Lan: '_______'",
             "options": [
-              "Goodbye, see you later.",
-              "Never mind.",
-              "Good morning, teacher! We are excited.",
-              "Not at all."
+              "She has big brown eyes.",
+              "Good idea! Let's go to the shop.",
+              "It's on the desk.",
+              "We are twelve years old."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Good morning, teacher! We are excited.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Đồng ý với gợi ý Let's...: Good idea!",
             "section": "4. Communication"
           },
           {
             "id": "g6-u3-comm-5",
-            "question": "My friends _______ shy. They are very active and friendly.",
+            "question": "Teacher: 'What are the students doing in the yard?' - Monitor: '_______'",
             "options": [
-              "aren't",
-              "isn't",
-              "friendly",
-              "don't"
+              "They are playing tug of war.",
+              "They usually wear uniforms.",
+              "They go home at four.",
+              "They are very creative."
             ],
             "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Hiện tại đơn - To be - Phủ định): Vế sau \"They are very active\" -> vế trước phủ định \"shy\". Chủ ngữ \"My friends\" (số nhiều) -> dùng aren't.",
+            "explanation": "Trả lời câu hỏi hiện tại tiếp diễn bằng hiện tại tiếp diễn.",
             "section": "4. Communication"
           }
         ]
@@ -1361,67 +1361,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-sk1-1",
-            "question": "Choose the word CLOSEST in meaning to 'calm and peaceful'.",
+            "question": "At Superb Summer Camp, campers learn _______ and play team games outdoors.",
             "options": [
-              "noisy",
-              "quiet",
-              "narrow",
-              "crowded"
+              "school desks",
+              "leadership skills",
+              "round faces",
+              "curly hair"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'quiet' theo ngữ cảnh bài đọc SGK.",
+            "explanation": "Kỹ năng lãnh đạo tại trại hè: leadership skills.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u3-sk1-2",
-            "question": "Choose the word OPPOSITE in meaning to 'hard-working'.",
+            "question": "Phuc is really _______; he paints lovely pictures and writes short stories.",
             "options": [
-              "active",
-              "friendly",
+              "careless",
               "lazy",
-              "kind"
+              "boring",
+              "creative"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'lazy' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Sáng tạo là creative.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u3-sk1-3",
-            "question": "Phong's brother is very ________. He always shares his toys and snacks with everyone.",
+            "question": "In the evening, we sit around the _______, roast marshmallows, and sing songs.",
             "options": [
-              "careless",
-              "shy",
-              "selfish",
-              "generous"
+              "calculator",
+              "blackboard",
+              "wardrobe",
+              "campfire"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'generous' theo ngữ cảnh bài đọc SGK.",
+            "explanation": "Lửa trại là campfire.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u3-sk1-4",
-            "question": "Minh is a ________ student. He learns things quickly and gets good marks in Maths.",
+            "question": "My friend David is _______; he is never afraid to speak in front of the whole class.",
             "options": [
-              "boring",
-              "clever",
-              "lazy",
-              "noisy"
+              "shy",
+              "nervous",
+              "confident",
+              "quiet"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'clever' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Tự tin là confident.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u3-sk1-5",
-            "question": "My best friend, An, has long black _______.",
+            "question": "Before the trip, we check the weather and pack warm clothes in our _______.",
             "options": [
-              "hair",
-              "eyes",
-              "face",
-              "friendly"
+              "blackboards",
+              "erasers",
+              "bookcases",
+              "backpacks"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Miêu tả): Miêu tả đặc điểm ngoại hình, \"long black hair\" (tóc đen dài).",
+            "correctAnswer": 3,
+            "explanation": "Ba lô đi dã ngoại là backpacks.",
             "section": "5. Skills 1"
           }
         ]
@@ -1433,67 +1433,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-sk2-1",
-            "question": "There is a modern air-conditioner ________ the wall above the bed.",
+            "question": "Listen! Someone _______ the guitar in the music room.",
             "options": [
-              "to",
-              "on",
-              "in",
-              "at"
+              "play",
+              "plays",
+              "is playing",
+              "played"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'on'.",
+            "correctAnswer": 2,
+            "explanation": "Listen! -> hiện tại tiếp diễn: is playing.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u3-sk2-2",
-            "question": "The cat is sleeping peacefully ________ the sofa.",
+            "question": "Right now, the campers _______ their tents near the pine forest.",
             "options": [
-              "at",
-              "under",
-              "between",
-              "among"
+              "put up",
+              "is putting up",
+              "are putting up",
+              "puts up"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'under'.",
+            "correctAnswer": 2,
+            "explanation": "Right now -> hiện tại tiếp diễn; the campers số nhiều -> are putting up.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u3-sk2-3",
-            "question": "My teacher, Mr. Nam, _______ very helpful.",
+            "question": "My best friend often _______ me with difficult English exercises.",
             "options": [
-              "is",
-              "friendly",
-              "are",
-              "am"
+              "helping",
+              "is helping",
+              "helps",
+              "help"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hiện tại đơn - To be): Chủ ngữ \"My teacher, Mr. Nam\" (số ít) -> dùng is.",
+            "correctAnswer": 2,
+            "explanation": "often chỉ thói quen -> hiện tại đơn: helps.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u3-sk2-4",
-            "question": "This is my notebook. _______ notebook is new.",
+            "question": "Look at those boys! They _______ on the grass and laughing loudly.",
             "options": [
-              "friendly",
-              "Me",
-              "I",
-              "My"
+              "is sitting",
+              "sit",
+              "sits",
+              "are sitting"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Tính từ sở hữu): Cần một tính từ sở hữu đứng trước danh từ \"notebook\". -> dùng My.",
+            "explanation": "Look at...! -> hiện tại tiếp diễn: are sitting.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u3-sk2-5",
-            "question": "That is Peter's bicycle. It is _______ bicycle.",
+            "question": "In our yearbook, we write nice words about our _______.",
             "options": [
-              "friendly",
-              "he",
-              "his",
-              "him"
+              "furniture",
+              "bedrooms",
+              "classmates",
+              "backpacks"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Tính từ sở hữu): \"Peter's bicycle\" (xe của Peter). \"Peter\" là con trai -> dùng tính từ sở hữu his.",
+            "explanation": "Trong kỷ yếu viết về các bạn cùng lớp: classmates.",
             "section": "6. Skills 2"
           }
         ]
@@ -1505,67 +1505,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u3-lb-1",
-            "question": "An is a new student. She is very _______ because she doesn't know anyone.",
+            "question": "My sister has big dark _______ and a bright smile.",
             "options": [
-              "confident",
-              "friendly",
-              "shy",
-              "kind"
+              "elbows",
+              "knees",
+              "chins",
+              "eyes"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tính cách): \"new student\" (HS mới), \"doesn't know anyone\" (không quen ai) -> dùng tính từ shy (nhút nhát).",
+            "correctAnswer": 3,
+            "explanation": "Đôi mắt to màu đen: big dark eyes.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u3-lb-2",
-            "question": "Look! The girls _______ football in the schoolyard.",
+            "question": "Don't talk so loudly! Your father _______ online in his study.",
             "options": [
-              "is playing",
-              "are playing",
-              "play",
-              "friendly"
+              "work",
+              "worked",
+              "works",
+              "is working"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Hiện tại tiếp diễn): Dấu hiệu \"Look!\" (Nhìn kìa!) -> dùng thì HTTD. Chủ ngữ \"The girls\" (số nhiều) -> dùng are playing.",
+            "correctAnswer": 3,
+            "explanation": "Ngữ cảnh đang diễn ra lúc nói -> is working.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u3-lb-3",
-            "question": "My new shoes look very _______.",
+            "question": "Quan is _______; he shares his snacks and comic books with everyone.",
             "options": [
-              "nice",
-              "friendly",
-              "shy",
-              "kind"
+              "generous",
+              "selfish",
+              "lazy",
+              "shy"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Miêu tả): Chỉ có \"nice\" (đẹp, tốt) là phù hợp để miêu tả \"shoes\" (giày). Các từ còn lại chỉ tính cách người.",
+            "explanation": "Hào phóng, hay chia sẻ là generous.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u3-lb-4",
-            "question": "This is my notebook. _______ notebook is new.",
+            "question": "Where is Hoa? - She _______ badminton with Linh in the park.",
             "options": [
-              "I",
-              "My",
-              "friendly",
-              "Me"
+              "is playing",
+              "played",
+              "plays",
+              "play"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Tính từ sở hữu): Cần một tính từ sở hữu đứng trước danh từ \"notebook\". -> dùng My.",
+            "correctAnswer": 0,
+            "explanation": "Hỏi đang ở đâu/làm gì lúc này -> is playing.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u3-lb-5",
-            "question": "She talks to everyone and makes friends easily. She is very _______.",
+            "question": "My brother is _______; he talks from morning till night!",
             "options": [
-              "quiet",
-              "serious",
               "shy",
-              "friendly"
+              "talkative",
+              "patient",
+              "quiet"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tính cách): \"talks to everyone\" (nói chuyện với mọi người) -> dùng tính từ friendly (thân thiện).",
+            "correctAnswer": 1,
+            "explanation": "Nói nhiều là talkative.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -1586,67 +1586,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-gs-1",
-            "question": "My neighbourhood is very _______. There are not many cars and noises.",
+            "question": "You can buy fresh bread, cakes, and biscuits at the local _______.",
             "options": [
-              "peaceful",
-              "noisy",
-              "pagoda",
-              "crowded"
+              "chemist's",
+              "art gallery",
+              "bakery",
+              "cathedral"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Miêu tả khu phố): \"not many cars and noises\" (ít xe cộ và tiếng ồn) -> peaceful (yên bình).",
+            "correctAnswer": 2,
+            "explanation": "Tiệm bánh mì là bakery.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u4-gs-2",
-            "question": "People often go to the ancient _______ to pray for good health.",
+            "question": "Visitors enjoy looking at oil paintings and statues in the city _______.",
             "options": [
-              "pagoda",
-              "supermarket",
-              "noisy",
-              "cinema"
+              "bus stop",
+              "art gallery",
+              "railway station",
+              "supermarket"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Địa điểm): Nơi cầu nguyện sức khỏe \"pray\" -> pagoda (chùa).",
+            "correctAnswer": 1,
+            "explanation": "Phòng trưng bày nghệ thuật là art gallery.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u4-gs-3",
-            "question": "The streets in the Old Quarter are very _______, so cars cannot pass easily.",
+            "question": "People gather in the main town _______ to watch concerts on holidays.",
             "options": [
-              "wide",
-              "noisy",
-              "narrow",
-              "modern"
+              "pharmacy",
+              "garage",
+              "square",
+              "wardrobe"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đặc điểm đường xá): Ô tô khó đi qua -> narrow (chật hẹp).",
+            "explanation": "Quảng trường thị trấn là town square.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u4-gs-4",
-            "question": "We can see many famous paintings and sculptures in the art _______.",
+            "question": "We can catch an overnight train to Hue at the central _______.",
             "options": [
-              "stadium",
-              "noisy",
-              "square",
-              "gallery"
+              "post office",
+              "railway station",
+              "memorial",
+              "bakery"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Địa điểm văn hoá): Nơi trưng bày tranh ảnh \"paintings\" -> art gallery (phòng triển lãm tranh).",
+            "correctAnswer": 1,
+            "explanation": "Nhà ga xe lửa là railway station.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u4-gs-5",
-            "question": "Living in a big city is very _______ because shops are open day and night.",
+            "question": "Life in a quiet village is very _______ compared to a crowded city.",
             "options": [
-              "boring",
-              "convenient",
               "noisy",
-              "heavy"
+              "peaceful",
+              "crowded",
+              "polluted"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính từ): Cửa hàng mở cả ngày lẫn đêm -> convenient (tiện lợi, thuận tiện).",
+            "explanation": "Yên bình là peaceful.",
             "section": "1. Getting Started"
           }
         ]
@@ -1730,67 +1730,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-cl2-1",
-            "question": "Life in the countryside is _______ than life in the bustling city.",
+            "question": "A supermarket is usually _______ than a small corner shop.",
             "options": [
-              "quieter",
-              "quietest",
-              "noisy",
-              "more quiet"
+              "big",
+              "bigger",
+              "more big",
+              "biggest"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn): \"quiet\" là tính từ ngắn (2 âm tiết tận cùng -et) -> quieter than.",
+            "correctAnswer": 1,
+            "explanation": "Tính từ ngắn big gấp đôi phụ âm g + -er -> bigger than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u4-cl2-2",
-            "question": "This building is _______ than that one.",
+            "question": "Travelling by train is _______ than travelling by bus on long trips.",
             "options": [
-              "modernest",
-              "more modern",
-              "noisy",
-              "modern"
+              "more comfortable",
+              "comfortable",
+              "most comfortable",
+              "comfortabler"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn): \"modern\" là tính từ dài (2 âm tiết) -> more modern than.",
+            "correctAnswer": 0,
+            "explanation": "Tính từ dài comfortable -> more comfortable than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u4-cl2-3",
-            "question": "Air in the mountains is _______ than air in the industrial area.",
+            "question": "The traffic in Ha Noi is _______ than in my hometown.",
             "options": [
-              "noisy",
-              "cleanest",
-              "more clean",
-              "cleaner"
+              "worst",
+              "worse",
+              "more bad",
+              "badder"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn): \"clean\" là tính từ ngắn -> cleaner than.",
+            "correctAnswer": 1,
+            "explanation": "Dạng so sánh hơn bất quy tắc của bad là worse.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u4-cl2-4",
-            "question": "The streets in Hanoi are _______ than those in my hometown.",
+            "question": "My neighbourhood has many trees, so it is _______ than the industrial area.",
             "options": [
-              "more crowded",
-              "crowdeder",
-              "most crowded",
-              "noisy"
+              "greenest",
+              "greener",
+              "more green",
+              "green"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn): \"crowded\" là tính từ dài -> more crowded than.",
+            "correctAnswer": 1,
+            "explanation": "Tính từ ngắn green -> greener than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u4-cl2-5",
-            "question": "My new school is _______ from my house than my old school.",
+            "question": "Which street is _______, Le Loi Street or Tran Hung Dao Street?",
             "options": [
-              "far",
-              "farthest",
-              "farther",
-              "noisy"
+              "wide",
+              "wider",
+              "widest",
+              "more wide"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn bất quy tắc): \"far\" chuyển thành farther / further.",
+            "correctAnswer": 1,
+            "explanation": "So sánh hai đối tượng với tính từ ngắn wide -> wider.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -1802,41 +1802,41 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-comm-1",
-            "question": "Tourist: 'Excuse me, could you show me the way to the art gallery?' - Local: '________'",
+            "question": "Tourist: 'Excuse me, is there a post office near here?' - Boy: '_______'",
             "options": [
-              "Yes, I like the gallery.",
-              "It is very cheap.",
-              "Go straight ahead and turn right at the corner.",
-              "I can go there."
+              "Yes. Go straight ahead and turn left at the traffic lights.",
+              "It opens on Mondays.",
+              "I send letters there.",
+              "The post office sells stamps."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Go straight ahead and turn right at the corner.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Chỉ đường đến bưu điện.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u4-comm-2",
-            "question": "Lan: 'Wishing you a happy and prosperous New Year!' - Minh: '________'",
+            "question": "Stranger: 'Could you tell me the way to the museum?' - Girl: '_______'",
             "options": [
-              "You are welcome.",
-              "Here you are.",
-              "Thank you! The same to you!",
-              "Not at all."
+              "It has many old things.",
+              "I like visiting the museum.",
+              "Yes, I am a student.",
+              "Take the first turning on the right. It's opposite the park."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Thank you! The same to you!' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Chỉ đường: rẽ phải ở ngã rẽ thứ nhất.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u4-comm-3",
-            "question": "Tom: 'What traditional food do Vietnamese people eat at Tet?' - Mai: '________'",
+            "question": "Nam: 'What do you like about your neighbourhood?' - Ba: '_______'",
             "options": [
-              "It is sunny.",
-              "We usually eat Chung cake and spring rolls.",
-              "We go to school.",
-              "We play computer games."
+              "It is ten kilometres.",
+              "I love the fresh air and friendly neighbours.",
+              "There are fifty houses.",
+              "Go straight ahead."
             ],
             "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'We usually eat Chung cake and spring rolls.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Nêu điều yêu thích về khu phố.",
             "section": "4. Communication"
           },
           {
@@ -1854,15 +1854,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g6-u4-comm-5",
-            "question": "Living in an apartment is _______ than in a villa.",
+            "question": "Lan: 'Is the main street noisy at rush hour?' - Hoa: '_______'",
             "options": [
-              "cheaper",
-              "cheap",
-              "cheapest",
-              "noisy"
+              "Yes, it is. There are lots of cars and motorbikes.",
+              "Go past the cinema.",
+              "No, it's next to the bakery.",
+              "It's a modern building."
             ],
             "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (So sánh hơn): \"cheap\" là tính từ ngắn -> cheaper than.",
+            "explanation": "Trả lời câu hỏi Yes/No với Is.",
             "section": "4. Communication"
           }
         ]
@@ -1874,67 +1874,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-sk1-1",
-            "question": "Living near a railway station is very ________ because of the noise from trains.",
+            "question": "In Hoi An's Old Quarter, cars are not allowed, so the streets are safe for _______.",
             "options": [
-              "peaceful",
-              "quiet",
-              "inconvenient",
-              "comfortable"
+              "pedestrians",
+              "ships",
+              "planes",
+              "trucks"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'inconvenient' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 0,
+            "explanation": "Người đi bộ là pedestrians.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u4-sk1-2",
-            "question": "Living in a big city is very _______ because shops are open day and night.",
+            "question": "On Saturday evenings, many tourists visit the night _______ to buy souvenirs.",
             "options": [
-              "convenient",
-              "noisy",
-              "boring",
-              "heavy"
+              "garage",
+              "hospital",
+              "factory",
+              "market"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tính từ): Cửa hàng mở cả ngày lẫn đêm -> convenient (tiện lợi, thuận tiện).",
+            "correctAnswer": 3,
+            "explanation": "Chợ đêm là night market.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u4-sk1-3",
-            "question": "Hoi An is an _______ town with many historic yellow houses.",
+            "question": "People build a _______ to remember soldiers and heroes of the town.",
             "options": [
-              "modern",
-              "noisy",
-              "active",
-              "ancient"
+              "memorial",
+              "supermarket",
+              "cinema",
+              "bakery"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Địa danh): Phố cổ Hội An -> ancient town (thị trấn cổ kính).",
+            "correctAnswer": 0,
+            "explanation": "Đài tưởng niệm là memorial.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u4-sk1-4",
-            "question": "The market is always _______ with hundreds of buyers and sellers.",
+            "question": "Living in the suburbs is _______ than living downtown because houses cost less.",
             "options": [
-              "quiet",
-              "crowded",
-              "noisy",
-              "clean"
+              "cheap",
+              "cheaper",
+              "cheapest",
+              "more cheap"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tính từ): Có hàng trăm người mua bán -> crowded (đông đúc).",
+            "explanation": "So sánh hơn của cheap là cheaper.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u4-sk1-5",
-            "question": "Can you show me the _______ to the nearest post office?",
+            "question": "Our neighbourhood is very _______; there are parks, schools, and shops nearby.",
             "options": [
-              "noisy",
-              "road",
-              "way",
-              "street"
+              "convenient",
+              "dangerous",
+              "boring",
+              "polluted"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hỏi đường): Cụm từ hỏi đường \"show me the way to...\" (chỉ đường cho tôi tới...).",
+            "correctAnswer": 0,
+            "explanation": "Thuận tiện là convenient.",
             "section": "5. Skills 1"
           }
         ]
@@ -1946,67 +1946,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-sk2-1",
-            "question": "How ________ bottles of mineral water do you need for the picnic?",
+            "question": "Go _______ the bridge, and the cathedral will be right in front of you.",
             "options": [
-              "much",
-              "often",
-              "many",
-              "long"
+              "inside",
+              "under",
+              "between",
+              "over"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'many'.",
+            "correctAnswer": 3,
+            "explanation": "Đi qua cầu: go over the bridge.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u4-sk2-2",
-            "question": "My new school is _______ from my house than my old school.",
+            "question": "My town is famous for its _______ streets and narrow old lanes.",
             "options": [
-              "farther",
-              "far",
-              "farthest",
-              "noisy"
+              "noisy",
+              "heavy",
+              "historic",
+              "selfish"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn bất quy tắc): \"far\" chuyển thành farther / further.",
+            "correctAnswer": 2,
+            "explanation": "Con phố mang tính lịch sử/cổ kính: historic streets.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u4-sk2-3",
-            "question": "Travelling by plane is _______ than travelling by coach.",
+            "question": "Reading a paper book is _______ for your eyes than staring at a phone.",
             "options": [
-              "noisy",
-              "faster",
-              "fast",
-              "fastest"
+              "best",
+              "better",
+              "gooder",
+              "more good"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn): \"fast\" là tính từ ngắn -> faster than.",
+            "explanation": "So sánh hơn của good là better.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u4-sk2-4",
-            "question": "Food in this restaurant is _______ than that in the canteen.",
+            "question": "There are many outdoor cafés _______ both sides of the walking street.",
             "options": [
-              "best",
-              "gooder",
-              "noisy",
-              "better"
+              "between",
+              "to",
+              "on",
+              "under"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn bất quy tắc): \"good\" biến đổi thành better.",
+            "correctAnswer": 2,
+            "explanation": "Ở hai bên đường: on both sides.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u4-sk2-5",
-            "question": "This math exercise is _______ than that one.",
+            "question": "The streets in the countryside are _______ than those in Ho Chi Minh City.",
             "options": [
-              "more difficult",
-              "difficulter",
-              "difficult",
-              "noisy"
+              "more narrow",
+              "narrower",
+              "narrowest",
+              "narrow"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn): \"difficult\" là tính từ dài -> more difficult than.",
+            "correctAnswer": 1,
+            "explanation": "narrow -> narrower than.",
             "section": "6. Skills 2"
           }
         ]
@@ -2018,67 +2018,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u4-lb-1",
-            "question": "My neighbourhood is very _______. There are not many cars and noises.",
+            "question": "Turn right _______ the second crossroads, then walk past the bank.",
             "options": [
-              "noisy",
-              "peaceful",
-              "crowded",
-              "pagoda"
+              "to",
+              "at",
+              "on",
+              "in"
             ],
             "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Miêu tả khu phố): \"not many cars and noises\" (ít xe cộ và tiếng ồn) -> peaceful (yên bình).",
+            "explanation": "Tại ngã tư thứ hai: at the second crossroads.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u4-lb-2",
-            "question": "Air in the mountains is _______ than air in the industrial area.",
+            "question": "A village is usually _______ than a big city at night.",
             "options": [
-              "more clean",
-              "cleanest",
-              "noisy",
-              "cleaner"
+              "quiet",
+              "quietest",
+              "quieter",
+              "more quiet"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh hơn): \"clean\" là tính từ ngắn -> cleaner than.",
+            "correctAnswer": 2,
+            "explanation": "So sánh hơn của quiet là quieter.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u4-lb-3",
-            "question": "Living in a big city is very _______ because shops are open day and night.",
+            "question": "We can buy medicine and vitamins at the _______ around the corner.",
             "options": [
-              "heavy",
-              "noisy",
-              "convenient",
-              "boring"
+              "temple",
+              "cathedral",
+              "art gallery",
+              "chemist's"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tính từ): Cửa hàng mở cả ngày lẫn đêm -> convenient (tiện lợi, thuận tiện).",
+            "correctAnswer": 3,
+            "explanation": "Hiệu thuốc là chemist's.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u4-lb-4",
-            "question": "Food in this restaurant is _______ than that in the canteen.",
+            "question": "The weather today is _______ than yesterday, so let's go for a walk.",
             "options": [
-              "better",
-              "noisy",
-              "best",
-              "gooder"
+              "warmest",
+              "warm",
+              "more warm",
+              "warmer"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh hơn bất quy tắc): \"good\" biến đổi thành better.",
+            "correctAnswer": 3,
+            "explanation": "warm -> warmer than.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u4-lb-5",
-            "question": "The seafood here is fresher and more _______ than in my hometown.",
+            "question": "This seafood restaurant is _______ than the one near the station.",
             "options": [
-              "noisy",
-              "delicious",
-              "dry",
-              "terrible"
+              "expensiver",
+              "expensive",
+              "most expensive",
+              "more expensive"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Ẩm thực): Hải sản tươi và ngon hơn -> delicious (ngon miệng).",
+            "correctAnswer": 3,
+            "explanation": "expensive là tính từ dài -> more expensive than.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -2099,67 +2099,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-gs-1",
-            "question": "Ha Long Bay is famous for its thousands of limestone _______ and caves.",
+            "question": "Ha Long Bay is famous for thousands of limestone _______ rising from green water.",
             "options": [
-              "river",
-              "deserts",
-              "forests",
-              "islands"
+              "rivers",
+              "islands",
+              "streets",
+              "deserts"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Thiên nhiên): Hòn đảo đá vôi ở Vịnh Hạ Long -> limestone islands (đảo).",
+            "correctAnswer": 1,
+            "explanation": "Vịnh Hạ Long nổi tiếng với hàng nghìn hòn đảo đá vôi (islands).",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u5-gs-2",
-            "question": "Fansipan is the highest _______ in Viet Nam and Indochina.",
+            "question": "Visitors to Mui Ne love sliding down the golden sand _______.",
             "options": [
-              "mountain",
-              "islands",
-              "river",
-              "lake"
+              "valleys",
+              "caves",
+              "waterfalls",
+              "dunes"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Địa hình): Đỉnh Fansipan là ngọn núi cao nhất -> mountain.",
+            "correctAnswer": 3,
+            "explanation": "Đồi cát là sand dunes.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u5-gs-3",
-            "question": "Remember to bring _______ to protect your skin from strong sunlight.",
+            "question": "Visitors can hear the roar of Ban Gioc _______ from miles away.",
             "options": [
-              "sunscreen",
-              "sleeping bag",
-              "islands",
-              "scissors"
+              "Island",
+              "Waterfall",
+              "Desert",
+              "Valley"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Vật dụng du lịch): Bảo vệ da khỏi ánh nắng -> sunscreen (kem chống nắng).",
+            "correctAnswer": 1,
+            "explanation": "Thác Bản Giốc: Ban Gioc Waterfall.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u5-gs-4",
-            "question": "Son Doong is the largest natural _______ in the world.",
+            "question": "Explorers need headlamps to walk through the dark limestone _______ of Quang Binh.",
             "options": [
-              "waterfall",
-              "islands",
-              "valley",
-              "cave"
+              "beaches",
+              "lakes",
+              "caves",
+              "rivers"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Kì quan): Hang Sơn Đoòng -> cave (hang động).",
+            "correctAnswer": 2,
+            "explanation": "Hang động đá vôi ở Quảng Bình: caves.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u5-gs-5",
-            "question": "A _______ is a large area of land with very little water and very few plants.",
+            "question": "Before climbing Fansipan, you should pack a warm coat and a _______.",
             "options": [
-              "forest",
-              "desert",
-              "river",
-              "islands"
+              "dishwasher",
+              "wardrobe",
+              "sleeping bag",
+              "cooker"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Định nghĩa): Vùng đất khô cằn rất ít nước và cây -> desert (sa mạc).",
+            "correctAnswer": 2,
+            "explanation": "Túi ngủ khi đi cắm trại leo núi là sleeping bag.",
             "section": "1. Getting Started"
           }
         ]
@@ -2171,67 +2171,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? gr<u>ea</u>t, cl<u>ea</u>n, t<u>ea</u>ch, p<u>ea</u>ce",
+            "question": "Which word starts with /t/: [d]esert, [t]orch, [d]une, [d]eep?",
             "options": [
-              "teach",
-              "great",
-              "peace",
-              "clean"
+              "[d]une",
+              "[d]esert",
+              "[d]eep",
+              "[t]orch"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'great' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "torch bắt đầu bằng /t/, các từ kia bắt đầu bằng /d/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u5-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? mount<u>ai</u>n, r<u>ai</u>n, tr<u>ai</u>n, w<u>ai</u>t",
+            "question": "Which word starts with /d/: [t]ravel, [t]ourist, [d]angerous, [t]ent?",
             "options": [
-              "mountain",
-              "wait",
-              "rain",
-              "train"
+              "[t]ent",
+              "[t]ourist",
+              "[d]angerous",
+              "[t]ravel"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'mountain' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "dangerous bắt đầu bằng /d/, các từ kia bắt đầu bằng /t/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u5-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? c<u>e</u>lebrate, d<u>e</u>corate, r<u>e</u>ceive, pr<u>e</u>pare",
+            "question": "Which word ends with /t/: islan[d], fores[t], lan[d], san[d]?",
             "options": [
-              "decorate",
-              "prepare",
-              "celebrate",
-              "receive"
+              "fores[t]",
+              "lan[d]",
+              "islan[d]",
+              "san[d]"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'receive' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "forest kết thúc bằng âm /t/, các từ kia kết thúc bằng /d/ hoặc câm.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u5-cl1-4",
-            "question": "Which word has a different stress pattern? 'neighbour, 'temple, 'wonder, de'cide",
+            "question": "Bring _______ so your skin won't get sunburnt on the beach.",
             "options": [
-              "neighbour",
-              "wonder",
-              "decide",
-              "temple"
+              "soap",
+              "sun cream",
+              "scissors",
+              "chalk"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'decide' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Kem chống nắng là sun cream.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u5-cl1-5",
-            "question": "Which word has a different stress pattern? 'historic, 'convenient, 'peaceful, pol'luted",
+            "question": "Don't forget a _______ to find the right direction in the forest.",
             "options": [
-              "polluted",
-              "peaceful",
-              "historic",
-              "convenient"
+              "pillow",
+              "plaster",
+              "mirror",
+              "compass"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'peaceful' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "La bàn chỉ hướng là compass.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -2243,67 +2243,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-cl2-1",
-            "question": "You _______ take photos in this museum. It is strictly forbidden.",
+            "question": "There isn't _______ clean water left in our bottles.",
             "options": [
-              "islands",
-              "must",
-              "need",
-              "mustn't"
+              "some",
+              "many",
+              "any",
+              "a few"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ khuyết thiếu): \"strictly forbidden\" (bị nghiêm cấm) -> dùng mustn't (không được phép).",
+            "correctAnswer": 2,
+            "explanation": "Câu phủ định với danh từ không đếm được water dùng any.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u5-cl2-2",
-            "question": "Students _______ obey the school rules at all times.",
+            "question": "How _______ time does it take to climb to the top of the mountain?",
             "options": [
-              "islands",
-              "mustn't",
-              "must",
-              "can"
+              "many",
+              "much",
+              "few",
+              "any"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Must/Mustn't): Nghĩa vụ bắt buộc tuân theo nội quy -> dùng must (phải).",
+            "correctAnswer": 1,
+            "explanation": "time không đếm được -> dùng How much.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u5-cl2-3",
-            "question": "How _______ bottles of water should we prepare for the trek?",
+            "question": "We only have _______ apples in the picnic basket, just three or four.",
             "options": [
               "much",
-              "many",
-              "often",
-              "islands"
+              "any",
+              "a few",
+              "a little"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng): \"bottles\" là danh từ đếm được số nhiều -> dùng How many.",
+            "correctAnswer": 2,
+            "explanation": "apples đếm được số nhiều, nghĩa 'một vài' -> dùng a few.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u5-cl2-4",
-            "question": "How _______ money do you need to buy this guidebook?",
+            "question": "You _______ light a fire in the dry forest; it can cause a wildfire.",
             "options": [
-              "any",
-              "many",
-              "much",
-              "islands"
+              "mustn't",
+              "should",
+              "can",
+              "must"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng): \"money\" là danh từ không đếm được -> dùng How much.",
+            "correctAnswer": 0,
+            "explanation": "Cấm đoán tuyệt đối gây cháy rừng -> mustn't.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u5-cl2-5",
-            "question": "Would you like _______ fresh orange juice?",
+            "question": "All passengers _______ fasten their seatbelts during take-off.",
             "options": [
-              "any",
-              "islands",
-              "a",
-              "some"
+              "mustn't",
+              "shouldn't",
+              "must",
+              "needn't"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Some/Any): Lời mời lịch sự với \"Would you like...?\" -> dùng some.",
+            "correctAnswer": 2,
+            "explanation": "Quy định bắt buộc -> must.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -2315,67 +2315,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-comm-1",
-            "question": "Tourist: 'Excuse me, could you show me the way to the art gallery?' - Local: '________'",
+            "question": "Nam: 'Remember to bring a waterproof coat to Sa Pa!' - Minh: '_______'",
             "options": [
-              "I can go there.",
-              "Yes, I like the gallery.",
-              "Go straight ahead and turn right at the corner.",
-              "It is very cheap."
+              "OK, I'll pack it right away.",
+              "No, I wasn't.",
+              "Sa Pa is a mountain.",
+              "I like sunny weather."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Go straight ahead and turn right at the corner.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Đáp lại lời nhắc nhở: OK, I'll pack it right away.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u5-comm-2",
-            "question": "Lan: 'Wishing you a happy and prosperous New Year!' - Minh: '________'",
+            "question": "Guide: 'You mustn't pick flowers inside the national park.' - Visitor: '_______'",
             "options": [
-              "Not at all.",
-              "You are welcome.",
-              "Thank you! The same to you!",
-              "Here you are."
+              "We go by bus.",
+              "The flowers are yellow.",
+              "Let's take photos.",
+              "I understand. We'll follow the rules."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Thank you! The same to you!' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Tiếp thu quy định của hướng dẫn viên.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u5-comm-3",
-            "question": "Tom: 'What traditional food do Vietnamese people eat at Tet?' - Mai: '________'",
+            "question": "Lan: 'Which natural wonder would you like to visit?' - Hoa: '_______'",
             "options": [
-              "We usually eat Chung cake and spring rolls.",
-              "It is sunny.",
-              "We play computer games.",
-              "We go to school."
+              "Yes, it is amazing.",
+              "I'd love to visit Phu Quoc Island.",
+              "I have a compass.",
+              "It's in Viet Nam."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'We usually eat Chung cake and spring rolls.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Trả lời câu hỏi chọn kỳ quan muốn đến.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u5-comm-4",
-            "question": "Guide: 'You mustn't touch the historic statues in the temple.' - Visitor: '________'",
+            "question": "Mai: 'Let's bring some plasters for our hiking trip.' - Phong: '_______'",
             "options": [
-              "It is good.",
-              "Yes, we must.",
-              "No, we don't like it.",
-              "We are sorry, we will be careful."
+              "The mountain is high.",
+              "Good idea! Someone might get a small cut.",
+              "I don't like caves.",
+              "It's raining outside."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'We are sorry, we will be careful.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Đồng ý và giải thích hợp lý.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u5-comm-5",
-            "question": "Can you buy me _______ apples from the market?",
+            "question": "Dad: 'Have you packed your torch yet?' - Son: '_______'",
             "options": [
-              "much",
-              "some",
-              "any",
-              "islands"
+              "Yes, I put it in my backpack.",
+              "We leave at six.",
+              "It's very bright.",
+              "No, I don't."
             ],
-            "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Some/Any): Lời yêu cầu đề nghị lịch sự \"Can you...?\" -> dùng some.",
+            "correctAnswer": 0,
+            "explanation": "Trả lời câu hỏi Have you...?",
             "section": "4. Communication"
           }
         ]
@@ -2387,67 +2387,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-sk1-1",
-            "question": "Living near a railway station is very ________ because of the noise from trains.",
+            "question": "Fansipan is called the 'Roof of Indochina' because it is the highest _______ in the region.",
             "options": [
-              "inconvenient",
-              "peaceful",
-              "quiet",
-              "comfortable"
+              "valley",
+              "peak",
+              "beach",
+              "bay"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'inconvenient' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 1,
+            "explanation": "Đỉnh núi cao nhất là highest peak.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u5-sk1-2",
-            "question": "A _______ is a large area of land with very little water and very few plants.",
+            "question": "To protect the coral reefs, divers _______ touch or break them.",
             "options": [
-              "forest",
-              "river",
-              "islands",
-              "desert"
+              "must",
+              "mustn't",
+              "can",
+              "should"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Định nghĩa): Vùng đất khô cằn rất ít nước và cây -> desert (sa mạc).",
+            "correctAnswer": 1,
+            "explanation": "Không được chạm hay làm gãy san hô -> mustn't.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u5-sk1-3",
-            "question": "Ban Gioc is one of the most stunning _______ in Cao Bang province.",
+            "question": "Tuan Chau is a popular tourist _______ near Ha Long Bay.",
             "options": [
-              "forests",
-              "waterfalls",
-              "deserts",
-              "islands"
+              "desert",
+              "compass",
+              "attraction",
+              "tent"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Địa danh): Thác Bản Giốc -> waterfalls (thác nước).",
+            "correctAnswer": 2,
+            "explanation": "Điểm thu hút khách du lịch là tourist attraction.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u5-sk1-4",
-            "question": "You should take a warm _______ when going camping in the cold forest.",
+            "question": "In the Gobi _______, temperatures can be scorching hot by day and freezing at night.",
             "options": [
-              "plaster",
-              "compass",
-              "sleeping bag",
-              "islands"
+              "Island",
+              "Desert",
+              "Waterfall",
+              "River"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đồ cắm trại): Túi ngủ giữ ấm khi đi cắm trại -> sleeping bag.",
+            "correctAnswer": 1,
+            "explanation": "Sa mạc Gobi: Gobi Desert.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u5-sk1-5",
-            "question": "If you cut your finger by accident, put a _______ on it.",
+            "question": "Tourists can explore the emerald water of the bay by kayak or _______.",
             "options": [
-              "sunscreen",
-              "islands",
-              "plaster",
-              "torch"
+              "boat",
+              "metro",
+              "train",
+              "bus"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Y tế du lịch): Băng dán cá nhân khi bị đứt tay -> plaster.",
+            "correctAnswer": 0,
+            "explanation": "Chèo thuyền kayak hoặc đi thuyền boat trên vịnh.",
             "section": "5. Skills 1"
           }
         ]
@@ -2459,67 +2459,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-sk2-1",
-            "question": "How ________ bottles of mineral water do you need for the picnic?",
+            "question": "Could you give me _______ information about the bus to Ninh Binh?",
             "options": [
-              "long",
-              "often",
-              "many",
-              "much"
+              "an",
+              "some",
+              "a few",
+              "many"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'many'.",
+            "correctAnswer": 1,
+            "explanation": "information là danh từ không đếm được -> dùng some (không dùng a/an/many).",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u5-sk2-2",
-            "question": "Would you like _______ fresh orange juice?",
+            "question": "There is _______ sugar in the jar, enough for two cups of tea.",
             "options": [
               "any",
-              "a",
-              "islands",
-              "some"
+              "a few",
+              "many",
+              "a little"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Some/Any): Lời mời lịch sự với \"Would you like...?\" -> dùng some.",
+            "explanation": "sugar không đếm được, lượng nhỏ đủ dùng -> a little.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u5-sk2-3",
-            "question": "There isn’t _______ sugar left in the jar.",
+            "question": "Students _______ wear life jackets when getting on a boat.",
             "options": [
-              "any",
-              "islands",
-              "many",
-              "some"
+              "can't",
+              "mustn't",
+              "shouldn't",
+              "must"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Some/Any): Câu phủ định với \"isn't\" và danh từ không đếm được -> dùng any.",
+            "correctAnswer": 3,
+            "explanation": "Bắt buộc mặc áo phao khi đi thuyền -> must.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u5-sk2-4",
-            "question": "You _______ throw litter into the lake. Keep it clean!",
+            "question": "You can see wonderful stalactites inside Phong Nha _______.",
             "options": [
-              "islands",
-              "mustn't",
-              "should",
-              "must"
+              "Beach",
+              "Desert",
+              "Square",
+              "Cave"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Must/Mustn't): Cấm xả rác xuống hồ -> dùng mustn't.",
+            "correctAnswer": 3,
+            "explanation": "Thạch nhũ trong hang động Phong Nha -> Cave.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u5-sk2-5",
-            "question": "We need to bring _______ warm clothes because it is freezing at night.",
+            "question": "Bring a pair of _______ so you can cut tape or paper during camping.",
             "options": [
-              "any",
-              "some",
-              "a",
-              "islands"
+              "boots",
+              "scissors",
+              "glasses",
+              "hats"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Some/Any): Câu khẳng định với danh từ số nhiều -> dùng some.",
+            "explanation": "Cái kéo là a pair of scissors.",
             "section": "6. Skills 2"
           }
         ]
@@ -2531,67 +2531,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u5-lb-1",
-            "question": "Ha Long Bay is famous for its thousands of limestone _______ and caves.",
+            "question": "How _______ national parks are there in Viet Nam?",
             "options": [
-              "deserts",
-              "river",
-              "forests",
-              "islands"
+              "much",
+              "many",
+              "any",
+              "little"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Thiên nhiên): Hòn đảo đá vôi ở Vịnh Hạ Long -> limestone islands (đảo).",
+            "correctAnswer": 1,
+            "explanation": "national parks đếm được số nhiều -> How many.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u5-lb-2",
-            "question": "How _______ bottles of water should we prepare for the trek?",
+            "question": "You _______ swim in deep rivers without an adult.",
             "options": [
-              "often",
-              "much",
-              "many",
-              "islands"
+              "should",
+              "must",
+              "have",
+              "mustn't"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Hỏi số lượng): \"bottles\" là danh từ đếm được số nhiều -> dùng How many.",
+            "correctAnswer": 3,
+            "explanation": "Nguy hiểm, cấm đoán -> mustn't.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u5-lb-3",
-            "question": "A _______ is a large area of land with very little water and very few plants.",
+            "question": "We need _______ sleeping bags and _______ sun cream for the trip.",
             "options": [
-              "islands",
-              "desert",
-              "forest",
-              "river"
+              "a few / many",
+              "much / a little",
+              "some / some",
+              "any / some"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Định nghĩa): Vùng đất khô cằn rất ít nước và cây -> desert (sa mạc).",
+            "correctAnswer": 2,
+            "explanation": "some dùng được cho cả danh từ đếm được số nhiều và không đếm được trong câu khẳng định.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u5-lb-4",
-            "question": "You _______ throw litter into the lake. Keep it clean!",
+            "question": "Phu Quoc is famous for its long sandy _______ and clear blue sea.",
             "options": [
-              "mustn't",
-              "should",
-              "islands",
-              "must"
+              "caves",
+              "deserts",
+              "mountains",
+              "beaches"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Must/Mustn't): Cấm xả rác xuống hồ -> dùng mustn't.",
+            "correctAnswer": 3,
+            "explanation": "Bãi biển cát trắng dài: sandy beaches.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u5-lb-5",
-            "question": "A _______ will help you see the path when walking in the dark cave.",
+            "question": "There are _______ rocks on the path, so watch your step.",
             "options": [
-              "umbrella",
-              "backpack",
-              "torch",
-              "islands"
+              "an",
+              "much",
+              "many",
+              "a little"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Dụng cụ): Đèn pin giúp soi đường trong bóng tối -> torch.",
+            "explanation": "rocks đếm được số nhiều -> many.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -2612,67 +2612,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-gs-1",
-            "question": "Children are excited to receive red envelopes with _______ at Tet.",
+            "question": "Before Tet, Vietnamese families buy pink _______ to decorate the house.",
             "options": [
-              "lucky money",
-              "homework",
-              "bills",
-              "blossoms"
+              "school uniforms",
+              "sand dunes",
+              "rock caves",
+              "peach blossoms"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tết cổ truyền): Tiền lì xì đựng trong phong bao đỏ -> lucky money.",
+            "correctAnswer": 3,
+            "explanation": "Hoa đào ngày Tết là peach blossoms.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u6-gs-2",
-            "question": "In northern Viet Nam, people usually decorate their homes with peach _______.",
+            "question": "My grandfather always puts a pot of yellow _______ in front of our gate at Tet.",
             "options": [
-              "blossoms",
-              "lucky money",
-              "leaves",
-              "grass"
+              "backpacks",
+              "calculators",
+              "desks",
+              "apricot blossoms"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tết): Hoa đào ngày Tết ở miền Bắc -> peach blossoms.",
+            "correctAnswer": 3,
+            "explanation": "Hoa mai vàng ngày Tết là apricot blossoms.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u6-gs-3",
-            "question": "Before Tet, family members clean and _______ their houses together.",
+            "question": "Children are excited to receive _______ inside bright red envelopes.",
             "options": [
-              "damage",
+              "raincoats",
               "lucky money",
-              "decorate",
-              "destroy"
+              "sun cream",
+              "chalk"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Chuẩn bị Tết): Dọn dẹp và trang hoàng nhà cửa -> decorate (trang trí).",
+            "correctAnswer": 1,
+            "explanation": "Tiền mừng tuổi/lì xì là lucky money.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u6-gs-4",
-            "question": "We always cook traditional green Chung _______ with sticky rice and pork.",
+            "question": "On New Year's Eve, colourful _______ light up the night sky.",
             "options": [
-              "lucky money",
-              "biscuit",
-              "cake",
-              "bread"
+              "furniture",
+              "fireworks",
+              "textbooks",
+              "landmarks"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Món ăn ngày Tết): Bánh chưng truyền thống -> Chung cake.",
+            "correctAnswer": 1,
+            "explanation": "Pháo hoa giao thừa là fireworks.",
             "section": "1. Getting Started"
           },
           {
             "id": "g6-u6-gs-5",
-            "question": "The _______ is the first person who steps into a house on New Year’s Day.",
+            "question": "My mother wraps green dong leaves around sticky rice to make _______.",
             "options": [
-              "first footer",
-              "relative",
-              "lucky money",
-              "neighbour"
+              "sandwiches",
+              "banh chung",
+              "hamburgers",
+              "moon cakes"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Phong tục): Người xông đất đầu năm mới -> first footer.",
+            "correctAnswer": 1,
+            "explanation": "Bánh chưng ngày Tết.",
             "section": "1. Getting Started"
           }
         ]
@@ -2684,67 +2684,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? gr<u>ea</u>t, cl<u>ea</u>n, t<u>ea</u>ch, p<u>ea</u>ce",
+            "question": "Which word has the sound /ʃ/: [s]pring, [s]ummer, wi[sh], [s]pecial?",
             "options": [
-              "peace",
-              "clean",
-              "great",
-              "teach"
+              "[s]pring",
+              "[s]ummer",
+              "[s]pecial",
+              "wi[sh]"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'great' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "wish có âm /ʃ/, các từ còn lại bắt đầu bằng /s/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u6-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? mount<u>ai</u>n, r<u>ai</u>n, tr<u>ai</u>n, w<u>ai</u>t",
+            "question": "Which word has the sound /s/: [sh]op, blo[ss]om, [sh]out, [sh]are?",
             "options": [
-              "mountain",
-              "wait",
-              "train",
-              "rain"
+              "blo[ss]om",
+              "[sh]are",
+              "[sh]out",
+              "[sh]op"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'mountain' theo quy tắc phát âm SGK.",
+            "explanation": "blossom phát âm /s/, các từ kia phát âm /ʃ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u6-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? c<u>e</u>lebrate, d<u>e</u>corate, r<u>e</u>ceive, pr<u>e</u>pare",
+            "question": "Which word has the sound /ʃ/: [s]weet, [s]alt, [s]ugar, [s]even?",
             "options": [
-              "prepare",
-              "decorate",
-              "celebrate",
-              "receive"
+              "[s]even",
+              "[s]weet",
+              "[s]ugar",
+              "[s]alt"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'receive' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "sugar phát âm /ʃ/, các từ kia phát âm /s/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u6-cl1-4",
-            "question": "Which word has a different stress pattern? 'neighbour, 'temple, 'wonder, de'cide",
+            "question": "Before Tet, we _______ all the rooms and sweep away bad luck.",
             "options": [
-              "temple",
-              "decide",
-              "neighbour",
-              "wonder"
+              "clean",
+              "lose",
+              "break",
+              "drop"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'decide' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "Dọn dẹp nhà cửa trước Tết: clean all the rooms.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g6-u6-cl1-5",
-            "question": "Which word has a different stress pattern? 'historic, 'convenient, 'peaceful, pol'luted",
+            "question": "At Tet, people visit relatives and _______ them health and happiness.",
             "options": [
-              "historic",
-              "polluted",
-              "convenient",
-              "peaceful"
+              "forget",
+              "wish",
+              "fight",
+              "throw"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'peaceful' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Chúc sức khỏe và hạnh phúc: wish them health and happiness.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -2756,67 +2756,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-cl2-1",
-            "question": "You _______ eat too many sweets. It is bad for your teeth.",
+            "question": "Children _______ behave politely when visiting grandparents at Tet.",
             "options": [
               "should",
-              "lucky money",
-              "must",
-              "shouldn't"
+              "aren't",
+              "shouldn't",
+              "mustn't"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Lời khuyên Should/Shouldn't): Lời khuyên không nên ăn quá nhiều đồ ngọt -> shouldn't.",
+            "correctAnswer": 0,
+            "explanation": "Nên cư xử lễ phép: should behave politely.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u6-cl2-2",
-            "question": "We _______ help our parents clean the house before Tet.",
+            "question": "You _______ make loud noises or argue on the first day of the New Year.",
             "options": [
-              "needn't",
               "shouldn't",
               "should",
-              "lucky money"
+              "can",
+              "must"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Should): Lời khuyên nên giúp đỡ bố mẹ -> should.",
+            "correctAnswer": 0,
+            "explanation": "Không nên cãi nhau ngày đầu năm: shouldn't.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u6-cl2-3",
-            "question": "Children _______ stay up too late on New Year's Eve.",
+            "question": "Would you like _______ green tea and candied fruit?",
             "options": [
-              "shouldn't",
-              "should",
-              "must",
-              "lucky money"
+              "some",
+              "many",
+              "any",
+              "a few"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Shouldn't): Không nên thức quá khuya -> shouldn't.",
+            "explanation": "Lời mời lịch sự dùng some: Would you like some...?",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u6-cl2-4",
-            "question": "We _______ say polite words when visiting friends at Tet.",
+            "question": "We don't have _______ red envelopes left; let's buy more.",
             "options": [
-              "lucky money",
-              "shouldn't",
-              "should",
-              "cannot"
+              "much",
+              "a little",
+              "some",
+              "any"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Should): Nên nói lời lịch sự -> should.",
+            "correctAnswer": 3,
+            "explanation": "Câu phủ định với danh từ đếm được số nhiều -> any.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g6-u6-cl2-5",
-            "question": "You _______ ask for lucky money from adults. It is not polite.",
+            "question": "Students _______ stay up too late on New Year's Eve if they feel sleepy.",
             "options": [
+              "have",
               "should",
               "shouldn't",
-              "can",
-              "lucky money"
+              "must"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Shouldn't): Không nên đòi hỏi tiền mừng tuổi -> shouldn't.",
+            "correctAnswer": 2,
+            "explanation": "Lời khuyên không nên thức quá khuya: shouldn't.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -2828,67 +2828,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-comm-1",
-            "question": "Tourist: 'Excuse me, could you show me the way to the art gallery?' - Local: '________'",
+            "question": "Mai: 'Wishing you good health and success in the New Year!' - Grandma: '_______'",
             "options": [
-              "Yes, I like the gallery.",
-              "I can go there.",
-              "It is very cheap.",
-              "Go straight ahead and turn right at the corner."
+              "No, I shouldn't.",
+              "Thank you, dear. Have a wonderful year too!",
+              "Happy birthday!",
+              "It's on Sunday."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Go straight ahead and turn right at the corner.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Đáp lại lời chúc Tết.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u6-comm-2",
-            "question": "Lan: 'Wishing you a happy and prosperous New Year!' - Minh: '________'",
+            "question": "Nick: 'What do Vietnamese people usually do on Tet Eve?' - Minh: '_______'",
             "options": [
-              "Thank you! The same to you!",
-              "You are welcome.",
-              "Here you are.",
-              "Not at all."
+              "They go to school.",
+              "They wear uniforms.",
+              "They gather together and watch fireworks.",
+              "They pack sleeping bags."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Thank you! The same to you!' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Kể hoạt động đêm giao thừa.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u6-comm-3",
-            "question": "Tom: 'What traditional food do Vietnamese people eat at Tet?' - Mai: '________'",
+            "question": "Lan: 'Should I ask guests for lucky money?' - Mum: '_______'",
             "options": [
-              "It is sunny.",
-              "We play computer games.",
-              "We usually eat Chung cake and spring rolls.",
-              "We go to school."
+              "There is some money.",
+              "Yes, you must.",
+              "No, you shouldn't. Wait politely for adults to give it.",
+              "Let's break a bowl."
             ],
             "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'We usually eat Chung cake and spring rolls.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Khuyên không nên đòi lì xì.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u6-comm-4",
-            "question": "Guide: 'You mustn't touch the historic statues in the temple.' - Visitor: '________'",
+            "question": "Tom: 'What is a kumquat tree?' - Hoa: '_______'",
             "options": [
-              "It is good.",
-              "We are sorry, we will be careful.",
-              "No, we don't like it.",
-              "Yes, we must."
+              "It's a type of firework.",
+              "It's a small tree with tiny orange fruits for Tet decoration.",
+              "It's a red envelope.",
+              "It's a sticky rice cake."
             ],
             "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'We are sorry, we will be careful.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Giải thích cây quất ngày Tết.",
             "section": "4. Communication"
           },
           {
             "id": "g6-u6-comm-5",
-            "question": "Is there _______ special food you want to cook for Tet?",
+            "question": "Phong: 'I'll help you wash the dong leaves, Mum.' - Mum: '_______'",
             "options": [
-              "lucky money",
-              "some",
-              "many",
-              "any"
+              "You shouldn't do that.",
+              "Happy New Year!",
+              "Thank you, Phong! That's very helpful.",
+              "There aren't any leaves."
             ],
-            "correctAnswer": 3,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Some/Any): Câu hỏi nghi vấn với \"Is there...?\" -> dùng any.",
+            "correctAnswer": 2,
+            "explanation": "Cảm ơn khi con giúp đỡ chuẩn bị Tết.",
             "section": "4. Communication"
           }
         ]
@@ -2900,67 +2900,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-sk1-1",
-            "question": "Living near a railway station is very ________ because of the noise from trains.",
+            "question": "In Scotland, the first person to enter a house after midnight brings _______.",
             "options": [
-              "comfortable",
-              "peaceful",
-              "inconvenient",
-              "quiet"
+              "sun cream",
+              "bad weather",
+              "homework",
+              "good luck"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'inconvenient' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Người xông đất (first-footer) mang lại may mắn: good luck.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u6-sk1-2",
-            "question": "The _______ is the first person who steps into a house on New Year’s Day.",
+            "question": "In Thailand, people splash water on each other during Songkran to wash away _______.",
             "options": [
-              "first footer",
-              "lucky money",
-              "neighbour",
-              "relative"
+              "peach flowers",
+              "new clothes",
+              "bad things",
+              "red envelopes"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Phong tục): Người xông đất đầu năm mới -> first footer.",
+            "correctAnswer": 2,
+            "explanation": "Té nước Songkran để rửa trôi điều không may.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u6-sk1-3",
-            "question": "People often go to pagodas to make a _______ for health and good luck.",
+            "question": "Families often visit the _______ to pray for peace and luck at the start of the year.",
             "options": [
-              "speech",
-              "lucky money",
-              "mistake",
-              "wish"
+              "supermarket",
+              "stadium",
+              "pagoda",
+              "bakery"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Phong tục): Đi chùa cầu ước điều tốt lành -> make a wish.",
+            "correctAnswer": 2,
+            "explanation": "Đi chùa cầu bình an đầu năm: visit the pagoda.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u6-sk1-4",
-            "question": "At midnight on New Year's Eve, people enjoy colourful _______ displays in the sky.",
+            "question": "You shouldn't _______ bowls or glasses during Tet because people think it brings bad luck.",
             "options": [
-              "clouds",
-              "fireworks",
-              "kites",
-              "lucky money"
+              "decorate",
+              "clean",
+              "wash",
+              "break"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Giao thừa): Màn bắn pháo hoa rực rỡ -> fireworks displays.",
+            "correctAnswer": 3,
+            "explanation": "Kiêng làm vỡ bát đĩa ngày Tết: break.",
             "section": "5. Skills 1"
           },
           {
             "id": "g6-u6-sk1-5",
-            "question": "During Tet, we visit our grandparents and other _______ to send greetings.",
+            "question": "In Viet Nam, people decorate the ancestral altar with a tray of five _______.",
             "options": [
-              "relatives",
-              "lucky money",
-              "strangers",
-              "passengers"
+              "fruits",
+              "books",
+              "shoes",
+              "toys"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Gia đình): Thăm ông bà và họ hàng người thân -> relatives.",
+            "explanation": "Mâm ngũ quả trên bàn thờ tổ tiên: a tray of five fruits.",
             "section": "5. Skills 1"
           }
         ]
@@ -2972,67 +2972,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-sk2-1",
-            "question": "How ________ bottles of mineral water do you need for the picnic?",
+            "question": "There are _______ colourful lanterns hanging along the street.",
             "options": [
-              "many",
-              "often",
+              "a little",
               "much",
-              "long"
+              "any",
+              "some"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'many'.",
+            "correctAnswer": 3,
+            "explanation": "Câu khẳng định với lanterns số nhiều -> some.",
             "section": "6. Skills 2"
           },
           {
             "id": "g6-u6-sk2-2",
-            "question": "You _______ ask for lucky money from adults. It is not polite.",
-            "options": [
-              "shouldn't",
-              "should",
-              "can",
-              "lucky money"
-            ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Shouldn't): Không nên đòi hỏi tiền mừng tuổi -> shouldn't.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g6-u6-sk2-3",
-            "question": "Do you have _______ plans for the Tet holiday?",
-            "options": [
-              "lucky money",
-              "any",
-              "much",
-              "some"
-            ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Some/Any): Câu hỏi nghi vấn thông thường -> dùng any.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g6-u6-sk2-4",
-            "question": "My mother bought _______ beautiful flowers to decorate the room.",
-            "options": [
-              "any",
-              "a",
-              "some",
-              "lucky money"
-            ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Some/Any): Câu khẳng định với danh từ số nhiều \"flowers\" -> dùng some.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g6-u6-sk2-5",
-            "question": "People _______ fight or argue during the first days of the year.",
+            "question": "We _______ throw rubbish on the floor after opening gifts.",
             "options": [
               "must",
               "should",
               "shouldn't",
-              "lucky money"
+              "need"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Shouldn't): Lời khuyên kiêng kị không nên cãi nhau -> shouldn't.",
+            "explanation": "Lời khuyên không nên xả rác: shouldn't.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g6-u6-sk2-3",
+            "question": "Are there _______ kumquat trees sold at the flower market today?",
+            "options": [
+              "a little",
+              "much",
+              "any",
+              "some"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Câu hỏi với danh từ số nhiều -> any.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g6-u6-sk2-4",
+            "question": "My aunt always gives me a warm hug and a _______ wish at Tet.",
+            "options": [
+              "mountain",
+              "schoolbag",
+              "homework",
+              "New Year"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Lời chúc năm mới: New Year wish.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g6-u6-sk2-5",
+            "question": "On the first morning of Tet, everyone wears their _______ clothes.",
+            "options": [
+              "oldest",
+              "dirty",
+              "newest",
+              "broken"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Sáng mùng Một mặc quần áo mới nhất: newest clothes.",
             "section": "6. Skills 2"
           }
         ]
@@ -3044,67 +3044,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g6-u6-lb-1",
-            "question": "Children are excited to receive red envelopes with _______ at Tet.",
+            "question": "You _______ greet elders politely when you enter their house.",
             "options": [
-              "lucky money",
-              "bills",
-              "homework",
-              "blossoms"
+              "mustn't",
+              "can't",
+              "should",
+              "shouldn't"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tết cổ truyền): Tiền lì xì đựng trong phong bao đỏ -> lucky money.",
+            "correctAnswer": 2,
+            "explanation": "Nên chào hỏi người lớn lễ phép: should.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u6-lb-2",
-            "question": "Children _______ stay up too late on New Year's Eve.",
+            "question": "Is there _______ sticky rice left in the kitchen?",
             "options": [
-              "must",
-              "lucky money",
-              "shouldn't",
-              "should"
+              "some of",
+              "any",
+              "many",
+              "a few"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Shouldn't): Không nên thức quá khuya -> shouldn't.",
+            "correctAnswer": 1,
+            "explanation": "Câu hỏi với sticky rice không đếm được -> any.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u6-lb-3",
-            "question": "The _______ is the first person who steps into a house on New Year’s Day.",
+            "question": "People hang red couplets on their doors to welcome _______.",
             "options": [
-              "first footer",
-              "neighbour",
-              "lucky money",
-              "relative"
+              "the rain",
+              "the homework",
+              "the New Year",
+              "the test"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Phong tục): Người xông đất đầu năm mới -> first footer.",
+            "correctAnswer": 2,
+            "explanation": "Treo câu đối đỏ đón năm mới.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u6-lb-4",
-            "question": "My mother bought _______ beautiful flowers to decorate the room.",
+            "question": "I bought _______ flowers and _______ fruit for the New Year altar.",
             "options": [
-              "a",
-              "any",
-              "lucky money",
-              "some"
+              "many / a few",
+              "some / some",
+              "any / any",
+              "a little / many"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Some/Any): Câu khẳng định với danh từ số nhiều \"flowers\" -> dùng some.",
+            "correctAnswer": 1,
+            "explanation": "Câu khẳng định dùng some.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g6-u6-lb-5",
-            "question": "In southern Viet Nam, people prefer yellow _______ blossoms for Tet.",
+            "question": "Children _______ eat too many sweets during the holiday; it's bad for their teeth.",
             "options": [
-              "peach",
-              "apricot",
-              "lucky money",
-              "rose"
+              "must",
+              "should",
+              "shouldn't",
+              "do"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tết miền Nam): Hoa mai vàng ngày Tết -> yellow apricot blossoms.",
+            "correctAnswer": 2,
+            "explanation": "Không nên ăn quá nhiều kẹo: shouldn't.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -6203,67 +6203,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u1-gs-1",
-            "question": "My sister loves flowers. Her favourite hobby is _______ flowers in elegant vases.",
+            "question": "My uncle enjoys _______ wooden birdhouses in his small workshop.",
             "options": [
+              "made",
               "making",
-              "arranging",
-              "collecting",
-              "building"
+              "to making",
+              "make"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Sở thích): Cắm hoa vào bình -> arranging flowers.",
+            "explanation": "enjoy + V-ing -> making.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u1-gs-2",
-            "question": "An enjoys _______ miniature dollhouses out of cardboard and glue.",
+            "question": "Collecting rare stamps helps me learn about _______ and history.",
             "options": [
-              "making",
-              "arranging",
-              "taking",
-              "doing"
+              "cooking",
+              "geography",
+              "gardening",
+              "swimming"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Sở thích): Làm mô hình nhà búp bê -> making dollhouses.",
+            "correctAnswer": 1,
+            "explanation": "Sưu tầm tem giúp tìm hiểu địa lí và lịch sử.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u1-gs-3",
-            "question": "Nam spends all his free weekends _______ old coins and foreign stamps.",
+            "question": "Does your sister like _______ horse riding at weekends?",
             "options": [
-              "growing",
-              "riding",
-              "collecting",
-              "arranging"
+              "going",
+              "doing",
+              "playing",
+              "making"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Sở thích): Sưu tầm tem và tiền xu -> collecting coins and stamps.",
+            "correctAnswer": 0,
+            "explanation": "go horse riding: cưỡi ngựa.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u1-gs-4",
-            "question": "My grandfather finds _______ in the backyard very relaxing and good for his health.",
+            "question": "Gardening teaches children to be _______ while waiting for plants to grow.",
             "options": [
-              "arranging",
-              "gaming",
-              "gardening",
-              "skating"
+              "careless",
+              "impatient",
+              "angry",
+              "patient"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Làm vườn): Chăm sóc vườn tược ngoài sân sau -> gardening.",
+            "correctAnswer": 3,
+            "explanation": "Làm vườn rèn tính kiên nhẫn: patient.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u1-gs-5",
-            "question": "Peter loves animals. He goes to the national park for _______ every Sunday.",
+            "question": "We share the same _______: both of us love folding paper into animals.",
             "options": [
-              "dancing",
-              "arranging",
-              "cooking",
-              "bird-watching"
+              "uniform",
+              "neighbourhood",
+              "subject",
+              "hobby"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Quan sát thiên nhiên): Đi ngắm chim hoang dã -> bird-watching.",
+            "explanation": "Cùng sở thích: share the same hobby.",
             "section": "1. Getting Started"
           }
         ]
@@ -6347,67 +6347,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u1-cl2-1",
-            "question": "My father hates _______ up late on Monday mornings.",
+            "question": "What time _______ the pottery class start on Saturdays?",
             "options": [
-              "getting",
-              "get",
-              "arranging",
-              "got"
+              "is",
+              "are",
+              "do",
+              "does"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ chỉ cảm xúc): Động từ \"hate\" + V-ing -> getting up.",
+            "correctAnswer": 3,
+            "explanation": "Thì hiện tại đơn với chủ ngữ số ít 'the pottery class' -> does.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u1-cl2-2",
-            "question": "Trang _______ drawing portraits in her art club every Tuesday.",
+            "question": "My cousins _______ staying indoors; they prefer playing outside.",
             "options": [
-              "enjoy",
-              "arranging",
-              "enjoys",
-              "is enjoying"
+              "hating",
+              "to hate",
+              "hates",
+              "hate"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hiện tại đơn): Chủ ngữ \"Trang\" (ngôi 3 số ít), thói quen -> enjoys.",
+            "correctAnswer": 3,
+            "explanation": "Chủ ngữ số nhiều 'My cousins' -> hate + V-ing.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u1-cl2-3",
-            "question": "Do you fancy _______ camping with us this weekend?",
+            "question": "The train to Hai Phong _______ at 7.30 every morning.",
             "options": [
-              "go",
-              "arranging",
-              "to go",
-              "going"
+              "is leave",
+              "leaves",
+              "leaving",
+              "leave"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ chỉ sở thích): Động từ \"fancy\" + V-ing -> fancy going.",
+            "correctAnswer": 1,
+            "explanation": "Lịch trình cố định dùng thì hiện tại đơn: leaves.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u1-cl2-4",
-            "question": "My brothers _______ fond of collecting football cards.",
+            "question": "Does Minh enjoy _______ comic books in his free time?",
             "options": [
-              "is",
-              "arranging",
-              "am",
-              "are"
+              "to read",
+              "reading",
+              "read",
+              "reads"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cụm tính từ to be fond of): Chủ ngữ \"My brothers\" (số nhiều) -> are fond of.",
+            "correctAnswer": 1,
+            "explanation": "enjoy + V-ing -> reading.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u1-cl2-5",
-            "question": "She prefers reading detective novels _______ watching horror films.",
+            "question": "Her brother _______ collecting toy cars; he thinks it's boring.",
             "options": [
-              "more",
-              "than",
-              "to",
-              "arranging"
+              "doesn't like",
+              "don't like",
+              "isn't like",
+              "not likes"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc prefer): Cấu trúc \"prefer V-ing to V-ing\" (thích làm gì hơn làm gì).",
+            "correctAnswer": 0,
+            "explanation": "Phủ định hiện tại đơn với he/her brother: doesn't like.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -6471,15 +6471,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g7-u1-comm-5",
-            "question": "I am keen _______ learning foreign languages.",
+            "question": "Lan: 'What do you do in your spare time?' - Nam: '_______'",
             "options": [
-              "arranging",
-              "at",
-              "in",
-              "on"
+              "I usually go cycling around the lake.",
+              "I'm thirteen years old.",
+              "My school is big.",
+              "I like maths."
             ],
-            "correctAnswer": 3,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Cụm giới từ): Cụm từ cố định \"to be keen on\" (say mê, ham thích).",
+            "correctAnswer": 0,
+            "explanation": "Trả lời câu hỏi hoạt động lúc rảnh rỗi.",
             "section": "4. Communication"
           }
         ]
@@ -6504,54 +6504,54 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g7-u1-sk1-2",
-            "question": "Peter loves animals. He goes to the national park for _______ every Sunday.",
+            "question": "Taking care of plants teaches teenagers a strong sense of _______.",
             "options": [
-              "cooking",
-              "bird-watching",
-              "arranging",
-              "dancing"
+              "stress",
+              "responsibility",
+              "traffic",
+              "pollution"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Quan sát thiên nhiên): Đi ngắm chim hoang dã -> bird-watching.",
+            "explanation": "Tinh thần trách nhiệm: sense of responsibility.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u1-sk1-3",
-            "question": "Elena has a wonderful camera and is very passionate about _______ photos.",
+            "question": "When you ride horses, remember to wear a _______ to protect your head.",
             "options": [
-              "making",
-              "drawing",
-              "taking",
-              "arranging"
+              "stamp",
+              "helmet",
+              "glue",
+              "cardboard"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Cụm từ cố định): Chụp ảnh đi với động từ take -> taking photos.",
+            "correctAnswer": 1,
+            "explanation": "Mũ bảo hiểm bảo vệ đầu: helmet.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u1-sk1-4",
-            "question": "Learning how to do _______ helps you become more patient and creative.",
+            "question": "Having a creative hobby is a wonderful way to reduce study _______.",
             "options": [
-              "shopping",
-              "arranging",
-              "sleeping",
-              "origami"
+              "time",
+              "health",
+              "stress",
+              "joy"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nghệ thuật gấp giấy): Nghệ thuật gấp giấy Nhật Bản -> origami.",
+            "correctAnswer": 2,
+            "explanation": "Giảm căng thẳng học tập: reduce study stress.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u1-sk1-5",
-            "question": "Playing sports regularly helps people stay in _______ and avoid diseases.",
+            "question": "People who love music often learn to play a musical _______.",
             "options": [
-              "shape",
-              "arranging",
-              "bed",
-              "trouble"
+              "model",
+              "instrument",
+              "garden",
+              "furniture"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Thành ngữ sức khỏe): Giữ thân hình cân đối, khoẻ mạnh -> stay in shape.",
+            "correctAnswer": 1,
+            "explanation": "Nhạc cụ là musical instrument.",
             "section": "5. Skills 1"
           }
         ]
@@ -6563,67 +6563,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u1-sk2-1",
-            "question": "My brothers _______ fond of collecting football cards.",
+            "question": "My penfriend in Japan loves _______ origami cranes for her friends.",
             "options": [
-              "am",
-              "is",
-              "are",
-              "arranging"
+              "fold",
+              "folds",
+              "folding",
+              "to folding"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm tính từ to be fond of): Chủ ngữ \"My brothers\" (số nhiều) -> are fond of.",
+            "explanation": "love + V-ing -> folding.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u1-sk2-2",
-            "question": "She prefers reading detective novels _______ watching horror films.",
+            "question": "I spend thirty minutes a day _______ my dog in the park.",
             "options": [
-              "arranging",
-              "to",
-              "more",
-              "than"
+              "to walk",
+              "walk",
+              "walked",
+              "walking"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cấu trúc prefer): Cấu trúc \"prefer V-ing to V-ing\" (thích làm gì hơn làm gì).",
+            "correctAnswer": 3,
+            "explanation": "spend time + V-ing -> walking.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u1-sk2-3",
-            "question": "Lan usually _______ the plants after finishing her homework.",
+            "question": "My father _______ fishing every Sunday morning unless it rains.",
             "options": [
-              "water",
-              "is watering",
-              "arranging",
-              "waters"
+              "is go",
+              "go",
+              "goes",
+              "going"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hiện tại đơn): Dấu hiệu \"usually\", chủ ngữ \"Lan\" -> waters.",
+            "correctAnswer": 2,
+            "explanation": "every Sunday -> hiện tại đơn, father số ít -> goes.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u1-sk2-4",
-            "question": "They don’t like _______ video games all day.",
+            "question": "Which hobby helps you save money and learn about world currencies?",
             "options": [
-              "playing",
-              "play",
-              "arranging",
-              "played"
+              "playing judo",
+              "horse riding",
+              "gardening",
+              "collecting coins"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Động từ chỉ sở thích): Like/Dislike + V-ing -> playing.",
+            "correctAnswer": 3,
+            "explanation": "Sưu tầm tiền xu: collecting coins.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u1-sk2-5",
-            "question": "My mother _______ yoga every morning to reduce stress.",
+            "question": "She dislikes _______ noisy video games in the evening.",
             "options": [
-              "plays",
-              "makes",
-              "does",
-              "arranging"
+              "play",
+              "to play",
+              "played",
+              "playing"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp & Cụm từ: Môn yoga đi với động từ do, ngôi 3 số ít -> does yoga.",
+            "correctAnswer": 3,
+            "explanation": "dislike + V-ing -> playing.",
             "section": "6. Skills 2"
           }
         ]
@@ -6635,67 +6635,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u1-lb-1",
-            "question": "My sister loves flowers. Her favourite hobby is _______ flowers in elegant vases.",
+            "question": "The sun _______ in the west every evening.",
             "options": [
-              "collecting",
-              "arranging",
-              "making",
-              "building"
+              "is setting",
+              "set",
+              "setting",
+              "sets"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Sở thích): Cắm hoa vào bình -> arranging flowers.",
+            "correctAnswer": 3,
+            "explanation": "Sự thật hiển nhiên dùng hiện tại đơn: sets.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u1-lb-2",
-            "question": "Do you fancy _______ camping with us this weekend?",
+            "question": "My friends love _______ photos of flowers in spring.",
             "options": [
-              "going",
-              "to go",
-              "arranging",
-              "go"
+              "took",
+              "taken",
+              "take",
+              "taking"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Động từ chỉ sở thích): Động từ \"fancy\" + V-ing -> fancy going.",
+            "correctAnswer": 3,
+            "explanation": "love + V-ing -> taking.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u1-lb-3",
-            "question": "Peter loves animals. He goes to the national park for _______ every Sunday.",
+            "question": "It takes patience and careful work to become a good _______.",
             "options": [
-              "dancing",
-              "cooking",
-              "bird-watching",
-              "arranging"
+              "gardening",
+              "gardens",
+              "gardener",
+              "garden"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Quan sát thiên nhiên): Đi ngắm chim hoang dã -> bird-watching.",
+            "explanation": "Người làm vườn là gardener.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u1-lb-4",
-            "question": "They don’t like _______ video games all day.",
+            "question": "Does Hung prefer _______ judo or swimming?",
             "options": [
-              "played",
-              "arranging",
-              "play",
-              "playing"
+              "doing",
+              "did",
+              "do",
+              "does"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Động từ chỉ sở thích): Like/Dislike + V-ing -> playing.",
+            "correctAnswer": 0,
+            "explanation": "prefer + V-ing; judo đi với do -> doing.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u1-lb-5",
-            "question": "My cousin goes _______ along the green hills every Saturday morning.",
+            "question": "Most teenagers _______ watching cartoons with their younger siblings.",
             "options": [
-              "arranging",
-              "cooking",
-              "horse-riding",
-              "stamp-collecting"
+              "enjoys",
+              "enjoying",
+              "to enjoy",
+              "enjoy"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Môn thể thao): Cưỡi ngựa men theo sườn đồi -> horse-riding.",
+            "correctAnswer": 3,
+            "explanation": "Chủ ngữ số nhiều Most teenagers -> enjoy.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -6716,67 +6716,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-gs-1",
-            "question": "Wear a wide hat and use sunscreen to avoid getting _______ on sunny beaches.",
+            "question": "Eating plenty of fresh _______ gives your body essential vitamins.",
             "options": [
-              "flu",
-              "sunburn",
-              "cough",
-              "acne"
+              "chips",
+              "sweets",
+              "soft drinks",
+              "vegetables"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Vấn đề sức khỏe): Cháy nắng do ánh nắng gắt -> sunburn.",
+            "correctAnswer": 3,
+            "explanation": "Rau củ tươi cung cấp vitamin: vegetables.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u2-gs-2",
-            "question": "Teenagers often get _______ on their faces because of hormonal changes and oily skin.",
+            "question": "If you sit close to the computer screen for hours, you may get _______.",
             "options": [
               "sunburn",
-              "fever",
-              "flu",
-              "acne"
+              "toothache",
+              "earache",
+              "eye strain"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Vấn đề da): Mụn trứng cá ở tuổi dậy thì -> acne (hoặc pimples).",
+            "explanation": "Mỏi mắt khi nhìn màn hình lâu: eye strain.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u2-gs-3",
-            "question": "You should apply some lip _______ to treat dry, chapped lips in winter.",
+            "question": "Wash your face gently every morning to prevent _______.",
             "options": [
-              "balm",
-              "oil",
-              "cream",
-              "sunburn"
+              "flu",
+              "sunburn",
+              "acne",
+              "chapped lips"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Chăm sóc cá nhân): Son dưỡng môi cho môi khô nứt nẻ -> lip balm.",
+            "correctAnswer": 2,
+            "explanation": "Rửa mặt sạch giúp phòng ngừa mụn: acne.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u2-gs-4",
-            "question": "Reading books in _______ light can damage your eyesight seriously.",
+            "question": "Cycling to school every day helps students keep _______.",
             "options": [
-              "clear",
-              "sunburn",
-              "dim",
-              "bright"
+              "tired",
+              "sleepy",
+              "sick",
+              "fit"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Thói quen): Ánh sáng lờ mờ, yếu ớt làm hại mắt -> dim light.",
+            "correctAnswer": 3,
+            "explanation": "Giữ dáng khỏe mạnh: keep fit.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u2-gs-5",
-            "question": "Vegetarians do not eat meat or fish; their diet consists of _______ and vegetables.",
+            "question": "Avoid drinking sugary _______ before bedtime.",
             "options": [
-              "pork",
-              "sunburn",
-              "fruits",
-              "beef"
+              "herbal tea",
+              "mineral water",
+              "soft drinks",
+              "warm milk"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Chế độ ăn chay): Người ăn chay ăn hoa quả và rau xanh -> fruits.",
+            "explanation": "Nước ngọt có ga nhiều đường: soft drinks.",
             "section": "1. Getting Started"
           }
         ]
@@ -6788,67 +6788,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? collect<u>ed</u>, donat<u>ed</u>, plant<u>ed</u>, help<u>ed</u>",
+            "question": "Which word has the sound /f/: [v]itamin, [f]lu, [v]egetable, acti[v]e?",
             "options": [
-              "donated",
-              "collected",
-              "planted",
-              "helped"
+              "[f]lu",
+              "[v]egetable",
+              "acti[v]e",
+              "[v]itamin"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'helped' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "flu phát âm /f/, các từ kia có /v/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u2-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? b<u>u</u>rn, s<u>u</u>n, h<u>u</u>rt, f<u>u</u>r",
+            "question": "Which word has the sound /v/: [f]at, [f]it, pro[v]ide, [f]ood?",
             "options": [
-              "hurt",
-              "sun",
-              "fur",
-              "burn"
+              "[f]it",
+              "[f]at",
+              "[f]ood",
+              "pro[v]ide"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'sun' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "provide có âm /v/, các từ kia có /f/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u2-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>a</u>t, h<u>a</u>bit, c<u>a</u>lore, h<u>a</u>ppy",
+            "question": "Which word has the sound /f/: enou[gh], [v]iew, [v]isit, li[v]e?",
             "options": [
-              "fat",
-              "calorie",
-              "happy",
-              "habit"
+              "enou[gh]",
+              "[v]iew",
+              "[v]isit",
+              "li[v]e"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'calorie' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "enough kết thúc bằng âm /f/, các từ kia có /v/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u2-cl1-4",
-            "question": "Which word has a different stress pattern? 'hobby, 'healthy, do'nate, 'service",
+            "question": "In cold winter weather, use lip balm to heal _______.",
             "options": [
-              "donate",
-              "hobby",
-              "service",
-              "healthy"
+              "sunburn",
+              "chapped lips",
+              "backache",
+              "dim light"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'donate' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Môi nứt nẻ mùa đông: chapped lips.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u2-cl1-5",
-            "question": "Which word has a different stress pattern? com'munity, volun'teer, ac'tivity, en'vironment",
+            "question": "Reading in _______ can harm your eyesight.",
             "options": [
-              "community",
-              "volunteer",
-              "activity",
-              "environment"
+              "fresh air",
+              "clean water",
+              "dim light",
+              "healthy food"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'volunteer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Đọc sách nơi ánh sáng yếu: dim light.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -6860,67 +6860,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-cl2-1",
-            "question": "You should eat more vegetables, _______ you should do regular exercise.",
+            "question": "Identify the simple sentence among the four options below.",
             "options": [
-              "or",
-              "and",
-              "but",
-              "sunburn"
+              "She felt tired, so she rested.",
+              "My grandmother drinks warm water every morning.",
+              "Because it rained, we stayed in.",
+              "He exercises, and she cooks."
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ nối câu ghép): Bổ sung thêm một lời khuyên tích cực tương đương -> dùng and.",
+            "explanation": "Câu đơn chỉ có một mệnh đề độc lập.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u2-cl2-2",
-            "question": "He had a high temperature, _______ he stayed home from school.",
+            "question": "Identify the subject in 'Fresh vegetables provide many vitamins.':",
             "options": [
-              "so",
-              "but",
-              "because",
-              "sunburn"
+              "vitamins",
+              "many",
+              "Fresh vegetables",
+              "provide"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ chỉ kết quả): Bị sốt cao nên ở nhà -> dùng so (vì vậy).",
+            "correctAnswer": 2,
+            "explanation": "Chủ ngữ của câu là Fresh vegetables.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u2-cl2-3",
-            "question": "My brother loves fast food, _______ he rarely eats it to stay healthy.",
+            "question": "Identify the object in 'Nam brushes his teeth twice a day.':",
             "options": [
-              "and",
-              "sunburn",
-              "but",
-              "so"
+              "brushes",
+              "his teeth",
+              "twice a day",
+              "Nam"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ chỉ tương phản): Thích nhưng hiếm khi ăn -> dùng but.",
+            "correctAnswer": 1,
+            "explanation": "Tân ngữ chịu tác động của động từ brushes là his teeth.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u2-cl2-4",
-            "question": "Wear warm clothes, _______ you will catch a cold in the chilly weather.",
+            "question": "You can combine 'She eats fruit.' and 'She drinks water.' into a simple sentence with a compound predicate:",
             "options": [
-              "sunburn",
-              "and",
-              "so",
-              "or"
+              "She eats fruit, so she drinks.",
+              "Although she eats fruit, she drinks.",
+              "She eats fruit and drinks water.",
+              "When she eats fruit, she drinks."
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ chỉ lựa chọn / hậu quả): Cấu trúc cảnh báo \"Hãy mặc ấm, nếu không thì...\" -> dùng or.",
+            "correctAnswer": 2,
+            "explanation": "Một chủ ngữ + hai động từ nối bằng and vẫn là câu đơn.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u2-cl2-5",
-            "question": "Phong wants to lose weight, _______ he runs 5 kilometres every morning.",
+            "question": "Which is a grammatically correct simple sentence?",
             "options": [
-              "sunburn",
-              "but",
-              "so",
-              "or"
+              "Need teenagers sleep eight hours.",
+              "Sleep teenagers eight hours need.",
+              "Eight hours need teenagers sleep.",
+              "Teenagers need eight hours of sleep."
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ): Muốn giảm cân vì thế chạy bộ -> dùng so.",
+            "correctAnswer": 3,
+            "explanation": "Trật tự câu đơn chuẩn S + V + O.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -6932,67 +6932,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-comm-1",
-            "question": "Minh: 'What do you enjoy doing in your leisure time?' - Lan: '________'",
+            "question": "Doctor: 'You have a bad cold. _______' - Patient: 'Yes, I will.'",
             "options": [
-              "It is on Saturday.",
-              "I do my homework every day.",
-              "Yes, I like time.",
-              "I love making paper models and gardening."
+              "Eat lots of ice cream.",
+              "Play football in the rain.",
+              "Stay up late tonight.",
+              "Drink warm water and get plenty of rest."
             ],
             "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I love making paper models and gardening.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Lời khuyên hợp lý khi bị cảm lạnh.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u2-comm-2",
-            "question": "Doctor: 'You have a high fever and a sore throat.' - Patient: '________'",
+            "question": "Mai: 'My skin looks very dry in winter.' - Lan: '_______'",
             "options": [
-              "What should I do to get better soon, doctor?",
-              "No, I am not.",
-              "Thank you, I like fever.",
-              "It is delicious."
+              "Stay in the sun all day.",
+              "You should drink more water and use skin cream.",
+              "Don't wash your hands.",
+              "You should eat more chips."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'What should I do to get better soon, doctor?' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Lời khuyên chăm sóc da khô mùa đông.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u2-comm-3",
-            "question": "Tom: 'Do you want to join our green campus clean-up club?' - Duy: '________'",
+            "question": "Nam: 'I often feel sleepy during morning classes.' - Hoa: '_______'",
             "options": [
-              "It is raining outside.",
-              "Sure, count me in! When do we start?",
-              "No, I don't clean.",
-              "I have a pen."
+              "Skip breakfast every day.",
+              "Watch more TV.",
+              "Drink coffee at midnight.",
+              "Try going to bed before 10 p.m."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Sure, count me in! When do we start?' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Khuyên đi ngủ sớm trước 10 giờ tối.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u2-comm-4",
-            "question": "Nam: 'Our volunteer group donated fifty warm coats to poor children.' - Mai: '________'",
+            "question": "Teacher: 'What should we do to avoid sunburn?' - Student: '_______'",
             "options": [
-              "You are welcome.",
-              "Here you are.",
-              "That is wonderful! You did a meaningful project.",
-              "Never mind."
+              "Eat more fast food.",
+              "Read in dim light.",
+              "Wash hands less.",
+              "Wear a wide-brimmed hat and sun cream."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That is wonderful! You did a meaningful project.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Phòng cháy nắng bằng mũ rộng vành và kem chống nắng.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u2-comm-5",
-            "question": "Eating fresh carrots is good for eyes, _______ they contain lots of vitamin A.",
+            "question": "Ba: 'How many meals do you eat a day?' - Minh: '_______'",
             "options": [
-              "or",
-              "because",
-              "so",
-              "sunburn"
+              "I like fish and tofu.",
+              "I eat in the kitchen.",
+              "Three main meals and a healthy snack.",
+              "At six thirty."
             ],
-            "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Liên từ chỉ nguyên nhân): Tốt cho mắt vì chứa nhiều vitamin A -> because.",
+            "correctAnswer": 2,
+            "explanation": "Trả lời số bữa ăn mỗi ngày.",
             "section": "4. Communication"
           }
         ]
@@ -7004,67 +7004,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-sk1-1",
-            "question": "Doing outdoor exercise regularly helps burn calories and prevent ________.",
+            "question": "Japanese people live long lives because they eat lots of fish and _______.",
             "options": [
-              "happiness",
-              "energy",
-              "health",
-              "obesity"
+              "sugar",
+              "butter",
+              "fast food",
+              "tofu"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'obesity' theo ngữ cảnh bài đọc SGK.",
+            "explanation": "Cá và đậu phụ (tofu) là món ăn lành mạnh.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u2-sk1-2",
-            "question": "Vegetarians do not eat meat or fish; their diet consists of _______ and vegetables.",
+            "question": "Don't touch or squeeze _______ on your face; it can cause skin damage.",
             "options": [
-              "fruits",
-              "pork",
-              "beef",
-              "sunburn"
+              "muscles",
+              "vitamins",
+              "meals",
+              "spots"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Chế độ ăn chay): Người ăn chay ăn hoa quả và rau xanh -> fruits.",
+            "correctAnswer": 3,
+            "explanation": "Không chạm hay nặn mụn (spots).",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u2-sk1-3",
-            "question": "Drink plenty of warm water and rest well when you catch the _______ virus.",
+            "question": "Regular physical _______ keeps your heart strong and improves mood.",
             "options": [
+              "illness",
+              "activity",
               "acne",
-              "flu",
-              "sunburn",
-              "weight"
+              "sunburn"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Bệnh truyền nhiễm): Bệnh cúm do virus -> flu.",
+            "explanation": "Hoạt động thể chất thường xuyên: physical activity.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u2-sk1-4",
-            "question": "Exercising daily gives you more energy and helps you stay _______.",
+            "question": "Always keep your hands _______ by washing them with soap before eating.",
             "options": [
-              "active",
-              "tired",
-              "sleepy",
-              "sunburn"
+              "clean",
+              "chapped",
+              "dirty",
+              "dim"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tính từ): Năng động, hoạt bát -> active.",
+            "explanation": "Giữ tay sạch sẽ: keep hands clean.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u2-sk1-5",
-            "question": "You should _______ fast food and sweet soft drinks to prevent obesity.",
+            "question": "Green tea and fresh fruit are rich in natural _______.",
             "options": [
-              "increase",
-              "enjoy",
-              "avoid",
-              "sunburn"
+              "diseases",
+              "vitamins",
+              "calories",
+              "fats"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Động từ khuyên bảo): Tránh xa đồ ăn nhanh -> avoid.",
+            "correctAnswer": 1,
+            "explanation": "Giàu vitamin tự nhiên.",
             "section": "5. Skills 1"
           }
         ]
@@ -7076,67 +7076,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-sk2-1",
-            "question": "Wear warm clothes, _______ you will catch a cold in the chilly weather.",
+            "question": "Eating too much sugary food can lead to weight _______.",
             "options": [
-              "or",
-              "sunburn",
-              "and",
-              "so"
+              "loss",
+              "health",
+              "gain",
+              "sleep"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ chỉ lựa chọn / hậu quả): Cấu trúc cảnh báo \"Hãy mặc ấm, nếu không thì...\" -> dùng or.",
+            "correctAnswer": 2,
+            "explanation": "Tăng cân là weight gain.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u2-sk2-2",
-            "question": "Phong wants to lose weight, _______ he runs 5 kilometres every morning.",
+            "question": "Children should spend more time playing _______ in the fresh air.",
             "options": [
-              "so",
-              "or",
-              "sunburn",
-              "but"
+              "online",
+              "outdoors",
+              "asleep",
+              "indoors"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ): Muốn giảm cân vì thế chạy bộ -> dùng so.",
+            "correctAnswer": 1,
+            "explanation": "Chơi ngoài trời trong không khí trong lành: outdoors.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u2-sk2-3",
-            "question": "She was very tired, _______ she tried to finish all her homework before sleeping.",
+            "question": "Good _______ habits help students concentrate better at school.",
             "options": [
-              "and",
-              "sunburn",
-              "but",
-              "or"
+              "skipping",
+              "worrying",
+              "smoking",
+              "sleeping"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ): Tương phản giữa mệt mỏi và cố gắng hoàn thành bài -> but.",
+            "correctAnswer": 3,
+            "explanation": "Thói quen ngủ nghỉ tốt: good sleeping habits.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u2-sk2-4",
-            "question": "Drink eight glasses of water every day _______ your body stays hydrated.",
+            "question": "Boiled vegetables have fewer _______ than fried potatoes.",
             "options": [
-              "although",
-              "sunburn",
-              "because",
-              "so that"
+              "vitamins",
+              "minerals",
+              "fibres",
+              "calories"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm liên từ chỉ mục đích): Để cơ thể luôn đủ nước -> so that.",
+            "explanation": "Rau luộc ít calo hơn khoai tây chiên.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u2-sk2-5",
-            "question": "Do you want to play badminton _______ go swimming this afternoon?",
+            "question": "Wash fresh fruit carefully before _______ it.",
             "options": [
-              "and",
-              "sunburn",
-              "so",
-              "or"
+              "eat",
+              "eaten",
+              "eating",
+              "ate"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ lựa chọn): Lựa chọn giữa 2 hoạt động thể thao -> dùng or.",
+            "correctAnswer": 2,
+            "explanation": "Sau giới từ before dùng V-ing -> eating.",
             "section": "6. Skills 2"
           }
         ]
@@ -7148,67 +7148,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u2-lb-1",
-            "question": "Wear a wide hat and use sunscreen to avoid getting _______ on sunny beaches.",
+            "question": "Which sentence has only one subject and one main verb?",
             "options": [
-              "flu",
-              "sunburn",
-              "acne",
-              "cough"
+              "My father jogs, and my mother swims.",
+              "When I arrived, they were eating.",
+              "He stayed home because he was ill.",
+              "My father jogs in the park."
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Vấn đề sức khỏe): Cháy nắng do ánh nắng gắt -> sunburn.",
+            "correctAnswer": 3,
+            "explanation": "Câu đơn có một mệnh đề chính.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u2-lb-2",
-            "question": "My brother loves fast food, _______ he rarely eats it to stay healthy.",
+            "question": "Using eye drops helps soothe _______ eyes after reading.",
             "options": [
-              "but",
-              "so",
-              "sunburn",
-              "and"
+              "healthy",
+              "strong",
+              "clean",
+              "tired"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Liên từ chỉ tương phản): Thích nhưng hiếm khi ăn -> dùng but.",
+            "correctAnswer": 3,
+            "explanation": "Làm dịu đôi mắt mỏi: tired eyes.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u2-lb-3",
-            "question": "Vegetarians do not eat meat or fish; their diet consists of _______ and vegetables.",
+            "question": "Drinking eight glasses of _______ daily keeps your body hydrated.",
             "options": [
-              "fruits",
-              "sunburn",
-              "beef",
-              "pork"
+              "water",
+              "sugar",
+              "salt",
+              "oil"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Chế độ ăn chay): Người ăn chay ăn hoa quả và rau xanh -> fruits.",
+            "explanation": "Uống đủ nước mỗi ngày.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u2-lb-4",
-            "question": "Drink eight glasses of water every day _______ your body stays hydrated.",
+            "question": "Avoid _______ meals, especially breakfast, before going to school.",
             "options": [
-              "because",
-              "although",
-              "so that",
-              "sunburn"
+              "skipping",
+              "having",
+              "eating",
+              "cooking"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cụm liên từ chỉ mục đích): Để cơ thể luôn đủ nước -> so that.",
+            "correctAnswer": 0,
+            "explanation": "Tránh bỏ bữa sáng: avoid skipping meals.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u2-lb-5",
-            "question": "Tofu is a healthy food because it is high in _______ but low in fat.",
+            "question": "_______ habits include brushing teeth, washing hands, and sleeping on time.",
             "options": [
-              "sunburn",
-              "sugar",
-              "salt",
-              "protein"
+              "Lazy",
+              "Careless",
+              "Noisy",
+              "Healthy"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Dinh dưỡng): Đậu phụ giàu chất đạm -> protein.",
+            "explanation": "Thói quen lành mạnh: Healthy habits.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -7229,67 +7229,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-gs-1",
-            "question": "Students collected and _______ warm coats to poor children in remote areas.",
+            "question": "Last weekend, our club _______ plastic bottles around the local river.",
             "options": [
-              "donated",
               "sold",
-              "bought",
-              "tutors"
+              "threw away",
+              "picked up",
+              "broke"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tình nguyện): Quyên góp, ủng hộ áo ấm -> donated.",
+            "correctAnswer": 2,
+            "explanation": "Nhặt chai nhựa làm sạch sông: picked up.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u3-gs-2",
-            "question": "Our youth club _______ primary students with their math homework every Saturday.",
+            "question": "Students _______ warm blankets and books to children in flooded areas.",
             "options": [
-              "learns",
+              "borrowed",
               "donated",
-              "tutors",
-              "plays"
+              "bought",
+              "wasted"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Dạy kèm tình nguyện): Phụ đạo, dạy kèm cho học sinh tiểu học -> tutors.",
+            "correctAnswer": 1,
+            "explanation": "Quyên góp chăn ấm và sách: donated.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u3-gs-3",
-            "question": "Volunteers visited and brought gifts to lonely elderly people in the nursing _______.",
+            "question": "On Sunday mornings, volunteers teach street children at the _______.",
             "options": [
-              "home",
-              "room",
-              "donated",
-              "class"
+              "cinema",
+              "airport",
+              "community centre",
+              "shopping mall"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cơ sở xã hội): Viện dưỡng lão dành cho người cao tuổi -> nursing home.",
+            "correctAnswer": 2,
+            "explanation": "Trung tâm cộng đồng: community centre.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u3-gs-4",
-            "question": "We went to the local _______ to take care of abandoned children.",
+            "question": "We visited a _______ to read stories and sing for elderly people.",
             "options": [
-              "supermarket",
-              "cinema",
-              "donated",
-              "orphanage"
+              "zoo",
+              "railway station",
+              "factory",
+              "nursing home"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cơ sở từ thiện): Trại trẻ mồ côi -> orphanage.",
+            "explanation": "Viện dưỡng lão: nursing home.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u3-gs-5",
-            "question": "The Green Club organized a clean-up campaign to _______ rubbish along the river bank.",
+            "question": "Helping the community makes teenagers feel proud and _______.",
             "options": [
-              "throw",
-              "pick up",
-              "produce",
-              "donated"
+              "useful",
+              "bored",
+              "selfish",
+              "tired"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Bảo vệ môi trường): Nhặt rác, thu gom rác -> pick up rubbish.",
+            "correctAnswer": 0,
+            "explanation": "Cảm thấy có ích: useful.",
             "section": "1. Getting Started"
           }
         ]
@@ -7301,67 +7301,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? collect<u>ed</u>, donat<u>ed</u>, plant<u>ed</u>, help<u>ed</u>",
+            "question": "Which verb ending is pronounced /ɪd/: plant[ed], cook[ed], clean[ed], play[ed]?",
             "options": [
-              "helped",
-              "donated",
-              "planted",
-              "collected"
+              "play[ed]",
+              "cook[ed]",
+              "plant[ed]",
+              "clean[ed]"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'helped' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "planted kết thúc bằng t nên -ed phát âm /ɪd/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u3-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? b<u>u</u>rn, s<u>u</u>n, h<u>u</u>rt, f<u>u</u>r",
+            "question": "Which verb ending is pronounced differently: wash[ed], help[ed], cook[ed], liv[ed]?",
             "options": [
-              "burn",
-              "sun",
-              "hurt",
-              "fur"
+              "wash[ed]",
+              "cook[ed]",
+              "liv[ed]",
+              "help[ed]"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'sun' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "lived phát âm đuôi /d/, còn washed, helped, cooked phát âm đuôi /t/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u3-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>a</u>t, h<u>a</u>bit, c<u>a</u>lore, h<u>a</u>ppy",
+            "question": "Which verb ending is pronounced /d/: work[ed], watch[ed], listen[ed], laugh[ed]?",
             "options": [
-              "fat",
-              "happy",
-              "habit",
-              "calorie"
+              "watch[ed]",
+              "laugh[ed]",
+              "work[ed]",
+              "listen[ed]"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'calorie' theo quy tắc phát âm SGK.",
+            "explanation": "listened kết thúc bằng /n/ nên -ed phát âm /d/, các từ kia phát âm /t/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u3-cl1-4",
-            "question": "Which word has a different stress pattern? 'hobby, 'healthy, do'nate, 'service",
+            "question": "Which verb ending is pronounced /ɪd/: need[ed], stay[ed], call[ed], open[ed]?",
             "options": [
-              "healthy",
-              "service",
-              "donate",
-              "hobby"
+              "stay[ed]",
+              "open[ed]",
+              "call[ed]",
+              "need[ed]"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'donate' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "needed kết thúc bằng d nên -ed phát âm /ɪd/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u3-cl1-5",
-            "question": "Which word has a different stress pattern? com'munity, volun'teer, ac'tivity, en'vironment",
+            "question": "Our school started a green project to _______ bare hills with young trees.",
             "options": [
-              "volunteer",
-              "community",
-              "activity",
-              "environment"
+              "water",
+              "pollute",
+              "cut",
+              "plant"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'volunteer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Trồng cây xanh phủ đồi trọc.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -7373,67 +7373,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-cl2-1",
-            "question": "Last winter, our school _______ over five hundred blankets to flood victims.",
+            "question": "Two days ago, my class _______ fifty young trees in the schoolyard.",
             "options": [
-              "is donating",
-              "bought",
-              "donated",
-              "donates"
+              "planted",
+              "planting",
+              "plant",
+              "plants"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ đơn): Dấu hiệu \"Last winter\". Động từ có quy tắc donate -> donated.",
+            "correctAnswer": 0,
+            "explanation": "Two days ago -> thì quá khứ đơn: planted.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u3-cl2-2",
-            "question": "They _______ English to street children two years ago.",
+            "question": "_______ you join the clean-up campaign last Saturday?",
             "options": [
-              "taught",
-              "teaches",
-              "teach",
-              "donated"
+              "Do",
+              "Are",
+              "Did",
+              "Were"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ đơn): Dấu hiệu \"two years ago\". Động từ bất quy tắc teach -> taught.",
+            "correctAnswer": 2,
+            "explanation": "Câu hỏi quá khứ đơn với động từ thường join -> Did.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u3-cl2-3",
-            "question": "_______ you join the clean-up campaign in your neighbourhood yesterday?",
+            "question": "Lan _______ go to the nursing home yesterday because she had a fever.",
             "options": [
-              "Did",
-              "Do",
-              "Were",
-              "donated"
+              "didn't",
+              "doesn't",
+              "isn't",
+              "wasn't"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ đơn - Câu hỏi): Dấu hiệu \"yesterday\", động từ thường \"join\" -> mượn trợ động từ Did.",
+            "explanation": "Phủ định quá khứ đơn với động từ thường: didn't go.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u3-cl2-4",
-            "question": "We _______ not have enough money, but we gave our time to help others.",
+            "question": "Last summer, they _______ free English lessons to primary students.",
             "options": [
-              "do",
-              "did",
-              "donated",
-              "were"
+              "give",
+              "giving",
+              "gives",
+              "gave"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ đơn - Phủ định): Cấu trúc \"did not have\".",
+            "correctAnswer": 3,
+            "explanation": "Quá khứ bất quy tắc của give là gave.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u3-cl2-5",
-            "question": "When _______ you start volunteering for this charity project?",
+            "question": "The volunteers _______ very happy when the park looked clean again.",
             "options": [
-              "do",
-              "have",
-              "donated",
-              "did"
+              "were",
+              "did",
+              "are",
+              "was"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ đơn - Câu hỏi Wh-): Hỏi mốc thời gian trong quá khứ -> When did you start...?",
+            "correctAnswer": 0,
+            "explanation": "Chủ ngữ số nhiều The volunteers trong quá khứ -> were.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -7445,67 +7445,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-comm-1",
-            "question": "Minh: 'What do you enjoy doing in your leisure time?' - Lan: '________'",
+            "question": "Mai: 'What did your club do for the community last month?' - Nam: '_______'",
             "options": [
-              "I love making paper models and gardening.",
-              "It is on Saturday.",
-              "Yes, I like time.",
-              "I do my homework every day."
+              "We go to school by bike.",
+              "We collected old clothes and sent them to mountainous villages.",
+              "Yes, we did.",
+              "We will visit next Sunday."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I love making paper models and gardening.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Trả lời hoạt động đã làm tháng trước bằng quá khứ đơn.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u3-comm-2",
-            "question": "Doctor: 'You have a high fever and a sore throat.' - Patient: '________'",
+            "question": "Hoa: 'Sounds like great work!' - Tuan: '_______'",
             "options": [
-              "No, I am not.",
-              "It is delicious.",
-              "What should I do to get better soon, doctor?",
-              "Thank you, I like fever."
+              "See you tomorrow.",
+              "Yes, it felt wonderful to help others.",
+              "I'm doing homework.",
+              "No, I wasn't there."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'What should I do to get better soon, doctor?' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Đáp lại lời khen ngợi hoạt động tình nguyện.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u3-comm-3",
-            "question": "Tom: 'Do you want to join our green campus clean-up club?' - Duy: '________'",
+            "question": "Lan: 'Would you like to join our book donation drive?' - Minh: '_______'",
             "options": [
-              "No, I don't clean.",
-              "I have a pen.",
-              "It is raining outside.",
-              "Sure, count me in! When do we start?"
+              "The library is closed.",
+              "I read it yesterday.",
+              "Count me in! I have ten books to share.",
+              "No, I didn't."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Sure, count me in! When do we start?' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Nhận lời tham gia: Count me in!",
             "section": "4. Communication"
           },
           {
             "id": "g7-u3-comm-4",
-            "question": "Nam: 'Our volunteer group donated fifty warm coats to poor children.' - Mai: '________'",
+            "question": "Teacher: 'Why should students do volunteer work?' - Student: '_______'",
             "options": [
-              "Never mind.",
-              "That is wonderful! You did a meaningful project.",
-              "You are welcome.",
-              "Here you are."
+              "They are in grade 7.",
+              "We planted twenty trees.",
+              "It helps us learn teamwork and care for others.",
+              "Last week was sunny."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That is wonderful! You did a meaningful project.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Nêu lợi ích của hoạt động tình nguyện.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u3-comm-5",
-            "question": "My team _______ trash along the coastal road three days ago.",
+            "question": "An: 'Did you tutor the kids in maths?' - Binh: '_______'",
             "options": [
-              "donated",
-              "collects",
-              "collected",
-              "collect"
+              "Yes, I am.",
+              "I will go tomorrow.",
+              "Yes, I helped them every Sunday afternoon.",
+              "No, I don't."
             ],
             "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Quá khứ đơn): Dấu hiệu \"three days ago\" -> collected.",
+            "explanation": "Trả lời câu hỏi Did you...?",
             "section": "4. Communication"
           }
         ]
@@ -7517,67 +7517,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-sk1-1",
-            "question": "Doing outdoor exercise regularly helps burn calories and prevent ________.",
+            "question": "In the 'Green Summer' programme, students help _______ rural roads.",
             "options": [
-              "energy",
-              "health",
-              "obesity",
-              "happiness"
+              "pollute",
+              "litter",
+              "break",
+              "repair"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'obesity' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Sửa chữa đường nông thôn: repair rural roads.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u3-sk1-2",
-            "question": "The Green Club organized a clean-up campaign to _______ rubbish along the river bank.",
+            "question": "We raise _______ by selling handmade greeting cards at the school fair.",
             "options": [
-              "pick up",
-              "donated",
-              "throw",
-              "produce"
+              "noise",
+              "litter",
+              "smoke",
+              "funds"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Bảo vệ môi trường): Nhặt rác, thu gom rác -> pick up rubbish.",
+            "correctAnswer": 3,
+            "explanation": "Gây quỹ từ thiện: raise funds.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u3-sk1-3",
-            "question": "A _______ is someone who works without being paid because they want to help others.",
+            "question": "Volunteering teaches young people to _______ different members of society.",
             "options": [
-              "donated",
-              "manager",
-              "volunteer",
-              "worker"
+              "hurt",
+              "ignore",
+              "respect",
+              "forget"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Định nghĩa): Tình nguyện viên cống hiến vì cộng đồng -> volunteer.",
+            "explanation": "Tôn trọng mọi người trong xã hội.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u3-sk1-4",
-            "question": "They held an art exhibition to _______ funds for the city flood victims.",
+            "question": "Local youths cleaned the graffiti off the _______ along the main street.",
             "options": [
-              "donated",
-              "raise",
-              "lose",
-              "spend"
+              "clouds",
+              "trees",
+              "rivers",
+              "walls"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Cụm từ từ thiện): Gây quỹ từ thiện -> raise funds.",
+            "correctAnswer": 3,
+            "explanation": "Làm sạch hình vẽ bậy trên tường: walls.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u3-sk1-5",
-            "question": "The youth union members _______ hundreds of young trees in the school garden.",
+            "question": "Poor families in remote areas received food _______ from the charity team.",
             "options": [
-              "donated",
-              "bought",
-              "planted",
-              "cut"
+              "bottles",
+              "parcels",
+              "exams",
+              "problems"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hoạt động xanh): Trồng cây con -> planted young trees.",
+            "correctAnswer": 1,
+            "explanation": "Các gói thực phẩm cứu trợ: food parcels.",
             "section": "5. Skills 1"
           }
         ]
@@ -7589,67 +7589,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-sk2-1",
-            "question": "We _______ not have enough money, but we gave our time to help others.",
+            "question": "Last month, our group _______ 200 notebooks for needy pupils.",
             "options": [
-              "did",
-              "were",
-              "do",
-              "donated"
+              "buying",
+              "bought",
+              "buy",
+              "buys"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn - Phủ định): Cấu trúc \"did not have\".",
+            "correctAnswer": 1,
+            "explanation": "Quá khứ của buy là bought.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u3-sk2-2",
-            "question": "When _______ you start volunteering for this charity project?",
+            "question": "She _______ at the community kitchen throughout last winter.",
             "options": [
-              "do",
-              "donated",
-              "have",
-              "did"
+              "working",
+              "works",
+              "worked",
+              "is working"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn - Câu hỏi Wh-): Hỏi mốc thời gian trong quá khứ -> When did you start...?",
+            "correctAnswer": 2,
+            "explanation": "last winter -> quá khứ đơn: worked.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u3-sk2-3",
-            "question": "Yesterday, Lan _______ a warm meal and brought it to an elderly neighbor.",
+            "question": "Where _______ your team collect the used paper yesterday?",
             "options": [
-              "donated",
-              "cooked",
-              "cook",
-              "cooks"
+              "do",
+              "was",
+              "did",
+              "were"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn): Hai hành động nối tiếp trong quá khứ: cooked and brought.",
+            "correctAnswer": 2,
+            "explanation": "yesterday -> câu hỏi quá khứ đơn dùng did.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u3-sk2-4",
-            "question": "The volunteers _______ very excited when they finished the community garden.",
+            "question": "We _______ the classroom walls blue so the children felt cheerful.",
             "options": [
-              "are",
-              "was",
-              "were",
-              "donated"
+              "paint",
+              "paints",
+              "painting",
+              "painted"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn - To be): Chủ ngữ \"The volunteers\" (số nhiều) -> were.",
+            "correctAnswer": 3,
+            "explanation": "Sơn tường trong quá khứ: painted.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u3-sk2-5",
-            "question": "He _______ many abandoned puppies and kittens last month.",
+            "question": "They _______ a lot of new friends while volunteering last July.",
             "options": [
-              "is rescuing",
-              "donated",
-              "rescues",
-              "rescued"
+              "makes",
+              "made",
+              "make",
+              "making"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn): Dấu hiệu \"last month\" -> rescued.",
+            "correctAnswer": 1,
+            "explanation": "Quá khứ của make là made.",
             "section": "6. Skills 2"
           }
         ]
@@ -7661,67 +7661,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u3-lb-1",
-            "question": "Students collected and _______ warm coats to poor children in remote areas.",
+            "question": "He _______ his old comic books to the village library two weeks ago.",
             "options": [
-              "sold",
-              "tutors",
-              "bought",
-              "donated"
+              "sending",
+              "sent",
+              "sends",
+              "send"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tình nguyện): Quyên góp, ủng hộ áo ấm -> donated.",
+            "correctAnswer": 1,
+            "explanation": "two weeks ago -> sent.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u3-lb-2",
-            "question": "_______ you join the clean-up campaign in your neighbourhood yesterday?",
+            "question": "We _______ any rubbish on the beach after the clean-up.",
             "options": [
-              "Were",
-              "Did",
-              "Do",
-              "donated"
+              "not left",
+              "don't leave",
+              "didn't left",
+              "didn't leave"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Quá khứ đơn - Câu hỏi): Dấu hiệu \"yesterday\", động từ thường \"join\" -> mượn trợ động từ Did.",
+            "correctAnswer": 3,
+            "explanation": "Phủ định quá khứ đơn: didn't + V nguyên thể (didn't leave).",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u3-lb-3",
-            "question": "The Green Club organized a clean-up campaign to _______ rubbish along the river bank.",
+            "question": "The elderly ladies _______ very glad when we sang folk songs.",
             "options": [
-              "throw",
-              "produce",
-              "pick up",
-              "donated"
+              "feeling",
+              "feels",
+              "feel",
+              "felt"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Bảo vệ môi trường): Nhặt rác, thu gom rác -> pick up rubbish.",
+            "correctAnswer": 3,
+            "explanation": "Quá khứ của feel là felt.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u3-lb-4",
-            "question": "The volunteers _______ very excited when they finished the community garden.",
+            "question": "Who _______ the poster for the charity concert last week?",
             "options": [
-              "was",
-              "were",
-              "donated",
-              "are"
+              "designed",
+              "designs",
+              "designing",
+              "design"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Quá khứ đơn - To be): Chủ ngữ \"The volunteers\" (số nhiều) -> were.",
+            "correctAnswer": 0,
+            "explanation": "last week -> designed.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u3-lb-5",
-            "question": "Community service helps students develop good character and social _______.",
+            "question": "Community service gives students valuable real-life _______.",
             "options": [
-              "skills",
-              "problems",
-              "donated",
-              "accidents"
+              "experience",
+              "illness",
+              "litter",
+              "noise"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Kỹ năng): Kỹ năng xã hội -> social skills.",
+            "explanation": "Kinh nghiệm thực tế quý báu: real-life experience.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -7742,67 +7742,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u4-gs-1",
-            "question": "Water _______ is a unique traditional art form originating in northern Viet Nam.",
+            "question": "Dong Ho paintings are printed on traditional _______ paper.",
             "options": [
-              "ballet",
-              "composer",
-              "puppetry",
-              "painting"
+              "glass",
+              "plastic",
+              "do",
+              "metal"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nghệ thuật truyền thống): Nghệ thuật Múa rối nước truyền thống -> Water puppetry.",
+            "explanation": "Tranh Đông Hồ in trên giấy dó (do paper).",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u4-gs-2",
-            "question": "Beethoven was a world-renowned German _______ who created nine symphonies.",
+            "question": "A _______ tells stories using wooden figures controlled behind a screen in water.",
             "options": [
-              "sculptor",
-              "composer",
-              "actor",
-              "puppetry"
+              "water puppet show",
+              "rock concert",
+              "film festival",
+              "portrait gallery"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Âm nhạc): Nhà soạn nhạc thiên tài -> composer.",
+            "correctAnswer": 0,
+            "explanation": "Múa rối nước: water puppet show.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u4-gs-3",
-            "question": "The _______ played classical instruments harmoniously in the concert hall.",
+            "question": "Van Gogh painted famous _______ of sunflowers and starry nights.",
             "options": [
-              "orchestra",
-              "puppetry",
-              "exhibition",
-              "audience"
+              "stone statues",
+              "bamboo flutes",
+              "folk songs",
+              "oil paintings"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Âm nhạc cổ điển): Dàn nhạc giao hưởng -> orchestra.",
+            "correctAnswer": 3,
+            "explanation": "Tranh sơn dầu: oil paintings.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u4-gs-4",
-            "question": "Mona Lisa is Leonardo da Vinci's most celebrated oil _______ in history.",
+            "question": "My cousin plays the _______ beautifully in the school orchestra.",
             "options": [
-              "puppetry",
-              "song",
-              "poem",
-              "portrait"
+              "violin",
+              "camera",
+              "paintbrush",
+              "crayon"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Hội hoạ): Bức tranh chân dung nàng Mona Lisa -> portrait.",
+            "correctAnswer": 0,
+            "explanation": "Đàn vi-ô-lông là violin.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u4-gs-5",
-            "question": "The saxophone is a popular woodwind _______ used in jazz bands.",
+            "question": "A person who composes songs and symphonies is called a _______.",
             "options": [
-              "instrument",
-              "puppetry",
-              "stage",
-              "gallery"
+              "composer",
+              "dancer",
+              "photographer",
+              "sculptor"
             ],
             "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nhạc cụ): Nhạc cụ kèn saxophone -> instrument.",
+            "explanation": "Nhà soạn nhạc là composer.",
             "section": "1. Getting Started"
           }
         ]
@@ -7886,67 +7886,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u4-cl2-1",
-            "question": "Classical music is not as _______ as modern pop music for teenagers.",
+            "question": "This folk song is not _______ exciting _______ modern pop music.",
             "options": [
-              "more exciting",
-              "most exciting",
-              "exciting",
-              "puppetry"
+              "so / than",
+              "like / as",
+              "different / from",
+              "as / as"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh bằng/không bằng): Cấu trúc \"as + tính từ nguyên mẫu + as\" -> exciting.",
+            "correctAnswer": 3,
+            "explanation": "Cấu trúc so sánh không bằng: not as + adj + as.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u4-cl2-2",
-            "question": "Her painting style is completely different _______ mine.",
+            "question": "My sister's drawing style is quite _______ mine.",
             "options": [
-              "with",
-              "from",
-              "to",
-              "puppetry"
+              "different from",
+              "different as",
+              "like to",
+              "same from"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh khác biệt): Cụm từ cố định \"different from\" (khác với).",
+            "correctAnswer": 0,
+            "explanation": "Khác với: different from.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u4-cl2-3",
-            "question": "His taste in music is the same _______ his father’s.",
+            "question": "The ticket price this year is _______ last year's — both cost 50,000 VND.",
             "options": [
-              "like",
-              "puppetry",
-              "with",
-              "as"
+              "not as",
+              "more than",
+              "the same as",
+              "different from"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh giống nhau): Cụm từ cố định \"the same as\" (giống như).",
+            "correctAnswer": 2,
+            "explanation": "Giống hệt nhau: the same as.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u4-cl2-4",
-            "question": "This art museum is as _______ as the one in the capital city.",
+            "question": "That young singer performs _______ a professional pop star.",
             "options": [
-              "large",
-              "larger",
-              "largest",
-              "puppetry"
+              "from",
+              "like",
+              "same",
+              "as"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh bằng): \"as + adj + as\" -> dùng tính từ nguyên mẫu large.",
+            "correctAnswer": 1,
+            "explanation": "Giống như ai đó: like + N.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u4-cl2-5",
-            "question": "Playing the piano is not as easy _______ playing the recorder.",
+            "question": "Life in a small town is _______ peaceful as life in a quiet village.",
             "options": [
-              "puppetry",
-              "than",
+              "like",
               "as",
+              "than",
               "from"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh không bằng): Cặp liên từ so sánh \"as... as\".",
+            "correctAnswer": 1,
+            "explanation": "So sánh bằng: as + adj + as.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -8010,15 +8010,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g7-u4-comm-5",
-            "question": "Living in a quiet art village is different _______ living in an industrial city.",
+            "question": "Mai: 'Which do you prefer, pop music or folk music?' - Nam: '_______'",
             "options": [
-              "puppetry",
-              "about",
-              "from",
-              "with"
+              "I saw a film yesterday.",
+              "My paintbrush is red.",
+              "Yes, I am.",
+              "I prefer folk music because it sounds gentle."
             ],
-            "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Giới từ so sánh): different from.",
+            "correctAnswer": 3,
+            "explanation": "Trả lời câu hỏi thích thể loại nhạc nào hơn.",
             "section": "4. Communication"
           }
         ]
@@ -8030,67 +8030,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u4-sk1-1",
-            "question": "Mona Lisa is Leonardo da Vinci's most celebrated oil _______ in history.",
+            "question": "Water puppetry began in the Red River Delta in the 11th _______.",
             "options": [
-              "song",
-              "portrait",
-              "poem",
-              "puppetry"
+              "concert",
+              "canvas",
+              "century",
+              "gallery"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hội hoạ): Bức tranh chân dung nàng Mona Lisa -> portrait.",
+            "correctAnswer": 2,
+            "explanation": "Bắt đầu vào thế kỉ 11: 11th century.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u4-sk1-2",
-            "question": "The saxophone is a popular woodwind _______ used in jazz bands.",
+            "question": "Puppeteers stand behind a bamboo _______ to control the puppets in the water.",
             "options": [
-              "instrument",
-              "gallery",
-              "puppetry",
-              "stage"
+              "piano",
+              "canvas",
+              "drum",
+              "screen"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhạc cụ): Nhạc cụ kèn saxophone -> instrument.",
+            "correctAnswer": 3,
+            "explanation": "Đứng sau bức mành tre: bamboo screen.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u4-sk1-3",
-            "question": "Thousands of visitors came to see the modern sculpture _______ yesterday.",
+            "question": "Traditional Vietnamese _______ often show daily life in the countryside.",
             "options": [
-              "exhibition",
-              "anthem",
-              "instrument",
-              "puppetry"
+              "rock concerts",
+              "comic strips",
+              "water puppet shows",
+              "pop albums"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nghệ thuật): Buổi triển lãm tác phẩm điêu khắc -> exhibition.",
+            "correctAnswer": 2,
+            "explanation": "Múa rối nước truyền thống thường kể chuyện đời sống nông thôn.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u4-sk1-4",
-            "question": "Tien Quan Ca is the official National _______ of Viet Nam written by Van Cao.",
+            "question": "The National Anthem of Viet Nam was _______ by musician Van Cao.",
             "options": [
-              "puppetry",
-              "Puppet",
-              "Instrument",
-              "Anthem"
+              "painted",
+              "composed",
+              "photographed",
+              "sculpted"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Âm nhạc): Quốc ca Việt Nam \"Tiến quân ca\" -> National Anthem.",
+            "correctAnswer": 1,
+            "explanation": "Được sáng tác bởi nhạc sĩ Văn Cao: composed.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u4-sk1-5",
-            "question": "The melody of this folk song is so _______ that it touches everyone’s heart.",
+            "question": "Children love using colourful _______ to draw their dream houses.",
             "options": [
-              "puppetry",
-              "sweet",
-              "terrible",
-              "noisy"
+              "statues",
+              "screens",
+              "violins",
+              "crayons"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tính từ âm nhạc): Giai điệu ngọt ngào, êm dịu -> sweet melody.",
+            "correctAnswer": 3,
+            "explanation": "Bút sáp màu để vẽ: crayons.",
             "section": "5. Skills 1"
           }
         ]
@@ -8141,28 +8141,28 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g7-u4-sk2-4",
-            "question": "Is your drawing _______ same as Peter’s?",
+            "question": "This concert hall is as _______ as the one in Ho Chi Minh City.",
             "options": [
-              "an",
-              "a",
-              "puppetry",
-              "the"
+              "most modern",
+              "modern",
+              "more modern",
+              "modernly"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Mạo từ với same): Luôn đi kèm mạo từ xác định: \"the same as\".",
+            "correctAnswer": 1,
+            "explanation": "Sau as ... as dùng tính từ nguyên dạng: modern.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u4-sk2-5",
-            "question": "The tickets for this rock concert are not as _______ as I expected.",
+            "question": "His new portrait looks completely _______ his earlier works.",
             "options": [
-              "expensiver",
-              "puppetry",
-              "expensive",
-              "more expensive"
+              "as",
+              "same as",
+              "like to",
+              "different from"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh không bằng): \"not as + adj + as\" -> expensive.",
+            "correctAnswer": 3,
+            "explanation": "different from: khác với.",
             "section": "6. Skills 2"
           }
         ]
@@ -8174,67 +8174,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u4-lb-1",
-            "question": "Water _______ is a unique traditional art form originating in northern Viet Nam.",
+            "question": "A _______ carves figures out of stone, wood, or clay.",
             "options": [
-              "ballet",
-              "painting",
-              "puppetry",
-              "composer"
+              "sculptor",
+              "singer",
+              "composer",
+              "pianist"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nghệ thuật truyền thống): Nghệ thuật Múa rối nước truyền thống -> Water puppetry.",
+            "correctAnswer": 0,
+            "explanation": "Nhà điêu khắc là sculptor.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u4-lb-2",
-            "question": "His taste in music is the same _______ his father’s.",
+            "question": "The museum's collection is not as _______ as I expected.",
             "options": [
-              "with",
-              "puppetry",
-              "like",
-              "as"
+              "larger",
+              "largely",
+              "largest",
+              "large"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh giống nhau): Cụm từ cố định \"the same as\" (giống như).",
+            "explanation": "not as + adj + as -> large.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u4-lb-3",
-            "question": "The saxophone is a popular woodwind _______ used in jazz bands.",
+            "question": "Water puppetry is a _______ art form found mainly in Viet Nam.",
             "options": [
-              "puppetry",
-              "instrument",
-              "stage",
-              "gallery"
+              "common",
+              "ordinary",
+              "unique",
+              "similar"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nhạc cụ): Nhạc cụ kèn saxophone -> instrument.",
+            "correctAnswer": 2,
+            "explanation": "Loại hình nghệ thuật độc đáo: unique art form.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u4-lb-4",
-            "question": "Is your drawing _______ same as Peter’s?",
+            "question": "Your camera is different _______ mine; yours has a bigger lens.",
             "options": [
-              "the",
-              "puppetry",
-              "a",
-              "an"
+              "than",
+              "from",
+              "like",
+              "as"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Mạo từ với same): Luôn đi kèm mạo từ xác định: \"the same as\".",
+            "correctAnswer": 1,
+            "explanation": "different from.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u4-lb-5",
-            "question": "The _______ clapped their hands enthusiastically after the stunning concert.",
+            "question": "The school choir will _______ three folk songs at the festival.",
             "options": [
-              "audience",
-              "composers",
-              "puppetry",
-              "artists"
+              "photograph",
+              "paint",
+              "sculpt",
+              "perform"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Khán giả): Khán thính giả trong buổi hòa nhạc -> audience.",
+            "correctAnswer": 3,
+            "explanation": "Biểu diễn bài hát: perform.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -8255,67 +8255,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-gs-1",
-            "question": "Pho is a famous Vietnamese noodle soup served with fragrant _______ made from stewed bones.",
+            "question": "Pho bo is a famous Vietnamese _______ soup served hot with herbs.",
             "options": [
-              "broth",
-              "sauce",
-              "omelette",
-              "juice"
+              "noodle",
+              "butter",
+              "sandwich",
+              "pancake"
             ],
             "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Ẩm thực Việt): Nước dùng phở nấu từ xương hầm -> broth.",
+            "explanation": "Phở bò là món bún/phở nước: noodle soup.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u5-gs-2",
-            "question": "To cook a delicious _______, beat eggs with a little pepper and fry in a pan.",
+            "question": "Beat three eggs and fry them in a pan to make a simple _______.",
             "options": [
-              "broth",
-              "curry",
+              "lemonade",
+              "spring roll",
               "omelette",
-              "cake"
+              "porridge"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Món ăn): Món trứng tráng / ốp lết -> omelette.",
+            "explanation": "Trứng rán ốp-lết là omelette.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u5-gs-3",
-            "question": "Nem ran, or crispy spring _______, is a traditional dish served on special occasions.",
+            "question": "To make fresh _______, squeeze two lemons into cold water and add sugar.",
             "options": [
-              "cakes",
-              "noodles",
-              "broth",
-              "rolls"
+              "coffee",
+              "soup",
+              "green tea",
+              "lemonade"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Món ăn truyền thống): Nem rán / chả giò giòn tan -> spring rolls.",
+            "explanation": "Nước chanh tươi là lemonade.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u5-gs-4",
-            "question": "Adding a little _______ will give the dish a warm yellow colour and distinct aroma.",
+            "question": "People in northern Viet Nam often eat sticky rice or _______ for breakfast.",
             "options": [
-              "broth",
-              "turmeric",
-              "ice",
-              "sugar"
+              "popcorn",
+              "ice cream",
+              "eel soup",
+              "chocolate"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Gia vị): Củ nghệ vàng tạo màu và mùi thơm -> turmeric.",
+            "correctAnswer": 2,
+            "explanation": "Miến/súp lươn (eel soup).",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u5-gs-5",
-            "question": "Lemons and unripe mangoes have a sharply _______ taste.",
+            "question": "Add a pinch of _______ so the vegetable soup tastes just right.",
             "options": [
-              "salty",
-              "sour",
-              "sweet",
-              "broth"
+              "tea",
+              "flour",
+              "salt",
+              "ice"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Vị giác): Vị chua của chanh và xoài xanh -> sour.",
+            "correctAnswer": 2,
+            "explanation": "Thêm một nhúm muối: a pinch of salt.",
             "section": "1. Getting Started"
           }
         ]
@@ -8327,67 +8327,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? m<u>u</u>sician, p<u>u</u>re, f<u>u</u>ture, p<u>u</u>blic",
+            "question": "Which word has the vowel /ɒ/: h[o]t, sp[or]t, p[or]k, f[or]k?",
             "options": [
-              "musician",
-              "future",
-              "public",
-              "pure"
+              "p[or]k",
+              "h[o]t",
+              "f[or]k",
+              "sp[or]t"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'public' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "hot có âm /ɒ/, các từ kia có âm /ɔː/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u5-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? ch<u>ef</u>, ch<u>ee</u>se, ch<u>i</u>cken, ch<u>o</u>psticks",
+            "question": "Which word has the vowel /ɔː/: p[o]t, b[o]ttle, s[au]ce, l[o]t?",
             "options": [
-              "cheese",
-              "chef",
-              "chopsticks",
-              "chicken"
+              "p[o]t",
+              "b[o]ttle",
+              "s[au]ce",
+              "l[o]t"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'chef' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "sauce có âm /ɔː/, các từ kia có âm /ɒ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u5-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>oo</u>d, n<u>oo</u>dle, sch<u>oo</u>l, f<u>oo</u>t",
+            "question": "Which word has the vowel /ɒ/: ch[o]colate, s[a]lt, w[a]ter, sh[or]t?",
             "options": [
-              "foot",
-              "school",
-              "food",
-              "noodle"
+              "s[a]lt",
+              "w[a]ter",
+              "ch[o]colate",
+              "sh[or]t"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'foot' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "chocolate có âm đầu /ɒ/, các từ kia có âm /ɔː/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u5-cl1-4",
-            "question": "Which word has a different stress pattern? com'poser, 'musical, 'gallery, 'portrait",
+            "question": "Mix 200 grams of _______ with milk and eggs to make pancakes.",
             "options": [
-              "portrait",
-              "gallery",
-              "musical",
-              "composer"
+              "garlic",
+              "flour",
+              "vinegar",
+              "pepper"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'composer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Bột mì làm bánh kếp: flour.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u5-cl1-5",
-            "question": "Which word has a different stress pattern? in'gredient, tra'ditional, his'toric, 'vegetable",
+            "question": "Slice the cucumbers thinly and place them on a _______.",
             "options": [
-              "historic",
-              "traditional",
-              "vegetable",
-              "ingredient"
+              "plate",
+              "oven",
+              "kettle",
+              "fridge"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'vegetable' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "Đặt lên đĩa: on a plate.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -8399,67 +8399,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-cl2-1",
-            "question": "How _______ bottles of mineral water do you drink every day?",
+            "question": "How _______ cartons of fresh milk should we buy for the week?",
             "options": [
-              "often",
+              "little",
+              "any",
               "many",
-              "much",
-              "broth"
+              "much"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng): \"bottles\" là danh từ đếm được số nhiều -> dùng How many.",
+            "correctAnswer": 2,
+            "explanation": "cartons đếm được số nhiều -> How many.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u5-cl2-2",
-            "question": "How _______ cooking oil is needed to fry the spring rolls?",
+            "question": "How _______ cooking oil is left in the bottle?",
             "options": [
-              "some",
-              "broth",
               "much",
-              "many"
+              "many",
+              "a few",
+              "few"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng): \"cooking oil\" là danh từ không đếm được -> dùng How much.",
+            "correctAnswer": 0,
+            "explanation": "cooking oil không đếm được -> How much.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u5-cl2-3",
-            "question": "We need _______ eggs to make a birthday cake.",
-            "options": [
-              "any",
-              "broth",
-              "much",
-              "some"
-            ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Some/Any): Câu khẳng định với danh từ đếm được số nhiều -> dùng some.",
-            "section": "3. A Closer Look 2"
-          },
-          {
-            "id": "g7-u5-cl2-4",
-            "question": "There isn’t _______ beef left in the refrigerator.",
+            "question": "There isn't _______ pepper in the shaker; could you refill it?",
             "options": [
               "any",
               "some",
               "many",
-              "broth"
+              "a few"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Some/Any): Câu phủ định với danh từ không đếm được \"beef\" -> dùng any.",
+            "explanation": "Câu phủ định với danh từ không đếm được -> any.",
+            "section": "3. A Closer Look 2"
+          },
+          {
+            "id": "g7-u5-cl2-4",
+            "question": "Would you like _______ green tea after lunch?",
+            "options": [
+              "a",
+              "many",
+              "any",
+              "some"
+            ],
+            "correctAnswer": 3,
+            "explanation": "Lời mời dùng some.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u5-cl2-5",
-            "question": "My mother bought a _______ of fresh milk at the supermarket.",
+            "question": "She put _______ sugar into her coffee, so it tastes quite bitter.",
             "options": [
-              "bar",
-              "carton",
-              "kilo",
-              "broth"
+              "many",
+              "any",
+              "a little",
+              "a few"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Lượng từ): Hộp sữa giấy -> a carton of milk.",
+            "correctAnswer": 2,
+            "explanation": "sugar không đếm được, lượng ít -> a little.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -8471,67 +8471,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-comm-1",
-            "question": "Waiter: 'Can I take your order, please?' - Customer: '________'",
+            "question": "Waiter: 'What would you like to order?' - Customer: '_______'",
             "options": [
-              "No, I am full.",
-              "The soup is hot.",
-              "I work here.",
-              "Yes, I would like a bowl of beef noodle soup and a green tea, please."
+              "I cooked yesterday.",
+              "I'd like a bowl of beef noodles, please.",
+              "Yes, I am.",
+              "The restaurant is big."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, I would like a bowl of beef noodle soup and a green tea, please.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Gọi món tại nhà hàng.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u5-comm-2",
-            "question": "Visitor: 'When was the Temple of Literature founded?' - Guide: '________'",
+            "question": "Nam: 'How do you make a pancake?' - Mai: '_______'",
             "options": [
-              "It was established in 1070 under Emperor Ly Thanh Tong.",
-              "I like temples.",
-              "We study there.",
-              "It has many trees."
+              "First, beat the eggs and mix them with flour and milk.",
+              "No, I don't.",
+              "It costs 20,000 VND.",
+              "I eat pancakes for lunch."
             ],
             "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It was established in 1070 under Emperor Ly Thanh Tong.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Hướng dẫn cách làm bánh kếp.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u5-comm-3",
-            "question": "Mother: 'How does the chicken soup taste?' - Child: '________'",
+            "question": "Lan: 'Is this soup salty enough?' - Mum: '_______'",
             "options": [
-              "It is yellow.",
-              "Chicken has wings.",
-              "It's very delicious and fragrant! Thank you, mom.",
-              "I don't taste."
+              "There are two eggs.",
+              "It's in a bowl.",
+              "Use a spoon.",
+              "Yes, it tastes delicious!"
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It's very delicious and fragrant! Thank you, mom.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Trả lời nhận xét hương vị món ăn.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u5-comm-4",
-            "question": "Lan: 'Do you prefer classical music or pop songs?' - Hoa: '________'",
+            "question": "Customer: 'How much is a glass of orange juice?' - Cashier: '_______'",
             "options": [
-              "I don't like listening.",
-              "I prefer pop songs because they have catchy rhythms and energetic lyrics.",
-              "Yes, I do.",
-              "Music is loud."
+              "In the fridge.",
+              "It's 25,000 dong.",
+              "There are three oranges.",
+              "It's very sour."
             ],
             "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I prefer pop songs because they have catchy rhythms and energetic lyrics.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Hỏi giá tiền How much is...?",
             "section": "4. Communication"
           },
           {
             "id": "g7-u5-comm-5",
-            "question": "Can I have _______ teaspoon of sugar for my coffee, please?",
+            "question": "Hoa: 'Can I have some more spring rolls?' - Aunt: '_______'",
             "options": [
-              "any",
-              "some",
-              "a",
-              "broth"
+              "Certainly! Help yourself.",
+              "No, it isn't.",
+              "They are crispy.",
+              "I like noodles."
             ],
-            "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Lượng từ): Một thìa cà phê đường -> a teaspoon of sugar.",
+            "correctAnswer": 0,
+            "explanation": "Đáp lại lời xin thêm đồ ăn: Certainly! Help yourself.",
             "section": "4. Communication"
           }
         ]
@@ -8543,67 +8543,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-sk1-1",
-            "question": "Adding a little _______ will give the dish a warm yellow colour and distinct aroma.",
+            "question": "The broth of pho is made by _______ beef bones slowly for hours.",
             "options": [
-              "turmeric",
-              "sugar",
-              "broth",
-              "ice"
+              "squeezing",
+              "freezing",
+              "peeling",
+              "stewing"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Gia vị): Củ nghệ vàng tạo màu và mùi thơm -> turmeric.",
+            "correctAnswer": 3,
+            "explanation": "Ninh/hầm xương bò nhiều giờ: stewing.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u5-sk1-2",
-            "question": "Lemons and unripe mangoes have a sharply _______ taste.",
+            "question": "Crispy spring rolls are usually served with sweet and sour fish _______.",
             "options": [
-              "sweet",
-              "salty",
-              "broth",
-              "sour"
+              "sauce",
+              "cheese",
+              "flour",
+              "butter"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Vị giác): Vị chua của chanh và xoài xanh -> sour.",
+            "correctAnswer": 0,
+            "explanation": "Nước mắm chua ngọt: fish sauce.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u5-sk1-3",
-            "question": "Dark chocolate and strong black coffee often taste _______.",
+            "question": "Before frying potatoes, remember to _______ off the skins and wash them.",
             "options": [
-              "sweet",
-              "bitter",
-              "spicy",
-              "broth"
+              "boil",
+              "peel",
+              "bake",
+              "pour"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Vị giác): Vị đắng của sô-cô-la đen và cà phê nguyên chất -> bitter.",
+            "explanation": "Gọt vỏ khoai tây: peel.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u5-sk1-4",
-            "question": "Chilli peppers make the soup very _______ and hot on your tongue.",
+            "question": "Banh mi is a popular Vietnamese street _______ loved around the world.",
             "options": [
-              "spicy",
-              "bland",
-              "sweet",
-              "broth"
+              "soup",
+              "drink",
+              "noodle",
+              "food"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Vị giác): Vị cay nồng của ớt -> spicy.",
+            "correctAnswer": 3,
+            "explanation": "Món ăn đường phố nổi tiếng: street food.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u5-sk1-5",
-            "question": "Heat some cooking _______ in the frying pan before adding garlic.",
+            "question": "Winter melon juice is a refreshing _______ on hot summer days.",
             "options": [
-              "milk",
-              "broth",
-              "oil",
-              "water"
+              "sauce",
+              "dish",
+              "spice",
+              "drink"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nấu ăn): Dầu ăn dùng để phi tỏi -> cooking oil.",
+            "correctAnswer": 3,
+            "explanation": "Thức uống giải nhiệt: refreshing drink.",
             "section": "5. Skills 1"
           }
         ]
@@ -8615,67 +8615,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-sk2-1",
-            "question": "How ________ teaspoons of white sugar do you put in your lemonade?",
+            "question": "There are _______ ripe bananas in the fruit bowl.",
             "options": [
-              "far",
-              "many",
               "much",
-              "often"
+              "any",
+              "a little",
+              "lots of"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'many'.",
+            "correctAnswer": 3,
+            "explanation": "lots of dùng trong câu khẳng định với bananas số nhiều.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u5-sk2-2",
-            "question": "How ________ cooking oil does your mother need to fry spring rolls?",
+            "question": "Do we need _______ butter for this cake recipe?",
             "options": [
-              "long",
+              "these",
               "many",
-              "much",
-              "often"
+              "any",
+              "a few"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'much'.",
+            "explanation": "Câu hỏi với butter không đếm được -> any.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u5-sk2-3",
-            "question": "The school was built ________ the nineteenth century by a famous architect.",
+            "question": "Pour two _______ of olive oil into the hot frying pan.",
             "options": [
-              "to",
-              "at",
-              "on",
-              "in"
+              "kilograms",
+              "tablespoons",
+              "slices",
+              "bottles of"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'in'.",
+            "correctAnswer": 1,
+            "explanation": "Hai thìa canh dầu ô liu: two tablespoons.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u5-sk2-4",
-            "question": "There are _______ apples in the basket. Take one if you want.",
+            "question": "I'd like _______ slice of toasted bread and a cup of tea.",
             "options": [
+              "a",
               "any",
-              "a lot of",
-              "broth",
-              "much"
+              "many",
+              "some"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Lượng từ): \"a lot of\" đi được với danh từ đếm được số nhiều trong câu khẳng định.",
+            "correctAnswer": 0,
+            "explanation": "a slice of: một lát bánh mì.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u5-sk2-5",
-            "question": "Would you like _______ cup of hot green tea?",
+            "question": "We have _______ onions, so we don't need to buy more today.",
             "options": [
-              "a",
+              "a little",
+              "a lot of",
               "any",
-              "broth",
-              "some"
+              "much"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Mạo từ): \"cup\" là danh từ đếm được số ít bắt đầu bằng phụ âm -> dùng mạo từ a.",
+            "correctAnswer": 1,
+            "explanation": "onions đếm được số nhiều, câu khẳng định -> a lot of.",
             "section": "6. Skills 2"
           }
         ]
@@ -8687,67 +8687,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u5-lb-1",
-            "question": "Pho is a famous Vietnamese noodle soup served with fragrant _______ made from stewed bones.",
+            "question": "To make tea, first _______ fresh water in a kettle.",
             "options": [
-              "broth",
-              "juice",
-              "omelette",
-              "sauce"
+              "fry",
+              "boil",
+              "roast",
+              "bake"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Ẩm thực Việt): Nước dùng phở nấu từ xương hầm -> broth.",
+            "correctAnswer": 1,
+            "explanation": "Đun sôi nước: boil water.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u5-lb-2",
-            "question": "We need _______ eggs to make a birthday cake.",
+            "question": "How _______ slices of cheese do you put in the sandwich?",
             "options": [
-              "some",
-              "any",
-              "broth",
-              "much"
+              "many",
+              "little",
+              "much",
+              "any"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Some/Any): Câu khẳng định với danh từ đếm được số nhiều -> dùng some.",
+            "explanation": "slices đếm được số nhiều -> How many.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u5-lb-3",
-            "question": "Lemons and unripe mangoes have a sharply _______ taste.",
+            "question": "This mango smoothie tastes very _______ and sweet.",
             "options": [
               "salty",
-              "sweet",
-              "broth",
-              "sour"
+              "spicy",
+              "bitter",
+              "delicious"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Vị giác): Vị chua của chanh và xoài xanh -> sour.",
+            "explanation": "Sinh tố xoài ngọt ngon: delicious.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u5-lb-4",
-            "question": "There are _______ apples in the basket. Take one if you want.",
+            "question": "There isn't _______ mineral water in the bottle; let's buy some.",
             "options": [
-              "broth",
-              "a lot of",
-              "much",
-              "any"
+              "any",
+              "many",
+              "some",
+              "a few"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Lượng từ): \"a lot of\" đi được với danh từ đếm được số nhiều trong câu khẳng định.",
+            "correctAnswer": 0,
+            "explanation": "Câu phủ định dùng any.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u5-lb-5",
-            "question": "Can you pass me a _______ of salt to season the soup?",
+            "question": "Beat the eggs _______ before pouring them into the pan.",
             "options": [
-              "bunch",
-              "pinch",
-              "broth",
-              "bottle"
+              "well",
+              "hardly",
+              "loudly",
+              "late"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Đơn vị đo gia vị): Một nhúm muối nêm canh -> a pinch of salt.",
+            "correctAnswer": 0,
+            "explanation": "Đánh trứng thật đều: beat the eggs well.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -8768,67 +8768,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-gs-1",
-            "question": "Quoc Tu Giam is widely recognized as the first _______ of Viet Nam.",
+            "question": "Our school has a modern _______ where students borrow books and study quietly.",
             "options": [
-              "university",
+              "library",
               "stadium",
-              "hospital",
-              "dormitory"
+              "laboratory",
+              "canteen"
             ],
             "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Lịch sử giáo dục): Quốc Tử Giám là trường đại học đầu tiên của Việt Nam -> university.",
+            "explanation": "Thư viện trường học: library.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u6-gs-2",
-            "question": "Students live and study in a _______ when attending a boarding school.",
+            "question": "We do physics and chemistry experiments in the science _______.",
             "options": [
-              "cinema",
-              "museum",
-              "university",
-              "dormitory"
+              "playground",
+              "gate",
+              "lab",
+              "gym"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cơ sở vật chất): Ký túc xá cho học sinh nội trú -> dormitory.",
+            "correctAnswer": 2,
+            "explanation": "Phòng thí nghiệm khoa học: science lab.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u6-gs-3",
-            "question": "We conduct scientific experiments with test tubes and chemicals in the _______.",
+            "question": "Students play basketball and do gymnastics inside the school _______.",
             "options": [
-              "university",
               "library",
-              "laboratory",
-              "gym"
+              "gym",
+              "computer room",
+              "yard"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Phòng chức năng): Phòng thí nghiệm khoa học -> laboratory (lab).",
+            "correctAnswer": 1,
+            "explanation": "Nhà thể chất/phòng tập: gym.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u6-gs-4",
-            "question": "Candidates have to study very hard to pass the competitive entrance _______.",
+            "question": "Our school is famous for its outdoor _______ surrounded by green trees.",
             "options": [
-              "souvenir",
-              "examination",
-              "university",
-              "facility"
+              "classroom",
+              "playground",
+              "office",
+              "cupboard"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đợt kiểm tra): Đợt kiểm tra tuyển sinh đầu vào -> entrance examination.",
+            "explanation": "Sân chơi ngoài trời: playground.",
             "section": "1. Getting Started"
           },
           {
             "id": "g7-u6-gs-5",
-            "question": "Doctoral stone _______ at the Temple of Literature honour brilliant scholars.",
+            "question": "Gifted students join extra science projects in the _______ class.",
             "options": [
-              "tablets",
-              "university",
-              "chairs",
-              "books"
+              "noisy",
+              "talented",
+              "ordinary",
+              "lazy"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Di tích Văn Miếu): Bia đá tiến sĩ khắc tên các hiền tài -> stone tablets / stelae.",
+            "correctAnswer": 1,
+            "explanation": "Lớp năng khiếu: talented class.",
             "section": "1. Getting Started"
           }
         ]
@@ -8840,67 +8840,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? m<u>u</u>sician, p<u>u</u>re, f<u>u</u>ture, p<u>u</u>blic",
+            "question": "Which word has the sound /tʃ/: [ch]ild, [j]ob, [g]ym, oran[g]e?",
             "options": [
-              "public",
-              "future",
-              "musician",
-              "pure"
+              "[g]ym",
+              "[j]ob",
+              "oran[g]e",
+              "[ch]ild"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'public' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "child có âm /tʃ/, các từ kia có âm /dʒ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u6-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? ch<u>ef</u>, ch<u>ee</u>se, ch<u>i</u>cken, ch<u>o</u>psticks",
+            "question": "Which word has the sound /dʒ/: [ch]air, [ch]eese, villa[g]e, tea[ch]er?",
             "options": [
-              "chef",
-              "chicken",
-              "cheese",
-              "chopsticks"
+              "tea[ch]er",
+              "[ch]air",
+              "villa[g]e",
+              "[ch]eese"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'chef' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "village có âm cuối /dʒ/, các từ kia có /tʃ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u6-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>oo</u>d, n<u>oo</u>dle, sch<u>oo</u>l, f<u>oo</u>t",
+            "question": "Which word has the sound /tʃ/: [j]acket, [g]enerous, ki[tch]en, en[j]oy?",
             "options": [
-              "school",
-              "food",
-              "foot",
-              "noodle"
+              "[j]acket",
+              "ki[tch]en",
+              "en[j]oy",
+              "[g]enerous"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'foot' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "kitchen chứa âm /tʃ/, ba từ còn lại có âm /dʒ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u6-cl1-4",
-            "question": "Which word has a different stress pattern? com'poser, 'musical, 'gallery, 'portrait",
+            "question": "Students take part in _______ tests at the end of each semester.",
             "options": [
-              "portrait",
-              "composer",
-              "musical",
-              "gallery"
+              "cooking",
+              "sports",
+              "midterm and final",
+              "gardening"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'composer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Kỳ thi giữa kỳ và cuối kỳ.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g7-u6-cl1-5",
-            "question": "Which word has a different stress pattern? in'gredient, tra'ditional, his'toric, 'vegetable",
+            "question": "Every Friday, our school holds a morning assembly in the main _______.",
             "options": [
-              "historic",
-              "traditional",
-              "vegetable",
-              "ingredient"
+              "canteen",
+              "kitchen",
+              "hall",
+              "lab"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'vegetable' theo quy tắc phát âm SGK.",
+            "explanation": "Hội trường lớn: main hall.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -8912,67 +8912,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-cl2-1",
-            "question": "The Temple of Literature _______ by thousands of tourists every day.",
+            "question": "The school fair starts _______ 8.30 a.m. in the main courtyard.",
             "options": [
-              "visits",
-              "visited",
-              "university",
-              "is visited"
+              "at",
+              "on",
+              "in",
+              "to"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động Hiện tại đơn): Chủ ngữ \"The Temple of Literature\" chịu tác động -> is visited.",
+            "correctAnswer": 0,
+            "explanation": "Giờ cụ thể dùng giới từ at: at 8.30 a.m.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u6-cl2-2",
-            "question": "English _______ as a compulsory foreign language in most secondary schools.",
+            "question": "Our English club meets _______ Wednesday afternoons.",
             "options": [
-              "teaches",
-              "taught",
-              "is taught",
-              "university"
+              "for",
+              "at",
+              "on",
+              "in"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động Hiện tại đơn): Môn Tiếng Anh được giảng dạy -> is taught.",
+            "explanation": "Thứ/buổi của thứ dùng giới từ on: on Wednesday afternoons.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u6-cl2-3",
-            "question": "The entrance examination usually takes place _______ June.",
+            "question": "The new computer room was built _______ 2024.",
             "options": [
-              "university",
-              "in",
               "at",
-              "on"
+              "on",
+              "by",
+              "in"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Giới từ thời gian): Trước tháng (June) -> dùng giới từ in.",
+            "correctAnswer": 3,
+            "explanation": "Năm dùng giới từ in: in 2024.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u6-cl2-4",
-            "question": "We have a science class _______ 8:30 a.m. every Monday.",
+            "question": "There are several colourful notices pinned _______ the school board.",
             "options": [
-              "at",
+              "under",
+              "in",
               "on",
-              "university",
-              "in"
+              "at"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Giới từ thời gian): Trước giờ giấc cụ thể (8:30 a.m.) -> dùng giới từ at.",
+            "correctAnswer": 2,
+            "explanation": "Trên bề mặt bảng thông báo dùng on: on the board.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g7-u6-cl2-5",
-            "question": "The opening ceremony is held _______ the fifth of September.",
+            "question": "Wait for me _______ the school gate after the last lesson.",
             "options": [
-              "in",
-              "at",
               "on",
-              "university"
+              "in",
+              "between",
+              "at"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Giới từ thời gian): Trước ngày trong tháng (the fifth of September) -> dùng on.",
+            "correctAnswer": 3,
+            "explanation": "Địa điểm cụ thể như cổng trường dùng at: at the school gate.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -8984,67 +8984,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-comm-1",
-            "question": "Waiter: 'Can I take your order, please?' - Customer: '________'",
+            "question": "Visitor: 'Excuse me, where is the teachers' room?' - Student: '_______'",
             "options": [
-              "The soup is hot.",
-              "I work here.",
-              "Yes, I would like a bowl of beef noodle soup and a green tea, please.",
-              "No, I am full."
+              "The teachers are friendly.",
+              "Classes start at seven.",
+              "Yes, it is.",
+              "It's on the second floor, next to the library."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, I would like a bowl of beef noodle soup and a green tea, please.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Chỉ vị trí phòng giáo viên trong trường.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u6-comm-2",
-            "question": "Visitor: 'When was the Temple of Literature founded?' - Guide: '________'",
+            "question": "Lan: 'When do you have PE lessons?' - Nam: '_______'",
             "options": [
-              "I like temples.",
-              "It was established in 1070 under Emperor Ly Thanh Tong.",
-              "We study there.",
-              "It has many trees."
+              "In the gym.",
+              "I like badminton.",
+              "On Tuesdays and Fridays.",
+              "With Mr Hung."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It was established in 1070 under Emperor Ly Thanh Tong.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Hỏi thời gian When -> trả lời thứ.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u6-comm-3",
-            "question": "Mother: 'How does the chicken soup taste?' - Child: '________'",
+            "question": "Hoa: 'What facilities does your school have?' - Mai: '_______'",
             "options": [
-              "It's very delicious and fragrant! Thank you, mom.",
-              "It is yellow.",
-              "I don't taste.",
-              "Chicken has wings."
+              "We wear white shirts.",
+              "There are 800 students.",
+              "It was built in 2010.",
+              "We have a library, two computer rooms, and a big gym."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It's very delicious and fragrant! Thank you, mom.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Kể tên cơ sở vật chất của trường.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u6-comm-4",
-            "question": "Lan: 'Do you prefer classical music or pop songs?' - Hoa: '________'",
+            "question": "Minh: 'How was your visit to Chu Van An School?' - Tom: '_______'",
             "options": [
-              "Music is loud.",
-              "Yes, I do.",
-              "I prefer pop songs because they have catchy rhythms and energetic lyrics.",
-              "I don't like listening."
+              "It was wonderful! Everyone welcomed us warmly.",
+              "It is near the lake.",
+              "I went by bus.",
+              "Yes, I did."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I prefer pop songs because they have catchy rhythms and energetic lyrics.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Nêu cảm nhận về chuyến thăm trường.",
             "section": "4. Communication"
           },
           {
             "id": "g7-u6-comm-5",
-            "question": "Outstanding students _______ awarded scholarships at the end of each school year.",
+            "question": "Nick: 'Which club would you like to join at school?' - Duy: '_______'",
             "options": [
-              "have",
-              "are",
-              "university",
-              "is"
+              "I'd love to join the photography club.",
+              "My school is green.",
+              "On the first floor.",
+              "At four o'clock."
             ],
-            "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Bị động Hiện tại đơn): Chủ ngữ số nhiều \"Outstanding students\" -> are awarded.",
+            "correctAnswer": 0,
+            "explanation": "Trả lời câu lạc bộ muốn tham gia.",
             "section": "4. Communication"
           }
         ]
@@ -9056,67 +9056,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-sk1-1",
-            "question": "Candidates have to study very hard to pass the competitive entrance _______.",
+            "question": "Binh Minh Lower Secondary School is well known for its green _______.",
             "options": [
-              "university",
-              "facility",
-              "souvenir",
-              "examination"
+              "traffic",
+              "factory",
+              "campus",
+              "desert"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đợt kiểm tra): Đợt kiểm tra tuyển sinh đầu vào -> entrance examination.",
+            "correctAnswer": 2,
+            "explanation": "Khuôn viên trường xanh mát: green campus.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u6-sk1-2",
-            "question": "Doctoral stone _______ at the Temple of Literature honour brilliant scholars.",
+            "question": "In the _______ room, there are forty modern computers with fast Internet.",
             "options": [
-              "university",
-              "chairs",
-              "tablets",
-              "books"
+              "dining",
+              "computer",
+              "music",
+              "sleeping"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Di tích Văn Miếu): Bia đá tiến sĩ khắc tên các hiền tài -> stone tablets / stelae.",
+            "correctAnswer": 1,
+            "explanation": "Phòng máy tính: computer room.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u6-sk1-3",
-            "question": "The school is well-equipped with state-of-the-art modern _______.",
+            "question": "Students must pass an _______ exam to enter that gifted school.",
             "options": [
-              "facilities",
-              "trees",
-              "deserts",
-              "university"
+              "entrance",
+              "easy",
+              "outdoor",
+              "art"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Cơ sở vật chất): Trang thiết bị, cơ sở vật chất hiện đại -> modern facilities.",
+            "explanation": "Kỳ thi tuyển sinh đầu vào: entrance exam.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u6-sk1-4",
-            "question": "The Temple of Literature is an important cultural and _______ site in Ha Noi.",
+            "question": "The school _______ holds up to five hundred people for concerts and meetings.",
             "options": [
-              "university",
-              "historic",
-              "polluted",
-              "noisy"
+              "lab",
+              "canteen",
+              "hall",
+              "pond"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tính từ): Địa điểm lịch sử và văn hoá -> historic site.",
+            "correctAnswer": 2,
+            "explanation": "Hội trường: school hall.",
             "section": "5. Skills 1"
           },
           {
             "id": "g7-u6-sk1-5",
-            "question": "Tourists often buy traditional lacquerware as a _______ for their trip.",
+            "question": "Quoc Hoc - Hue is one of the oldest high _______ in Viet Nam.",
             "options": [
-              "uniform",
-              "lesson",
-              "university",
-              "souvenir"
+              "schools",
+              "museums",
+              "parks",
+              "shops"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Quà lưu niệm): Mua đồ lưu niệm -> souvenir.",
+            "correctAnswer": 0,
+            "explanation": "Trường trung học lâu đời: oldest schools.",
             "section": "5. Skills 1"
           }
         ]
@@ -9128,67 +9128,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-sk2-1",
-            "question": "How ________ teaspoons of white sugar do you put in your lemonade?",
-            "options": [
-              "many",
-              "far",
-              "much",
-              "often"
-            ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'many'.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g7-u6-sk2-2",
-            "question": "How ________ cooking oil does your mother need to fry spring rolls?",
-            "options": [
-              "long",
-              "many",
-              "much",
-              "often"
-            ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'much'.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g7-u6-sk2-3",
-            "question": "The school was built ________ the nineteenth century by a famous architect.",
-            "options": [
-              "to",
-              "at",
-              "in",
-              "on"
-            ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'in'.",
-            "section": "6. Skills 2"
-          },
-          {
-            "id": "g7-u6-sk2-4",
-            "question": "Where is the school located? - It is situated _______ the foot of the hill.",
+            "question": "The science exhibition opens _______ October 15th.",
             "options": [
               "in",
               "at",
               "on",
-              "university"
+              "from"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Ngày tháng cụ thể dùng on: on October 15th.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g7-u6-sk2-2",
+            "question": "Many students stay _______ the library during lunch break to finish assignments.",
+            "options": [
+              "on",
+              "between",
+              "in",
+              "to"
+            ],
+            "correctAnswer": 2,
+            "explanation": "Bên trong không gian phòng/thư viện dùng in: in the library.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g7-u6-sk2-3",
+            "question": "Our school year usually begins _______ September.",
+            "options": [
+              "for",
+              "in",
+              "on",
+              "at"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Giới từ nơi chốn): Dưới chân đồi -> at the foot of the hill.",
+            "explanation": "Tháng dùng giới từ in: in September.",
+            "section": "6. Skills 2"
+          },
+          {
+            "id": "g7-u6-sk2-4",
+            "question": "Look! The principal is standing _______ the stage to give a speech.",
+            "options": [
+              "on",
+              "at",
+              "under",
+              "in"
+            ],
+            "correctAnswer": 0,
+            "explanation": "Trên sân khấu: on the stage.",
             "section": "6. Skills 2"
           },
           {
             "id": "g7-u6-sk2-5",
-            "question": "All textbooks _______ by the Ministry of Education and Training.",
+            "question": "We have a short break _______ noon before afternoon classes start.",
             "options": [
-              "publishes",
-              "university",
-              "publish",
-              "are published"
+              "on",
+              "at",
+              "in",
+              "to"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Bị động): Sách giáo khoa được xuất bản -> are published.",
+            "correctAnswer": 1,
+            "explanation": "at noon: vào buổi trưa.",
             "section": "6. Skills 2"
           }
         ]
@@ -9200,67 +9200,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g7-u6-lb-1",
-            "question": "Quoc Tu Giam is widely recognized as the first _______ of Viet Nam.",
+            "question": "The Royal Academy is located _______ the centre of the city.",
             "options": [
-              "university",
-              "dormitory",
-              "stadium",
-              "hospital"
+              "at",
+              "in",
+              "on",
+              "between"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Lịch sử giáo dục): Quốc Tử Giám là trường đại học đầu tiên của Việt Nam -> university.",
+            "correctAnswer": 1,
+            "explanation": "in the centre of: ở trung tâm thành phố.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u6-lb-2",
-            "question": "The entrance examination usually takes place _______ June.",
+            "question": "Our badminton match takes place _______ Saturday morning.",
             "options": [
-              "university",
+              "by",
               "in",
-              "at",
-              "on"
+              "on",
+              "at"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Giới từ thời gian): Trước tháng (June) -> dùng giới từ in.",
+            "correctAnswer": 2,
+            "explanation": "on Saturday morning.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u6-lb-3",
-            "question": "Doctoral stone _______ at the Temple of Literature honour brilliant scholars.",
+            "question": "I met my old primary teacher _______ the bus stop this morning.",
             "options": [
-              "university",
-              "books",
-              "chairs",
-              "tablets"
+              "under",
+              "in",
+              "at",
+              "on"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Di tích Văn Miếu): Bia đá tiến sĩ khắc tên các hiền tài -> stone tablets / stelae.",
+            "correctAnswer": 2,
+            "explanation": "at the bus stop: tại trạm xe buýt.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u6-lb-4",
-            "question": "Where is the school located? - It is situated _______ the foot of the hill.",
+            "question": "Students use microscopes and test tubes in the _______.",
             "options": [
-              "in",
-              "on",
-              "at",
-              "university"
+              "playground",
+              "canteen",
+              "hall",
+              "laboratory"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Giới từ nơi chốn): Dưới chân đồi -> at the foot of the hill.",
+            "correctAnswer": 3,
+            "explanation": "Kính hiển vi và ống nghiệm dùng trong phòng thí nghiệm (laboratory).",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g7-u6-lb-5",
-            "question": "The headmaster delivered an inspiring opening _______ at the school ceremony.",
+            "question": "We always feel proud of our school's long _______.",
             "options": [
-              "university",
-              "speech",
-              "dance",
-              "song"
+              "history",
+              "traffic",
+              "desert",
+              "furniture"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Hoạt động): Bài phát biểu khai mạc ngày tựu trường -> opening speech.",
+            "correctAnswer": 0,
+            "explanation": "Tự hào về lịch sử lâu đời của trường: long history.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -12359,67 +12359,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u1-gs-1",
-            "question": "Mai bought a paper craft _______ to make handmade cards for Teacher’s Day.",
+            "question": "In her free time, Linh enjoys doing _______ puzzles with her brother.",
             "options": [
-              "game",
-              "house",
-              "hanging",
-              "kit"
+              "cycling",
+              "jigsaw",
+              "jogging",
+              "cooking"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đồ thủ công): Bộ dụng cụ làm đồ thủ công bằng giấy -> craft kit.",
+            "correctAnswer": 1,
+            "explanation": "Chơi ghép hình là doing jigsaw puzzles.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u1-gs-2",
-            "question": "Teenagers love _______ out with friends at milk tea shops after school.",
+            "question": "My sister uses coloured strings to make a pretty _______ for her wrist.",
             "options": [
-              "cooking",
-              "kit",
-              "hanging",
-              "surfing"
+              "helmet",
+              "bracelet",
+              "telescope",
+              "textbook"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Hoạt động giới trẻ): Tụ tập đi chơi cùng bạn bè -> hanging out with friends.",
+            "correctAnswer": 1,
+            "explanation": "Vòng tay đeo cổ tay là bracelet.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u1-gs-3",
-            "question": "Nick is completely _______ on playing computer games; he sits in front of the screen for hours.",
+            "question": "If you buy a DIY _______, you will have all the tools to build a wooden toy.",
             "options": [
-              "hooked",
-              "tired",
-              "bored",
+              "resort",
+              "net",
+              "museum",
               "kit"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Thành ngữ): Say mê, nghiện làm gì -> hooked on something.",
+            "correctAnswer": 3,
+            "explanation": "Bộ dụng cụ tự làm là DIY kit.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u1-gs-4",
-            "question": "Sitting on the balcony with a cup of tea is a very _______ way to spend your evening.",
+            "question": "Nam is keen on _______ models of classic planes and ships.",
             "options": [
-              "exhausting",
-              "relaxing",
-              "kit",
-              "stressful"
+              "baking",
+              "surfing",
+              "making",
+              "playing"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính từ): Cách thư giãn dễ chịu -> relaxing way.",
+            "correctAnswer": 2,
+            "explanation": "Làm mô hình: making models.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u1-gs-5",
-            "question": "She spends most of her free time _______ the net to search for recipes.",
+            "question": "After school, many teens like to _______ out with friends at a café.",
             "options": [
-              "reading",
-              "doing",
-              "kit",
-              "surfing"
+              "surf",
+              "fold",
+              "hang",
+              "knit"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Công nghệ): Lướt mạng internet -> surfing the net.",
+            "correctAnswer": 2,
+            "explanation": "Đi chơi tụ tập cùng bạn bè: hang out with friends.",
             "section": "1. Getting Started"
           }
         ]
@@ -12503,67 +12503,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u1-cl2-1",
-            "question": "She adores _______ funny cartoon videos on social media.",
+            "question": "Do you fancy _______ a baking class with me this Sunday?",
             "options": [
-              "watch",
-              "kit",
-              "watching",
-              "watched"
+              "join",
+              "joining",
+              "joined",
+              "to join"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ chỉ sự yêu thích): Adore + V-ing -> watching.",
+            "correctAnswer": 1,
+            "explanation": "fancy + V-ing -> joining.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u1-cl2-2",
-            "question": "Nam detests _______ early on cold winter mornings.",
+            "question": "My grandfather detests _______ in long queues at the supermarket.",
             "options": [
-              "got up",
-              "kit",
-              "get up",
-              "getting up"
+              "waited",
+              "waiting",
+              "wait",
+              "to wait"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ chỉ sự ghét cay ghét đắng): Detest + V-ing -> getting up.",
+            "correctAnswer": 1,
+            "explanation": "detest + V-ing -> waiting.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u1-cl2-3",
-            "question": "They prefer to spend their vacation in the countryside rather than _______ in the city.",
+            "question": "Most teenagers adore _______ short videos and sharing them online.",
             "options": [
-              "staying",
-              "stay",
-              "stayed",
-              "kit"
+              "watched",
+              "to watching",
+              "watching",
+              "watch"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc prefer to V rather than V): Đi với động từ nguyên mẫu stay.",
+            "correctAnswer": 2,
+            "explanation": "adore + V-ing -> watching.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u1-cl2-4",
-            "question": "My sister is very fond _______ doing handmade knitted scarves.",
+            "question": "I don't mind _______ you tidy up the craft room after the workshop.",
             "options": [
-              "of",
-              "at",
-              "kit",
-              "in"
+              "helped",
+              "to help",
+              "help",
+              "helping"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cụm giới từ): fond of + V-ing.",
+            "correctAnswer": 3,
+            "explanation": "don't mind + V-ing -> helping.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u1-cl2-5",
-            "question": "Do you fancy _______ skating in the central park this Sunday?",
+            "question": "She prefers _______ a bike along the river to sitting indoors.",
             "options": [
-              "to go",
-              "go",
-              "kit",
-              "going"
+              "rode",
+              "ride",
+              "riding",
+              "to riding"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ fancy): Fancy + V-ing -> fancy going.",
+            "correctAnswer": 2,
+            "explanation": "prefer V1-ing to V2-ing -> riding.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -12601,41 +12601,41 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g8-u1-comm-3",
-            "question": "Mother: 'You shouldn't spend too much time surfing social media.' - Teen: '________'",
+            "question": "Mark: 'Would you like to go to the art exhibition with me?' - Trang: '_______'",
             "options": [
-              "Yes, mom. I will balance my study and screen time.",
-              "I have a new phone.",
-              "Social media is fun.",
-              "No, I am not."
+              "Yes, I'd love to! When shall we go?",
+              "I prefer eating pizza.",
+              "I'm crazy about cycling.",
+              "It's made of wool."
             ],
             "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, mom. I will balance my study and screen time.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Nhận lời mời đi triển lãm.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u1-comm-4",
-            "question": "Teacher: 'How is life in the countryside different from city life?' - Student: '________'",
+            "question": "Minh: 'What are you into in your leisure time?' - Phong: '_______'",
             "options": [
-              "I like living.",
-              "Cities have lots of cars.",
-              "Life in the countryside is more peaceful and the air is fresher.",
-              "Villages have rice fields."
+              "It takes two hours.",
+              "I go to school at seven.",
+              "I'm really into photography and hiking.",
+              "My camera is black."
             ],
             "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Life in the countryside is more peaceful and the air is fresher.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Trả lời câu hỏi sở thích lúc rảnh.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u1-comm-5",
-            "question": "My grandfather enjoys _______ bonsai trees in his free time.",
+            "question": "Hoa: 'Do you think surfing the net too much is harmful?' - Mai: '_______'",
             "options": [
-              "pruning",
-              "kit",
-              "to prune",
-              "prune"
+              "I like origami.",
+              "Yes, it can make teens tired and hurt their eyes.",
+              "No, I don't have a phone.",
+              "It's on Saturday."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Enjoy): Enjoy + V-ing -> pruning (cắt tỉa cây cảnh).",
+            "correctAnswer": 1,
+            "explanation": "Đưa ra ý kiến về tác hại lướt mạng quá nhiều.",
             "section": "4. Communication"
           }
         ]
@@ -12647,67 +12647,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u1-sk1-1",
-            "question": "The vast green fields in the countryside look very ________.",
+            "question": "Keeping a good balance between study and _______ helps teens stay healthy.",
             "options": [
-              "polluted",
-              "busy",
-              "noisy",
-              "picturesque"
+              "leisure",
+              "stress",
+              "homework",
+              "pressure"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'picturesque' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 0,
+            "explanation": "Cân bằng giữa học tập và giải trí: study and leisure.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u1-sk1-2",
-            "question": "She spends most of her free time _______ the net to search for recipes.",
+            "question": "In Japan, _______ is the traditional art of folding paper into delicate shapes.",
             "options": [
-              "reading",
-              "surfing",
-              "doing",
-              "kit"
+              "message",
+              "muscle",
+              "resort",
+              "origami"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Công nghệ): Lướt mạng internet -> surfing the net.",
+            "correctAnswer": 3,
+            "explanation": "Nghệ thuật gấp giấy Nhật Bản: origami.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u1-sk1-3",
-            "question": "Making DIY products helps you save money and improve your manual _______.",
+            "question": "Outdoor sports build strong _______ and improve teamwork skills.",
             "options": [
-              "kit",
-              "exercises",
-              "skills",
-              "sports"
+              "bracelets",
+              "puzzles",
+              "muscles",
+              "screens"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Kỹ năng): Kỹ năng thực hành thủ công bằng tay -> manual skills.",
+            "explanation": "Rèn luyện cơ bắp khỏe mạnh: muscles.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u1-sk1-4",
-            "question": "My brother is _______ to social media; he checks his phone every two minutes.",
+            "question": "Spending quality time with grandparents strengthens family _______.",
             "options": [
-              "addicted",
-              "fond",
-              "proud",
-              "kit"
+              "problems",
+              "bonds",
+              "gadgets",
+              "habits"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nghiện): Nghiện mạng xã hội -> addicted to social media.",
+            "correctAnswer": 1,
+            "explanation": "Thắt chặt tình cảm gia đình: family bonds.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u1-sk1-5",
-            "question": "What is your favourite _______ activity when you have free time?",
+            "question": "He is _______ about football; he never misses a match on TV.",
             "options": [
-              "leisure",
-              "busy",
-              "working",
-              "kit"
+              "bored",
+              "crazy",
+              "afraid",
+              "tired"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Thời gian rảnh): Hoạt động lúc nhàn rỗi -> leisure activity.",
+            "correctAnswer": 1,
+            "explanation": "be crazy about: rất mê cái gì.",
             "section": "5. Skills 1"
           }
         ]
@@ -12719,67 +12719,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u1-sk2-1",
-            "question": "Many teenagers prefer sending text messages ________ calling directly.",
+            "question": "My cousin enjoys _______ messages to her friends after dinner.",
             "options": [
-              "with",
-              "than",
-              "from",
-              "to"
+              "sending",
+              "to send",
+              "send",
+              "sent"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'to'.",
+            "correctAnswer": 0,
+            "explanation": "enjoy + V-ing -> sending.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u1-sk2-2",
-            "question": "Do you fancy _______ skating in the central park this Sunday?",
+            "question": "They dislike _______ indoors when the weather is cool and sunny.",
             "options": [
-              "go",
-              "to go",
-              "going",
-              "kit"
+              "staying",
+              "stay",
+              "to stay",
+              "stayed"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Động từ fancy): Fancy + V-ing -> fancy going.",
+            "correctAnswer": 0,
+            "explanation": "dislike + V-ing -> staying.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u1-sk2-3",
-            "question": "He dislikes _______ crowded places with loud music.",
+            "question": "We love _______ time together baking cookies at weekends.",
             "options": [
-              "visit",
-              "visited",
-              "kit",
-              "visiting"
+              "spent",
+              "to spending",
+              "spend",
+              "spending"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Dislike): Dislike + V-ing -> visiting.",
+            "explanation": "love + V-ing -> spending.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u1-sk2-4",
-            "question": "I don’t mind _______ you with your DIY craft project.",
+            "question": "Doing _______ sports like swimming and badminton keeps you energetic.",
             "options": [
-              "helping",
-              "kit",
-              "help",
-              "to help"
+              "lazy",
+              "boring",
+              "active",
+              "noisy"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cấu trúc mind): Don't mind + V-ing (không phiền lòng khi giúp) -> helping.",
+            "correctAnswer": 2,
+            "explanation": "Thể thao năng động: active sports.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u1-sk2-5",
-            "question": "Young people are keen _______ cycling around West Lake in the morning.",
+            "question": "Her hobbies _______ reading science fiction and collecting postcards.",
             "options": [
-              "kit",
-              "on",
-              "with",
-              "at"
+              "included",
+              "include",
+              "including",
+              "includes"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm giới từ): keen on + V-ing.",
+            "explanation": "Chủ ngữ số nhiều Her hobbies -> include.",
             "section": "6. Skills 2"
           }
         ]
@@ -12791,67 +12791,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u1-lb-1",
-            "question": "Mai bought a paper craft _______ to make handmade cards for Teacher’s Day.",
+            "question": "Are you fond of _______ handmade gifts for your family?",
             "options": [
-              "hanging",
-              "house",
-              "game",
-              "kit"
+              "creating",
+              "to create",
+              "create",
+              "created"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Đồ thủ công): Bộ dụng cụ làm đồ thủ công bằng giấy -> craft kit.",
+            "correctAnswer": 0,
+            "explanation": "Sau giới từ of dùng V-ing -> creating.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u1-lb-2",
-            "question": "They prefer to spend their vacation in the countryside rather than _______ in the city.",
+            "question": "He prefers _______ outdoors to playing computer games.",
             "options": [
-              "staying",
-              "stay",
-              "kit",
-              "stayed"
+              "to exercise",
+              "exercising",
+              "exercised",
+              "exercise"
             ],
             "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc prefer to V rather than V): Đi với động từ nguyên mẫu stay.",
+            "explanation": "prefer V1-ing to V2-ing -> exercising.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u1-lb-3",
-            "question": "She spends most of her free time _______ the net to search for recipes.",
+            "question": "Lan hates _______ early on winter mornings.",
             "options": [
-              "doing",
-              "reading",
-              "surfing",
-              "kit"
+              "gets up",
+              "getting up",
+              "got up",
+              "get up"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Công nghệ): Lướt mạng internet -> surfing the net.",
+            "correctAnswer": 1,
+            "explanation": "hate + V-ing -> getting up.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u1-lb-4",
-            "question": "I don’t mind _______ you with your DIY craft project.",
+            "question": "Walking in the park is a _______ way to clear your mind after exams.",
             "options": [
-              "kit",
-              "help",
-              "to help",
-              "helping"
+              "stressful",
+              "relaxing",
+              "harmful",
+              "cruel"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc mind): Don't mind + V-ing (không phiền lòng khi giúp) -> helping.",
+            "correctAnswer": 1,
+            "explanation": "Cách thư giãn đầu óc: relaxing way.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u1-lb-5",
-            "question": "Origami is the Japanese traditional art of paper _______.",
+            "question": "It's important not to become _______ to smartphones.",
             "options": [
-              "folding",
-              "kit",
-              "drawing",
-              "cutting"
+              "proud",
+              "addicted",
+              "keen",
+              "fond"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nghệ thuật gấp giấy): Gấp giấy nghệ thuật -> paper folding.",
+            "correctAnswer": 1,
+            "explanation": "Nghiện điện thoại: addicted to smartphones.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -12872,67 +12872,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-gs-1",
-            "question": "During harvest _______, farmers work tirelessly in the fields from dawn to dusk.",
+            "question": "In autumn, farmers in the Mekong Delta are busy harvesting ripe _______.",
             "options": [
-              "time",
-              "station",
-              "house",
-              "herd"
+              "desert",
+              "machinery",
+              "paddy",
+              "traffic"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nông nghiệp): Mùa gặt, vụ thu hoạch lúa -> harvest time.",
+            "correctAnswer": 2,
+            "explanation": "Thu hoạch lúa chín trên đồng: paddy.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u2-gs-2",
-            "question": "Village children often _______ cattle and fly kites on the windy dikes.",
+            "question": "Early every morning, village boys _______ the cattle to the green fields.",
             "options": [
-              "cook",
               "herd",
-              "catch",
-              "time"
+              "surf",
+              "weave",
+              "knit"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Công việc nông thôn): Chăn trâu, lùa gia súc -> herd cattle.",
+            "correctAnswer": 0,
+            "explanation": "Chăn gia súc/trâu bò là herd cattle.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u2-gs-3",
-            "question": "The golden rice _______ stretched as far as the eye could see.",
+            "question": "A _______ helps farmers cut and separate grain much faster than by hand.",
             "options": [
-              "supermarkets",
-              "museums",
-              "paddy fields",
-              "time"
+              "scooter",
+              "ferry",
+              "lighthouse",
+              "combine harvester"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cảnh sắc đồng quê): Cánh đồng lúa chín vàng -> rice paddy fields.",
+            "correctAnswer": 3,
+            "explanation": "Máy gặt đập liên hợp: combine harvester.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u2-gs-4",
-            "question": "Villagers in my hometown are remarkably warm and _______ to all visitors.",
+            "question": "Villagers in my hometown are famous for their warmth and _______.",
             "options": [
-              "cruel",
-              "unfriendly",
-              "time",
-              "hospitable"
+              "hospitality",
+              "pollution",
+              "traffic",
+              "pressure"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tính cách người dân quê): Hiếu khách, mến khách -> hospitable.",
+            "correctAnswer": 0,
+            "explanation": "Lòng hiếu khách là hospitality.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u2-gs-5",
-            "question": "The scenery in the northern mountainous countryside is truly _______.",
+            "question": "The mountain valley looks _______ with golden rice terraces and morning mist.",
             "options": [
+              "crowded",
+              "picturesque",
               "noisy",
-              "time",
-              "ugly",
-              "picturesque"
+              "stressful"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cảnh đẹp): Đẹp như tranh vẽ -> picturesque.",
+            "correctAnswer": 1,
+            "explanation": "Đẹp như tranh vẽ là picturesque.",
             "section": "1. Getting Started"
           }
         ]
@@ -12944,67 +12944,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? l<u>ei</u>sure, pr<u>e</u>fer, b<u>e</u>d, t<u>e</u>nnis",
+            "question": "Which word has the sound /ə/: p[i]cnic, v[i]llage, c[o]llect, b[u]sy?",
             "options": [
-              "bed",
-              "leisure",
-              "prefer",
-              "tennis"
+              "b[u]sy",
+              "c[o]llect",
+              "p[i]cnic",
+              "v[i]llage"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'leisure' theo quy tắc phát âm SGK.",
+            "explanation": "collect có âm không nhấn /ə/ ở âm tiết đầu, các từ kia có /ɪ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u2-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? v<u>a</u>st, p<u>a</u>sture, f<u>a</u>st, h<u>a</u>rvest",
+            "question": "Which word has the sound /ɪ/: w[o]man, p[o]lice, g[ui]tar, t[o]day?",
             "options": [
-              "vast",
-              "fast",
-              "harvest",
-              "pasture"
+              "t[o]day",
+              "p[o]lice",
+              "g[ui]tar",
+              "w[o]man"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'pasture' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "guitar có âm /ɪ/ ở âm đầu, woman (/ʊ/), police/today (/ə/).",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u2-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? str<u>e</u>ss, conn<u>e</u>ct, pr<u>e</u>ssure, p<u>e</u>er",
+            "question": "Which word has the sound /ə/: r[i]ver, hosp[i]tal, fam[ou]s, b[u]ilding?",
             "options": [
-              "pressure",
-              "connect",
-              "peer",
-              "stress"
+              "fam[ou]s",
+              "hosp[i]tal",
+              "r[i]ver",
+              "b[u]ilding"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'peer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "famous có âm /ə/ ở -ous, phần gạch chân các từ kia là /ɪ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u2-cl1-4",
-            "question": "Which word has a different stress pattern? 'leisure, 'message, 'craft, up'load",
+            "question": "Farmers _______ dried rice onto wooden carts before bringing it home.",
             "options": [
-              "craft",
-              "message",
-              "leisure",
-              "upload"
+              "fold",
+              "load",
+              "surf",
+              "herd"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'upload' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Chất lúa lên xe: load rice onto carts.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u2-cl1-5",
-            "question": "Which word has a different stress pattern? 'buffalo, 'harvest, de'test, 'pasture",
+            "question": "There is a wide _______ of fresh fruit growing in our village orchards.",
             "options": [
-              "buffalo",
-              "harvest",
-              "pasture",
-              "detest"
+              "smoke",
+              "cattle",
+              "traffic",
+              "variety"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'detest' theo quy tắc phát âm SGK.",
+            "explanation": "a wide variety of: sự đa dạng phong phú.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -13016,67 +13016,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-cl2-1",
-            "question": "City people usually live _______ than country folk.",
+            "question": "In the countryside, people usually live _______ than in a big city.",
             "options": [
-              "more fastly",
-              "faster",
-              "time",
-              "fastest"
+              "more peacefully",
+              "peaceful",
+              "peacefullier",
+              "more peaceful"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn trạng từ ngắn): \"fast\" là trạng từ ngắn bất quy tắc, so sánh hơn là faster.",
+            "correctAnswer": 0,
+            "explanation": "Động từ live cần trạng từ so sánh hơn: more peacefully.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u2-cl2-2",
-            "question": "Farmers during harvest time have to work _______ than usual.",
+            "question": "My uncle wakes up _______ than anyone else in the family.",
             "options": [
-              "harder",
-              "hardest",
-              "more hardly",
-              "time"
+              "earlier",
+              "earliest",
+              "early",
+              "more early"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn của hard): \"hard\" là trạng từ ngắn -> harder than.",
+            "explanation": "Trạng từ ngắn early -> earlier than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u2-cl2-3",
-            "question": "A combine harvester cuts rice much _______ than a person with a sickle.",
+            "question": "That old tractor runs _______ than the brand-new one.",
             "options": [
-              "quicker",
-              "more quickly",
-              "time",
-              "most quickly"
+              "slowlier",
+              "more slow",
+              "more slowly",
+              "slowest"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn trạng từ dài): Trạng từ đuôi -ly \"quickly\" -> more quickly.",
+            "correctAnswer": 2,
+            "explanation": "slowly -> more slowly than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u2-cl2-4",
-            "question": "In the countryside, stars shine _______ than in brightly lit cities.",
+            "question": "Hoa speaks English _______ now than she did last year.",
             "options": [
-              "time",
-              "most clearly",
-              "more clearly",
-              "clearer"
+              "more fluent",
+              "fluent",
+              "fluenter",
+              "more fluently"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh hơn trạng từ): \"clearly\" là trạng từ có đuôi -ly -> more clearly.",
+            "correctAnswer": 3,
+            "explanation": "fluently -> more fluently than.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u2-cl2-5",
-            "question": "Nam runs _______ than all other boys in the village team.",
+            "question": "He worked _______ to finish harvesting the crop before the storm arrived.",
             "options": [
-              "time",
-              "fastly",
-              "more fast",
-              "faster"
+              "harder",
+              "hardlier",
+              "more hard",
+              "hardest"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Trạng từ ngắn): faster than.",
+            "correctAnswer": 0,
+            "explanation": "Trạng từ ngắn hard -> harder (không phải hardly).",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -13088,67 +13088,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-comm-1",
-            "question": "Minh: 'What do you often do when you feel stressed with schoolwork?' - Lan: '________'",
+            "question": "Nick: 'What do you like most about country life?' - Lan: '_______'",
             "options": [
-              "School is big.",
-              "Yes, I feel tired.",
-              "I listen to music and go for a walk with my dog.",
-              "I have many tests."
+              "I visited Ha Noi last week.",
+              "The air is fresh and people are very kind.",
+              "There are fifty cows.",
+              "It's three kilometres."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I listen to music and go for a walk with my dog.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Nêu điều thích nhất về cuộc sống nông thôn.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u2-comm-2",
-            "question": "Tom: 'Do you fancy making paper models with me this Sunday?' - Duy: '________'",
+            "question": "Mai: 'Is life in a village slower than in the city?' - Minh: '_______'",
             "options": [
-              "That sounds great! I love doing crafts.",
-              "I don't like Sunday.",
-              "It is ten o'clock.",
-              "No, models are small."
+              "The rice is yellow.",
+              "Yes, people aren't always in a rush.",
+              "No, I don't live there.",
+              "It's at six o'clock."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That sounds great! I love doing crafts.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Xác nhận nhịp sống chậm rãi ở nông thôn.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u2-comm-3",
-            "question": "Mother: 'You shouldn't spend too much time surfing social media.' - Teen: '________'",
+            "question": "Tom: 'Did you enjoy helping your uncle at harvest time?' - Duy: '_______'",
             "options": [
-              "No, I am not.",
-              "Social media is fun.",
-              "I have a new phone.",
-              "Yes, mom. I will balance my study and screen time."
+              "I stayed for two weeks.",
+              "The farm is in Nghe An.",
+              "No, it isn't.",
+              "Yes! Drying rice and flying kites were unforgettable."
             ],
             "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, mom. I will balance my study and screen time.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Chia sẻ trải nghiệm gặt lúa và thả diều.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u2-comm-4",
-            "question": "Teacher: 'How is life in the countryside different from city life?' - Student: '________'",
+            "question": "Hoa: 'What are the disadvantages of living in remote areas?' - An: '_______'",
             "options": [
-              "Cities have lots of cars.",
-              "Life in the countryside is more peaceful and the air is fresher.",
-              "I like living.",
-              "Villages have rice fields."
+              "People greet each other.",
+              "The sky is bright and blue.",
+              "Schools and hospitals are sometimes quite far away.",
+              "Fruits are cheap and fresh."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Life in the countryside is more peaceful and the air is fresher.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Nêu mặt hạn chế của vùng xa xôi.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u2-comm-5",
-            "question": "She sings traditional folk songs _______ than anyone else in our club.",
+            "question": "Guest: 'Thank you for your warm hospitality!' - Villager: '_______'",
             "options": [
-              "time",
-              "more well",
-              "better",
-              "gooder"
+              "I'm fine, thanks.",
+              "You're always welcome in our village!",
+              "We harvest in October.",
+              "Yes, the river is wide."
             ],
-            "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (So sánh hơn bất quy tắc): Trạng từ \"well\" biến đổi thành better.",
+            "correctAnswer": 1,
+            "explanation": "Đáp lại lời cảm ơn lòng hiếu khách.",
             "section": "4. Communication"
           }
         ]
@@ -13160,67 +13160,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-sk1-1",
-            "question": "The vast green fields in the countryside look very ________.",
+            "question": "Rows of green bamboo surround the peaceful Vietnamese _______.",
             "options": [
-              "picturesque",
-              "polluted",
-              "noisy",
-              "busy"
+              "skyscraper",
+              "highway",
+              "village",
+              "airport"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'picturesque' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 2,
+            "explanation": "Lũy tre xanh bao quanh ngôi làng Việt Nam: village.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u2-sk1-2",
-            "question": "The scenery in the northern mountainous countryside is truly _______.",
+            "question": "In the _______ season, farmers work from dawn till dusk to bring in the crops.",
             "options": [
-              "time",
-              "ugly",
-              "picturesque",
-              "noisy"
+              "leisure",
+              "exam",
+              "winter",
+              "harvest"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Cảnh đẹp): Đẹp như tranh vẽ -> picturesque.",
+            "correctAnswer": 3,
+            "explanation": "Mùa gặt: harvest season.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u2-sk1-3",
-            "question": "A combine _______ can cut, thresh and clean grain in one single operation.",
+            "question": "Farmers in the Delta often use small boats along the _______ to carry fruit.",
             "options": [
-              "time",
-              "harvester",
-              "scooter",
-              "car"
+              "deserts",
+              "stadiums",
+              "canals",
+              "highways"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Máy móc nông nghiệp): Máy gặt đập liên hợp -> combine harvester.",
+            "correctAnswer": 2,
+            "explanation": "Đi thuyền dọc theo kênh rạch: canals.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u2-sk1-4",
-            "question": "Farmers _______ heavy sacks of dried rice onto large trucks to transport to the city.",
+            "question": "Walking along quiet country lanes makes me feel calm and _______.",
             "options": [
-              "time",
-              "threw",
-              "borrowed",
-              "loaded"
+              "relaxed",
+              "noisy",
+              "crowded",
+              "stressed"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hành động): Chất hàng, bốc dỡ các bao tải lúa -> loaded heavy sacks.",
+            "correctAnswer": 0,
+            "explanation": "Cảm thấy thư thái: relaxed.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u2-sk1-5",
-            "question": "Life in the countryside is so _______ that you can hear birds singing every morning.",
+            "question": "The air in rural regions is clean because there is little industrial _______.",
             "options": [
-              "peaceful",
-              "polluted",
-              "time",
-              "crowded"
+              "rice",
+              "water",
+              "sunlight",
+              "smoke"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Không gian quê): Thanh bình, yên tĩnh -> peaceful (tranquil).",
+            "correctAnswer": 3,
+            "explanation": "Ít khói bụi công nghiệp: industrial smoke.",
             "section": "5. Skills 1"
           }
         ]
@@ -13232,67 +13232,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-sk2-1",
-            "question": "Many teenagers prefer sending text messages ________ calling directly.",
+            "question": "Modern machines help villagers complete farm work _______ than before.",
             "options": [
-              "with",
-              "to",
-              "than",
-              "from"
+              "more efficiently",
+              "efficient",
+              "efficiently",
+              "most efficient"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'to'.",
+            "correctAnswer": 0,
+            "explanation": "So sánh hơn của trạng từ efficiently -> more efficiently.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u2-sk2-2",
-            "question": "Nam runs _______ than all other boys in the village team.",
+            "question": "Tom plays badminton _______ than his younger brother.",
             "options": [
-              "faster",
-              "fastly",
-              "time",
-              "more fast"
+              "more well",
+              "better",
+              "gooder",
+              "weller"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Trạng từ ngắn): faster than.",
+            "correctAnswer": 1,
+            "explanation": "So sánh hơn của well là better.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u2-sk2-3",
-            "question": "Children in rural areas play _______ together in open fields.",
+            "question": "The wind blew _______ as the afternoon storm approached.",
             "options": [
-              "more freely",
-              "time",
-              "freelier",
-              "most freely"
+              "more strongly",
+              "strong",
+              "stronger",
+              "most strongly"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn trạng từ): Trạng từ freely -> more freely.",
+            "explanation": "Bổ nghĩa cho động từ blew dùng trạng từ: more strongly.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u2-sk2-4",
-            "question": "Can you drive _______? The country road is narrow and slippery.",
+            "question": "Tourists can ride bicycles along _______ roads lined with coconut trees.",
             "options": [
-              "carefullier",
-              "careful",
-              "time",
-              "more carefully"
+              "crowded",
+              "winding",
+              "heavy",
+              "noisy"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn trạng từ): carefully có đuôi -ly -> more carefully.",
+            "correctAnswer": 1,
+            "explanation": "Con đường uốn lượn: winding roads.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u2-sk2-5",
-            "question": "Villagers treat visitors _______ than people living in big towns.",
+            "question": "Everyone in the hamlet _______ one another whenever someone needs help.",
             "options": [
-              "hospitably",
-              "hospitabler",
-              "more hospitably",
-              "time"
+              "ignores",
+              "leaves",
+              "supports",
+              "avoids"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh hơn trạng từ dài): Trạng từ hospitably -> more hospitably.",
+            "explanation": "Mọi người trong xóm hỗ trợ nhau: supports.",
             "section": "6. Skills 2"
           }
         ]
@@ -13304,67 +13304,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u2-lb-1",
-            "question": "During harvest _______, farmers work tirelessly in the fields from dawn to dusk.",
+            "question": "She arrived _______ than usual so she could watch the sunrise over the fields.",
             "options": [
-              "house",
-              "station",
-              "time",
-              "herd"
+              "earliest",
+              "more early",
+              "early",
+              "earlier"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nông nghiệp): Mùa gặt, vụ thu hoạch lúa -> harvest time.",
+            "correctAnswer": 3,
+            "explanation": "So sánh hơn với than: earlier.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u2-lb-2",
-            "question": "A combine harvester cuts rice much _______ than a person with a sickle.",
+            "question": "Buffaloes pull carts _______ than horses, but they are very strong.",
             "options": [
-              "time",
-              "most quickly",
-              "quicker",
-              "more quickly"
+              "slowlier",
+              "slowly",
+              "slow",
+              "more slowly"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh hơn trạng từ dài): Trạng từ đuôi -ly \"quickly\" -> more quickly.",
+            "explanation": "more slowly than.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u2-lb-3",
-            "question": "The scenery in the northern mountainous countryside is truly _______.",
+            "question": "A _______ field stretches as far as the eye can see.",
             "options": [
-              "picturesque",
-              "ugly",
-              "time",
+              "tiny",
+              "narrow",
+              "vast",
               "noisy"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Cảnh đẹp): Đẹp như tranh vẽ -> picturesque.",
+            "correctAnswer": 2,
+            "explanation": "Cánh đồng rộng lớn bao la: vast field.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u2-lb-4",
-            "question": "Can you drive _______? The country road is narrow and slippery.",
+            "question": "We picked sweet mangoes straight from the trees in my uncle's _______.",
             "options": [
-              "time",
-              "more carefully",
-              "carefullier",
-              "careful"
+              "kitchen",
+              "orchard",
+              "lighthouse",
+              "library"
             ],
             "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh hơn trạng từ): carefully có đuôi -ly -> more carefully.",
+            "explanation": "Vườn cây ăn quả: orchard.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u2-lb-5",
-            "question": "Children played traditional games on the village _______ after school.",
+            "question": "My cousin drives _______ on narrow village paths.",
             "options": [
-              "room",
-              "common",
-              "hall",
-              "time"
+              "more carefully",
+              "careful",
+              "most careful",
+              "carefuller"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Khu đất chung của làng): Bãi đất sinh hoạt chung của thôn xóm -> village common.",
+            "correctAnswer": 0,
+            "explanation": "drive + trạng từ so sánh hơn: more carefully.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -13385,67 +13385,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-gs-1",
-            "question": "Many teenagers suffer from intense _______ when preparing for entrance exams.",
+            "question": "Many teenagers join school _______ to practise speaking English and make friends.",
             "options": [
-              "hobby",
-              "craft",
-              "stress",
-              "pressure"
+              "hospitals",
+              "clubs",
+              "factories",
+              "markets"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tâm lý học đường): Áp lực, căng thẳng thi cử -> stress.",
+            "correctAnswer": 1,
+            "explanation": "Tham gia các câu lạc bộ trường học: school clubs.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u3-gs-2",
-            "question": "Peer _______ occurs when friends influence you to behave in certain ways.",
+            "question": "Too many exams in one week can cause heavy _______ for students.",
             "options": [
+              "joy",
+              "hobby",
               "stress",
-              "help",
-              "advice",
-              "pressure"
+              "leisure"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Áp lực đồng trang lứa): Cụm từ cố định \"peer pressure\".",
+            "correctAnswer": 2,
+            "explanation": "Gây áp lực căng thẳng: stress.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u3-gs-3",
-            "question": "Students can post questions and discuss homework on the school online _______.",
+            "question": "Teens sometimes feel peer _______ when friends ask them to follow a trend.",
             "options": [
-              "forum",
-              "stadium",
-              "stress",
-              "market"
+              "harvest",
+              "hospitality",
+              "custom",
+              "pressure"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Mạng xã hội học tập): Diễn đàn thảo luận trực tuyến -> online forum.",
+            "correctAnswer": 3,
+            "explanation": "Áp lực đồng trang lứa: peer pressure.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u3-gs-4",
-            "question": "Don’t _______ other students online; cyberbullying hurts people terribly.",
+            "question": "Our class uses an online study _______ to share notes and homework tips.",
             "options": [
-              "stress",
-              "bully",
-              "encourage",
-              "praise"
+              "windmill",
+              "canal",
+              "orchard",
+              "forum"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Bạo lực học đường): Bắt nạt, trêu chọc ác ý -> bully.",
+            "correctAnswer": 3,
+            "explanation": "Diễn đàn học tập trực tuyến: study forum.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u3-gs-5",
-            "question": "Lan checks her phone frequently to see the latest _______ from her friends.",
+            "question": "Uploading short project slides to the class group is quick and _______.",
             "options": [
-              "notifications",
-              "medicines",
-              "stress",
-              "tools"
+              "impatient",
+              "noisy",
+              "stressed",
+              "user-friendly"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Công nghệ): Thông báo từ ứng dụng trên điện thoại -> notifications.",
+            "correctAnswer": 3,
+            "explanation": "Thân thiện dễ sử dụng: user-friendly.",
             "section": "1. Getting Started"
           }
         ]
@@ -13457,67 +13457,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? l<u>ei</u>sure, pr<u>e</u>fer, b<u>e</u>d, t<u>e</u>nnis",
+            "question": "Which word has the sound /ʊə/: t[our]ist, b[oy], t[oy], j[oy]?",
             "options": [
-              "leisure",
-              "bed",
-              "tennis",
-              "prefer"
+              "t[our]ist",
+              "j[oy]",
+              "b[oy]",
+              "t[oy]"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'leisure' theo quy tắc phát âm SGK.",
+            "explanation": "tourist có âm /ʊə/, ba từ còn lại có âm /ɔɪ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u3-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? v<u>a</u>st, p<u>a</u>sture, f<u>a</u>st, h<u>a</u>rvest",
+            "question": "Which word has the sound /ɔɪ/: p[oor], s[ure], v[oi]ce, t[our]?",
             "options": [
-              "harvest",
-              "pasture",
-              "fast",
-              "vast"
+              "s[ure]",
+              "t[our]",
+              "p[oor]",
+              "v[oi]ce"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'pasture' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "voice có âm /ɔɪ/, ba từ còn lại có âm /ʊə/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u3-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? str<u>e</u>ss, conn<u>e</u>ct, pr<u>e</u>ssure, p<u>e</u>er",
+            "question": "Which word has the sound /ɔɪ/: ch[oi]ce, c[ure], p[ure], t[our]?",
             "options": [
-              "stress",
-              "peer",
-              "pressure",
-              "connect"
+              "ch[oi]ce",
+              "c[ure]",
+              "p[ure]",
+              "t[our]"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'peer' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "choice có âm /ɔɪ/, các từ kia có âm /ʊə/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u3-cl1-4",
-            "question": "Which word has a different stress pattern? 'leisure, 'message, 'craft, up'load",
+            "question": "Always check facts carefully before sharing news on _______.",
             "options": [
-              "upload",
-              "message",
-              "craft",
-              "leisure"
+              "chalkboards",
+              "social media",
+              "orchards",
+              "paddy fields"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'upload' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Mạng xã hội là social media.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u3-cl1-5",
-            "question": "Which word has a different stress pattern? 'buffalo, 'harvest, de'test, 'pasture",
+            "question": "If a stranger sends mean comments online, tell your parents or a _______.",
             "options": [
-              "harvest",
-              "buffalo",
-              "detest",
-              "pasture"
+              "tourist",
+              "stranger",
+              "teacher",
+              "bully"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'detest' theo quy tắc phát âm SGK.",
+            "explanation": "Báo cho cha mẹ hoặc thầy cô (teacher) khi bị bắt nạt mạng.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -13529,67 +13529,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-cl2-1",
-            "question": "We decided to join the arts club _______ we wanted to learn watercolor painting.",
+            "question": "Nam wants to pass the final test, _______ he reviews his notes every evening.",
             "options": [
+              "however",
+              "or",
               "so",
-              "although",
-              "stress",
-              "because"
+              "but"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ chỉ nguyên nhân): Gia nhập câu lạc bộ vì muốn học vẽ -> because.",
+            "correctAnswer": 2,
+            "explanation": "Chỉ kết quả dùng liên từ so.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u3-cl2-2",
-            "question": "_______ he was under intense exam pressure, he kept a cheerful smile.",
+            "question": "You should set a timer on your phone; _______, you may spend hours scrolling.",
             "options": [
-              "Because",
-              "So",
-              "Although",
-              "stress"
+              "and",
+              "otherwise",
+              "therefore",
+              "so"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ nhượng bộ): Mặc dù gặp áp lực thi cử -> Although.",
+            "correctAnswer": 1,
+            "explanation": "Nếu không thì...: ; otherwise, ...",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u3-cl2-3",
-            "question": "Mai was browsing social media _______ her mother called her down for dinner.",
+            "question": "Mai joined the chess club; _______, she still finds time for badminton.",
             "options": [
-              "although",
-              "when",
-              "stress",
-              "while"
+              "therefore",
+              "for",
+              "so",
+              "however"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Sự phối hợp thì Quá khứ tiếp diễn và đơn): Hành động đang diễn ra thì hành động khác chen ngang -> when.",
+            "correctAnswer": 3,
+            "explanation": "Chỉ sự tương phản giữa hai mệnh đề: ; however, ...",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u3-cl2-4",
-            "question": "He revised all grammar lessons carefully, _______ he achieved a top score.",
+            "question": "The midterm test is tomorrow; _______, all students are revising early tonight.",
             "options": [
-              "so",
+              "otherwise",
+              "therefore",
               "but",
-              "stress",
               "or"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ chỉ kết quả): Ôn tập kỹ vì thế đạt điểm cao -> so.",
+            "correctAnswer": 1,
+            "explanation": "Chỉ kết quả: ; therefore, ...",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u3-cl2-5",
-            "question": "You can submit your essay by email _______ you can hand it in directly.",
+            "question": "Should we prepare a poster, _______ should we make a short video?",
             "options": [
-              "but",
-              "stress",
+              "therefore",
               "or",
+              "but",
               "so"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Liên từ lựa chọn): Nộp qua email hoặc nộp trực tiếp -> or.",
+            "correctAnswer": 1,
+            "explanation": "Đưa ra hai lựa chọn dùng or.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -13601,67 +13601,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-comm-1",
-            "question": "Minh: 'What do you often do when you feel stressed with schoolwork?' - Lan: '________'",
+            "question": "Mi: 'I'm feeling overwhelmed with three projects this week.' - Ann: '_______'",
             "options": [
-              "I listen to music and go for a walk with my dog.",
-              "School is big.",
-              "I have many tests.",
-              "Yes, I feel tired."
+              "You shouldn't study at all.",
+              "Make a to-do list and finish the hardest one first.",
+              "Yes, I like tests.",
+              "I went to the cinema."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I listen to music and go for a walk with my dog.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Lời khuyên lập danh sách việc cần làm để giảm áp lực.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u3-comm-2",
-            "question": "Tom: 'Do you fancy making paper models with me this Sunday?' - Duy: '________'",
+            "question": "Minh: 'How can I stay focused while studying online?' - Hoa: '_______'",
             "options": [
-              "No, models are small.",
-              "I don't like Sunday.",
-              "That sounds great! I love doing crafts.",
-              "It is ten o'clock."
+              "Turn off chat notifications and take short breaks.",
+              "Open ten game tabs.",
+              "Stay up until 2 a.m.",
+              "Check messages every minute."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That sounds great! I love doing crafts.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Tắt thông báo trò chuyện và nghỉ giải lao ngắn.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u3-comm-3",
-            "question": "Mother: 'You shouldn't spend too much time surfing social media.' - Teen: '________'",
+            "question": "Lan: 'Which school club suits someone who likes acting?' - Phong: '_______'",
             "options": [
-              "I have a new phone.",
-              "Social media is fun.",
-              "No, I am not.",
-              "Yes, mom. I will balance my study and screen time."
+              "The drama club would be a great choice.",
+              "The gardening club.",
+              "The chess club.",
+              "The maths club."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, mom. I will balance my study and screen time.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Câu lạc bộ kịch: drama club.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u3-comm-4",
-            "question": "Teacher: 'How is life in the countryside different from city life?' - Student: '________'",
+            "question": "Tom: 'Why do teenagers like joining sports teams?' - Duy: '_______'",
             "options": [
-              "I like living.",
-              "Cities have lots of cars.",
-              "Villages have rice fields.",
-              "Life in the countryside is more peaceful and the air is fresher."
+              "They have no homework.",
+              "It helps them stay fit and build teamwork.",
+              "Because it's boring.",
+              "They hate exercising."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Life in the countryside is more peaceful and the air is fresher.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Lợi ích thể lực và làm việc nhóm.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u3-comm-5",
-            "question": "As soon as the school bell _______, students rushed cheerfully out of the gates.",
+            "question": "Teacher: 'What should you do if a classmate feels left out?' - Student: '_______'",
             "options": [
-              "rang",
-              "rings",
-              "was ringing",
-              "stress"
+              "Ignore them.",
+              "Invite them to join our group and listen kindly.",
+              "Post a joke online.",
+              "Laugh at them."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Hòa hợp thì quá khứ): Vế sau dùng \"rushed\" -> vế trước chia quá khứ đơn \"rang\".",
+            "correctAnswer": 1,
+            "explanation": "Mời bạn tham gia nhóm và lắng nghe.",
             "section": "4. Communication"
           }
         ]
@@ -13673,67 +13673,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-sk1-1",
-            "question": "The vast green fields in the countryside look very ________.",
+            "question": "Good time _______ helps teenagers finish homework early and still get enough sleep.",
             "options": [
-              "picturesque",
-              "polluted",
-              "busy",
-              "noisy"
+              "argument",
+              "pressure",
+              "bullying",
+              "management"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'picturesque' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Quản lý thời gian tốt: time management.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u3-sk1-2",
-            "question": "Lan checks her phone frequently to see the latest _______ from her friends.",
+            "question": "School counsellors give helpful _______ when students feel worried about exams.",
             "options": [
+              "homework",
+              "noise",
               "stress",
-              "notifications",
-              "medicines",
-              "tools"
+              "advice"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Công nghệ): Thông báo từ ứng dụng trên điện thoại -> notifications.",
+            "correctAnswer": 3,
+            "explanation": "Lời khuyên hữu ích: helpful advice.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u3-sk1-3",
-            "question": "The youth club _______ gave us very useful advice on time management.",
+            "question": "Spending time playing music or jogging helps teens _______ after hard study.",
             "options": [
-              "patient",
-              "victim",
-              "stress",
-              "coach"
+              "relax",
+              "worry",
+              "concentrate",
+              "argue"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Người hướng dẫn): Huấn luyện viên, cố vấn câu lạc bộ -> coach / counsellor.",
+            "correctAnswer": 2,
+            "explanation": "Thư giãn sau giờ học căng thẳng: relax.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u3-sk1-4",
-            "question": "Minh needs to _______ his assignments before 11 p.m. to get graded.",
+            "question": "Cyberbullying happens when someone sends hurtful _______ online.",
             "options": [
-              "stress",
-              "break",
-              "upload",
-              "destroy"
+              "messages",
+              "books",
+              "medals",
+              "snacks"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nộp bài trực tuyến): Tải bài tập lên hệ thống -> upload.",
+            "correctAnswer": 0,
+            "explanation": "Tin nhắn gây tổn thương trên mạng: hurtful messages.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u3-sk1-5",
-            "question": "Teenagers should learn how to _______ their time between study and relaxation.",
+            "question": "Parents should listen to their teens' opinions with _______ instead of getting angry.",
             "options": [
-              "stress",
-              "waste",
-              "lose",
-              "balance"
+              "anger",
+              "pressure",
+              "patience",
+              "noise"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Kỹ năng sống): Cân bằng thời gian học và nghỉ ngơi -> balance time.",
+            "correctAnswer": 2,
+            "explanation": "Lắng nghe với sự kiên nhẫn: patience.",
             "section": "5. Skills 1"
           }
         ]
@@ -13745,67 +13745,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-sk2-1",
-            "question": "Many teenagers prefer sending text messages ________ calling directly.",
+            "question": "She studied very hard, _______ she didn't get the highest mark.",
             "options": [
-              "from",
-              "than",
-              "to",
-              "with"
+              "but",
+              "therefore",
+              "so",
+              "for"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'to'.",
+            "correctAnswer": 0,
+            "explanation": "Hai ý trái ngược nối bằng dấu phẩy + but.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u3-sk2-2",
-            "question": "You can submit your essay by email _______ you can hand it in directly.",
+            "question": "Don't share your password with anyone, _______ someone could access your account.",
             "options": [
-              "stress",
+              "therefore",
               "or",
-              "but",
+              "and",
               "so"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ lựa chọn): Nộp qua email hoặc nộp trực tiếp -> or.",
+            "explanation": "Cảnh báo hệ quả nếu làm sai -> or.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u3-sk2-3",
-            "question": "While Phong _______ for the math test, his brother was listening to loud music.",
+            "question": "Our class finished the video early; _______, we had time to practise speaking.",
             "options": [
-              "was studying",
-              "stress",
-              "studies",
-              "studied"
+              "therefore",
+              "however",
+              "otherwise",
+              "but"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ tiếp diễn với While): Hai hành động song song trong quá khứ -> was studying.",
+            "explanation": "Chỉ kết quả sau dấu chấm phẩy: ; therefore, ...",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u3-sk2-4",
-            "question": "My parents want me to be a doctor, _______ I want to pursue graphic design.",
+            "question": "He loves basketball, _______ he practises shooting hoops every afternoon.",
             "options": [
-              "and",
-              "so",
               "but",
-              "stress"
+              "however",
+              "or",
+              "so"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Liên từ tương phản): Bố mẹ muốn thế này nhưng tôi thích thế khác -> but.",
+            "correctAnswer": 3,
+            "explanation": "Nguyên nhân -> kết quả dùng so.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u3-sk2-5",
-            "question": "Don’t post personal phone numbers online, _______ you may receive annoying spam calls.",
+            "question": "I wanted to join the art club; _______, its meeting clashed with my English class.",
             "options": [
-              "otherwise",
-              "because",
-              "although",
-              "stress"
+              "and",
+              "however",
+              "therefore",
+              "so"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Từ nối điều kiện): \"otherwise\" (nếu không thì) báo hiệu hệ quả tiêu cực.",
+            "correctAnswer": 1,
+            "explanation": "Tương phản sau dấu chấm phẩy: ; however, ...",
             "section": "6. Skills 2"
           }
         ]
@@ -13817,67 +13817,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u3-lb-1",
-            "question": "Many teenagers suffer from intense _______ when preparing for entrance exams.",
+            "question": "Select the compound sentence with two independent clauses.",
             "options": [
-              "craft",
-              "pressure",
-              "stress",
-              "hobby"
+              "Before dinner, we went for a walk.",
+              "I like reading novels, and my sister enjoys painting.",
+              "My sister paints lovely flowers.",
+              "I like reading novels and short stories."
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tâm lý học đường): Áp lực, căng thẳng thi cử -> stress.",
+            "correctAnswer": 1,
+            "explanation": "Câu ghép gồm hai mệnh đề độc lập nối bằng liên từ.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u3-lb-2",
-            "question": "Mai was browsing social media _______ her mother called her down for dinner.",
+            "question": "Teenagers need balanced nutrition and enough _______ to grow well.",
             "options": [
-              "when",
-              "while",
-              "although",
-              "stress"
+              "pressure",
+              "notifications",
+              "stress",
+              "sleep"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Sự phối hợp thì Quá khứ tiếp diễn và đơn): Hành động đang diễn ra thì hành động khác chen ngang -> when.",
+            "correctAnswer": 3,
+            "explanation": "Dinh dưỡng cân bằng và ngủ đủ giấc: enough sleep.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u3-lb-3",
-            "question": "Lan checks her phone frequently to see the latest _______ from her friends.",
+            "question": "Be polite in online discussions; _______, people won't want to work with you.",
             "options": [
-              "tools",
-              "notifications",
-              "medicines",
-              "stress"
+              "and",
+              "therefore",
+              "otherwise",
+              "so"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Công nghệ): Thông báo từ ứng dụng trên điện thoại -> notifications.",
+            "correctAnswer": 2,
+            "explanation": "Nếu không thì...: ; otherwise, ...",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u3-lb-4",
-            "question": "My parents want me to be a doctor, _______ I want to pursue graphic design.",
+            "question": "Talking to a trusted adult helps teens _______ with exam anxiety.",
             "options": [
-              "and",
-              "so",
-              "stress",
-              "but"
+              "cope",
+              "increase",
+              "fail",
+              "cause"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Liên từ tương phản): Bố mẹ muốn thế này nhưng tôi thích thế khác -> but.",
+            "correctAnswer": 0,
+            "explanation": "Đối phó/vượt qua lo âu thi cử: cope with.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u3-lb-5",
-            "question": "Winning the first prize in the English speaking contest gave her lots of _______.",
+            "question": "Joining a volunteer club makes school life more _______.",
             "options": [
-              "confidence",
-              "stress",
-              "hobby",
-              "sadness"
+              "meaningful",
+              "tiring",
+              "stressful",
+              "boring"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Phẩm chất): Sự tự tin vào bản thân -> confidence.",
+            "explanation": "Ý nghĩa hơn: meaningful.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -13898,67 +13898,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-gs-1",
-            "question": "The Rong house is an imposing _______ building of ethnic minorities in the Central Highlands.",
+            "question": "The Kinh make up the largest _______ among Viet Nam's 54 ethnic groups.",
             "options": [
-              "terraced",
-              "small",
-              "communal",
-              "private"
+              "majority",
+              "costume",
+              "gong",
+              "stilt"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Kiến trúc Tây Nguyên): Nhà rông là ngôi nhà sinh hoạt cộng đồng -> communal house.",
+            "correctAnswer": 0,
+            "explanation": "Dân tộc Kinh chiếm đa số: majority.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u4-gs-2",
-            "question": "Mu Cang Chai is famous worldwide for its breathtaking _______ rice fields.",
+            "question": "Many minority groups in the northern highlands build wooden _______.",
             "options": [
-              "terraced",
-              "communal",
-              "flat",
-              "straight"
+              "skyscrapers",
+              "apartments",
+              "hotels",
+              "stilt houses"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nông nghiệp vùng cao): Ruộng bậc thang Mù Cang Chải -> terraced fields.",
+            "correctAnswer": 3,
+            "explanation": "Nhà sàn bằng gỗ: stilt houses.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u4-gs-3",
-            "question": "Ethnic women skillfully _______ colourful brocade fabrics on wooden looms.",
+            "question": "Hmong women are skilled at weaving colourful _______ on traditional looms.",
             "options": [
-              "buy",
-              "cut",
-              "communal",
-              "weave"
+              "terraces",
+              "sticky rice",
+              "bamboo",
+              "brocade"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nghề thủ công): Dệt vải thổ cẩm -> weave brocade.",
+            "explanation": "Dệt thổ cẩm nhiều màu sắc: brocade.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u4-gs-4",
-            "question": "There are 54 distinct ethnic _______ coexisting peacefully across Viet Nam.",
+            "question": "Tourists love admiring golden _______ in Mu Cang Chai and Sa Pa.",
             "options": [
-              "cities",
-              "groups",
-              "tools",
-              "communal"
+              "skyscrapers",
+              "highways",
+              "terraced fields",
+              "sandy beaches"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nhân khẩu): 54 nhóm dân tộc anh em -> ethnic groups.",
+            "correctAnswer": 2,
+            "explanation": "Ruộng bậc thang là terraced fields.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u4-gs-5",
-            "question": "Ethnic minority people often wear elaborate traditional _______ on festival days.",
+            "question": "Every village in the Central Highlands has a tall _______ house as its heart.",
             "options": [
-              "shoes",
-              "hats",
-              "costumes",
-              "communal"
+              "floating",
+              "communal",
+              "industrial",
+              "modern"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Trang phục): Trang phục truyền thống -> traditional costumes.",
+            "correctAnswer": 1,
+            "explanation": "Nhà rông cộng đồng: communal house.",
             "section": "1. Getting Started"
           }
         ]
@@ -14042,67 +14042,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-cl2-1",
-            "question": "_______ ethnic groups are there in Viet Nam? - 54 ethnic groups.",
+            "question": "_______ ethnic groups live in the northern mountainous region of Viet Nam?",
             "options": [
-              "How long",
+              "How often",
+              "How many",
               "How much",
-              "communal",
-              "How many"
+              "How long"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng đếm được): \"ethnic groups\" là danh từ số nhiều đếm được -> How many.",
+            "correctAnswer": 1,
+            "explanation": "ethnic groups đếm được số nhiều -> dùng How many.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u4-cl2-2",
-            "question": "_______ does the Khmer people’s Ok Om Bok festival take place? - In October or November.",
+            "question": "_______ do the Bahnar people hold their Gong Festival? - Usually in March.",
             "options": [
+              "How much",
               "When",
-              "communal",
-              "Why",
+              "Who",
               "Where"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Từ để hỏi thời gian): Trả lời vào tháng 10 hoặc 11 -> When.",
+            "correctAnswer": 1,
+            "explanation": "Câu trả lời là thời gian (in March) -> dùng When.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u4-cl2-3",
-            "question": "Do the Tay people live in stilt houses? - _______, they do.",
+            "question": "_______ the Ede live in long houses made of wood and bamboo?",
             "options": [
-              "No",
-              "Yes",
-              "Not",
-              "communal"
+              "Does",
+              "Is",
+              "Are",
+              "Do"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Trả lời Yes/No question): Khẳng định với \"they do\" -> Yes, they do.",
+            "correctAnswer": 3,
+            "explanation": "Động từ thường live với chủ ngữ số nhiều the Ede -> Do.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u4-cl2-4",
-            "question": "_______ ethnic group has the largest population in Viet Nam? - The Kinh people.",
+            "question": "There isn't _______ information about that small tribe in this guidebook.",
             "options": [
-              "Whose",
-              "Whom",
-              "communal",
-              "Which"
+              "a few",
+              "many",
+              "several",
+              "much"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Từ để hỏi lựa chọn): Nhóm dân tộc nào -> Which.",
+            "explanation": "information không đếm được -> dùng much.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u4-cl2-5",
-            "question": "How _______ sticky rice did your mother prepare for the village banquet?",
+            "question": "We saw _______ colourful costumes at the ethnic cultural museum.",
             "options": [
-              "communal",
-              "any",
               "much",
+              "an",
+              "a little",
               "many"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Hỏi số lượng không đếm được): \"sticky rice\" là danh từ không đếm được -> How much.",
+            "correctAnswer": 3,
+            "explanation": "costumes đếm được số nhiều -> many.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -14114,15 +14114,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-comm-1",
-            "question": "Tourist: 'What is the communal Rong house used for in the Central Highlands?' - Guide: '________'",
+            "question": "Lan: 'Where do most Khmer people in Viet Nam live?' - Nam: '_______'",
             "options": [
-              "It has a tall roof.",
-              "People cook meals there.",
-              "It is used for village meetings, festivals, and celebrations.",
-              "It is a private bedroom."
+              "They grow sticky rice.",
+              "They wear colourful scarves.",
+              "In December.",
+              "Mainly in the Mekong Delta provinces."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It is used for village meetings, festivals, and celebrations.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Hỏi nơi sinh sống -> trả lời vùng Đồng bằng sông Cửu Long.",
             "section": "4. Communication"
           },
           {
@@ -14140,41 +14140,41 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g8-u4-comm-3",
-            "question": "Tom: 'Do you prefer learning online or studying in a real classroom?' - Duy: '________'",
+            "question": "Visitor: 'What is the communal house used for?' - Guide: '_______'",
             "options": [
-              "I prefer studying in a real classroom because I can meet teachers and friends.",
-              "I study at home.",
-              "Online has computers.",
-              "Both are bad."
+              "It has a tall roof.",
+              "Fifty-four groups.",
+              "Made of bamboo.",
+              "For village meetings, festivals, and welcoming guests."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I prefer studying in a real classroom because I can meet teachers and friends.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Giải thích công dụng của nhà rông.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u4-comm-4",
-            "question": "Guide: 'How many recognized ethnic groups are there in Viet Nam?' - Visitor: '________'",
+            "question": "Tom: 'How do local women dye their cloth indigo?' - Mai: '_______'",
             "options": [
-              "They speak English.",
-              "There are fifty-four recognized ethnic groups.",
-              "There are ten groups.",
-              "Viet Nam has 63 provinces."
+              "Using natural leaves from forest plants.",
+              "With silver necklaces.",
+              "On terraced fields.",
+              "Yes, they do."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'There are fifty-four recognized ethnic groups.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Giải thích cách nhuộm chàm bằng lá cây rừng.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u4-comm-5",
-            "question": "Whose traditional scarf is this? - It belongs to _______ girl over there.",
+            "question": "Phong: 'Have you ever tasted five-colour sticky rice?' - Hoa: '_______'",
             "options": [
-              "these",
-              "those",
-              "that",
-              "communal"
+              "Yes, it looks pretty and tastes delicious!",
+              "They live in Ha Giang.",
+              "It's a stilt house.",
+              "In the museum."
             ],
-            "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Đại từ chỉ định số ít ở xa): \"girl\" là danh từ số ít -> that girl.",
+            "correctAnswer": 0,
+            "explanation": "Trả lời trải nghiệm thưởng thức xôi ngũ sắc.",
             "section": "4. Communication"
           }
         ]
@@ -14186,67 +14186,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-sk1-1",
-            "question": "There are 54 distinct ethnic _______ coexisting peacefully across Viet Nam.",
+            "question": "Five-colour sticky rice gets its shades from natural _______ leaves and roots.",
             "options": [
-              "communal",
-              "cities",
-              "tools",
-              "groups"
+              "paper",
+              "forest",
+              "plastic",
+              "metal"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhân khẩu): 54 nhóm dân tộc anh em -> ethnic groups.",
+            "correctAnswer": 1,
+            "explanation": "Màu sắc tự nhiên từ lá cây rừng.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u4-sk1-2",
-            "question": "Ethnic minority people often wear elaborate traditional _______ on festival days.",
+            "question": "Traditional open-air _______ allow ethnic villagers to trade goods and meet friends.",
             "options": [
-              "costumes",
-              "shoes",
-              "communal",
-              "hats"
+              "markets",
+              "hospitals",
+              "stations",
+              "libraries"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Trang phục): Trang phục truyền thống -> traditional costumes.",
+            "explanation": "Chợ phiên ngoài trời: open-air markets.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u4-sk1-3",
-            "question": "Gong culture in the Central Highlands was recognized by UNESCO as a cultural _______.",
+            "question": "Gongs are sacred musical _______ played during major Central Highlands ceremonies.",
             "options": [
-              "communal",
-              "problem",
-              "heritage",
-              "stadium"
+              "dishes",
+              "ornaments",
+              "instruments",
+              "houses"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Di sản văn hóa): Không gian văn hóa Cồng chiêng là di sản thế giới -> cultural heritage.",
+            "explanation": "Cồng chiêng là nhạc cụ thiêng liêng: musical instruments.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u4-sk1-4",
-            "question": "Stilt houses are constructed on tall wooden posts to protect inhabitants from wild _______.",
+            "question": "The staircase of a traditional stilt house always has an _______ number of steps.",
             "options": [
-              "communal",
-              "cars",
-              "animals",
-              "planes"
+              "empty",
+              "easy",
+              "odd",
+              "open"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhà sàn): Tránh thú rừng hoang dã -> wild animals.",
+            "explanation": "Cầu thang nhà sàn thường có số bậc lẻ (odd number).",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u4-sk1-5",
-            "question": "The open-air market in Sapa is not only for trading goods but also for _______.",
+            "question": "Ethnic _______ in Viet Nam enriches our national culture and heritage.",
             "options": [
-              "fighting",
-              "socializing",
-              "sleeping",
-              "communal"
+              "pressure",
+              "pollution",
+              "diversity",
+              "traffic"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Chợ phiên vùng cao): Giao lưu, kết bạn, chuyện trò -> socializing.",
+            "correctAnswer": 2,
+            "explanation": "Sự đa dạng văn hóa các dân tộc: ethnic diversity.",
             "section": "5. Skills 1"
           }
         ]
@@ -14258,67 +14258,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-sk2-1",
-            "question": "_______ ethnic group has the largest population in Viet Nam? - The Kinh people.",
+            "question": "_______ built that beautiful communal house in the village?",
             "options": [
-              "Which",
-              "Whose",
-              "communal",
-              "Whom"
+              "Where",
+              "Whom",
+              "When",
+              "Who"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Từ để hỏi lựa chọn): Nhóm dân tộc nào -> Which.",
+            "correctAnswer": 3,
+            "explanation": "Hỏi chủ ngữ là người thực hiện -> Who.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u4-sk2-2",
-            "question": "How _______ sticky rice did your mother prepare for the village banquet?",
+            "question": "How _______ water do terraced rice fields need during the growing season?",
             "options": [
-              "many",
-              "communal",
+              "a few",
+              "few",
               "much",
-              "any"
+              "many"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Hỏi số lượng không đếm được): \"sticky rice\" là danh từ không đếm được -> How much.",
+            "explanation": "water không đếm được -> How much.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u4-sk2-3",
-            "question": "Can you tell me _______ the Thai people celebrate their Water Festival?",
+            "question": "There are _______ visitors admiring the Hmong dances at the festival.",
             "options": [
-              "what",
-              "communal",
-              "who",
-              "how"
+              "any",
+              "a little",
+              "a lot of",
+              "much"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Từ để hỏi cách thức): Cách thức họ ăn mừng lễ hội nước như thế nào -> how.",
+            "correctAnswer": 2,
+            "explanation": "visitors số nhiều, câu khẳng định -> a lot of.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u4-sk2-4",
-            "question": "There are _______ books about ethnic folklore in our library.",
+            "question": "_______ is the Museum of Ethnology located? - On Nguyen Van Huyen Street.",
             "options": [
-              "communal",
-              "many",
-              "little",
-              "much"
+              "When",
+              "Why",
+              "Where",
+              "How"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Lượng từ): \"books\" là danh từ đếm được số nhiều -> dùng many.",
+            "correctAnswer": 2,
+            "explanation": "Hỏi địa điểm -> Where.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u4-sk2-5",
-            "question": "Did the Hmong people _______ these colourful costumes by hand?",
+            "question": "Could you tell me _______ the Thai celebrate their Xoe dance?",
             "options": [
-              "made",
-              "communal",
-              "make",
-              "making"
+              "why",
+              "how much",
+              "what colour",
+              "how many"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ đơn - Câu hỏi): Đã mượn trợ động từ Did -> động từ nguyên thể make.",
+            "correctAnswer": 0,
+            "explanation": "Hỏi lý do -> why.",
             "section": "6. Skills 2"
           }
         ]
@@ -14330,67 +14330,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u4-lb-1",
-            "question": "The Rong house is an imposing _______ building of ethnic minorities in the Central Highlands.",
+            "question": "The Kinh and ethnic _______ live together peacefully across Viet Nam.",
             "options": [
-              "terraced",
-              "small",
-              "private",
-              "communal"
+              "terraces",
+              "stilt houses",
+              "instruments",
+              "minorities"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Kiến trúc Tây Nguyên): Nhà rông là ngôi nhà sinh hoạt cộng đồng -> communal house.",
+            "explanation": "Các dân tộc thiểu số: ethnic minorities.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u4-lb-2",
-            "question": "Do the Tay people live in stilt houses? - _______, they do.",
+            "question": "_______ festival do the Khmer celebrate in autumn to thank the Moon?",
             "options": [
-              "Not",
-              "No",
-              "communal",
-              "Yes"
+              "Where",
+              "Which",
+              "Who",
+              "How much"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Trả lời Yes/No question): Khẳng định với \"they do\" -> Yes, they do.",
+            "correctAnswer": 1,
+            "explanation": "Hỏi tên lễ hội cụ thể trong lựa chọn -> Which festival.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u4-lb-3",
-            "question": "Ethnic minority people often wear elaborate traditional _______ on festival days.",
+            "question": "She bought _______ lovely brocade bag as a souvenir from Sa Pa.",
             "options": [
-              "shoes",
-              "hats",
-              "costumes",
-              "communal"
+              "a",
+              "an",
+              "many",
+              "much"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Trang phục): Trang phục truyền thống -> traditional costumes.",
+            "correctAnswer": 0,
+            "explanation": "bag đếm được số ít bắt đầu bằng phụ âm -> a.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u4-lb-4",
-            "question": "There are _______ books about ethnic folklore in our library.",
+            "question": "Only _______ tourists know the secret path to that waterfall.",
             "options": [
-              "little",
-              "many",
-              "much",
-              "communal"
+              "any",
+              "a few",
+              "a little",
+              "much"
             ],
             "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Lượng từ): \"books\" là danh từ đếm được số nhiều -> dùng many.",
+            "explanation": "tourists đếm được số nhiều -> a few.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u4-lb-5",
-            "question": "Traditional musical instruments made from bamboo produce enchanting _______ sounds.",
+            "question": "Preserving folk songs and dances keeps ethnic _______ alive for future generations.",
             "options": [
-              "musical",
-              "communal",
-              "terrible",
-              "noisy"
+              "highways",
+              "buildings",
+              "supermarkets",
+              "traditions"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nhạc cụ): Âm hưởng âm nhạc mê hoặc -> musical sounds.",
+            "correctAnswer": 3,
+            "explanation": "Giữ gìn truyền thống dân tộc: ethnic traditions.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -14411,67 +14411,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-gs-1",
-            "question": "In Viet Nam, it is a deep-rooted tradition to worship _______ on death anniversaries.",
+            "question": "In Viet Nam, offering incense at the family altar shows respect to _______.",
             "options": [
-              "ancestors",
-              "customers",
-              "manners",
-              "strangers"
+              "neighbours",
+              "tourists",
+              "classmates",
+              "ancestors"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tín ngưỡng truyền thống): Thờ cúng tổ tiên -> worship ancestors.",
+            "correctAnswer": 3,
+            "explanation": "Thờ cúng tổ tiên: show respect to ancestors.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u5-gs-2",
-            "question": "Good table _______ include not speaking with food in your mouth.",
+            "question": "Using two hands when giving or receiving something from elders is good _______.",
             "options": [
-              "ancestors",
-              "cloths",
+              "equipment",
               "manners",
-              "games"
+              "decoration",
+              "ornament"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Phép lịch sự): Quy tắc ứng xử lịch sự trên bàn ăn -> table manners.",
+            "correctAnswer": 1,
+            "explanation": "Phép lịch sự khi đưa nhận đồ: good manners.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u5-gs-3",
-            "question": "Parents always hope to pass _______ their best family traditions to their offspring.",
+            "question": "My family has a _______ of eating dinner together every Sunday evening.",
             "options": [
-              "up",
-              "off",
-              "ancestors",
-              "down"
+              "contest",
+              "ceremony",
+              "festival",
+              "tradition"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cụm động từ): Truyền lại cho thế hệ sau -> pass down.",
+            "explanation": "Truyền thống gia đình: family tradition.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u5-gs-4",
-            "question": "People organize a longevity celebration for elderly grandparents who reach 70 or 80 years of _______.",
+            "question": "During Tet, people hang red paper _______ on kumquat trees for good luck.",
             "options": [
-              "ancestors",
-              "age",
-              "weight",
-              "height"
+              "chopsticks",
+              "ornaments",
+              "bicycles",
+              "textbooks"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Lễ mừng thọ): Đạt 70-80 tuổi -> years of age.",
+            "explanation": "Đồ trang trí treo cây quất: ornaments.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u5-gs-5",
-            "question": "In Western culture, using a knife and fork as dining _______ is standard.",
+            "question": "Every spring, villagers hold a _______ festival to pray for a good harvest.",
             "options": [
-              "clothes",
-              "books",
-              "cutlery",
-              "ancestors"
+              "village",
+              "noisy",
+              "traffic",
+              "virtual"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Dụng cụ ăn uống): Dao, dĩa, muỗng thìa -> cutlery.",
+            "correctAnswer": 0,
+            "explanation": "Lễ hội làng đầu xuân: village festival.",
             "section": "1. Getting Started"
           }
         ]
@@ -14483,67 +14483,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? c<u>u</u>stom, c<u>u</u>lture, st<u>u</u>dy, tr<u>a</u>dition",
+            "question": "Which word has the sound /n/: la[n]tern, stri[ng], si[ng], you[ng]?",
             "options": [
-              "tradition",
-              "custom",
-              "culture",
-              "study"
+              "la[n]tern",
+              "stri[ng]",
+              "you[ng]",
+              "si[ng]"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tradition' theo quy tắc phát âm SGK.",
+            "explanation": "lantern có âm /n/, các từ còn lại có âm /ŋ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u5-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? <u>wh</u>o, <u>wh</u>ere, <u>wh</u>at, <u>wh</u>en",
+            "question": "Which word has the sound /ŋ/: tra[d]ition, [n]ew, offeri[ng], [n]ation?",
             "options": [
-              "what",
-              "when",
-              "where",
-              "who"
+              "tra[d]ition",
+              "[n]ew",
+              "offeri[ng]",
+              "[n]ation"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'who' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "offering kết thúc bằng âm /ŋ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u5-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>e</u>stival, eth'n<u>i</u>c, c<u>e</u>remony, l<u>i</u>festyle",
+            "question": "Which word has the sound /n/: lo[ng], so[ng], thu[n]der, stro[ng]?",
             "options": [
-              "lifestyle",
-              "festival",
-              "ceremony",
-              "ethnic"
+              "so[ng]",
+              "stro[ng]",
+              "lo[ng]",
+              "thu[n]der"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'lifestyle' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "thunder có âm /n/, các từ kia có /ŋ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u5-cl1-4",
-            "question": "Which word has a different stress pattern? 'ethnic, 'custom, tra'dition, 'minor",
+            "question": "We must _______ our shoes outside before stepping into the pagoda hall.",
             "options": [
-              "ethnic",
-              "minor",
-              "tradition",
-              "custom"
+              "pass down",
+              "put on",
+              "take off",
+              "look after"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tradition' theo quy tắc phát âm SGK.",
+            "explanation": "Cởi giày trước khi vào chùa: take off.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u5-cl1-5",
-            "question": "Which word has a different stress pattern? 'costume, 'terrace, 'monument, com'munal",
+            "question": "The craft of making conical hats has been _______ down for centuries.",
             "options": [
-              "costume",
-              "monument",
-              "terrace",
-              "communal"
+              "broken",
+              "kept",
+              "passed",
+              "taken"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'communal' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Truyền lại qua nhiều thế kỷ: passed down.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -14555,67 +14555,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-cl2-1",
-            "question": "You _______ take off your shoes before entering the temple; it is obligatory.",
+            "question": "In Viet Nam, people celebrate the Mid-Autumn Festival on _______ 15th of the eighth lunar month.",
             "options": [
-              "have to",
-              "might",
-              "shouldn't",
-              "ancestors"
+              "an",
+              "the",
+              "a",
+              "Ø (no article)"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bắt buộc): \"obligatory\" (bắt buộc) -> dùng have to.",
+            "correctAnswer": 1,
+            "explanation": "Số thứ tự (15th) luôn đi với the.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u5-cl2-2",
-            "question": "You _______ use toothpicks without covering your mouth with your hand.",
+            "question": "My foreign friend wants to learn about _______ Tet customs in Ha Noi.",
             "options": [
-              "shouldn't",
-              "should",
-              "ancestors",
-              "have to"
+              "Ø (no article)",
+              "the",
+              "an",
+              "a"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Lời khuyên lịch sự): Không nên xỉa răng mà không che miệng -> shouldn't.",
+            "explanation": "Trước danh từ số nhiều nói chung (Tet customs) không dùng mạo từ.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u5-cl2-3",
-            "question": "In the UK, drivers _______ drive on the left side of the road by law.",
+            "question": "It is _______ old custom in our town to release lanterns on the river.",
             "options": [
-              "ancestors",
-              "may",
-              "must",
-              "should"
+              "Ø (no article)",
+              "a",
+              "the",
+              "an"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Luật pháp bắt buộc): Theo luật pháp -> must.",
+            "correctAnswer": 3,
+            "explanation": "old bắt đầu bằng nguyên âm, nhắc lần đầu số ít -> an.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u5-cl2-4",
-            "question": "You _______ wear a formal suit to the party, but casual clothes are also accepted.",
+            "question": "She goes to _______ pagoda on the first day of every lunar month.",
             "options": [
-              "mustn't",
-              "ancestors",
-              "don't have to",
-              "should"
+              "an",
+              "Ø (no article)",
+              "a",
+              "the"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Không bắt buộc): Không bắt buộc phải mặc vest -> don't have to.",
+            "correctAnswer": 3,
+            "explanation": "Nơi quen thuộc xác định hoặc theo tập quán: go to the pagoda.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u5-cl2-5",
-            "question": "Children _______ invite adults to eat before picking up their chopsticks.",
+            "question": "Parents remind children not to skip _______ breakfast before school.",
             "options": [
-              "cannot",
-              "should",
-              "mustn't",
-              "ancestors"
+              "an",
+              "Ø (no article)",
+              "the",
+              "a"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Nghi thức giao tiếp tốt): Lời khuyên nên mời người lớn ăn cơm -> should.",
+            "explanation": "Trước tên các bữa ăn nói chung không dùng mạo từ.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -14627,67 +14627,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-comm-1",
-            "question": "Tourist: 'What is the communal Rong house used for in the Central Highlands?' - Guide: '________'",
+            "question": "Guest: 'Should I bring a present to a Vietnamese housewarming party?' - Host: '_______'",
             "options": [
-              "It has a tall roof.",
-              "It is a private bedroom.",
-              "It is used for village meetings, festivals, and celebrations.",
-              "People cook meals there."
+              "You mustn't come inside.",
+              "A small fruit basket or flowers would be lovely.",
+              "It's in October.",
+              "Take off your hat."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It is used for village meetings, festivals, and celebrations.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Gợi ý quà tặng phù hợp khi dự tân gia.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u5-comm-2",
-            "question": "Lan: 'Is it a Vietnamese custom to take off shoes before entering a house?' - Mai: '________'",
+            "question": "Mark: 'What are important table manners in Viet Nam?' - Lan: '_______'",
             "options": [
-              "No, we wear shoes everywhere.",
-              "I don't know.",
-              "Shoes are dirty.",
-              "Yes, it helps keep the house clean."
+              "Leave half the rice.",
+              "Talk loudly with food.",
+              "Stick chopsticks upright.",
+              "Wait for the oldest person to start eating first."
             ],
             "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, it helps keep the house clean.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Phép lịch sự bàn ăn: mời người lớn tuổi ăn trước.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u5-comm-3",
-            "question": "Tom: 'Do you prefer learning online or studying in a real classroom?' - Duy: '________'",
+            "question": "Hoa: 'Why do people visit their ancestors' graves before Tet?' - Minh: '_______'",
             "options": [
-              "I study at home.",
-              "Online has computers.",
-              "Both are bad.",
-              "I prefer studying in a real classroom because I can meet teachers and friends."
+              "To play games.",
+              "To buy new lanterns.",
+              "To clean the graves and invite ancestors home for Tet.",
+              "Because it's rainy."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I prefer studying in a real classroom because I can meet teachers and friends.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Giải thích ý nghĩa tảo mộ trước Tết.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u5-comm-4",
-            "question": "Guide: 'How many recognized ethnic groups are there in Viet Nam?' - Visitor: '________'",
+            "question": "Tom: 'I didn't know we should take off shoes here!' - Guide: '_______'",
             "options": [
-              "There are fifty-four recognized ethnic groups.",
-              "There are ten groups.",
-              "Viet Nam has 63 provinces.",
-              "They speak English."
+              "Yes, I agree.",
+              "You must buy new ones.",
+              "It's very expensive.",
+              "No problem! You can leave them on the rack."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'There are fifty-four recognized ethnic groups.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Trả lời nhẹ nhàng khi khách lỡ quên quy tắc.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u5-comm-5",
-            "question": "Does Nam _______ to wear uniform on Saturdays? - No, he doesn’t.",
+            "question": "Mai: 'Do you still keep your family's Sunday meal tradition?' - Nam: '_______'",
             "options": [
-              "ancestors",
-              "have",
-              "must",
-              "has"
+              "No, I wasn't.",
+              "I went yesterday.",
+              "Yes, we always gather to cook and chat together.",
+              "There are five chairs."
             ],
-            "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Câu hỏi với have to): Đã mượn Does -> have to.",
+            "correctAnswer": 2,
+            "explanation": "Xác nhận duy trì truyền thống bữa cơm gia đình.",
             "section": "4. Communication"
           }
         ]
@@ -14699,67 +14699,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-sk1-1",
-            "question": "People organize a longevity celebration for elderly grandparents who reach 70 or 80 years of _______.",
+            "question": "During the Boat Race Festival, teams _______ fiercely along the river to win.",
             "options": [
-              "height",
-              "ancestors",
-              "weight",
-              "age"
+              "weave",
+              "kneel",
+              "row",
+              "worship"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Lễ mừng thọ): Đạt 70-80 tuổi -> years of age.",
+            "correctAnswer": 2,
+            "explanation": "Chèo thuyền đua trên sông: row.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u5-sk1-2",
-            "question": "In Western culture, using a knife and fork as dining _______ is standard.",
+            "question": "The Ok Om Bok Festival expresses gratitude to the Moon _______ for good crops.",
             "options": [
-              "books",
-              "clothes",
-              "cutlery",
-              "ancestors"
+              "Contest",
+              "Custom",
+              "Deity",
+              "Lantern"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Dụng cụ ăn uống): Dao, dĩa, muỗng thìa -> cutlery.",
+            "explanation": "Cảm tạ Thần Mặt Trăng: Moon Deity.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u5-sk1-3",
-            "question": "Customs and traditions differ significantly from one _______ to another.",
+            "question": "Before a wedding, the groom's family brings gifts to the bride's house for the _______.",
             "options": [
-              "spoon",
-              "culture",
-              "ancestors",
-              "pencil"
+              "lion dance",
+              "boat race",
+              "engagement ceremony",
+              "harvest festival"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Văn hóa): Khác nhau giữa các nền văn hoá -> culture.",
+            "correctAnswer": 2,
+            "explanation": "Lễ ăn hỏi/đính hôn: engagement ceremony.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u5-sk1-4",
-            "question": "It is considered impolite to point your chopsticks directly _______ someone at the dining table.",
+            "question": "Young people should keep good traditions _______ rather than forgetting them.",
             "options": [
-              "at",
-              "ancestors",
-              "on",
-              "to"
+              "alive",
+              "asleep",
+              "silent",
+              "broken"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Phong tục ăn uống): Chỉ đầu đũa vào ai đó -> point at someone.",
+            "explanation": "Giữ cho truyền thống sống mãi: keep traditions alive.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u5-sk1-5",
-            "question": "Taking off your shoes before entering a Vietnamese home shows _______ to the host.",
+            "question": "Every village festival ends with folk games like tug of war and _______ dancing.",
             "options": [
-              "respect",
-              "laziness",
-              "ancestors",
-              "anger"
+              "car",
+              "bamboo",
+              "screen",
+              "keyboard"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Phẩm chất): Thể hiện sự tôn trọng gia chủ -> show respect.",
+            "correctAnswer": 1,
+            "explanation": "Nhảy sạp: bamboo dancing.",
             "section": "5. Skills 1"
           }
         ]
@@ -14771,67 +14771,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-sk2-1",
-            "question": "You _______ wear a formal suit to the party, but casual clothes are also accepted.",
+            "question": "_______ Sun rises early over the village temple.",
             "options": [
-              "don't have to",
-              "ancestors",
-              "mustn't",
-              "should"
+              "An",
+              "The",
+              "A",
+              "Ø (no article)"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Không bắt buộc): Không bắt buộc phải mặc vest -> don't have to.",
+            "correctAnswer": 1,
+            "explanation": "Vật thể duy nhất (The Sun) dùng the.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u5-sk2-2",
-            "question": "Children _______ invite adults to eat before picking up their chopsticks.",
+            "question": "He gave his grandmother _______ bunch of fresh chrysanthemums.",
             "options": [
-              "should",
-              "cannot",
-              "ancestors",
-              "mustn't"
+              "Ø (no article)",
+              "the",
+              "an",
+              "a"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Nghi thức giao tiếp tốt): Lời khuyên nên mời người lớn ăn cơm -> should.",
+            "correctAnswer": 3,
+            "explanation": "a bunch of: một bó hoa.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u5-sk2-3",
-            "question": "Visitors _______ litter or touch the historical statues inside the pagoda.",
+            "question": "We had _______ unforgettable trip to the Lim Festival last spring.",
             "options": [
-              "ancestors",
-              "don't have to",
-              "should",
-              "mustn't"
+              "Ø (no article)",
+              "a",
+              "the",
+              "an"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Điều cấm kỵ): Nghiêm cấm sờ vào tượng phật -> mustn't.",
+            "explanation": "unforgettable bắt đầu bằng âm nguyên âm /ʌ/ -> an.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u5-sk2-4",
-            "question": "Do we _______ to bring a gift when invited to a housewarming party?",
+            "question": "Many families cook _______ sticky rice cakes two days before New Year's Eve.",
             "options": [
-              "must",
-              "ancestors",
-              "have",
-              "should"
+              "an",
+              "the",
+              "a",
+              "Ø (no article)"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cấu trúc câu hỏi): \"Do we have to + V?\"",
+            "correctAnswer": 3,
+            "explanation": "Danh từ số nhiều nói chung -> không dùng mạo từ.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u5-sk2-5",
-            "question": "She _______ not buy expensive presents; a small box of chocolates is enough.",
+            "question": "_______ lion dance is one of the most exciting performances at Mid-Autumn.",
             "options": [
-              "have",
-              "ancestors",
-              "need",
-              "must"
+              "The",
+              "A",
+              "Ø (no article)",
+              "An"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Need not): Không cần thiết phải mua quà đắt tiền -> need not buy.",
+            "correctAnswer": 0,
+            "explanation": "Múa lân xác định với so sánh nhất phía sau -> The.",
             "section": "6. Skills 2"
           }
         ]
@@ -14843,67 +14843,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u5-lb-1",
-            "question": "In Viet Nam, it is a deep-rooted tradition to worship _______ on death anniversaries.",
+            "question": "Remember to _______ politely before entering your grandparents' room.",
             "options": [
-              "ancestors",
-              "manners",
-              "customers",
-              "strangers"
+              "shout",
+              "break",
+              "throw",
+              "knock"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tín ngưỡng truyền thống): Thờ cúng tổ tiên -> worship ancestors.",
+            "correctAnswer": 3,
+            "explanation": "Gõ cửa lễ phép trước khi vào phòng: knock.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u5-lb-2",
-            "question": "In the UK, drivers _______ drive on the left side of the road by law.",
+            "question": "At _______ Christmas, British families often decorate a pine tree.",
             "options": [
-              "ancestors",
-              "may",
-              "must",
-              "should"
+              "an",
+              "the",
+              "Ø (no article)",
+              "a"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Luật pháp bắt buộc): Theo luật pháp -> must.",
+            "explanation": "Trước tên ngày lễ lớn như Christmas không dùng mạo từ.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u5-lb-3",
-            "question": "In Western culture, using a knife and fork as dining _______ is standard.",
+            "question": "Respecting teachers is a fine _______ of Vietnamese students.",
             "options": [
-              "ancestors",
-              "cutlery",
-              "books",
-              "clothes"
+              "tradition",
+              "equipment",
+              "ornament",
+              "pressure"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Dụng cụ ăn uống): Dao, dĩa, muỗng thìa -> cutlery.",
+            "correctAnswer": 0,
+            "explanation": "Truyền thống tôn sư trọng đạo: fine tradition.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u5-lb-4",
-            "question": "Do we _______ to bring a gift when invited to a housewarming party?",
+            "question": "She received _______ lucky red envelope from her uncle.",
             "options": [
-              "ancestors",
-              "have",
-              "must",
-              "should"
+              "an",
+              "Ø (no article)",
+              "the",
+              "a"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc câu hỏi): \"Do we have to + V?\"",
+            "correctAnswer": 3,
+            "explanation": "lucky bắt đầu bằng âm /l/ -> a.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u5-lb-5",
-            "question": "The family gathered around the warm tray to celebrate the mid-autumn reunion _______.",
+            "question": "We shouldn't _______ the rule of keeping quiet inside the temple.",
             "options": [
-              "ancestors",
-              "lesson",
-              "game",
-              "dinner"
+              "keep",
+              "break",
+              "respect",
+              "follow"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Bữa cơm gia đình): Bữa cơm sum họp gia đình -> reunion dinner.",
+            "correctAnswer": 1,
+            "explanation": "Phá vỡ quy tắc: break the rule.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -14924,67 +14924,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-gs-1",
-            "question": "Mongolian herdsmen lead a _______ lifestyle, moving with their cattle across vast steppes.",
+            "question": "In Mongolia, nomadic families live in circular tents called _______.",
             "options": [
-              "sedentary",
-              "healthy",
-              "nomadic",
-              "modern"
+              "flats",
+              "stilt houses",
+              "gers",
+              "villas"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Lối sống): Lối sống du mục nay đây mai đó -> nomadic lifestyle.",
+            "explanation": "Lều tròn của dân du mục Mông Cổ là ger (hoặc yurt).",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u6-gs-2",
-            "question": "Spending too many hours in front of screens leads to a _______ lifestyle with lack of exercise.",
+            "question": "Online learning allows students in remote villages to _______ lessons from home.",
             "options": [
-              "sedentary",
-              "nomadic",
-              "modern",
-              "healthy"
+              "herd",
+              "weave",
+              "harvest",
+              "attend"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Lối sống): Lối sống ít vận động -> sedentary lifestyle.",
+            "correctAnswer": 3,
+            "explanation": "Tham dự bài học trực tuyến: attend lessons.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u6-gs-3",
-            "question": "Street _______ in Ha Noi sell a delicious variety of traditional snacks and drinks.",
+            "question": "People in Alaska often use _______ pulled by huskies across snowy trails.",
             "options": [
-              "nomadic",
-              "banks",
-              "offices",
-              "vendors"
+              "ferries",
+              "motorbikes",
+              "bicycles",
+              "dog sleds"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Người bán hàng rong): Người bán hàng rong trên phố -> street vendors.",
+            "explanation": "Xe trượt tuyết chó kéo: dog sleds.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u6-gs-4",
-            "question": "Many people choose an _______ weekend, turning off smartphones to enjoy nature.",
+            "question": "Italy is world-famous for its tasty _______ such as pizza and pasta.",
             "options": [
-              "online",
-              "expensive",
-              "offline",
-              "nomadic"
+              "hardware",
+              "cuisine",
+              "climate",
+              "wildlife"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Lối sống số): Kỳ nghỉ \"offline\" tắt thiết bị số -> offline weekend.",
+            "correctAnswer": 1,
+            "explanation": "Ẩm thực nổi tiếng là cuisine.",
             "section": "1. Getting Started"
           },
           {
             "id": "g8-u6-gs-5",
-            "question": "Consuming organic and home-cooked meals is a key habit of a _______ lifestyle.",
+            "question": "With high-speed Internet, teachers and students can _______ easily online.",
             "options": [
-              "polluted",
-              "healthy",
-              "toxic",
-              "nomadic"
+              "migrate",
+              "freeze",
+              "hunt",
+              "interact"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Sức khỏe): Lối sống lành mạnh -> healthy lifestyle.",
+            "correctAnswer": 3,
+            "explanation": "Tương tác trực tuyến: interact.",
             "section": "1. Getting Started"
           }
         ]
@@ -14996,67 +14996,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? c<u>u</u>stom, c<u>u</u>lture, st<u>u</u>dy, tr<u>a</u>dition",
+            "question": "Which word starts with /br/: [pr]actice, [br]eakfast, [pr]ogram, [pr]oud?",
             "options": [
-              "custom",
-              "culture",
-              "tradition",
-              "study"
+              "[pr]oud",
+              "[pr]ogram",
+              "[br]eakfast",
+              "[pr]actice"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tradition' theo quy tắc phát âm SGK.",
+            "explanation": "breakfast bắt đầu bằng cụm âm /br/, các từ kia bắt đầu bằng /pr/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u6-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? <u>wh</u>o, <u>wh</u>ere, <u>wh</u>at, <u>wh</u>en",
+            "question": "Which word starts with /pr/: [br]idge, [br]other, [pr]epare, [br]own?",
             "options": [
-              "where",
-              "who",
-              "when",
-              "what"
+              "[br]own",
+              "[br]other",
+              "[br]idge",
+              "[pr]epare"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'who' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "prepare bắt đầu bằng /pr/, các từ kia bằng /br/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u6-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? f<u>e</u>stival, eth'n<u>i</u>c, c<u>e</u>remony, l<u>i</u>festyle",
+            "question": "Which word starts with /br/: [pr]ize, [pr]esent, [br]illiant, [pr]etty?",
             "options": [
-              "festival",
-              "lifestyle",
-              "ceremony",
-              "ethnic"
+              "[br]illiant",
+              "[pr]etty",
+              "[pr]ize",
+              "[pr]esent"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'lifestyle' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "brilliant bắt đầu bằng /br/, các từ kia bằng /pr/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u6-cl1-4",
-            "question": "Which word has a different stress pattern? 'ethnic, 'custom, tra'dition, 'minor",
+            "question": "In cold northern regions, native people wear thick fur coats to _______ warm.",
             "options": [
-              "tradition",
-              "custom",
-              "ethnic",
-              "minor"
+              "cool",
+              "break",
+              "keep",
+              "lose"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tradition' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Giữ ấm cơ thể: keep warm.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g8-u6-cl1-5",
-            "question": "Which word has a different stress pattern? 'costume, 'terrace, 'monument, com'munal",
+            "question": "Street vendors in Ho Chi Minh City sell delicious local _______ at low prices.",
             "options": [
-              "costume",
-              "communal",
-              "monument",
-              "terrace"
+              "gadgets",
+              "experiments",
+              "uniforms",
+              "specialities"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'communal' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Đặc sản địa phương: local specialities.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -15068,67 +15068,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-cl2-1",
-            "question": "If you eat a balanced diet, your immune system _______ stronger.",
+            "question": "In twenty years, more schools _______ virtual reality labs for science classes.",
             "options": [
-              "nomadic",
-              "becomes",
-              "will become",
-              "became"
+              "using",
+              "used",
+              "use",
+              "will use"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề If chia HTĐ (eat) -> mệnh đề chính will become.",
+            "correctAnswer": 3,
+            "explanation": "Dự đoán tương lai với In twenty years -> thì tương lai đơn: will use.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u6-cl2-2",
-            "question": "Unless you take regular breaks from your screen, your eyes _______ dry and tired.",
+            "question": "If we don't protect native lifestyles, traditional crafts _______ disappear.",
             "options": [
-              "got",
-              "nomadic",
-              "get",
-              "will get"
+              "will",
+              "did",
+              "were",
+              "are"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Unless = If not): Mệnh đề chính câu ĐK loại 1 -> will get.",
+            "correctAnswer": 0,
+            "explanation": "Câu điều kiện loại 1: If + hiện tại đơn, S + will + V.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u6-cl2-3",
-            "question": "People _______ longer lives if they maintain a stress-free lifestyle.",
+            "question": "Unless you _______ your camera on, the teacher can't see your group work.",
             "options": [
-              "live",
-              "will live",
-              "nomadic",
-              "lived"
+              "turned",
+              "turning",
+              "turn",
+              "will turn"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề chính -> will live.",
+            "correctAnswer": 2,
+            "explanation": "Trong mệnh đề Unless (= If ... not) chia thì hiện tại đơn: turn.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u6-cl2-4",
-            "question": "If she _______ to bed earlier, she won’t feel drowsy in class tomorrow.",
+            "question": "I promise I _______ late for our online group presentation tomorrow.",
             "options": [
-              "nomadic",
-              "goes",
-              "will go",
-              "went"
+              "didn't be",
+              "am not",
+              "wasn't",
+              "won't be"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề If chia ở thì Hiện tại đơn: she goes.",
+            "correctAnswer": 3,
+            "explanation": "Lời hứa cho ngày mai -> won't be.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g8-u6-cl2-5",
-            "question": "What _______ you do if you have a completely phone-free weekend?",
+            "question": "If Nam _______ good study habits, he will improve his grades quickly.",
             "options": [
-              "nomadic",
-              "are",
-              "will",
-              "did"
+              "forms",
+              "forming",
+              "formed",
+              "will form"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu điều kiện loại 1 - Câu hỏi): \"What will you do if...?\"",
+            "correctAnswer": 0,
+            "explanation": "Mệnh đề If ở câu điều kiện loại 1 chia hiện tại đơn (Nam -> forms).",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -15140,67 +15140,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-comm-1",
-            "question": "Tourist: 'What is the communal Rong house used for in the Central Highlands?' - Guide: '________'",
+            "question": "Mark: 'Do you think online classes will replace real schools?' - Lan: '_______'",
             "options": [
-              "It is used for village meetings, festivals, and celebrations.",
-              "People cook meals there.",
-              "It has a tall roof.",
-              "It is a private bedroom."
+              "It's eight o'clock.",
+              "I have a laptop.",
+              "No, because students still need face-to-face friendships.",
+              "Yes, I went yesterday."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'It is used for village meetings, festivals, and celebrations.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Nêu quan điểm hợp lý về học trực tuyến.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u6-comm-2",
-            "question": "Lan: 'Is it a Vietnamese custom to take off shoes before entering a house?' - Mai: '________'",
+            "question": "Hoa: 'What do you like about street food in Viet Nam?' - Nick: '_______'",
             "options": [
-              "Shoes are dirty.",
-              "I don't know.",
-              "No, we wear shoes everywhere.",
-              "Yes, it helps keep the house clean."
+              "It is fresh, tasty, and very affordable.",
+              "There are many bikes.",
+              "No, I don't.",
+              "I ate at home."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Yes, it helps keep the house clean.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Nhận xét ẩm thực đường phố.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u6-comm-3",
-            "question": "Tom: 'Do you prefer learning online or studying in a real classroom?' - Duy: '________'",
+            "question": "Minh: 'How do people in Venice travel around their city?' - Tom: '_______'",
             "options": [
-              "I study at home.",
-              "Online has computers.",
-              "I prefer studying in a real classroom because I can meet teachers and friends.",
-              "Both are bad."
+              "They ride sleds on snow.",
+              "They mostly use boats and water buses along canals.",
+              "Yes, they do.",
+              "They live in yurts."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'I prefer studying in a real classroom because I can meet teachers and friends.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Nêu phương tiện đi lại đặc trưng ở Venice.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u6-comm-4",
-            "question": "Guide: 'How many recognized ethnic groups are there in Viet Nam?' - Visitor: '________'",
+            "question": "An: 'Will you join the cooking workshop next weekend?' - Vy: '_______'",
             "options": [
-              "They speak English.",
-              "There are fifty-four recognized ethnic groups.",
-              "Viet Nam has 63 provinces.",
-              "There are ten groups."
+              "It's a wooden bowl.",
+              "No, I wasn't.",
+              "If I finish my homework early, I'll definitely come.",
+              "I cooked noodles yesterday."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'There are fifty-four recognized ethnic groups.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Dùng câu điều kiện loại 1 trả lời kế hoạch.",
             "section": "4. Communication"
           },
           {
             "id": "g8-u6-comm-5",
-            "question": "Modern smart homes _______ help families save water and electricity.",
+            "question": "Teacher: 'What makes a healthy lifestyle?' - Student: '_______'",
             "options": [
-              "nomadic",
-              "will",
-              "did",
-              "were"
+              "Eating balanced meals, exercising daily, and sleeping well.",
+              "Playing games all night.",
+              "Skipping breakfast.",
+              "Watching TV for hours."
             ],
-            "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Tương lai đơn dự đoán): will help.",
+            "correctAnswer": 0,
+            "explanation": "Nêu yếu tố của lối sống lành mạnh.",
             "section": "4. Communication"
           }
         ]
@@ -15212,67 +15212,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-sk1-1",
-            "question": "Many people choose an _______ weekend, turning off smartphones to enjoy nature.",
+            "question": "In Alaska, many native communities are working to keep their _______ alive.",
             "options": [
-              "offline",
-              "online",
-              "nomadic",
-              "expensive"
+              "fast food",
+              "native tongue",
+              "screen time",
+              "snowmobile"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Lối sống số): Kỳ nghỉ \"offline\" tắt thiết bị số -> offline weekend.",
+            "correctAnswer": 1,
+            "explanation": "Giữ gìn tiếng mẹ đẻ: native tongue.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u6-sk1-2",
-            "question": "Consuming organic and home-cooked meals is a key habit of a _______ lifestyle.",
+            "question": "Online learning offers great _______ because students can choose when to review.",
             "options": [
-              "polluted",
-              "nomadic",
-              "healthy",
-              "toxic"
+              "flexibility",
+              "pressure",
+              "traffic",
+              "pollution"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Sức khỏe): Lối sống lành mạnh -> healthy lifestyle.",
+            "correctAnswer": 0,
+            "explanation": "Tính linh hoạt của học trực tuyến: flexibility.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u6-sk1-3",
-            "question": "A traditional greeting in Japan involves _______ respectfully to the other person.",
+            "question": "_______ tribes move from place to place to find fresh grass for their animals.",
             "options": [
-              "jumping",
-              "bowing",
-              "nomadic",
-              "shouting"
+              "Nomadic",
+              "Crowded",
+              "Urban",
+              "Fixed"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Văn hóa chào hỏi): Cúi đầu chào cung kính -> bowing.",
+            "correctAnswer": 0,
+            "explanation": "Các bộ lạc du mục: Nomadic tribes.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u6-sk1-4",
-            "question": "Fast food and fizzy drinks are common in modern fast-paced _______ lifestyles.",
+            "question": "However, studying online too long can reduce real-life _______ with classmates.",
             "options": [
-              "sedentary",
-              "nomadic",
-              "rural",
-              "urban"
+              "homework",
+              "distance",
+              "technology",
+              "interaction"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đô thị): Lối sống đô thị bận rộn hối hả -> urban lifestyles.",
+            "explanation": "Tương tác trực tiếp ngoài đời: interaction.",
             "section": "5. Skills 1"
           },
           {
             "id": "g8-u6-sk1-5",
-            "question": "Daily meditation helps restore mental _______ and inner peace.",
+            "question": "Many busy city workers buy _______ meals instead of cooking at home.",
             "options": [
-              "balance",
-              "noise",
-              "trouble",
+              "wooden",
+              "arctic",
+              "takeaway",
               "nomadic"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Tinh thần): Cân bằng tâm trí -> mental balance.",
+            "correctAnswer": 2,
+            "explanation": "Đồ ăn mang đi: takeaway meals.",
             "section": "5. Skills 1"
           }
         ]
@@ -15284,67 +15284,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-sk2-1",
-            "question": "If she _______ to bed earlier, she won’t feel drowsy in class tomorrow.",
+            "question": "_______ students practise speaking daily, their pronunciation won't improve fast.",
             "options": [
-              "goes",
-              "will go",
-              "nomadic",
-              "went"
+              "Unless",
+              "Although",
+              "Because",
+              "If"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề If chia ở thì Hiện tại đơn: she goes.",
+            "explanation": "Unless = If ... not (Nếu học sinh không luyện tập hằng ngày...).",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u6-sk2-2",
-            "question": "What _______ you do if you have a completely phone-free weekend?",
+            "question": "What _______ you do if it snows heavily tomorrow morning?",
             "options": [
-              "are",
               "will",
-              "nomadic",
-              "did"
+              "do",
+              "did",
+              "are"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu điều kiện loại 1 - Câu hỏi): \"What will you do if...?\"",
+            "correctAnswer": 0,
+            "explanation": "Câu hỏi điều kiện loại 1: What will you do if...?",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u6-sk2-3",
-            "question": "I promise that I _______ exercise for thirty minutes every afternoon.",
+            "question": "If she _______ enough free time, she will learn how to make kimchi.",
             "options": [
-              "did",
-              "am",
-              "nomadic",
-              "will"
+              "have",
+              "had",
+              "will have",
+              "has"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Tương lai đơn chỉ lời hứa): Cấu trúc \"I promise that I will...\".",
+            "explanation": "she -> hiện tại đơn: has.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u6-sk2-4",
-            "question": "If we don’t reduce plastic waste today, our future environment _______ severely damaged.",
+            "question": "People in coastal towns _______ eat a lot of fresh seafood.",
             "options": [
-              "was",
-              "is",
-              "will be",
-              "nomadic"
+              "if",
+              "willn't",
+              "unless",
+              "usually"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề chính -> will be.",
+            "correctAnswer": 3,
+            "explanation": "Thói quen hiện tại dùng trạng từ tần suất usually.",
             "section": "6. Skills 2"
           },
           {
             "id": "g8-u6-sk2-5",
-            "question": "If you drink warm milk before bed, you _______ fall asleep much faster.",
+            "question": "In the near future, smart apps _______ help translate languages instantly.",
             "options": [
-              "nomadic",
-              "would",
-              "will",
-              "did"
+              "have to be",
+              "did",
+              "were",
+              "will"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu điều kiện loại 1): will fall asleep.",
+            "correctAnswer": 3,
+            "explanation": "Tương lai đơn: will help.",
             "section": "6. Skills 2"
           }
         ]
@@ -15356,67 +15356,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g8-u6-lb-1",
-            "question": "Mongolian herdsmen lead a _______ lifestyle, moving with their cattle across vast steppes.",
+            "question": "A healthy _______ includes regular exercise and plenty of green vegetables.",
             "options": [
-              "modern",
-              "healthy",
-              "nomadic",
-              "sedentary"
+              "snowmobile",
+              "lantern",
+              "lifestyle",
+              "igloo"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Lối sống): Lối sống du mục nay đây mai đó -> nomadic lifestyle.",
+            "explanation": "Lối sống lành mạnh: healthy lifestyle.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u6-lb-2",
-            "question": "People _______ longer lives if they maintain a stress-free lifestyle.",
+            "question": "If you _______ warm clothes, you won't catch a cold in winter.",
             "options": [
-              "will live",
-              "lived",
-              "live",
-              "nomadic"
+              "wearing",
+              "wear",
+              "wore",
+              "will wear"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề chính -> will live.",
+            "correctAnswer": 1,
+            "explanation": "Mệnh đề If -> hiện tại đơn: wear.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u6-lb-3",
-            "question": "Consuming organic and home-cooked meals is a key habit of a _______ lifestyle.",
+            "question": "They _______ in touch with relatives abroad through video calls.",
             "options": [
-              "nomadic",
-              "toxic",
-              "polluted",
-              "healthy"
+              "do",
+              "make",
+              "fall",
+              "keep"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Sức khỏe): Lối sống lành mạnh -> healthy lifestyle.",
+            "explanation": "Giữ liên lạc: keep in touch.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u6-lb-4",
-            "question": "If we don’t reduce plastic waste today, our future environment _______ severely damaged.",
+            "question": "Unless the weather _______ up, the boat trip will be cancelled.",
             "options": [
-              "is",
-              "will be",
-              "was",
-              "nomadic"
+              "clears",
+              "cleared",
+              "clear",
+              "will clear"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề chính -> will be.",
+            "correctAnswer": 0,
+            "explanation": "the weather số ít trong mệnh đề Unless -> clears.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g8-u6-lb-5",
-            "question": "Herbal tea is an essential element in the daily _______ of many Asian elders.",
+            "question": "I think people _______ more electric bikes in big cities next year.",
             "options": [
-              "game",
-              "nomadic",
-              "sport",
-              "diet"
+              "rode",
+              "ride",
+              "riding",
+              "will ride"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Chế độ ăn uống): Chế độ ăn uống thường nhật -> daily diet.",
+            "explanation": "next year -> tương lai đơn: will ride.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -18515,67 +18515,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u1-gs-1",
-            "question": "Bat Trang is a centuries-old craft village famous for its exquisite hand-painted _______.",
+            "question": "Artisans in Dong Ho village still make folk paintings by _______.",
             "options": [
-              "cloth",
-              "artisans",
-              "metal",
-              "pottery"
+              "robot",
+              "hand",
+              "machine",
+              "computer"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Làng nghề truyền thống): Làng gốm Bát Tràng -> pottery.",
+            "correctAnswer": 1,
+            "explanation": "Làm tranh thủ công bằng tay: by hand.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u1-gs-2",
-            "question": "Skilled _______ spend decades mastering their delicate carving techniques.",
+            "question": "Local _______ collect garbage every morning to keep our neighbourhood spotless.",
             "options": [
-              "passengers",
-              "artisans",
-              "drivers",
-              "pottery"
+              "firefighters",
+              "garbage collectors",
+              "electricians",
+              "artisans"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nghệ nhân): Nghệ nhân thủ công mỹ nghệ điêu luyện -> skilled artisans.",
+            "explanation": "Nhân viên thu gom rác: garbage collectors.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u1-gs-3",
-            "question": "Green spaces and sports grounds are essential public _______ in every modern neighbourhood.",
+            "question": "The skilled _______ spent three weeks carving that wooden dragon statue.",
             "options": [
-              "problems",
-              "pottery",
-              "facilities",
-              "accidents"
+              "courier",
+              "collector",
+              "artisan",
+              "tourist"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cơ sở hạ tầng công cộng): Cơ sở tiện ích công cộng -> public facilities.",
+            "explanation": "Nghệ nhân điêu khắc: artisan.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u1-gs-4",
-            "question": "Van Phuc village in Ha Noi is internationally renowned for producing premium natural _______.",
+            "question": "A _______ delivers parcels and letters quickly to houses in the ward.",
             "options": [
-              "silk",
-              "pottery",
-              "stone",
-              "wood"
+              "weaver",
+              "delivery person",
+              "electrician",
+              "potter"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Làng nghề): Làng lụa Vạn Phúc sản xuất lụa tơ tằm -> natural silk.",
+            "correctAnswer": 1,
+            "explanation": "Người giao hàng: delivery person.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u1-gs-5",
-            "question": "Young residents are encouraged to get involved in community _______ to help the needy.",
+            "question": "Moving to the peaceful _______ helps families escape city traffic jams.",
             "options": [
-              "pottery",
-              "projects",
-              "fights",
-              "games"
+              "suburbs",
+              "markets",
+              "factories",
+              "stations"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Dự án xã hội): Dự án cộng đồng giúp đỡ người khó khăn -> community projects.",
+            "correctAnswer": 0,
+            "explanation": "Vùng ngoại ô yên bình: suburbs.",
             "section": "1. Getting Started"
           }
         ]
@@ -18659,67 +18659,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u1-cl2-1",
-            "question": "She didn’t know _______ to turn to for advice when facing peer pressure.",
+            "question": "Tourists often ask where _______ authentic conical hats in Hue.",
             "options": [
-              "pottery",
-              "why",
-              "which",
-              "who"
+              "buying",
+              "to buy",
+              "buy",
+              "bought"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Từ để hỏi + To-infinitive chỉ người): \"who to turn to\" (tìm đến ai để xin lời khuyên).",
+            "correctAnswer": 1,
+            "explanation": "Cấu trúc từ để hỏi + to V: where to buy.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u1-cl2-2",
-            "question": "Could you tell me _______ to get to the nearest traditional pottery workshop?",
+            "question": "We couldn't decide _______ to invite to the community charity fair.",
             "options": [
-              "pottery",
+              "why",
               "what",
-              "how",
-              "who"
+              "which",
+              "whom"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Từ để hỏi cách thức + To-infinitive): \"how to get to...\" (đường đi đến đó như thế nào).",
+            "correctAnswer": 3,
+            "explanation": "Chỉ người làm tân ngữ sau decide -> whom/who to invite.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u1-cl2-3",
-            "question": "We don’t know where _______ for quality handmade souvenirs in this ancient town.",
+            "question": "Traditional weaving techniques have been _______ down for five generations.",
             "options": [
-              "to look",
               "looked",
-              "pottery",
-              "looking"
+              "handed",
+              "cut",
+              "found"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc Wh-word + to V): \"where to look\".",
+            "correctAnswer": 1,
+            "explanation": "hand down: truyền lại từ thế hệ này sang thế hệ khác.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u1-cl2-4",
-            "question": "My grandparents passed _______ their secret conical hat weaving technique to my mother.",
+            "question": "Before buying pottery, visitors usually _______ around the workshop.",
             "options": [
-              "off",
-              "down",
-              "pottery",
-              "up"
+              "pass",
+              "take",
+              "look",
+              "run"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cụm động từ - Phrasal Verb): \"pass down\" (lưu truyền, truyền lại).",
+            "correctAnswer": 2,
+            "explanation": "look around: đi tham quan xung quanh.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u1-cl2-5",
-            "question": "The artisans had to close _______ their workshop due to the economic crisis.",
+            "question": "Can you show me how _______ this traditional bamboo basket?",
             "options": [
-              "in",
-              "up",
-              "down",
-              "pottery"
+              "weave",
+              "wove",
+              "to weave",
+              "weaving"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cụm động từ): \"close down\" (đóng cửa, ngừng hoạt động vĩnh viễn).",
+            "explanation": "how + to V: how to weave.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -18783,15 +18783,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g9-u1-comm-5",
-            "question": "I get _______ well with all my neighbours in this residential area.",
+            "question": "Tourist: 'Could you tell me where to try local specialities?' - Local: '_______'",
             "options": [
-              "on",
-              "out",
-              "up",
-              "pottery"
+              "Yes, I could.",
+              "Visit the central market near the river.",
+              "It's made of clay.",
+              "I live in this ward."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Cụm động từ): \"get on well with\" (hòa thuận, có mối quan hệ tốt với ai).",
+            "correctAnswer": 1,
+            "explanation": "Chỉ địa điểm thưởng thức đặc sản địa phương.",
             "section": "4. Communication"
           }
         ]
@@ -18816,54 +18816,54 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g9-u1-sk1-2",
-            "question": "Young residents are encouraged to get involved in community _______ to help the needy.",
+            "question": "Artisans preserve ancient _______ by teaching young apprentices in the village.",
             "options": [
-              "fights",
-              "pottery",
-              "projects",
-              "games"
+              "subways",
+              "crafts",
+              "traffic",
+              "noise"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Dự án xã hội): Dự án cộng đồng giúp đỡ người khó khăn -> community projects.",
+            "correctAnswer": 1,
+            "explanation": "Bảo tồn nghề thủ công cổ truyền: preserve ancient crafts.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u1-sk1-3",
-            "question": "The town council works hard to _______ historic architectural landmarks from urban expansion.",
+            "question": "Green parks and clean libraries are essential community _______.",
             "options": [
-              "pottery",
-              "preserve",
-              "ruin",
-              "demolish"
+              "facilities",
+              "accidents",
+              "duties",
+              "garbage"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Bảo tồn di sản): Bảo tồn các công trình lịch sử -> preserve landmarks.",
+            "correctAnswer": 0,
+            "explanation": "Tiện ích cộng đồng thiết yếu: community facilities.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u1-sk1-4",
-            "question": "Families often move to the peaceful green _______ to escape the crowded city centre.",
+            "question": "Bun cha and com are well-known culinary _______ of Ha Noi.",
             "options": [
-              "stations",
+              "statues",
               "factories",
-              "pottery",
-              "suburbs"
+              "collectors",
+              "specialities"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Khu vực ngoại ô): Vùng ngoại ô yên tĩnh -> suburbs.",
+            "explanation": "Đặc sản ẩm thực: culinary specialities.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u1-sk1-5",
-            "question": "Each province has its own unique culinary _______ that attracts food lovers.",
+            "question": "Volunteers regularly check on elderly residents who live _______.",
             "options": [
-              "pottery",
-              "problem",
-              "specialty",
-              "weather"
+              "noisy",
+              "crowded",
+              "heavy",
+              "alone"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Đặc sản ẩm thực): Món ăn đặc sản địa phương -> culinary specialty.",
+            "correctAnswer": 3,
+            "explanation": "Người cao tuổi sống một mình: live alone.",
             "section": "5. Skills 1"
           }
         ]
@@ -18875,67 +18875,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u1-sk2-1",
-            "question": "My grandparents passed _______ their secret conical hat weaving technique to my mother.",
+            "question": "She wondered _______ to ask for help when the water pipe leaked.",
             "options": [
-              "up",
-              "off",
-              "pottery",
-              "down"
+              "that",
+              "how many",
+              "why",
+              "who"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ - Phrasal Verb): \"pass down\" (lưu truyền, truyền lại).",
+            "explanation": "who to ask: hỏi ai (lưu ý không dùng why + to V).",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u1-sk2-2",
-            "question": "The artisans had to close _______ their workshop due to the economic crisis.",
+            "question": "We need to _______ out when the craft museum opens on weekends.",
             "options": [
-              "in",
-              "down",
-              "pottery",
-              "up"
+              "find",
+              "hand",
+              "run",
+              "get"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ): \"close down\" (đóng cửa, ngừng hoạt động vĩnh viễn).",
+            "correctAnswer": 0,
+            "explanation": "find out: tìm hiểu thông tin.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u1-sk2-3",
-            "question": "Lan asked her teacher what _______ to prepare for the craft presentation.",
+            "question": "I didn't know _______ to say at the neighbourhood meeting.",
             "options": [
-              "pottery",
-              "to do",
-              "doing",
-              "did"
+              "whether",
+              "what",
+              "which",
+              "why"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Từ để hỏi + To-infinitive): \"what to do\".",
+            "explanation": "what to say: nên nói gì.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u1-sk2-4",
-            "question": "You must look _______ the pronunciation of new dialect words in a dictionary.",
+            "question": "If we _______ out of recycled paper, we'll collect more from school.",
             "options": [
-              "pottery",
-              "after",
-              "up",
-              "for"
+              "run",
+              "pass",
+              "look",
+              "carry"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ): \"look up\" (tra cứu từ điển).",
+            "correctAnswer": 0,
+            "explanation": "run out of: dùng hết, cạn kiệt.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u1-sk2-5",
-            "question": "He decided to turn _______ the lucrative job offer in order to stay in his village.",
+            "question": "The town library helps residents _______ up new skills for free.",
             "options": [
-              "off",
-              "down",
-              "pottery",
-              "up"
+              "pick",
+              "break",
+              "cut",
+              "hand"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ): \"turn down\" (từ chối lời mời/công việc).",
+            "correctAnswer": 0,
+            "explanation": "pick up new skills: học thêm kỹ năng mới.",
             "section": "6. Skills 2"
           }
         ]
@@ -18947,67 +18947,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u1-lb-1",
-            "question": "Bat Trang is a centuries-old craft village famous for its exquisite hand-painted _______.",
+            "question": "Could you advise me on how _______ a community book corner?",
             "options": [
-              "metal",
-              "cloth",
-              "artisans",
-              "pottery"
+              "starting",
+              "to start",
+              "started",
+              "start"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Làng nghề truyền thống): Làng gốm Bát Tràng -> pottery.",
+            "correctAnswer": 1,
+            "explanation": "how + to V -> how to start.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u1-lb-2",
-            "question": "We don’t know where _______ for quality handmade souvenirs in this ancient town.",
+            "question": "Good neighbours always _______ after each other's houses during holidays.",
             "options": [
-              "to look",
-              "pottery",
-              "looked",
-              "looking"
+              "cut",
+              "pass",
+              "look",
+              "run"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc Wh-word + to V): \"where to look\".",
+            "correctAnswer": 2,
+            "explanation": "look after: trông nom, chăm sóc.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u1-lb-3",
-            "question": "Young residents are encouraged to get involved in community _______ to help the needy.",
+            "question": "Silk scarves from Van Phuc village are prized by domestic and foreign _______.",
             "options": [
-              "games",
-              "projects",
-              "pottery",
-              "fights"
+              "customers",
+              "firefighters",
+              "mechanics",
+              "collectors"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Dự án xã hội): Dự án cộng đồng giúp đỡ người khó khăn -> community projects.",
+            "correctAnswer": 0,
+            "explanation": "Khách hàng trong và ngoài nước: customers.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u1-lb-4",
-            "question": "You must look _______ the pronunciation of new dialect words in a dictionary.",
+            "question": "She hasn't decided _______ to choose the red vase or the blue one.",
             "options": [
-              "pottery",
-              "for",
-              "up",
-              "after"
+              "why",
+              "whether",
+              "what",
+              "who"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cụm động từ): \"look up\" (tra cứu từ điển).",
+            "correctAnswer": 1,
+            "explanation": "whether ... or ...: phân vân chọn cái nào.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u1-lb-5",
-            "question": "The youth volunteer team helped clean up the communal house in their local _______.",
+            "question": "Keeping our street clean is every citizen's shared _______.",
             "options": [
-              "hotel",
-              "airport",
+              "responsibility",
+              "suburb",
               "pottery",
-              "community"
+              "souvenir"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Cộng đồng địa phương): Cộng đồng dân cư -> local community.",
+            "correctAnswer": 0,
+            "explanation": "Trách nhiệm chung của mọi công dân.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -19028,67 +19028,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-gs-1",
-            "question": "The elevated _______ railway system helps commuters travel quickly across the metropolis.",
+            "question": "During rush hour, heavy _______ makes it take twice as long to reach school.",
             "options": [
-              "concrete",
-              "bicycle",
-              "boat",
-              "metro"
+              "traffic congestion",
+              "green space",
+              "fresh air",
+              "public library"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Giao thông đô thị): Tuyến đường sắt đô thị trên cao / tàu điện ngầm -> metro.",
+            "correctAnswer": 0,
+            "explanation": "Ùn tắc giao thông giờ cao điểm: traffic congestion.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u2-gs-2",
-            "question": "Tokyo is a bustling _______ jungle with towering concrete skyscrapers and flashing billboards.",
+            "question": "The city opened a new underground _______ line to reduce road traffic.",
             "options": [
-              "concrete",
-              "metro",
-              "rural",
-              "natural"
+              "lantern",
+              "suburb",
+              "alley",
+              "metro"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đô thị hoá): Khái niệm \"rừng bê tông cốt thép\" -> concrete jungle.",
+            "correctAnswer": 3,
+            "explanation": "Tuyến tàu điện ngầm: metro line.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u2-gs-3",
-            "question": "The cost of _______ in big metropolitan cities is significantly higher than in rural towns.",
+            "question": "Exhaust fumes from old cars cause serious _______ in big cities.",
             "options": [
-              "playing",
-              "learning",
-              "living",
-              "metro"
+              "air pollution",
+              "amenities",
+              "skyscrapers",
+              "sidewalks"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Kinh tế đời sống): Chi phí sinh hoạt đời sống -> cost of living.",
+            "correctAnswer": 0,
+            "explanation": "Ô nhiễm không khí: air pollution.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u2-gs-4",
-            "question": "Severe gridlock occurs daily on city avenues during morning _______ hours.",
+            "question": "A modern shopping mall with cinemas and parks offers great urban _______.",
             "options": [
-              "metro",
-              "night",
-              "quiet",
-              "rush"
+              "noise",
+              "dust",
+              "amenities",
+              "traffic jams"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Giao thông): Giờ cao điểm -> rush hours.",
+            "correctAnswer": 2,
+            "explanation": "Tiện nghi đô thị: urban amenities.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u2-gs-5",
-            "question": "Da Nang is widely praised as one of the most _______ and attractive cities in Viet Nam.",
+            "question": "Rows of shiny glass _______ rise high above the downtown streets.",
             "options": [
-              "metro",
-              "livable",
-              "noisy",
-              "polluted"
+              "skyscrapers",
+              "cottages",
+              "suburbs",
+              "stilt houses"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Chất lượng cuộc sống): Thành phố đáng sống -> livable city.",
+            "correctAnswer": 0,
+            "explanation": "Nhà chọc trời: skyscrapers.",
             "section": "1. Getting Started"
           }
         ]
@@ -19100,67 +19100,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? c<u>o</u>mmunity, cr<u>a</u>ft, pr<u>o</u>duce, c<u>o</u>ntact",
+            "question": "Which word has the diphthong /aʊ/: cr[ow]ded, sh[ow], sl[ow], gr[ow]?",
             "options": [
-              "produce",
-              "contact",
-              "community",
-              "craft"
+              "cr[ow]ded",
+              "gr[ow]",
+              "sh[ow]",
+              "sl[ow]"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'craft' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "crowded có âm /aʊ/, các từ kia có âm /əʊ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u2-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? p<u>o</u>tter, p<u>o</u>llution, c<u>o</u>ncrete, p<u>o</u>pular",
+            "question": "Which word has the diphthong /əʊ/: h[ou]se, t[ow]n, r[oa]d, n[ow]?",
             "options": [
-              "popular",
-              "concrete",
-              "potter",
-              "pollution"
+              "r[oa]d",
+              "h[ou]se",
+              "t[ow]n",
+              "n[ow]"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'pollution' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "road có âm /əʊ/, các từ kia có âm /aʊ/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u2-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? adv<u>i</u>ce, l<u>i</u>fe, gu<u>i</u>de, phys<u>i</u>cal",
+            "question": "Which word has the diphthong /eə/: ch[air], n[ear], cl[ear], h[ear]?",
             "options": [
-              "guide",
-              "physical",
-              "life",
-              "advice"
+              "ch[air]",
+              "h[ear]",
+              "cl[ear]",
+              "n[ear]"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'physical' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "chair có âm /eə/, các từ kia có âm /ɪə/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u2-cl1-4",
-            "question": "Which word has a different stress pattern? com'munity, fa'cility, me'tropolis, 'counsellor",
+            "question": "Streets near construction sites are often noisy and _______.",
             "options": [
-              "counsellor",
-              "metropolis",
-              "facility",
-              "community"
+              "peaceful",
+              "quiet",
+              "empty",
+              "dusty"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'counsellor' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Ồn ào và nhiều bụi bặm: dusty.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u2-cl1-5",
-            "question": "Which word has a different stress pattern? 'artisan, 'pottery, 'suburb, de'cide",
+            "question": "Using _______ transport instead of private motorbikes cuts down carbon emissions.",
             "options": [
-              "suburb",
-              "artisan",
-              "decide",
-              "pottery"
+              "broken",
+              "public",
+              "crowded",
+              "private"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'decide' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Giao thông công cộng: public transport.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -19172,67 +19172,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-cl2-1",
-            "question": "The bigger the city gets, _______ expensive the cost of living becomes.",
+            "question": "The more crowded the city becomes, the _______ it is to find a quiet park.",
             "options": [
-              "more",
-              "metro",
-              "the more",
-              "most"
+              "more hard",
+              "hard",
+              "hardest",
+              "harder"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh kép càng... càng...): Cấu trúc \"The + comparative..., the + comparative...\".",
+            "correctAnswer": 3,
+            "explanation": "So sánh kép: The more ..., the + so sánh hơn (harder).",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u2-cl2-2",
-            "question": "The _______ you study, the higher test scores you will achieve.",
+            "question": "The _______ you leave for the station, the less traffic you will meet.",
             "options": [
-              "hardest",
-              "metro",
-              "more hard",
-              "harder"
+              "early",
+              "earliest",
+              "earlier",
+              "more early"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh kép): \"The harder you study, the higher...\".",
+            "correctAnswer": 2,
+            "explanation": "So sánh kép: The earlier ..., the less ...",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u2-cl2-3",
-            "question": "The closer we live to the city centre, the _______ convenient public amenities are.",
+            "question": "The higher the living cost is, the _______ families save each month.",
             "options": [
-              "most",
-              "more",
-              "much",
-              "metro"
+              "fewer",
+              "less",
+              "least",
+              "little"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh kép với tính từ dài): \"the more convenient\".",
+            "explanation": "So sánh kép với danh từ không đếm được/động từ: the less.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u2-cl2-4",
-            "question": "The _______ people migrate into the city, the more congested the streets become.",
+            "question": "City planners will _______ out a project to widen pedestrian zones.",
             "options": [
-              "more",
-              "most",
-              "many",
-              "metro"
+              "carry",
+              "come",
+              "cut",
+              "hang"
             ],
             "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh kép): \"The more people migrate...\".",
+            "explanation": "carry out a project: thực hiện một dự án.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u2-cl2-5",
-            "question": "The hotter the weather grows, the _______ comfortable city dwellers feel.",
+            "question": "After getting caught in cold smog, Minh _______ down with a sore throat.",
             "options": [
-              "little",
-              "less",
-              "least",
-              "metro"
+              "came",
+              "got",
+              "cut",
+              "hung"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (So sánh kép giảm dần): \"the less comfortable\" (càng cảm thấy ít thoải mái hơn).",
+            "correctAnswer": 0,
+            "explanation": "come down with: bị mắc bệnh.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -19244,67 +19244,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-comm-1",
-            "question": "Tourist: 'Can you show me where to buy traditional conical hats?' - Local: '________'",
+            "question": "Nam: 'What makes city life convenient for young people?' - Lan: '_______'",
             "options": [
-              "I wear hats in summer.",
-              "Conical hats are round.",
-              "Yes, I can buy.",
-              "You should visit Chuong village. It is famous for making conical hats."
+              "Modern hospitals, universities, and fast public transport.",
+              "Dirty rivers.",
+              "Loud construction noise.",
+              "Heavy traffic jams."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'You should visit Chuong village. It is famous for making conical hats.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Nêu mặt thuận lợi của đời sống đô thị.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u2-comm-2",
-            "question": "Student: 'I feel very stressed before the English final exam.' - Teacher: '________'",
+            "question": "Mark: 'How do you usually get around Ha Noi?' - Hoa: '_______'",
             "options": [
-              "Yes, you are stressed.",
-              "I have many classes.",
-              "Take a short rest, review your notes carefully, and get enough sleep.",
-              "Exams are difficult."
+              "Yes, I do.",
+              "I take the bus or ride the skytrain.",
+              "I live near a park.",
+              "It is very crowded."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Take a short rest, review your notes carefully, and get enough sleep.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Trả lời phương tiện đi lại trong thành phố.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u2-comm-3",
-            "question": "Mai: 'I find it hard to balance study time and sports.' - Counsellor: '________'",
+            "question": "Tom: 'The metro is so fast and clean!' - Minh: '_______'",
             "options": [
-              "You should make a daily study timetable and follow it strictly.",
-              "I sleep eight hours.",
-              "Homework is long.",
-              "Sports are healthy."
+              "No, I wasn't.",
+              "It's a skyscraper.",
+              "I agree! It's much better than sitting in traffic.",
+              "See you later."
             ],
-            "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'You should make a daily study timetable and follow it strictly.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Đồng tình về lợi ích tàu điện.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u2-comm-4",
-            "question": "Citizen: 'Traffic jams during rush hours in our city are getting worse.' - Official: '________'",
+            "question": "An: 'Why are trees planted along main avenues?' - Binh: '_______'",
             "options": [
-              "No, it is raining.",
-              "The city is building an elevated sky-train to reduce traffic congestion.",
-              "Streets are noisy.",
-              "Cars are modern."
+              "Because cars are fast.",
+              "To cause traffic jams.",
+              "At five o'clock.",
+              "To provide shade and clean the city air."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'The city is building an elevated sky-train to reduce traffic congestion.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Tác dụng tạo bóng mát và lọc không khí.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u2-comm-5",
-            "question": "The more experienced the driver is, the _______ safely he maneuvers through gridlocks.",
+            "question": "Mai: 'Let's try the new pedestrian walking street tonight.' - Vy: '_______'",
             "options": [
-              "much",
-              "most",
-              "metro",
-              "more"
+              "Sounds fun! Let's meet at seven.",
+              "No, I didn't.",
+              "It's very dusty.",
+              "I have a cold."
             ],
-            "correctAnswer": 3,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (So sánh kép): \"the more safely\".",
+            "correctAnswer": 0,
+            "explanation": "Hưởng ứng lời rủ đi phố đi bộ.",
             "section": "4. Communication"
           }
         ]
@@ -19316,67 +19316,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-sk1-1",
-            "question": "During rush hours, city roads are usually ________ with motorbikes and buses.",
+            "question": "Cities are turning old railway lines into green _______ for walkers and cyclists.",
             "options": [
-              "quiet",
-              "peaceful",
-              "empty",
-              "crowded"
+              "jams",
+              "paths",
+              "pollutants",
+              "fumes"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'crowded' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 1,
+            "explanation": "Lối đi xanh cho người đi bộ và xe đạp: green paths.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u2-sk1-2",
-            "question": "Da Nang is widely praised as one of the most _______ and attractive cities in Viet Nam.",
+            "question": "Too many concrete buildings create a 'heat _______' effect in summer.",
             "options": [
-              "livable",
-              "metro",
-              "polluted",
-              "noisy"
+              "island",
+              "river",
+              "forest",
+              "breeze"
             ],
             "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Chất lượng cuộc sống): Thành phố đáng sống -> livable city.",
+            "explanation": "Hiệu ứng đảo nhiệt đô thị: urban heat island.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u2-sk1-3",
-            "question": "Fast urbanization has resulted in uncontrolled urban _______ into agricultural lands.",
+            "question": "Safe _______ lanes encourage more office workers to cycle to work.",
             "options": [
-              "river",
-              "sprawl",
-              "metro",
-              "tree"
+              "train",
+              "bus",
+              "truck",
+              "bike"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Địa lý đô thị): Hiện tượng mở rộng đô thị tự phát -> urban sprawl.",
+            "correctAnswer": 3,
+            "explanation": "Làn đường dành riêng cho xe đạp: bike lanes.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u2-sk1-4",
-            "question": "Streets in the city centre are always _______ with shoppers, commuters and motorbikes.",
+            "question": "Living near an airport can expose residents to constant _______ pollution.",
             "options": [
-              "metro",
-              "silent",
-              "bustling",
-              "calm"
+              "soil",
+              "light",
+              "noise",
+              "water"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhịp sống đô thị): Nhộn nhịp, hối hả, tấp nập -> bustling.",
+            "explanation": "Ô nhiễm tiếng ồn gần sân bay: noise pollution.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u2-sk1-5",
-            "question": "High-rise residential _______ provide modern apartments for thousands of urban families.",
+            "question": "City councils are building _______ parks to give children safe places to play.",
             "options": [
-              "metro",
-              "forests",
-              "complexes",
-              "fields"
+              "dust",
+              "pocket",
+              "traffic",
+              "smoke"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Quy hoạch nhà ở): Tổ hợp khu chung cư cao tầng -> residential complexes.",
+            "correctAnswer": 1,
+            "explanation": "Công viên bỏ túi/nhỏ trong đô thị: pocket parks.",
             "section": "5. Skills 1"
           }
         ]
@@ -19388,67 +19388,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-sk2-1",
-            "question": "The _______ people migrate into the city, the more congested the streets become.",
+            "question": "The more green trees a city has, the _______ its air becomes.",
             "options": [
-              "more",
-              "metro",
-              "most",
-              "many"
+              "more fresh",
+              "fresher",
+              "freshest",
+              "fresh"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh kép): \"The more people migrate...\".",
+            "correctAnswer": 1,
+            "explanation": "So sánh kép: the fresher.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u2-sk2-2",
-            "question": "The hotter the weather grows, the _______ comfortable city dwellers feel.",
+            "question": "The _______ the public transport is, the fewer cars people will drive.",
             "options": [
-              "little",
-              "less",
-              "least",
-              "metro"
+              "better",
+              "best",
+              "well",
+              "good"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh kép giảm dần): \"the less comfortable\" (càng cảm thấy ít thoải mái hơn).",
+            "correctAnswer": 0,
+            "explanation": "So sánh hơn của good là better.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u2-sk2-3",
-            "question": "The faster technology develops, _______ human lives change.",
+            "question": "Tourists love to _______ out at bustling night markets in the city centre.",
             "options": [
-              "most rapidly",
-              "more rapidly",
-              "the more rapidly",
-              "metro"
+              "hang",
+              "carry",
+              "come",
+              "cut"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh kép với trạng từ): \"the more rapidly\".",
+            "correctAnswer": 0,
+            "explanation": "hang out: đi chơi, dạo chơi.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u2-sk2-4",
-            "question": "The _______ air pollution gets, the higher the risk of respiratory diseases becomes.",
+            "question": "The _______ you drive in the city, the higher the risk of accidents.",
             "options": [
-              "badder",
-              "metro",
-              "worst",
-              "worse"
+              "more fast",
+              "fastest",
+              "faster",
+              "fast"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh kép với bad): So sánh hơn của bad là worse -> The worse.",
+            "correctAnswer": 2,
+            "explanation": "So sánh kép với trạng từ ngắn fast -> the faster.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u2-sk2-5",
-            "question": "The earlier you leave in the morning, the _______ traffic jams you will encounter.",
+            "question": "Factories must _______ down on toxic waste to protect city rivers.",
             "options": [
-              "metro",
-              "fewer",
-              "less",
-              "fewest"
+              "get",
+              "look",
+              "cut",
+              "hand"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (So sánh kép danh từ đếm được): \"traffic jams\" số nhiều đếm được -> the fewer.",
+            "correctAnswer": 2,
+            "explanation": "cut down on: cắt giảm.",
             "section": "6. Skills 2"
           }
         ]
@@ -19460,67 +19460,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u2-lb-1",
-            "question": "The elevated _______ railway system helps commuters travel quickly across the metropolis.",
+            "question": "The more modern the apartments are, the _______ the rent is.",
             "options": [
-              "concrete",
-              "metro",
-              "boat",
-              "bicycle"
+              "more high",
+              "highest",
+              "high",
+              "higher"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Giao thông đô thị): Tuyến đường sắt đô thị trên cao / tàu điện ngầm -> metro.",
+            "correctAnswer": 3,
+            "explanation": "So sánh kép: the higher.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u2-lb-2",
-            "question": "The closer we live to the city centre, the _______ convenient public amenities are.",
+            "question": "It's easy to _______ around Bangkok using the Skytrain network.",
             "options": [
-              "more",
-              "most",
-              "metro",
-              "much"
+              "get",
+              "come",
+              "carry",
+              "cut"
             ],
             "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh kép với tính từ dài): \"the more convenient\".",
+            "explanation": "get around: di chuyển đi lại.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u2-lb-3",
-            "question": "Da Nang is widely praised as one of the most _______ and attractive cities in Viet Nam.",
+            "question": "Wide pavements make cities safer for _______.",
             "options": [
-              "polluted",
-              "metro",
-              "livable",
-              "noisy"
+              "planes",
+              "ships",
+              "pedestrians",
+              "trucks"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Chất lượng cuộc sống): Thành phố đáng sống -> livable city.",
+            "explanation": "Vỉa hè rộng giúp an toàn cho người đi bộ: pedestrians.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u2-lb-4",
-            "question": "The _______ air pollution gets, the higher the risk of respiratory diseases becomes.",
+            "question": "The _______ you practise listening, the more natural your English sounds.",
             "options": [
-              "metro",
-              "badder",
-              "worst",
-              "worse"
+              "much",
+              "most",
+              "more",
+              "many"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (So sánh kép với bad): So sánh hơn của bad là worse -> The worse.",
+            "correctAnswer": 2,
+            "explanation": "The more ..., the more ...",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u2-lb-5",
-            "question": "Noise _______ from construction sites and vehicle horns causes stress to city dwellers.",
+            "question": "Urban _______ offers lively entertainment, restaurants, and art shows.",
             "options": [
-              "metro",
-              "freshness",
+              "nightlife",
+              "smog",
               "pollution",
-              "safety"
+              "congestion"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Vấn đề đô thị): Ô nhiễm tiếng ồn -> noise pollution.",
+            "correctAnswer": 0,
+            "explanation": "Đời sống về đêm ở đô thị: urban nightlife.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -19541,67 +19541,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-gs-1",
-            "question": "Teenagers should learn to _______ their essential tasks instead of cramming at the last minute.",
+            "question": "A well-_______ teen balances schoolwork, rest, and sports every day.",
             "options": [
-              "delay",
-              "forget",
-              "prioritize",
-              "procrastinate"
+              "stressed",
+              "careless",
+              "exhausted",
+              "balanced"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Quản lý thời gian): Sắp xếp mức độ ưu tiên cho các công việc -> prioritize.",
+            "correctAnswer": 3,
+            "explanation": "Sống cân bằng: well-balanced.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u3-gs-2",
-            "question": "Don’t _______; doing homework on time relieves stress before exam weeks.",
+            "question": "Having an optimistic attitude helps teenagers overcome exam _______.",
             "options": [
-              "prioritize",
-              "prepare",
-              "procrastinate",
-              "hurry"
+              "fitness",
+              "sleep",
+              "happiness",
+              "anxiety"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tâm lý học tập): Trì hoãn, chần chừ việc cần làm -> procrastinate.",
+            "correctAnswer": 3,
+            "explanation": "Vượt qua lo âu thi cử: exam anxiety.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u3-gs-3",
-            "question": "A _______ diet rich in fiber, vitamins and proteins is vital for physical growth.",
+            "question": "Good school _______ help students choose careers and deal with worries.",
             "options": [
-              "fast",
-              "balanced",
-              "prioritize",
-              "sweet"
+              "pedestrians",
+              "passengers",
+              "counsellors",
+              "collectors"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Dinh dưỡng): Chế độ ăn uống cân bằng dinh dưỡng -> balanced diet.",
+            "correctAnswer": 2,
+            "explanation": "Tư vấn viên học đường: school counsellors.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u3-gs-4",
-            "question": "If you feel depressed or overwhelmed, talk to the school guidance _______.",
+            "question": "Making a weekly study schedule helps you meet every _______ on time.",
             "options": [
-              "counsellor",
-              "driver",
-              "shopper",
-              "prioritize"
+              "distraction",
+              "symptom",
+              "headache",
+              "deadline"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tư vấn tâm lý học đường): Chuyên viên tư vấn tâm lý -> guidance counsellor.",
+            "correctAnswer": 3,
+            "explanation": "Hoàn thành đúng hạn: meet every deadline.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u3-gs-5",
-            "question": "Developing _______ helps students manage their own study schedules effectively without reminders.",
+            "question": "Always put your phone in another room at night to avoid _______.",
             "options": [
-              "prioritize",
-              "noise",
-              "laziness",
-              "self-discipline"
+              "vitamins",
+              "distractions",
+              "muscles",
+              "deadlines"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Phẩm chất): Tính tự giác, kỷ luật bản thân -> self-discipline.",
+            "correctAnswer": 1,
+            "explanation": "Tránh sự xao nhãng: avoid distractions.",
             "section": "1. Getting Started"
           }
         ]
@@ -19613,67 +19613,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? c<u>o</u>mmunity, cr<u>a</u>ft, pr<u>o</u>duce, c<u>o</u>ntact",
+            "question": "Which word has a silent 'h': [h]ealthy, [h]our, [h]abit, [h]appy?",
             "options": [
-              "community",
-              "craft",
-              "produce",
-              "contact"
+              "[h]abit",
+              "[h]ealthy",
+              "[h]our",
+              "[h]appy"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'craft' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Trong hour, âm h bị câm; các từ kia phát âm /h/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u3-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? p<u>o</u>tter, p<u>o</u>llution, c<u>o</u>ncrete, p<u>o</u>pular",
+            "question": "Which word has a silent 'h': [h]onest, [h]abit, [h]ealth, [h]elp?",
             "options": [
-              "concrete",
-              "pollution",
-              "potter",
-              "popular"
+              "[h]elp",
+              "[h]onest",
+              "[h]abit",
+              "[h]ealth"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'pollution' theo quy tắc phát âm SGK.",
+            "explanation": "honest có âm h câm, ba từ còn lại phát âm /h/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u3-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? adv<u>i</u>ce, l<u>i</u>fe, gu<u>i</u>de, phys<u>i</u>cal",
+            "question": "Which word has a silent 'w': [w]eight, [w]orry, [w]rist, [w]ater?",
             "options": [
-              "advice",
-              "guide",
-              "physical",
-              "life"
+              "[w]rist",
+              "[w]orry",
+              "[w]ater",
+              "[w]eight"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'physical' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "wrist âm w câm (/rɪst/), ba từ kia có âm /w/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u3-cl1-4",
-            "question": "Which word has a different stress pattern? com'munity, fa'cility, me'tropolis, 'counsellor",
+            "question": "Eating fast food late at night can lead to _______ weight gain.",
             "options": [
-              "facility",
-              "metropolis",
-              "community",
-              "counsellor"
+              "unhealthy",
+              "physical",
+              "balanced",
+              "optimistic"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'counsellor' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "Tăng cân không lành mạnh: unhealthy.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u3-cl1-5",
-            "question": "Which word has a different stress pattern? 'artisan, 'pottery, 'suburb, de'cide",
+            "question": "Taking a ten-minute break after fifty minutes of study refreshes your _______.",
             "options": [
-              "suburb",
-              "artisan",
-              "pottery",
-              "decide"
+              "muscle",
+              "deadline",
+              "diet",
+              "mind"
             ],
             "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'decide' theo quy tắc phát âm SGK.",
+            "explanation": "Làm mới tinh thần/đầu óc: refreshes your mind.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -19685,67 +19685,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-cl2-1",
-            "question": "If you want to maintain good mental health, you _______ talk to trusted friends when stressed.",
+            "question": "If you feel exhausted after extra classes, you _______ take a short nap.",
             "options": [
-              "prioritize",
-              "won't",
-              "would",
-              "should"
+              "can't",
+              "should",
+              "needn't",
+              "mustn't"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Động từ khuyết thiếu trong câu điều kiện loại 1): Đưa ra lời khuyên với If -> dùng should.",
+            "correctAnswer": 1,
+            "explanation": "Đưa ra lời khuyên trong câu điều kiện loại 1: should.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u3-cl2-2",
-            "question": "If teens feel overwhelmed by schoolwork, they _______ take a short relaxing break.",
+            "question": "If teenagers don't sleep enough, they _______ find it hard to focus in class.",
             "options": [
-              "can",
-              "could",
-              "would",
-              "prioritize"
+              "did",
+              "might",
+              "couldn't",
+              "mustn't"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ĐK loại 1 với modal verb): \"they can take a break\" (chỉ khả năng/gợi ý).",
+            "correctAnswer": 1,
+            "explanation": "Chỉ khả năng xảy ra ở kết quả ĐK1: might.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u3-cl2-3",
-            "question": "If you don’t manage your screen time, you _______ suffer from digital eye strain.",
+            "question": "If you want to join the school marathon, you _______ train every morning.",
             "options": [
-              "would",
-              "might",
-              "could have",
-              "prioritize"
+              "mightn't",
+              "shouldn't",
+              "needn't",
+              "must"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ĐK loại 1 với might): Diễn tả nguy cơ có thể xảy ra -> might suffer.",
+            "correctAnswer": 3,
+            "explanation": "Sự cần thiết/bắt buộc để đạt mục tiêu: must.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u3-cl2-4",
-            "question": "Students _______ stay up past midnight if they have an important exam the following day.",
+            "question": "If Hoa finishes her essay before eight, she _______ watch her favourite show.",
             "options": [
-              "need",
+              "shouldn't",
               "can",
               "mustn't",
-              "prioritize"
+              "has"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ĐK loại 1): Cấm chỉ không được làm -> mustn't.",
+            "correctAnswer": 1,
+            "explanation": "Sự cho phép/có thể ở mệnh đề chính ĐK1: can.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u3-cl2-5",
-            "question": "If you finish your assignments early, you _______ join the badminton club tonight.",
+            "question": "If you _______ too much caffeine, you may stay awake all night.",
             "options": [
-              "prioritize",
-              "may",
-              "would",
-              "might have"
+              "will drink",
+              "drinking",
+              "drank",
+              "drink"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ĐK loại 1): Cho phép / khả năng -> you may join.",
+            "correctAnswer": 3,
+            "explanation": "Mệnh đề If của ĐK1 chia hiện tại đơn: drink.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -19757,67 +19757,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-comm-1",
-            "question": "Tourist: 'Can you show me where to buy traditional conical hats?' - Local: '________'",
+            "question": "Student: 'I always forget when my assignments are due.' - Counsellor: '_______'",
             "options": [
-              "Yes, I can buy.",
-              "I wear hats in summer.",
-              "Conical hats are round.",
-              "You should visit Chuong village. It is famous for making conical hats."
+              "Sleep all day.",
+              "Buy a new phone.",
+              "Try using a planner or calendar app to track deadlines.",
+              "Stop doing homework."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'You should visit Chuong village. It is famous for making conical hats.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Gợi ý dùng sổ kế hoạch hoặc ứng dụng lịch.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u3-comm-2",
-            "question": "Student: 'I feel very stressed before the English final exam.' - Teacher: '________'",
+            "question": "Mai: 'I feel nervous before oral presentations.' - Nam: '_______'",
             "options": [
-              "Yes, you are stressed.",
-              "I have many classes.",
-              "Exams are difficult.",
-              "Take a short rest, review your notes carefully, and get enough sleep."
+              "Drink three coffees.",
+              "Practise in front of a mirror and breathe deeply.",
+              "Skip the presentation.",
+              "Look at the floor."
             ],
-            "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Take a short rest, review your notes carefully, and get enough sleep.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Khuyên luyện tập trước gương và hít thở sâu.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u3-comm-3",
-            "question": "Mai: 'I find it hard to balance study time and sports.' - Counsellor: '________'",
+            "question": "Lan: 'How many hours of sleep do teens need each night?' - Doctor: '_______'",
             "options": [
-              "I sleep eight hours.",
-              "You should make a daily study timetable and follow it strictly.",
-              "Homework is long.",
-              "Sports are healthy."
+              "Only three hours.",
+              "None at all.",
+              "About eight to nine hours for healthy growth.",
+              "Twelve hours every morning."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'You should make a daily study timetable and follow it strictly.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 2,
+            "explanation": "Thời lượng ngủ khuyến nghị cho tuổi teen: 8–9 tiếng.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u3-comm-4",
-            "question": "Citizen: 'Traffic jams during rush hours in our city are getting worse.' - Official: '________'",
+            "question": "Phong: 'What should I eat for energy before morning classes?' - Mum: '_______'",
             "options": [
-              "No, it is raining.",
-              "Cars are modern.",
-              "The city is building an elevated sky-train to reduce traffic congestion.",
-              "Streets are noisy."
+              "Nothing at all.",
+              "A balanced breakfast with eggs, bread, and fruit.",
+              "Cold fizzy drinks.",
+              "Only a bag of sweets."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'The city is building an elevated sky-train to reduce traffic congestion.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 1,
+            "explanation": "Bữa sáng đủ chất giúp có năng lượng.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u3-comm-5",
-            "question": "He gave _______ eating midnight snacks after learning about stomach diseases.",
+            "question": "Minh: 'Thanks for helping me organize my study timetable!' - Hoa: '_______'",
             "options": [
-              "up",
-              "in",
-              "out",
-              "prioritize"
+              "It's very difficult.",
+              "You're welcome! Stick to it and you'll feel less stressed.",
+              "I forgot my book.",
+              "Yes, I was."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Cụm động từ): \"give up\" (từ bỏ một thói quen xấu).",
+            "correctAnswer": 1,
+            "explanation": "Đáp lại lời cảm ơn và động viên.",
             "section": "4. Communication"
           }
         ]
@@ -19829,67 +19829,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-sk1-1",
-            "question": "During rush hours, city roads are usually ________ with motorbikes and buses.",
+            "question": "Giving _______ to the most important task first stops last-minute panic.",
             "options": [
-              "empty",
-              "peaceful",
-              "crowded",
-              "quiet"
+              "distraction",
+              "delay",
+              "priority",
+              "anxiety"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'crowded' theo ngữ cảnh bài đọc SGK.",
+            "explanation": "Ưu tiên việc quan trọng nhất: give priority.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u3-sk1-2",
-            "question": "Developing _______ helps students manage their own study schedules effectively without reminders.",
+            "question": "A _______ lifestyle combines physical exercise with good mental health.",
             "options": [
-              "laziness",
-              "self-discipline",
-              "noise",
-              "prioritize"
+              "stressful",
+              "well-rounded",
+              "sleepless",
+              "fattening"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Phẩm chất): Tính tự giác, kỷ luật bản thân -> self-discipline.",
+            "explanation": "Lối sống toàn diện: well-rounded.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u3-sk1-3",
-            "question": "Chronic lack of sleep causes fatigue, poor concentration and mental _______.",
+            "question": "Drinking plenty of water and avoiding _______ snacks keeps your skin clear.",
             "options": [
-              "health",
-              "exhaustion",
-              "prioritize",
-              "joy"
+              "fattening",
+              "boiled",
+              "fresh",
+              "nutritious"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Sức khỏe tâm thần): Kiệt sức, suy nhược tinh thần -> mental exhaustion.",
+            "correctAnswer": 0,
+            "explanation": "Tránh đồ ăn vặt gây béo: fattening snacks.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u3-sk1-4",
-            "question": "Daily physical _______ like swimming or jogging triggers endorphins that enhance mood.",
+            "question": "When you divide a large project into small steps, it becomes easier to _______.",
             "options": [
-              "prioritize",
-              "eating",
-              "sleeping",
-              "exercise"
+              "accomplish",
+              "ignore",
+              "worry",
+              "delay"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Luyện tập): Rèn luyện thể dục thể thao -> physical exercise.",
+            "correctAnswer": 0,
+            "explanation": "Dễ hoàn thành từng bước nhỏ: accomplish.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u3-sk1-5",
-            "question": "Too much screen time before bedtime disrupts your natural sleep _______.",
+            "question": "Regular jogging releases endorphins that boost your _______.",
             "options": [
-              "cycle",
-              "tool",
-              "prioritize",
-              "game"
+              "stress",
+              "fever",
+              "acne",
+              "mood"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Sinh học): Chu kỳ giấc ngủ tự nhiên -> sleep cycle.",
+            "correctAnswer": 3,
+            "explanation": "Cải thiện tâm trạng: boost your mood.",
             "section": "5. Skills 1"
           }
         ]
@@ -19901,67 +19901,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-sk2-1",
-            "question": "Students _______ stay up past midnight if they have an important exam the following day.",
+            "question": "If you want to stay calm during exams, you _______ revise gradually every day.",
             "options": [
-              "prioritize",
-              "need",
-              "can",
-              "mustn't"
+              "mustn't",
+              "should",
+              "didn't",
+              "shouldn't"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu ĐK loại 1): Cấm chỉ không được làm -> mustn't.",
+            "correctAnswer": 1,
+            "explanation": "ĐK1 + should khuyên nên làm.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u3-sk2-2",
-            "question": "If you finish your assignments early, you _______ join the badminton club tonight.",
+            "question": "Unless she _______ her screen time, her eyesight could get worse.",
             "options": [
-              "prioritize",
-              "may",
-              "would",
-              "might have"
+              "reduced",
+              "will reduce",
+              "reduce",
+              "reduces"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu ĐK loại 1): Cho phép / khả năng -> you may join.",
+            "correctAnswer": 3,
+            "explanation": "she trong mệnh đề Unless -> reduces.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u3-sk2-3",
-            "question": "Lan decided to cut _______ on sugary soft drinks to avoid gaining weight.",
+            "question": "If they feel unwell at school, they _______ visit the school nurse immediately.",
             "options": [
-              "off",
-              "down",
-              "prioritize",
-              "up"
+              "must",
+              "mustn't",
+              "can't",
+              "won't to"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ): \"cut down on\" (cắt giảm tiêu thụ thứ gì).",
+            "correctAnswer": 0,
+            "explanation": "must + V nguyên thể.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u3-sk2-4",
-            "question": "If he _______ regular exercise, his stamina will improve noticeably.",
+            "question": "You can improve your memory if you _______ seven to eight hours nightly.",
             "options": [
-              "will do",
-              "did",
-              "prioritize",
-              "does"
+              "will get",
+              "got",
+              "getting",
+              "get"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề If chia Hiện tại đơn: he does.",
+            "explanation": "Mệnh đề If -> hiện tại đơn: get.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u3-sk2-5",
-            "question": "She took _______ yoga to manage academic stress effectively.",
+            "question": "If Nam _______ skipping breakfast, he might feel dizzy at noon.",
             "options": [
-              "prioritize",
-              "in",
-              "on",
-              "up"
+              "will keep",
+              "keep",
+              "kept",
+              "keeps"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Cụm động từ): \"take up\" (bắt đầu một sở thích/thói quen mới).",
+            "explanation": "Nam -> keeps.",
             "section": "6. Skills 2"
           }
         ]
@@ -19973,67 +19973,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u3-lb-1",
-            "question": "Teenagers should learn to _______ their essential tasks instead of cramming at the last minute.",
+            "question": "To stay fit, teenagers should limit _______ foods rich in salt and sugar.",
             "options": [
-              "prioritize",
-              "delay",
-              "forget",
-              "procrastinate"
+              "fresh",
+              "processed",
+              "organic",
+              "natural"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Quản lý thời gian): Sắp xếp mức độ ưu tiên cho các công việc -> prioritize.",
+            "correctAnswer": 1,
+            "explanation": "Thực phẩm chế biến sẵn: processed foods.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u3-lb-2",
-            "question": "If you don’t manage your screen time, you _______ suffer from digital eye strain.",
+            "question": "If you plan your week well, you _______ still have time for hobbies.",
             "options": [
-              "would",
-              "might",
-              "could have",
-              "prioritize"
+              "can",
+              "aren't",
+              "didn't",
+              "mustn't"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Câu ĐK loại 1 với might): Diễn tả nguy cơ có thể xảy ra -> might suffer.",
+            "correctAnswer": 0,
+            "explanation": "can + V nguyên thể ở ĐK1.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u3-lb-3",
-            "question": "Developing _______ helps students manage their own study schedules effectively without reminders.",
+            "question": "Poor sleep often leads to daytime _______ and slow thinking.",
             "options": [
-              "prioritize",
-              "noise",
-              "self-discipline",
-              "laziness"
+              "happiness",
+              "energy",
+              "fatigue",
+              "fitness"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Phẩm chất): Tính tự giác, kỷ luật bản thân -> self-discipline.",
+            "explanation": "Thiếu ngủ gây mệt mỏi ban ngày: fatigue.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u3-lb-4",
-            "question": "If he _______ regular exercise, his stamina will improve noticeably.",
+            "question": "Share your worries with parents or friends instead of keeping them to _______.",
             "options": [
-              "will do",
-              "prioritize",
-              "did",
-              "does"
+              "himself",
+              "ourselves",
+              "yourself",
+              "myself"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Câu điều kiện loại 1): Mệnh đề If chia Hiện tại đơn: he does.",
+            "correctAnswer": 2,
+            "explanation": "keep worries to yourself: giữ nỗi lo cho riêng mình.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u3-lb-5",
-            "question": "Many teenagers experience social _______ due to unrealistic expectations on Instagram.",
+            "question": "If you finish all chores before 9 p.m., you _______ relax with a book.",
             "options": [
-              "prioritize",
-              "peace",
-              "anxiety",
-              "calmness"
+              "had",
+              "mustn't",
+              "may",
+              "were"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Cảm xúc tiêu cực): Cảm giác âu lo, bất an xã hội -> social anxiety.",
+            "explanation": "may + V nguyên thể ở ĐK1.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -20054,67 +20054,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u4-gs-1",
-            "question": "During war times, news was broadcast to all villagers through a communal public _______.",
+            "question": "Our town preserves a 300-year-old wooden _______ as a cultural heritage site.",
             "options": [
-              "loudspeaker",
-              "stamps",
-              "computer",
-              "smartphone"
+              "supermarket",
+              "skyscraper",
+              "highway",
+              "temple"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Ký ức thời xưa): Chiếc loa truyền thanh công cộng của làng -> loudspeaker.",
+            "correctAnswer": 3,
+            "explanation": "Ngôi đền cổ là di sản văn hóa: wooden temple.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u4-gs-2",
-            "question": "In the subsidized period, families queued for hours with ration _______ to purchase food.",
+            "question": "In the past, grandparents told traditional _______ around an oil lamp at night.",
             "options": [
-              "cards",
-              "loudspeaker",
-              "stamps",
-              "coins"
+              "websites",
+              "cartoons",
+              "folk tales",
+              "podcasts"
             ],
             "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Thời kỳ bao cấp): Tem phiếu mua lương thực thực phẩm -> ration stamps.",
+            "explanation": "Kể chuyện dân gian: folk tales.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u4-gs-3",
-            "question": "Children in rural villages used to walk _______ to school because shoes were scarce.",
+            "question": "Walking barefoot to school on muddy roads was common for past _______.",
             "options": [
-              "barefoot",
-              "loudspeaker",
-              "slowly",
-              "loudly"
+              "tourists",
+              "skyscrapers",
+              "generations",
+              "gadgets"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Ký ức xưa): Đi chân đất đến trường -> walk barefoot.",
+            "correctAnswer": 2,
+            "explanation": "Các thế hệ trước: past generations.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u4-gs-4",
-            "question": "Honouring war heroes who made noble _______ for national independence is our duty.",
+            "question": "Traditional pho recipes have been passed down to _______ our food heritage.",
             "options": [
-              "loudspeaker",
-              "mistakes",
-              "sacrifices",
-              "complaints"
+              "forget",
+              "destroy",
+              "replace",
+              "preserve"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Đạo lý uống nước nhớ nguồn): Sự hy sinh cao cả vì độc lập -> noble sacrifices.",
+            "correctAnswer": 3,
+            "explanation": "Bảo tồn di sản ẩm thực: preserve.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u4-gs-5",
-            "question": "Generations in a traditional extended family lived together under the same thatched _______.",
+            "question": "The old stone bridge is a historic _______ that villagers are proud of.",
             "options": [
-              "loudspeaker",
-              "wall",
-              "floor",
-              "roof"
+              "vehicle",
+              "software",
+              "tablet",
+              "structure"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nhà ở truyền thống): Dưới cùng một mái nhà tranh -> under the same thatched roof.",
+            "explanation": "Công trình lịch sử: historic structure.",
             "section": "1. Getting Started"
           }
         ]
@@ -20198,67 +20198,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u4-cl2-1",
-            "question": "While the villagers _______ in the fields, the air raid siren suddenly sounded.",
+            "question": "At 8 p.m. last night, my grandmother _______ stories about her childhood.",
             "options": [
-              "were working",
-              "are working",
-              "loudspeaker",
-              "worked"
+              "is telling",
+              "told",
+              "tells",
+              "was telling"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Phối hợp thì Quá khứ tiếp diễn và đơn): Hành động kéo dài đang diễn ra sau While -> were working.",
+            "correctAnswer": 3,
+            "explanation": "Thời điểm xác định trong quá khứ (at 8 p.m. last night) -> quá khứ tiếp diễn.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u4-cl2-2",
-            "question": "I wish our family _______ in a historic house with a large green orchard.",
+            "question": "While we _______ around the old pagoda, it suddenly started to rain.",
             "options": [
-              "loudspeaker",
-              "will live",
-              "lived",
-              "live"
+              "were walking",
+              "walk",
+              "are walking",
+              "walked"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ước ở hiện tại với Wish): Lùi một thì về Quá khứ đơn -> lived.",
+            "correctAnswer": 0,
+            "explanation": "While + quá khứ tiếp diễn -> hành động đang diễn ra thì việc khác xen vào.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u4-cl2-3",
-            "question": "They used to _______ water from the village deep well before running water was installed.",
+            "question": "I wish I _______ a time machine to see how Ha Noi looked 100 years ago.",
             "options": [
-              "fetched",
-              "loudspeaker",
-              "fetching",
-              "fetch"
+              "am having",
+              "will have",
+              "had",
+              "have"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc Used to): \"used to + V nguyên thể\" -> fetch.",
+            "correctAnswer": 2,
+            "explanation": "Câu ước ở hiện tại: wish + quá khứ đơn (had).",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u4-cl2-4",
-            "question": "Mai wishes she _______ travel back in time to meet her great-grandparents.",
+            "question": "She wishes her hometown _______ nearer to the sea.",
             "options": [
-              "can",
-              "could",
-              "loudspeaker",
-              "will"
+              "were",
+              "will be",
+              "is",
+              "has been"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Câu ước với Wish): \"can\" lùi thì thành -> could.",
+            "correctAnswer": 0,
+            "explanation": "Trong câu ước wish với be thường dùng were.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u4-cl2-5",
-            "question": "When the war broke out, millions of young men _______ to the battlefield.",
+            "question": "When the bell rang, the students _______ old black-and-white photos.",
             "options": [
-              "march",
-              "were marching",
-              "marched",
-              "loudspeaker"
+              "looked at",
+              "are looking at",
+              "look at",
+              "were looking at"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Chuỗi hành động quá khứ): broke out ... marched.",
+            "correctAnswer": 3,
+            "explanation": "Việc đang xảy ra khi chuông reo -> quá khứ tiếp diễn.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -20322,15 +20322,15 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g9-u4-comm-5",
-            "question": "What were you doing when the historic broadcast _______ on the radio?",
+            "question": "Nam: 'What did children use to play when there were no smartphones?' - Grandpa: '_______'",
             "options": [
-              "loudspeaker",
-              "aired",
-              "airs",
-              "was airing"
+              "We texted friends.",
+              "We played hide-and-seek, bamboo jacks, and flew kites.",
+              "We surfed the Internet.",
+              "We played online games."
             ],
             "correctAnswer": 1,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Quá khứ đơn xen vào quá khứ tiếp diễn sau When): aired.",
+            "explanation": "Kể trò chơi dân gian xưa.",
             "section": "4. Communication"
           }
         ]
@@ -20355,54 +20355,54 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g9-u4-sk1-2",
-            "question": "Generations in a traditional extended family lived together under the same thatched _______.",
+            "question": "UNESCO recognized Ha Long Bay as a World Natural _______ site.",
             "options": [
-              "wall",
-              "floor",
-              "roof",
-              "loudspeaker"
+              "Technology",
+              "Heritage",
+              "District",
+              "Industry"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhà ở truyền thống): Dưới cùng một mái nhà tranh -> under the same thatched roof.",
+            "correctAnswer": 1,
+            "explanation": "Di sản thiên nhiên thế giới: World Natural Heritage.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u4-sk1-3",
-            "question": "Differences in values and lifestyle choices between parents and teenagers cause a generation _______.",
+            "question": "Traditional _______ dishes remind people of home and family reunions.",
             "options": [
-              "wall",
-              "loudspeaker",
-              "gap",
-              "bridge"
+              "digital",
+              "plastic",
+              "authentic",
+              "virtual"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Gia đình): Khoảng cách thế hệ -> generation gap.",
+            "explanation": "Món ăn truyền thống nguyên bản: authentic.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u4-sk1-4",
-            "question": "Our grandfather _______ stories about historic battles by the warm fireplace.",
+            "question": "Tourists love walking through Hoi An's _______ streets lit by colourful lanterns.",
             "options": [
-              "loudspeaker",
-              "bought",
-              "sold",
-              "recounted"
+              "noisy",
+              "ancient",
+              "virtual",
+              "electronic"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Kể lại chuyện xưa): Kể lại, thuật lại những ký ức -> recounted stories.",
+            "correctAnswer": 1,
+            "explanation": "Phố cổ Hội An: ancient streets.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u4-sk1-5",
-            "question": "Preserving national historical _______ helps younger generations understand their roots.",
+            "question": "Our elders _______ great value on family loyalty and politeness.",
             "options": [
-              "problems",
-              "monuments",
-              "loudspeaker",
-              "rubbish"
+              "break",
+              "place",
+              "lose",
+              "forget"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Công trình tưởng niệm): Các đài tưởng niệm, tượng đài lịch sử -> historical monuments.",
+            "explanation": "Coi trọng giá trị: place value on.",
             "section": "5. Skills 1"
           }
         ]
@@ -20440,41 +20440,41 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
           },
           {
             "id": "g9-u4-sk2-3",
-            "question": "The children _______ listening to folk tales when the power went out.",
+            "question": "I wish I _______ play the traditional monochord (dan bau) well.",
             "options": [
-              "was",
-              "did",
-              "loudspeaker",
-              "were"
+              "will",
+              "may",
+              "could",
+              "can"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ tiếp diễn): \"The children were listening... when...\".",
+            "correctAnswer": 2,
+            "explanation": "wish + could + V.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u4-sk2-4",
-            "question": "I wish there _______ no generation gap between parents and children.",
+            "question": "What _______ your parents doing when the lights went out yesterday?",
             "options": [
+              "are",
               "was",
-              "is",
               "were",
-              "loudspeaker"
+              "did"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Câu ước Wish): Động từ to be lùi thì, dùng were cho mọi ngôi -> were.",
+            "explanation": "your parents số nhiều + quá khứ tiếp diễn -> were.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u4-sk2-5",
-            "question": "People didn’t _______ to have refrigerators; they preserved meat with salt.",
+            "question": "We wish we _______ more time to explore the Imperial City of Hue.",
             "options": [
-              "use",
-              "loudspeaker",
-              "used",
-              "using"
+              "have",
+              "had",
+              "will have",
+              "having"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Phủ định của Used to): \"didn't use to + V\".",
+            "correctAnswer": 1,
+            "explanation": "wish + quá khứ đơn: had.",
             "section": "6. Skills 2"
           }
         ]
@@ -20486,67 +20486,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u4-lb-1",
-            "question": "During war times, news was broadcast to all villagers through a communal public _______.",
+            "question": "He _______ to work in a rice field before moving to the city.",
             "options": [
-              "smartphone",
-              "loudspeaker",
-              "computer",
-              "stamps"
+              "use",
+              "was use",
+              "using",
+              "used"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Ký ức thời xưa): Chiếc loa truyền thanh công cộng của làng -> loudspeaker.",
+            "correctAnswer": 3,
+            "explanation": "used to + V: từng làm gì trong quá khứ.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u4-lb-2",
-            "question": "They used to _______ water from the village deep well before running water was installed.",
+            "question": "My grandparents _______ live in a small thatched cottage.",
             "options": [
-              "fetched",
-              "fetching",
-              "fetch",
-              "loudspeaker"
+              "weren't use to",
+              "didn't used to",
+              "not used to",
+              "didn't use to"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc Used to): \"used to + V nguyên thể\" -> fetch.",
+            "correctAnswer": 3,
+            "explanation": "Phủ định của used to: didn't use to.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u4-lb-3",
-            "question": "Generations in a traditional extended family lived together under the same thatched _______.",
+            "question": "She wishes she _______ speak directly to the museum curator.",
             "options": [
-              "floor",
-              "wall",
-              "loudspeaker",
-              "roof"
+              "could",
+              "does",
+              "can",
+              "will"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nhà ở truyền thống): Dưới cùng một mái nhà tranh -> under the same thatched roof.",
+            "correctAnswer": 0,
+            "explanation": "wish + could.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u4-lb-4",
-            "question": "I wish there _______ no generation gap between parents and children.",
+            "question": "Old family photographs help keep precious _______ alive.",
             "options": [
-              "were",
-              "is",
-              "was",
-              "loudspeaker"
+              "plastics",
+              "devices",
+              "skyscrapers",
+              "memories"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Câu ước Wish): Động từ to be lùi thì, dùng were cho mọi ngôi -> were.",
+            "correctAnswer": 3,
+            "explanation": "Kỷ niệm quý giá: precious memories.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u4-lb-5",
-            "question": "In the past, people stored fresh drinking water in earthen _______ collected from rain.",
+            "question": "At 7 a.m. yesterday, tourists _______ photos of the ancient gate.",
             "options": [
-              "loudspeaker",
-              "boxes",
-              "jars",
-              "bags"
+              "are taking",
+              "were taking",
+              "take",
+              "took"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Đồ gia dụng cổ xưa): Chum vại sành trữ nước mưa -> earthen jars.",
+            "correctAnswer": 1,
+            "explanation": "At 7 a.m. yesterday -> quá khứ tiếp diễn: were taking.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -20567,67 +20567,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-gs-1",
-            "question": "The Imperial _______ of Thang Long is an outstanding historic relic situated in Ha Noi.",
+            "question": "Camping overnight in Cuc Phuong Forest was an unforgettable _______ for me.",
             "options": [
-              "Citadel",
-              "Cave",
-              "caverns",
-              "Beach"
+              "routine",
+              "subject",
+              "equipment",
+              "experience"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Di sản Hoàng thành): Hoàng thành Thăng Long -> Imperial Citadel.",
+            "correctAnswer": 3,
+            "explanation": "Trải nghiệm khó quên: unforgettable experience.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u5-gs-2",
-            "question": "Phong Nha - Ke Bang National Park is renowned for its vast underground _______ and grottos.",
+            "question": "Have you ever tried _______ along the coral reefs in Nha Trang?",
             "options": [
-              "skyscrapers",
-              "caverns",
-              "Citadel",
-              "factories"
+              "studying",
+              "carving",
+              "weaving",
+              "snorkelling"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Địa chất hang động): Các hang động khổng lồ dưới lòng đất -> caverns / caves.",
+            "correctAnswer": 3,
+            "explanation": "Lặn ngắm san hô bằng ống thở: snorkelling.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u5-gs-3",
-            "question": "The stone fortress of the Ho Dynasty was constructed without any _______ mortar.",
+            "question": "Joining the summer military camp taught students teamwork and _______.",
             "options": [
-              "gold",
-              "Citadel",
-              "cement",
-              "wood"
+              "confidence",
+              "pollution",
+              "anxiety",
+              "traffic"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Vật liệu xây dựng): Xây bằng đá khối không cần vữa xi măng -> cement mortar.",
+            "correctAnswer": 0,
+            "explanation": "Sự tự tin: confidence.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u5-gs-4",
-            "question": "Trang An Landscape Complex in Ninh Binh is a _______ World Heritage Site of cultural and natural values.",
+            "question": "My classmates went on an _______ to explore Phong Nha Cave.",
             "options": [
-              "single",
-              "mixed",
-              "poor",
-              "Citadel"
+              "exam",
+              "album",
+              "eco-tour",
+              "argument"
             ],
-            "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Di sản hỗn hợp): Di sản thế giới kép hỗn hợp (văn hoá và thiên nhiên) -> mixed heritage.",
+            "correctAnswer": 2,
+            "explanation": "Chuyến du lịch sinh thái: eco-tour.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u5-gs-5",
-            "question": "Tourists are astonished by the _______ stalactites and stalagmites hanging inside Paradise Cave.",
+            "question": "Forgot my lines on stage! That was the most _______ moment of my life.",
             "options": [
-              "horrible",
-              "ugly",
-              "Citadel",
-              "spectacular"
+              "delicious",
+              "peaceful",
+              "embarrassing",
+              "relaxing"
             ],
-            "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nhũ đá tuyệt đẹp): Thạch nhũ ngoạn mục, tráng lệ -> spectacular stalactites.",
+            "correctAnswer": 2,
+            "explanation": "Khoảnh khắc ngượng ngùng/xấu hổ: embarrassing.",
             "section": "1. Getting Started"
           }
         ]
@@ -20639,67 +20639,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? m<u>e</u>mory, g<u>e</u>t, r<u>e</u>ad, p<u>e</u>n",
+            "question": "Which word starts with /j/: [w]ander, [y]esterday, [w]eave, [w]atch?",
             "options": [
-              "memory",
-              "get",
-              "read",
-              "pen"
+              "[w]eave",
+              "[w]atch",
+              "[y]esterday",
+              "[w]ander"
             ],
             "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'read' theo quy tắc phát âm SGK.",
+            "explanation": "yesterday bắt đầu bằng /j/, các từ kia bắt đầu bằng /w/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u5-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? exp<u>e</u>rience, tr<u>e</u>e, st<u>e</u>p, w<u>e</u>",
+            "question": "Which word starts with /w/: [y]outh, [y]ear, [w]ildlife, [y]ellow?",
             "options": [
-              "tree",
-              "we",
-              "experience",
-              "step"
+              "[y]ear",
+              "[w]ildlife",
+              "[y]ellow",
+              "[y]outh"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'step' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "wildlife bắt đầu bằng /w/, các từ kia bắt đầu bằng /j/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u5-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? tr<u>a</u>m, p<u>a</u>st, f<u>a</u>st, cl<u>a</u>ss",
+            "question": "Which word contains /j/: [w]orld, [w]onderful, [u]niversity, [w]ater?",
             "options": [
-              "fast",
-              "class",
-              "tram",
-              "past"
+              "[w]ater",
+              "[u]niversity",
+              "[w]orld",
+              "[w]onderful"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tram' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "university bắt đầu bằng âm /j/ (/juː/), các từ kia bằng /w/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u5-cl1-4",
-            "question": "Which word has a different stress pattern? his'toric, im'pressive, 'monument, at'tractive",
+            "question": "My mind suddenly went _______ when the teacher called my name.",
             "options": [
-              "monument",
-              "attractive",
-              "historic",
-              "impressive"
+              "ancient",
+              "blank",
+              "vivid",
+              "pleasant"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'monument' theo quy tắc phát âm SGK.",
+            "correctAnswer": 1,
+            "explanation": "Đầu óc bỗng trống rỗng: go blank.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u5-cl1-5",
-            "question": "Which word has a different stress pattern? 'flyover, 'tramway, 'bicycle, de'velop",
+            "question": "Team-building games around the campfire were truly _______.",
             "options": [
-              "tramway",
-              "develop",
-              "bicycle",
-              "flyover"
+              "lonely",
+              "exhilarating",
+              "unpleasant",
+              "boring"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'develop' theo quy tắc phát âm SGK.",
+            "explanation": "Đầy phấn khích, sảng khoái: exhilarating.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -20711,67 +20711,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-cl2-1",
-            "question": "It _______ that thousands of years ago, a meteorite crashed into this limestone valley.",
+            "question": "_______ you ever slept in a tent under the stars?",
             "options": [
-              "was believing",
-              "believes",
-              "Citadel",
-              "is believed"
+              "Do",
+              "Have",
+              "Did",
+              "Were"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động khách quan - Impersonal Passive): Cấu trúc \"It is believed that...\" (Người ta tin rằng...).",
+            "correctAnswer": 1,
+            "explanation": "ever đi với thì hiện tại hoàn thành: Have you ever...?",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u5-cl2-2",
-            "question": "It is _______ that Son Doong cave can accommodate an entire 40-storey skyscraper.",
+            "question": "My elder brother _______ to Da Lat three times since 2022.",
             "options": [
-              "report",
-              "reported",
-              "Citadel",
-              "reporting"
+              "has been",
+              "went",
+              "was",
+              "is going"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động khách quan): Cấu trúc \"It is reported that...\".",
+            "correctAnswer": 0,
+            "explanation": "since 2022 + số lần -> hiện tại hoàn thành: has been.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u5-cl2-3",
-            "question": "The tour guide suggested _______ a boat cruise to explore hidden caves in the bay.",
+            "question": "We haven't seen our primary school friends _______ nearly four years.",
             "options": [
-              "Citadel",
-              "to take",
-              "taking",
-              "took"
+              "in",
+              "ago",
+              "since",
+              "for"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc Suggest): \"suggest + V-ing\" -> taking.",
+            "correctAnswer": 3,
+            "explanation": "nearly four years là khoảng thời gian -> dùng for.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u5-cl2-4",
-            "question": "I suggest that tourists _______ litter around the historical monuments.",
+            "question": "Lan has already _______ her science presentation slides.",
             "options": [
-              "should not drop",
-              "Citadel",
-              "not dropping",
-              "didn't drop"
+              "finish",
+              "finished",
+              "finishes",
+              "finishing"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Cấu trúc Suggest that + S + (should) + V): \"should not drop\".",
+            "correctAnswer": 1,
+            "explanation": "has already + V3 -> finished.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u5-cl2-5",
-            "question": "It is claimed _______ the ancient fortress was built by mythical giants.",
+            "question": "Has the hiking group reached the mountain top _______?",
             "options": [
-              "what",
-              "which",
-              "that",
-              "Citadel"
+              "yet",
+              "already",
+              "just",
+              "never"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động khách quan): Cấu trúc \"It is claimed that + clause\".",
+            "correctAnswer": 0,
+            "explanation": "Cuối câu hỏi hiện tại hoàn thành dùng yet.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -20783,67 +20783,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-comm-1",
-            "question": "Grandpa: 'When I was young, children used to play marbles and tug of war in the yard.' - Grandchild: '________'",
+            "question": "Nam: 'Have you ever climbed Fansipan?' - Minh: '_______'",
             "options": [
-              "Marbles are made of glass.",
-              "That sounds so interesting! Life seemed simpler back then.",
-              "Grandpa is old.",
-              "I like smartphones."
+              "Yes, I climb every day.",
+              "It's 3,143 metres.",
+              "I'm going tomorrow.",
+              "No, never, but I'd love to try it someday."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That sounds so interesting! Life seemed simpler back then.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Trả lời câu hỏi trải nghiệm với Have you ever...?",
             "section": "4. Communication"
           },
           {
             "id": "g9-u5-comm-2",
-            "question": "Tourist: 'How has Hanoi changed over the past decades?' - Local: '________'",
+            "question": "Lan: 'How was your summer volunteer camp?' - Hoa: '_______'",
             "options": [
-              "I live in Hanoi.",
-              "Old tramways have been replaced by modern buses, sky-trains, and flyovers.",
-              "Hanoi is big.",
-              "Traffic is busy."
+              "It started in June.",
+              "Yes, I have.",
+              "There are 30 tents.",
+              "It was amazing! I learnt so many practical skills."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Old tramways have been replaced by modern buses, sky-trains, and flyovers.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Chia sẻ cảm nhận về trại hè.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u5-comm-3",
-            "question": "Lan: 'I wish our town had a big sports centre for teenagers.' - Minh: '________'",
+            "question": "Tom: 'I accidentally stepped on the principal's shoe!' - Phong: '_______'",
             "options": [
-              "No, we have fields.",
-              "I don't play.",
-              "Me too! Then we could play badminton and swim together every weekend.",
-              "Sports centres are big."
+              "Sounds relaxing.",
+              "Let's go snorkelling.",
+              "Congratulations!",
+              "Oh no, how embarrassing! Did you apologise?"
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Me too! Then we could play badminton and swim together every weekend.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Cảm thông với tình huống ngượng ngùng.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u5-comm-4",
-            "question": "Teacher: 'What was your most memorable school experience?' - Student: '________'",
+            "question": "Mai: 'What did you learn from joining the school drama play?' - Vy: '_______'",
             "options": [
-              "Camping is tiring.",
-              "Our volunteer camping trip where we helped clean up the beach.",
-              "It was hot yesterday.",
-              "I have many tests."
+              "I learnt how to speak confidently in front of crowds.",
+              "No, I haven't.",
+              "The play was on Friday.",
+              "I wore a red hat."
             ],
-            "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Our volunteer camping trip where we helped clean up the beach.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 0,
+            "explanation": "Nêu bài học kinh nghiệm rút ra.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u5-comm-5",
-            "question": "She suggested that we _______ travel during peak holiday season to avoid crowds.",
+            "question": "Teacher: 'Why do field trips help students?' - Student: '_______'",
             "options": [
-              "wouldn't",
-              "Citadel",
-              "should not",
-              "must not to"
+              "It's a national park.",
+              "We took a bus.",
+              "Because hands-on experiences help us remember lessons longer.",
+              "Yes, we did."
             ],
             "correctAnswer": 2,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (Suggest that + S + should + V): should not.",
+            "explanation": "Nêu lợi ích của trải nghiệm thực tế.",
             "section": "4. Communication"
           }
         ]
@@ -20855,67 +20855,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-sk1-1",
-            "question": "Modern transport facilities like bridges and tunnels have ________ travel times.",
+            "question": "Learning by _______ rather than only reading textbooks builds practical skills.",
             "options": [
-              "reduced",
-              "stopped",
-              "broken",
-              "increased"
+              "forgetting",
+              "avoiding",
+              "sleeping",
+              "doing"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'reduced' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Học qua thực hành: learning by doing.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u5-sk1-2",
-            "question": "Tourists are astonished by the _______ stalactites and stalagmites hanging inside Paradise Cave.",
+            "question": "Riding a zip-line across the river gave us an _______ rush.",
             "options": [
-              "horrible",
-              "spectacular",
-              "Citadel",
-              "ugly"
+              "adrenaline",
+              "anxiety",
+              "album",
+              "assignment"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhũ đá tuyệt đẹp): Thạch nhũ ngoạn mục, tráng lệ -> spectacular stalactites.",
+            "correctAnswer": 0,
+            "explanation": "Cảm giác hồi hộp phấn khích tột độ.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u5-sk1-3",
-            "question": "Preserving architectural monuments requires significant investment and specialized archaeological _______.",
+            "question": "Every camper had to follow strict safety _______ in the national park.",
             "options": [
-              "weapons",
-              "noise",
-              "Citadel",
-              "knowledge"
+              "memories",
+              "prizes",
+              "hobbies",
+              "rules"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Khảo cổ học): Kiến thức khảo cổ học chuyên sâu -> archaeological knowledge.",
+            "explanation": "Quy tắc an toàn: safety rules.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u5-sk1-4",
-            "question": "Huong Pagoda festival draws millions of Buddhist _______ every spring.",
+            "question": "When we lost our way briefly, the guide helped us stay _______.",
             "options": [
-              "Citadel",
-              "actors",
-              "pilgrims",
-              "athletes"
+              "helpless",
+              "blank",
+              "calm",
+              "panicked"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hành hương tôn giáo): Người hành hương viếng chùa Hương -> pilgrims.",
+            "explanation": "Giữ bình tĩnh: stay calm.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u5-sk1-5",
-            "question": "Ha Long Bay has twice been recognized by UNESCO for its outstanding _______ values.",
+            "question": "Taking photos helps preserve _______ memories of school excursions.",
             "options": [
-              "Citadel",
-              "geological",
-              "medical",
-              "chemical"
+              "silent",
+              "empty",
+              "vivid",
+              "bitter"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Giá trị địa chất): Giá trị địa chất địa mạo -> geological values.",
+            "correctAnswer": 2,
+            "explanation": "Kỷ niệm sống động: vivid memories.",
             "section": "5. Skills 1"
           }
         ]
@@ -20927,67 +20927,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-sk2-1",
-            "question": "Our school has organized charity trips to mountainous schools ________ 2020.",
+            "question": "She _______ never tasted durian before visiting Can Tho.",
             "options": [
-              "in",
-              "from",
-              "for",
-              "since"
+              "did",
+              "have",
+              "has",
+              "was"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'since'.",
+            "correctAnswer": 2,
+            "explanation": "She + has never + V3.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u5-sk2-2",
-            "question": "They have lived in this new apartment ________ five months.",
+            "question": "They have lived in this mountain town _______ 2018.",
             "options": [
               "for",
               "during",
-              "in",
+              "from",
               "since"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'for'.",
+            "correctAnswer": 3,
+            "explanation": "since + mốc thời gian (2018).",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u5-sk2-3",
-            "question": "The professor suggested that more funds _______ allocated for relic preservation.",
+            "question": "This is the first time I _______ a live gong performance.",
             "options": [
-              "Citadel",
-              "was",
-              "be",
-              "is"
+              "watched",
+              "watch",
+              "have watched",
+              "am watching"
             ],
             "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Thể giả định sau suggest that): Động từ nguyên thể không \"to\": \"(should) be allocated\".",
+            "explanation": "This is the first time + hiện tại hoàn thành.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u5-sk2-4",
-            "question": "It _______ that Hue Imperial City is one of the most romantic destinations in Viet Nam.",
+            "question": "We _______ just returned from a two-day eco-tour in Cat Ba.",
             "options": [
-              "Citadel",
-              "is said",
-              "said",
-              "says"
+              "has",
+              "have",
+              "did",
+              "are"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Bị động khách quan): \"It is said that...\" (Người ta nói rằng...).",
+            "explanation": "We + have just + V3.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u5-sk2-5",
-            "question": "My father suggested _______ the local specialty noodles for breakfast.",
+            "question": "Have your classmates _______ their group reflection report yet?",
             "options": [
-              "to try",
-              "trying",
-              "tried",
-              "Citadel"
+              "written",
+              "write",
+              "wrote",
+              "writing"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Suggest + V-ing): trying.",
+            "correctAnswer": 0,
+            "explanation": "Have + S + V3 (written).",
             "section": "6. Skills 2"
           }
         ]
@@ -20999,67 +20999,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u5-lb-1",
-            "question": "The Imperial _______ of Thang Long is an outstanding historic relic situated in Ha Noi.",
+            "question": "He felt _______ when he realised he had forgotten his friend's name.",
             "options": [
-              "Beach",
-              "caverns",
-              "Cave",
-              "Citadel"
+              "relaxed",
+              "peaceful",
+              "exhilarating",
+              "embarrassed"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Di sản Hoàng thành): Hoàng thành Thăng Long -> Imperial Citadel.",
+            "explanation": "Cảm thấy ngượng ngùng: embarrassed.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u5-lb-2",
-            "question": "The tour guide suggested _______ a boat cruise to explore hidden caves in the bay.",
+            "question": "I _______ my best friend since we were in primary school.",
             "options": [
-              "took",
-              "taking",
-              "to take",
-              "Citadel"
+              "know",
+              "am knowing",
+              "knew",
+              "have known"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Cấu trúc Suggest): \"suggest + V-ing\" -> taking.",
+            "correctAnswer": 3,
+            "explanation": "since + quá khứ -> hiện tại hoàn thành: have known.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u5-lb-3",
-            "question": "Tourists are astonished by the _______ stalactites and stalagmites hanging inside Paradise Cave.",
+            "question": "Exploring local caves by kayak was a truly _______ experience.",
             "options": [
-              "spectacular",
-              "ugly",
-              "Citadel",
-              "horrible"
+              "forgetful",
+              "unpleasant",
+              "memorable",
+              "ordinary"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nhũ đá tuyệt đẹp): Thạch nhũ ngoạn mục, tráng lệ -> spectacular stalactites.",
+            "correctAnswer": 2,
+            "explanation": "Trải nghiệm đáng nhớ: memorable.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u5-lb-4",
-            "question": "It _______ that Hue Imperial City is one of the most romantic destinations in Viet Nam.",
+            "question": "She hasn't decided where to go _______.",
             "options": [
-              "says",
-              "Citadel",
-              "is said",
-              "said"
+              "since",
+              "just",
+              "yet",
+              "already"
             ],
             "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Bị động khách quan): \"It is said that...\" (Người ta nói rằng...).",
+            "explanation": "Cuối câu phủ định HTHT dùng yet.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u5-lb-5",
-            "question": "The ancient fortress perched on the rocky mountain ridge looks truly _______.",
+            "question": "Facing challenges in nature makes young people more _______.",
             "options": [
-              "majestic",
-              "Citadel",
-              "narrow",
-              "clumsy"
+              "shy",
+              "helpless",
+              "careless",
+              "independent"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tính từ miêu tả): Uy nghiêm, hùng vĩ -> majestic.",
+            "correctAnswer": 3,
+            "explanation": "Tự lập hơn: independent.",
             "section": "7. Looking Back & Project"
           }
         ]
@@ -21080,67 +21080,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-gs-1",
-            "question": "Electric trams used to run on street rails in Ha Noi, their clanging _______ echoing through the Old Quarter.",
+            "question": "Decades ago, three or four generations often lived together in an _______ family.",
             "options": [
-              "infrastructure",
-              "bells",
-              "horns",
-              "engines"
+              "nuclear",
+              "extended",
+              "online",
+              "digital"
             ],
             "correctAnswer": 1,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Tàu điện cổ Hà Nội): Tiếng chuông leng keng của tàu điện -> clanging bells.",
+            "explanation": "Gia đình nhiều thế hệ là extended family.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u6-gs-2",
-            "question": "Rapid modernization has greatly improved transport _______ with elevated highways and bridges.",
+            "question": "Today, most city couples and their children form a small _______ family.",
             "options": [
-              "infrastructure",
-              "trouble",
-              "bells",
-              "litter"
+              "nuclear",
+              "extended",
+              "ancient",
+              "wooden"
             ],
             "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Cơ sở hạ tầng): Cơ sở hạ tầng giao thông -> transport infrastructure.",
+            "explanation": "Gia đình hạt nhân gồm bố mẹ và con: nuclear family.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u6-gs-3",
-            "question": "During war evacuations, students wore woven straw _______ to shield their heads from bomb fragments.",
+            "question": "In the past, children learned lessons mostly by _______ rather than doing group projects.",
             "options": [
-              "hats",
-              "bells",
-              "coats",
-              "shoes"
+              "video",
+              "rote",
+              "tablet",
+              "laptop"
             ],
-            "correctAnswer": 0,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Mũ rơm thời chiến): Mũ rơm bện tránh mảnh bom -> straw hats.",
+            "correctAnswer": 1,
+            "explanation": "Học thuộc lòng: learn by rote.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u6-gs-4",
-            "question": "The country has achieved remarkable economic _______ and poverty reduction over recent decades.",
+            "question": "Modern students enjoy much greater _______ when choosing university majors.",
             "options": [
-              "collapse",
-              "damage",
-              "bells",
-              "growth"
+              "hardship",
+              "poverty",
+              "noise",
+              "freedom"
             ],
             "correctAnswer": 3,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Kinh tế xã hội): Tăng trưởng kinh tế vượt bậc -> economic growth.",
+            "explanation": "Tự do lựa chọn ngành học: freedom.",
             "section": "1. Getting Started"
           },
           {
             "id": "g9-u6-gs-5",
-            "question": "Thatched earthen cottages have been replaced by modern multi-storey brick _______.",
+            "question": "Parents and grandparents now communicate with grandchildren abroad via _______.",
             "options": [
-              "tunnels",
-              "trees",
-              "houses",
-              "bells"
+              "letters only",
+              "video calls",
+              "carts",
+              "oil lamps"
             ],
-            "correctAnswer": 2,
-            "explanation": "Khởi động bài học (Getting Started): Từ vựng (Nhà ở đổi mới): Nhà mái bằng, nhà tầng kiên cố -> brick houses.",
+            "correctAnswer": 1,
+            "explanation": "Gọi video trực tuyến: video calls.",
             "section": "1. Getting Started"
           }
         ]
@@ -21152,67 +21152,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-cl1-1",
-            "question": "Which word has the underlined part pronounced differently? m<u>e</u>mory, g<u>e</u>t, r<u>e</u>ad, p<u>e</u>n",
+            "question": "Which word starts with /fl/: [fr]eedom, [fl]exible, [fr]iendly, [fr]esh?",
             "options": [
-              "pen",
-              "memory",
-              "get",
-              "read"
+              "[fr]esh",
+              "[fr]iendly",
+              "[fl]exible",
+              "[fr]eedom"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'read' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "flexible bắt đầu bằng /fl/, ba từ còn lại bằng /fr/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u6-cl1-2",
-            "question": "Which word has the underlined part pronounced differently? exp<u>e</u>rience, tr<u>e</u>e, st<u>e</u>p, w<u>e</u>",
+            "question": "Which word starts with /fr/: [fl]ower, [fl]at, [fr]eedom, [fl]oor?",
             "options": [
-              "experience",
-              "step",
-              "we",
-              "tree"
+              "[fl]at",
+              "[fl]ower",
+              "[fr]eedom",
+              "[fl]oor"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'step' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "freedom bắt đầu bằng /fr/, các từ kia bằng /fl/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u6-cl1-3",
-            "question": "Which word has the underlined part pronounced differently? tr<u>a</u>m, p<u>a</u>st, f<u>a</u>st, cl<u>a</u>ss",
+            "question": "Which word starts with /fl/: [fr]uit, [fr]ankly, [fl]uent, [fr]ighten?",
             "options": [
-              "class",
-              "past",
-              "tram",
-              "fast"
+              "[fl]uent",
+              "[fr]uit",
+              "[fr]ighten",
+              "[fr]ankly"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'tram' theo quy tắc phát âm SGK.",
+            "correctAnswer": 0,
+            "explanation": "fluent bắt đầu bằng /fl/, các từ kia bằng /fr/.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u6-cl1-4",
-            "question": "Which word has a different stress pattern? his'toric, im'pressive, 'monument, at'tractive",
+            "question": "Respecting parents' advice remains an important _______ value in Viet Nam.",
             "options": [
-              "attractive",
-              "monument",
-              "impressive",
-              "historic"
+              "digital",
+              "plastic",
+              "family",
+              "industrial"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'monument' theo quy tắc phát âm SGK.",
+            "correctAnswer": 2,
+            "explanation": "Giá trị gia đình: family value.",
             "section": "2. A Closer Look 1"
           },
           {
             "id": "g9-u6-cl1-5",
-            "question": "Which word has a different stress pattern? 'flyover, 'tramway, 'bicycle, de'velop",
+            "question": "With better healthcare, life _______ in Viet Nam has risen steadily.",
             "options": [
-              "develop",
-              "bicycle",
-              "tramway",
-              "flyover"
+              "privacy",
+              "generation",
+              "routine",
+              "expectancy"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ âm & Trọng âm (A Closer Look 1): Đáp án đúng là 'develop' theo quy tắc phát âm SGK.",
+            "correctAnswer": 3,
+            "explanation": "Tuổi thọ trung bình: life expectancy.",
             "section": "2. A Closer Look 1"
           }
         ]
@@ -21224,67 +21224,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-cl2-1",
-            "question": "By the time the express train arrived, we _______ for more than forty minutes.",
+            "question": "Most teenagers today hope _______ a meaningful career after graduation.",
             "options": [
-              "had waited",
-              "bells",
-              "have waited",
-              "waited"
+              "pursue",
+              "pursuing",
+              "to pursue",
+              "pursued"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ hoàn thành với By the time): Hành động xảy ra trước mốc quá khứ \"arrived\" -> had waited.",
+            "correctAnswer": 2,
+            "explanation": "hope + to V -> to pursue.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u6-cl2-2",
-            "question": "Before electric tram lines were dismantled in 1991, they _______ citizens for nine decades.",
+            "question": "Would you mind _______ down the television while Grandma is resting?",
             "options": [
-              "have served",
-              "bells",
-              "had served",
-              "served"
+              "turn",
+              "turned",
+              "to turn",
+              "turning"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ hoàn thành trước Before + QKĐ): had served.",
+            "correctAnswer": 3,
+            "explanation": "mind + V-ing -> turning.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u6-cl2-3",
-            "question": "When I visited my grandfather’s village last year, the old earthen cottages _______ down.",
+            "question": "My grandfather suggested _______ our family tree for the reunion.",
             "options": [
-              "bells",
-              "pulled",
-              "were pulled",
-              "had been pulled"
+              "draw",
+              "drawing",
+              "to draw",
+              "drew"
             ],
-            "correctAnswer": 3,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Bị động Quá khứ hoàn thành): Đã bị dỡ bỏ trước khi tôi về thăm -> had been pulled.",
+            "correctAnswer": 1,
+            "explanation": "suggest + V-ing -> drawing.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u6-cl2-4",
-            "question": "After the government _______ the economic reform policy in 1986, people’s lives improved rapidly.",
+            "question": "We promised _______ our grandparents every Sunday afternoon.",
             "options": [
-              "introduced",
-              "had introduced",
-              "introduces",
-              "bells"
+              "visited",
+              "to visit",
+              "visit",
+              "visiting"
             ],
             "correctAnswer": 1,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ hoàn thành sau After): \"After + had V3/ed, QKĐ\" -> had introduced.",
+            "explanation": "promise + to V -> to visit.",
             "section": "3. A Closer Look 2"
           },
           {
             "id": "g9-u6-cl2-5",
-            "question": "It was fortunate that all villagers _______ to safety before the flash flood swept through.",
+            "question": "You should avoid _______ personal photos publicly on unknown websites.",
             "options": [
-              "had evacuated",
-              "have evacuated",
-              "evacuated",
-              "bells"
+              "posted",
+              "to post",
+              "posting",
+              "post"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ngữ pháp trọng điểm (A Closer Look 2): Ngữ pháp (Quá khứ hoàn thành): Sơ tán trước khi lũ quét qua -> had evacuated.",
+            "correctAnswer": 2,
+            "explanation": "avoid + V-ing -> posting.",
             "section": "3. A Closer Look 2"
           }
         ]
@@ -21296,67 +21296,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-comm-1",
-            "question": "Grandpa: 'When I was young, children used to play marbles and tug of war in the yard.' - Grandchild: '________'",
+            "question": "Nam: 'How has family life changed in Viet Nam over the last 30 years?' - Lan: '_______'",
             "options": [
-              "That sounds so interesting! Life seemed simpler back then.",
-              "Grandpa is old.",
-              "I like smartphones.",
-              "Marbles are made of glass."
+              "Families are smaller now, and both parents often work.",
+              "We had rice yesterday.",
+              "I live in a flat.",
+              "Yes, it has."
             ],
             "correctAnswer": 0,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'That sounds so interesting! Life seemed simpler back then.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Nêu sự thay đổi của gia đình Việt Nam.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u6-comm-2",
-            "question": "Tourist: 'How has Hanoi changed over the past decades?' - Local: '________'",
+            "question": "Grandma: 'In my youth, we rarely ate out at restaurants.' - Hoa: '_______'",
             "options": [
-              "I live in Hanoi.",
-              "Traffic is busy.",
-              "Hanoi is big.",
-              "Old tramways have been replaced by modern buses, sky-trains, and flyovers."
+              "It costs 50,000 dong.",
+              "No, I don't.",
+              "I'm doing homework.",
+              "Really? Today families often eat out on weekends."
             ],
             "correctAnswer": 3,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Old tramways have been replaced by modern buses, sky-trains, and flyovers.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "So sánh thói quen ăn uống xưa và nay.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u6-comm-3",
-            "question": "Lan: 'I wish our town had a big sports centre for teenagers.' - Minh: '________'",
+            "question": "Tom: 'Do young people today value personal privacy more?' - Minh: '_______'",
             "options": [
-              "Sports centres are big.",
-              "Me too! Then we could play badminton and swim together every weekend.",
-              "No, we have fields.",
-              "I don't play."
+              "It was built in 1990.",
+              "Yes, teenagers usually prefer having their own rooms.",
+              "No, I wasn't.",
+              "They live in villages."
             ],
             "correctAnswer": 1,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Me too! Then we could play badminton and swim together every weekend.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "explanation": "Thảo luận về sự riêng tư của giới trẻ ngày nay.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u6-comm-4",
-            "question": "Teacher: 'What was your most memorable school experience?' - Student: '________'",
+            "question": "Mai: 'What did students do for fun in the 1980s?' - Uncle: '_______'",
             "options": [
-              "I have many tests.",
-              "It was hot yesterday.",
-              "Our volunteer camping trip where we helped clean up the beach.",
-              "Camping is tiring."
+              "We watched YouTube.",
+              "We chatted online.",
+              "We used smartphones.",
+              "We read paper books, played marbles, and listened to the radio."
             ],
-            "correctAnswer": 2,
-            "explanation": "Tình huống giao tiếp (Communication): Chọn 'Our volunteer camping trip where we helped clean up the beach.' phù hợp nhất với ngữ cảnh đối thoại.",
+            "correctAnswer": 3,
+            "explanation": "Kể thú vui thời trước khi có internet.",
             "section": "4. Communication"
           },
           {
             "id": "g9-u6-comm-5",
-            "question": "After she _______ her university degree, she returned to teach children in her hometown.",
+            "question": "Phong: 'I'm glad we still gather for traditional Tet meals.' - Ba: '_______'",
             "options": [
-              "had obtained",
-              "was obtaining",
-              "obtains",
-              "bells"
+              "Yes, I went to school.",
+              "No, I didn't.",
+              "Me too! Modern conveniences shouldn't make us forget family bonds.",
+              "It's a small kitchen."
             ],
-            "correctAnswer": 0,
-            "explanation": "Giao tiếp & Phản xạ (Communication): Ngữ pháp (After + Quá khứ hoàn thành): had obtained.",
+            "correctAnswer": 2,
+            "explanation": "Nhấn mạnh giữ gìn tình cảm gia đình giữa cuộc sống hiện đại.",
             "section": "4. Communication"
           }
         ]
@@ -21368,67 +21368,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-sk1-1",
-            "question": "Modern transport facilities like bridges and tunnels have ________ travel times.",
+            "question": "Young people nowadays are much more _______ to new ideas and cultures.",
             "options": [
-              "reduced",
-              "increased",
-              "broken",
-              "stopped"
+              "old-fashioned",
+              "narrow",
+              "isolated",
+              "open-minded"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Đáp án đúng là 'reduced' theo ngữ cảnh bài đọc SGK.",
+            "correctAnswer": 3,
+            "explanation": "Cởi mở đón nhận cái mới: open-minded.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u6-sk1-2",
-            "question": "Thatched earthen cottages have been replaced by modern multi-storey brick _______.",
+            "question": "Living in a nuclear family gives children more personal _______.",
             "options": [
-              "trees",
-              "houses",
-              "bells",
-              "tunnels"
+              "poverty",
+              "privacy",
+              "hardship",
+              "congestion"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Nhà ở đổi mới): Nhà mái bằng, nhà tầng kiên cố -> brick houses.",
+            "explanation": "Sự riêng tư cá nhân: personal privacy.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u6-sk1-3",
-            "question": "Old mechanical bicycles have largely given _______ to modern electric scooters.",
+            "question": "Learning methods have shifted from passive listening to _______ group projects.",
             "options": [
-              "bells",
-              "foot",
-              "hand",
-              "way"
+              "silent",
+              "bored",
+              "rote",
+              "active"
             ],
             "correctAnswer": 3,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Thành ngữ chuyển đổi): Nhường chỗ cho thứ hiện đại hơn -> give way to.",
+            "explanation": "Phương pháp học chủ động: active group projects.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u6-sk1-4",
-            "question": "Living standards have improved dramatically, bringing a higher _______ of life for all citizens.",
+            "question": "Many city families use smart home _______ to save time on housework.",
             "options": [
-              "stress",
-              "weight",
-              "quality",
-              "bells"
+              "albums",
+              "traditions",
+              "generations",
+              "appliances"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Chất lượng cuộc sống): Nâng cao chất lượng cuộc sống -> quality of life.",
+            "correctAnswer": 3,
+            "explanation": "Thiết bị gia dụng thông minh: smart home appliances.",
             "section": "5. Skills 1"
           },
           {
             "id": "g9-u6-sk1-5",
-            "question": "Viet Nam’s integration into the global _______ has boosted export of agricultural products.",
+            "question": "Despite modern lifestyles, Vietnamese teens remain _______ to their parents.",
             "options": [
-              "island",
-              "market",
-              "cave",
-              "bells"
+              "careless",
+              "impolite",
+              "devoted",
+              "distant"
             ],
-            "correctAnswer": 1,
-            "explanation": "Kỹ năng Đọc - Nói (Skills 1): Từ vựng (Hội nhập quốc tế): Thị trường toàn cầu -> global market.",
+            "correctAnswer": 2,
+            "explanation": "Hiếu thảo, gắn bó với cha mẹ.",
             "section": "5. Skills 1"
           }
         ]
@@ -21440,67 +21440,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-sk2-1",
-            "question": "Our school has organized charity trips to mountainous schools ________ 2020.",
+            "question": "They agreed _______ the family reunion at their hometown next month.",
             "options": [
-              "in",
-              "from",
-              "since",
-              "for"
+              "to hold",
+              "holding",
+              "hold",
+              "held"
             ],
-            "correctAnswer": 2,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'since'.",
+            "correctAnswer": 0,
+            "explanation": "agree + to V -> to hold.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u6-sk2-2",
-            "question": "They have lived in this new apartment ________ five months.",
+            "question": "I finished _______ my grandfather's stories in a notebook.",
             "options": [
-              "during",
-              "since",
-              "in",
-              "for"
+              "writing",
+              "wrote",
+              "write",
+              "to write"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Cấu trúc câu chuẩn xác là 'for'.",
+            "correctAnswer": 0,
+            "explanation": "finish + V-ing -> writing.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u6-sk2-3",
-            "question": "The construction workers _______ the elevated flyover before the national holiday began.",
+            "question": "My parents always encourage me _______ freely about my study plans.",
             "options": [
-              "completed",
-              "had completed",
-              "complete",
-              "bells"
+              "spoke",
+              "to speak",
+              "speak",
+              "speaking"
             ],
             "correctAnswer": 1,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ hoàn thành với before): had completed.",
+            "explanation": "encourage sb + to V -> to speak.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u6-sk2-4",
-            "question": "He had never seen a modern high-speed electric bus until he _______ to Ha Noi last month.",
+            "question": "She learned _______ traditional pho from her mother.",
             "options": [
-              "moved",
-              "bells",
-              "had moved",
-              "moves"
+              "cook",
+              "cooking",
+              "cooked",
+              "to cook"
             ],
-            "correctAnswer": 0,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Phối hợp thì với until): Vế trước dùng had never seen, vế sau chia Quá khứ đơn -> moved.",
+            "correctAnswer": 3,
+            "explanation": "learn + to V -> to cook.",
             "section": "6. Skills 2"
           },
           {
             "id": "g9-u6-sk2-5",
-            "question": "By the end of last year, the city _______ five new flyover bridges.",
+            "question": "He keeps _______ old newspapers to compare prices from fifty years ago.",
             "options": [
-              "has built",
-              "built",
-              "bells",
-              "had built"
+              "collect",
+              "collecting",
+              "to collect",
+              "collected"
             ],
-            "correctAnswer": 3,
-            "explanation": "Kỹ năng Nghe - Viết (Skills 2): Ngữ pháp (Quá khứ hoàn thành với By the end of last year): had built.",
+            "correctAnswer": 1,
+            "explanation": "keep + V-ing -> collecting.",
             "section": "6. Skills 2"
           }
         ]
@@ -21512,67 +21512,67 @@ export const TEXTBOOK_UNITS_DATA: SGKUnit[] = [
         "questions": [
           {
             "id": "g9-u6-lb-1",
-            "question": "Electric trams used to run on street rails in Ha Noi, their clanging _______ echoing through the Old Quarter.",
+            "question": "Older generations often prefer face-to-face talks _______ text messages.",
             "options": [
-              "bells",
-              "engines",
-              "infrastructure",
-              "horns"
+              "than",
+              "to",
+              "with",
+              "from"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Tàu điện cổ Hà Nội): Tiếng chuông leng keng của tàu điện -> clanging bells.",
+            "correctAnswer": 1,
+            "explanation": "prefer A to B.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u6-lb-2",
-            "question": "When I visited my grandfather’s village last year, the old earthen cottages _______ down.",
+            "question": "Do you plan _______ abroad for university study in the future?",
             "options": [
-              "had been pulled",
-              "were pulled",
-              "bells",
-              "pulled"
+              "went",
+              "go",
+              "going",
+              "to go"
             ],
-            "correctAnswer": 0,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Bị động Quá khứ hoàn thành): Đã bị dỡ bỏ trước khi tôi về thăm -> had been pulled.",
+            "correctAnswer": 3,
+            "explanation": "plan + to V -> to go.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u6-lb-3",
-            "question": "Thatched earthen cottages have been replaced by modern multi-storey brick _______.",
+            "question": "We should avoid _______ too quickly about differences between generations.",
             "options": [
-              "tunnels",
-              "trees",
-              "bells",
-              "houses"
+              "judge",
+              "to judge",
+              "judged",
+              "judging"
             ],
             "correctAnswer": 3,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Nhà ở đổi mới): Nhà mái bằng, nhà tầng kiên cố -> brick houses.",
+            "explanation": "avoid + V-ing -> judging.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u6-lb-4",
-            "question": "He had never seen a modern high-speed electric bus until he _______ to Ha Noi last month.",
+            "question": "Modern transport allows relatives to visit each other more _______.",
             "options": [
-              "bells",
-              "had moved",
-              "moved",
-              "moves"
+              "easily",
+              "slowly",
+              "rarely",
+              "hardly"
             ],
-            "correctAnswer": 2,
-            "explanation": "Ôn tập tổng kết (Looking Back): Ngữ pháp (Phối hợp thì với until): Vế trước dùng had never seen, vế sau chia Quá khứ đơn -> moved.",
+            "correctAnswer": 0,
+            "explanation": "Đi lại thăm nhau dễ dàng hơn: more easily.",
             "section": "7. Looking Back & Project"
           },
           {
             "id": "g9-u6-lb-5",
-            "question": "Public transportation will soon be dominated by zero-emission electric _______ and trains.",
+            "question": "Balancing modern freedom with traditional _______ creates a happy family.",
             "options": [
-              "rickshaws",
-              "buses",
-              "carts",
-              "bells"
+              "values",
+              "problems",
+              "jams",
+              "devices"
             ],
-            "correctAnswer": 1,
-            "explanation": "Ôn tập tổng kết (Looking Back): Từ vựng (Xe buýt điện): Xe buýt điện không phát thải -> electric buses.",
+            "correctAnswer": 0,
+            "explanation": "Cân bằng tự do hiện đại và giá trị truyền thống.",
             "section": "7. Looking Back & Project"
           }
         ]

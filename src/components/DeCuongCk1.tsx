@@ -4,6 +4,7 @@ import { PhongLamBai } from './PhongLamBai';
 import { Ck1StudyGuidePanel } from './Ck1StudyGuidePanel';
 import audioPronunciationService from '../services/audioPronunciationService';
 import { studentGradebookService, type StudentProfile } from '../services/studentGradebookService';
+import { hashQuestionContent, recordSeenQuestions, selectNonRepeatingQuestions } from '../services/questionHistoryService';
 
 /** o, a: câu chọn; d: câu gõ, các đáp án cách nhau bằng | */
 interface Cau { n: number; s: string; o?: string[]; a?: number; d?: string; e?: string }
@@ -53,19 +54,29 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
   const [viet, setViet] = useState<Record<number, string>>({});
   const [xemMau, setXemMau] = useState<Record<number, boolean>>({});
   const [tam, setTam] = useState<Record<string, number>>({});
+  const [retakeNonce, setRetakeNonce] = useState(0);
   const khoaViet = `gvai_viet_ck1_${grade}_${student?.id || 'khach'}`;
-  const tai = () => { setLoi(false); fetch(`/de-cuong/ck1-${grade}.json?v=3`).then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setLoi(true)); };
+  const tai = () => { setLoi(false); fetch(`/de-cuong/ck1-${grade}.json?v=4`).then(r => (r.ok ? r.json() : Promise.reject())).then(setD).catch(() => setLoi(true)); };
   useEffect(tai, [grade]);
   useEffect(() => { try { setViet(JSON.parse(localStorage.getItem(khoaViet) || '{}')); } catch { setViet({}); } }, [khoaViet]);
 
-  const theoUnit = useMemo<Phan[][]>(() => !d ? [] : d.units.map(u => {
-    const n = d.nghe[u.u - 1], nh = (ids: string[]): Nhom[] => u.bt.filter(b => ids.includes(b.id)).map(b => ({ ten: b.khung ? 'Điền từ vào câu' : b.ten, hd: b.khung ? 'Choose the correct word to complete each sentence.' : b.loai === 'viet' ? `${b.hd} Máy so với đáp án mẫu.` : b.hd, khung: b.khung, viet: b.loai === 'viet', cau: b.cau }));
+  // Sắp xếp Trọng tâm Unit 4-6 trước (75%), Ôn lại Unit 1-3 sau (25%)
+  const orderedUnits = useMemo(() => {
+    if (!d) return [];
+    const u46 = d.units.filter(u => u.u >= 4);
+    const u13 = d.units.filter(u => u.u <= 3);
+    return [...u46, ...u13];
+  }, [d]);
+
+  const theoUnit = useMemo<Phan[][]>(() => orderedUnits.map(u => {
+    const n = d!.nghe.find(x => x.u === u.u) || d!.nghe[u.u - 1], nh = (ids: string[]): Nhom[] => u.bt.filter(b => ids.includes(b.id)).map(b => ({ ten: b.khung ? 'Điền từ vào câu' : b.ten, hd: b.khung ? 'Choose the correct word to complete each sentence.' : b.loai === 'viet' ? `${b.hd} Máy so với đáp án mẫu.` : b.hd, khung: b.khung, viet: b.loai === 'viet', cau: b.cau }));
+    const tag = u.u >= 4 ? 'Trọng tâm CK1' : 'Ôn lại';
     return [
-      { id: `u${u.u}tv`, ten: `Unit ${u.u}: Từ vựng, ngữ pháp`, nho: 'Phát âm, điền từ, trắc nghiệm', nhom: nh(['pa', 'kc', 'tn']) },
-      { id: `u${u.u}vc`, ten: `Unit ${u.u}: Dạng từ, viết lại câu`, nho: 'Em tự gõ câu trả lời', nhom: nh(['dt', 'vl']) },
-      { id: `nghe${u.u}`, ten: `Nghe Unit ${u.u}`, nho: 'Chọn A, B, C và True, False', mp3: n.mp3, loi: n.loi, nhom: [{ hd: 'Listen and choose A, B or C.', cau: n.cau }, { hd: 'Listen again. Choose True or False.', cau: n.tf }] },
+      { id: `u${u.u}tv`, ten: `Unit ${u.u} (${tag}): Từ vựng, ngữ pháp`, nho: 'Phát âm, điền từ, trắc nghiệm', nhom: nh(['pa', 'kc', 'tn']) },
+      { id: `u${u.u}vc`, ten: `Unit ${u.u} (${tag}): Dạng từ, viết lại câu`, nho: 'Em tự gõ câu trả lời', nhom: nh(['dt', 'vl']) },
+      { id: `nghe${u.u}`, ten: `Nghe Unit ${u.u} (${tag})`, nho: 'Chọn A, B, C và True, False', mp3: n.mp3, loi: n.loi, nhom: [{ hd: 'Listen and choose A, B or C.', cau: n.cau }, { hd: 'Listen again. Choose True or False.', cau: n.tf }] },
     ];
-  }), [d]);
+  }), [d, orderedUnits]);
   const theoDang = useMemo<Phan[]>(() => !d ? [] : d.dang.map(b => ({ id: b.id, ten: `Dạng ${b.so}: ${b.ten}`, nho: '', nhom: [{ hd: b.hd, doan: b.doan, cau: b.cau }] })), [d]);
   const luyenThi = useMemo<Phan | null>(() => d && { id: 'thi', ten: 'Bài tập trộn các thì', nho: 'Em tự gõ câu trả lời', nhom: [{ hd: 'Write the correct form of the verbs in brackets.', cau: d.luyenThi }] }, [d]);
   const phan = useMemo(() => [...theoUnit.flat(), ...(luyenThi ? [luyenThi] : []), ...theoDang], [theoUnit, theoDang, luyenThi]);
@@ -74,14 +85,40 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
   const bai = student ? studentGradebookService.getSubmissions({ studentId: student.id }).filter(s => s.testTitle?.startsWith(DAU)) : [];
   const cao = (p: Phan) => { const l = bai.filter(b => b.testTitle === `${DAU} ${p.ten}`).map(b => Number(b.score)); const t = tam[p.id]; if (t !== undefined) l.push(t); return l.length ? Math.max(...l) : null; };
   const dat = (l: Phan[]) => l.filter(x => (cao(x) ?? 0) >= 7).length;
-  const p = phan.find(x => x.id === mo), tong = p ? soCau(p) : 0;
+  const rawP = phan.find(x => x.id === mo);
+  const p = useMemo(() => {
+    if (!rawP) return undefined;
+    if (retakeNonce === 0 || rawP.mp3 || rawP.nhom.some(g => !!g.doan)) return rawP;
+    const scopeKey = `decuong_ck1_g${grade}_${rawP.id}`;
+    return {
+      ...rawP,
+      nhom: rawP.nhom.map(g => ({
+        ...g,
+        cau: selectNonRepeatingQuestions(
+          student?.id,
+          scopeKey,
+          g.cau,
+          g.cau.length,
+          c => hashQuestionContent(c.s, c.o)
+        ).items,
+      })),
+    };
+  }, [rawP, retakeNonce, grade, student?.id]);
+  const tong = p ? soCau(p) : 0;
   const dung = p ? p.nhom.reduce((a, b, i) => a + b.cau.filter(c => dungCau(c, tl[`${i}-${c.n}`])).length, 0) : 0;
   const daLam = Object.values(tl).filter(v => typeof v === 'number' || v.trim()).length;
 
-  const vao = (id: string) => { setMo(id); setTl({}); setNop(false); };
+  const vao = (id: string, isRetake = false) => {
+    setMo(id);
+    setTl({});
+    setNop(false);
+    if (isRetake) setRetakeNonce(n => n + 1);
+  };
   const nopBai = () => {
     if (!p) return;
     const diem = Math.round((dung / tong) * 100) / 10; setNop(true); setTam(t => ({ ...t, [p.id]: Math.max(t[p.id] ?? 0, diem) }));
+    const keys = p.nhom.flatMap(g => g.cau.map(c => hashQuestionContent(c.s, c.o)));
+    recordSeenQuestions(student?.id, `decuong_ck1_g${grade}_${p.id}`, keys);
     if (!student) return;
     studentGradebookService.recordSubmission({ studentId: student.id, studentCode: student.studentCode, studentName: student.name, classId: student.classId, className: student.className, grade, testType: 'online_quiz', unitNumber: 0, unitTitle: 'Ôn cuối kì 1', testTitle: `${DAU} ${p.ten}`, score: diem, correctCount: dung, totalQuestions: tong, timeSpentSeconds: 300 });
     onSaved();
@@ -90,7 +127,7 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
 
   if (loi) return <p className="rounded-xl bg-white border border-red-700 p-4 font-semibold">Chưa tải được đề cương. <button type="button" onClick={tai} className={`${nut} ml-2 bg-[#1d4ed8] text-white`}>Tải lại</button></p>;
   if (!d) return <p className="py-10 text-center">Đang mở đề cương…</p>;
-  const tep = (dau: string, duoi: string) => `/de-cuong/${dau}-CK1-Tieng-Anh-${grade}.${duoi}?v=3`;
+  const tep = (dau: string, duoi: string) => `/de-cuong/${dau}-CK1-Tieng-Anh-${grade}.${duoi}?v=4`;
   const hang = (x: Phan) => { const c = cao(x); return (
     <li key={x.id} className="flex items-center gap-3 py-2">
       <span className={`w-6 h-6 shrink-0 rounded grid place-items-center border-2 ${(c ?? 0) >= 7 ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-slate-400'}`}>{(c ?? 0) >= 7 && <Check className="w-4 h-4" />}</span>
@@ -130,7 +167,7 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
     <article className="space-y-5 text-slate-900">
       <header className={`${the} space-y-3`}>
         <h2 className="text-2xl font-black text-[#10245c]">Đề cương ôn cuối học kì 1, Tiếng Anh {grade}</h2>
-        <p>Unit 1 đến Unit 6. Em đã đạt <b>{dat(phan)}/{phan.length}</b> bài (từ 7 điểm trở lên).</p>
+        <p>Tỉ trọng chuẩn: <b>75% Trọng tâm Unit 4–6</b> • <b>25% Ôn lại Unit 1–3</b>. Em đã đạt <b>{dat(phan)}/{phan.length}</b> bài (từ 7 điểm trở lên).</p>
         <div className="flex flex-wrap gap-2">
           <a href={tep('De-cuong', 'docx')} download className="nut-word"><Download className="w-5 h-5" /> Đề cương (Word)</a>
           <a href={tep('De-cuong', 'pdf')} download className="nut-pdf"><Download className="w-5 h-5" /> Đề cương (PDF)</a>
@@ -144,9 +181,9 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
       </header>
 
       <section className={the}>
-        <h3 className="text-xl font-black text-[#10245c]">1. Học và làm bài theo Unit</h3>
-        <div className="divide-y divide-[#e2eaf8]">{d.units.map((u, k) => (
-          <details key={u.u} className="group"><summary className="min-h-[52px] flex items-center justify-between gap-3 cursor-pointer list-none"><span><b>Unit {u.u}: {u.ten}</b><span className="block text-slate-600">Đạt {dat(theoUnit[k])}/{theoUnit[k].length} bài</span></span><ChevronDown className="w-5 h-5 shrink-0 text-[#1d4ed8] group-open:rotate-180" /></summary>
+        <h3 className="text-xl font-black text-[#10245c]">1. Học và làm bài theo Unit (Trọng tâm Unit 4–6 trước, Ôn lại Unit 1–3)</h3>
+        <div className="divide-y divide-[#e2eaf8]">{orderedUnits.map((u, k) => (
+          <details key={u.u} className="group"><summary className="min-h-[52px] flex items-center justify-between gap-3 cursor-pointer list-none"><span><b>Unit {u.u}: {u.ten}</b> <span className={`inline-block ml-1 px-2 py-0.5 rounded-full text-xs font-extrabold ${u.u >= 4 ? 'bg-[#dbeafe] text-[#10245c]' : 'bg-slate-100 text-slate-700'}`}>{u.u >= 4 ? 'Trọng tâm 75%' : 'Ôn lại 25%'}</span><span className="block text-slate-600">Đạt {dat(theoUnit[k])}/{theoUnit[k].length} bài</span></span><ChevronDown className="w-5 h-5 shrink-0 text-[#1d4ed8] group-open:rotate-180" /></summary>
             <div className="pb-4 space-y-2">
               <Muc ten="Từ vựng" phu={`${u.tu.length} từ`}>
                 <ul className="grid sm:grid-cols-2 gap-x-6">{u.tu.map(w => <li key={w[0]} className="flex items-center gap-2 py-1"><button type="button" onClick={() => audioPronunciationService.speak(w[0].replace(/\s*\(.*\)/, ''))} aria-label={`Nghe ${w[0]}`} className="w-11 h-11 shrink-0 grid place-items-center rounded-lg bg-[#eef4ff] text-[#1d4ed8] cursor-pointer"><Volume2 className="w-5 h-5" /></button><span><b lang="en">{w[0]}</b> <span className="text-slate-600">{w[1]}</span> {w[3]}</span></li>)}</ul>
@@ -192,7 +229,7 @@ export const DeCuongCk1: React.FC<Props> = ({ student, grade, onNoi, onExam, onS
 
       {p && (
         <PhongLamBai mo ten={p.ten} daLam={[daLam, tong]} dau={`${p.id}-${nop}`} onThoat={() => setMo(null)}
-          nut={nop ? { chu: 'Làm lại', bam: () => vao(p.id) } : { chu: 'Nộp bài', bam: nopBai }}
+          nut={nop ? { chu: 'Làm lại', bam: () => vao(p.id, true) } : { chu: 'Nộp bài', bam: nopBai }}
           hoi={!nop && daLam > 0 ? 'Em đang làm dở. Thoát thì bài này không được tính điểm.' : null}
           hoiNop={!nop && daLam < tong ? `Em còn ${tong - daLam} câu chưa làm. Nộp bài luôn?` : null}>
           <div className="space-y-3">

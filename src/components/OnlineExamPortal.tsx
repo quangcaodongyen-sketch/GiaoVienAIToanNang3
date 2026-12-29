@@ -26,6 +26,7 @@ import {
 import { studentGradebookService, StudentProfile } from '../services/studentGradebookService';
 import { midtermMissionService } from '../services/midtermMissionService';
 import { loadTermExams, TermExamsData, OfficialExamQuestion } from '../data/officialMidtermExams';
+import { hashQuestionContent, pickLeastSeenCode, recordSeenQuestions, selectNonRepeatingQuestions } from '../services/questionHistoryService';
 
 export interface ExamQuestion {
   part: 'A' | 'B' | 'C' | 'D' | 'E';
@@ -1450,6 +1451,115 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     }));
   };
 
+  const buildSmartCk1Exam = () => {
+    const termData = examDataByTerm['cuoi-ky-1'];
+    const gradeExams = termData ? termData[String(selectedGrade)] : undefined;
+    if (!gradeExams) return;
+    const codes = Object.keys(gradeExams);
+    if (codes.length === 0) return;
+
+    const studentId = activeStudent?.id;
+    const scopeKey = `ck1_exam_g${selectedGrade}`;
+
+    // 1. Chọn cặp Listening (Part 1 + Part 2) từ Bộ 1 hoặc Bộ 2 ít gặp nhất trong 30 lần gần nhất
+    const setBuckets = [1, 2]
+      .map(sNum => {
+        const matchCode = codes.find(c => (sNum === 2 ? c.includes('-B2') : !c.includes('-B2')));
+        if (!matchCode) return null;
+        const ex = gradeExams[matchCode];
+        const lqs = ex.questions.filter(q => getQuestionPartNumber(q) <= 2);
+        return {
+          code: matchCode,
+          keys: lqs.map(q => hashQuestionContent(q.text, q.options)),
+          data: { ex, lqs },
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => !!x);
+
+    const chosenListening = pickLeastSeenCode(studentId, scopeKey, setBuckets) || setBuckets[0];
+    const listeningQs = chosenListening.data.lqs;
+
+    // 2. Gom toàn bộ câu Part 3, Part 6, Part 7 và các đoạn văn Part 4, Part 5, Part 8 từ 12 mã đề
+    const allP3: OfficialExamQuestion[] = [];
+    const allP6: OfficialExamQuestion[] = [];
+    const allP7: OfficialExamQuestion[] = [];
+    const allP8: OfficialExamQuestion[] = [];
+    const clozeGroups: { key: string; text: string; qs: OfficialExamQuestion[] }[] = [];
+    const readGroups: { key: string; text: string; qs: OfficialExamQuestion[] }[] = [];
+
+    for (const c of codes) {
+      const ex = gradeExams[c];
+      const p4 = ex.questions.filter(q => getQuestionPartNumber(q) === 4);
+      if (p4.length > 0 && ex.clozeText) {
+        clozeGroups.push({ key: hashQuestionContent(ex.clozeText), text: ex.clozeText, qs: p4 });
+      }
+      const p5 = ex.questions.filter(q => getQuestionPartNumber(q) === 5);
+      if (p5.length > 0 && ex.readingText) {
+        readGroups.push({ key: hashQuestionContent(ex.readingText), text: ex.readingText, qs: p5 });
+      }
+      for (const q of ex.questions) {
+        const pn = getQuestionPartNumber(q);
+        if (pn === 3) allP3.push(q);
+        else if (pn === 6) allP6.push(q);
+        else if (pn === 7) allP7.push(q);
+        else if (pn === 8) allP8.push(q);
+      }
+    }
+
+    const p3Pick = selectNonRepeatingQuestions(studentId, scopeKey, allP3, 11, q => hashQuestionContent(q.text, q.options));
+    const p4Pick = selectNonRepeatingQuestions(studentId, scopeKey, clozeGroups, 1, g => g.key);
+    const p5Pick = selectNonRepeatingQuestions(studentId, scopeKey, readGroups, 1, g => g.key);
+    const p6Pick = selectNonRepeatingQuestions(studentId, scopeKey, allP6, 2, q => hashQuestionContent(q.text, q.options));
+    const p7Pick = selectNonRepeatingQuestions(studentId, scopeKey, allP7, 2, q => hashQuestionContent(q.text, q.options));
+    const p8Pick = selectNonRepeatingQuestions(studentId, scopeKey, allP8, 1, q => hashQuestionContent(q.text));
+
+    const combinedRaw: OfficialExamQuestion[] = [
+      ...listeningQs,
+      ...p3Pick.items,
+      ...(p4Pick.items[0]?.qs || []),
+      ...(p5Pick.items[0]?.qs || []),
+      ...p6Pick.items,
+      ...p7Pick.items,
+      ...p8Pick.items,
+    ];
+
+    const convertedQuestions = createShuffledPortalQuestions(combinedRaw);
+    const freshTotal = p3Pick.freshCount + (p4Pick.freshCount * 5) + (p5Pick.freshCount * 5) + p6Pick.freshCount + p7Pick.freshCount + p8Pick.freshCount;
+
+    setIsSubmitted(false);
+    setUserAnswers({});
+    setScoreResult(null);
+    setShowAudioScript(false);
+    setIsPlayingAudio(false);
+    setExamStartTime(Date.now());
+    setShuffleNotice(`✨ Đề tổng hợp CK1 mới (${freshTotal} câu chưa gặp trong 30 lần gần nhất) đã sẵn sàng!`);
+
+    const baseEx = chosenListening.data.ex;
+    setCurrentExam({
+      grade: selectedGrade,
+      examType: 'cuoi-ky-1',
+      typeTitle: baseEx.typeTitle,
+      examCode: `ĐỀ TỔNG HỢP CK1 MỚI`,
+      durationMinutes: baseEx.durationMinutes || 60,
+      totalQuestions: convertedQuestions.length,
+      passageText: p5Pick.items[0]?.text || baseEx.passageText,
+      audioUrl: baseEx.audioUrl,
+      audioUrlPart1: baseEx.audioUrlPart1,
+      audioUrlPart2: baseEx.audioUrlPart2,
+      audioScript: baseEx.audioScript,
+      audioScriptPart1: baseEx.audioScriptPart1,
+      audioScriptPart2: baseEx.audioScriptPart2,
+      writingRubric: baseEx.writingRubric,
+      sampleWriting: baseEx.sampleWritingText,
+      downloadUrl: baseEx.downloadUrl,
+      masterDownloadUrl: baseEx.masterDownloadUrl,
+      speakingDownloadUrl: baseEx.speakingDownloadUrl,
+      speakingImages: baseEx.speakingImages,
+      speakingCard: baseEx.speakingCard,
+      questions: convertedQuestions,
+    });
+  };
+
   const handleSubmitExam = () => {
     if (!currentExam) return;
     let correctCount = 0;
@@ -1574,6 +1684,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     });
     setIsSubmitted(true);
 
+    // Ghi nhận mã băm câu hỏi vào lịch sử 30 lần gần nhất của học sinh
+    const examKeys = currentExam.questions
+      .filter(q => q.type !== 'essay')
+      .map(q => hashQuestionContent(q.passage ? `${q.passage.slice(0, 60)}::${q.text}` : q.text, q.options));
+    recordSeenQuestions(activeStudent?.id, `ck1_exam_g${currentExam.grade}`, examKeys);
+
     const timeSpentSeconds = Math.max(1, Math.round((Date.now() - examStartTime) / 1000));
 
     if (activeStudent) {
@@ -1617,8 +1733,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
   };
 
   const handleResetExam = () => {
-    buildExam(selectedGrade, examType, selectedExamIndex);
-    setShuffleNotice('🔄 Đề kiểm tra đã tự động đảo ngẫu nhiên câu hỏi & đáp án mới để em luyện tập!');
+    if (examType === 'cuoi-ky-1' && currentExam?.examCode.includes('MỚI')) {
+      buildSmartCk1Exam();
+    } else {
+      buildExam(selectedGrade, examType, selectedExamIndex);
+      setShuffleNotice('🔄 Đề kiểm tra đã tự động đảo ngẫu nhiên câu hỏi & đáp án mới để em luyện tập!');
+    }
     setTimeout(() => {
       setShuffleNotice('');
     }, 4500);
@@ -1781,6 +1901,20 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     </button>
                   );
                 })}
+                {examType === 'cuoi-ky-1' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      buildSmartCk1Exam();
+                      window.setTimeout(() => document.getElementById('the-bat-dau')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+                    }}
+                    className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-black transition cursor-pointer flex items-center gap-1.5 bg-[#10245c] hover:bg-[#1d4ed8] text-white shadow-sm"
+                    title="Sinh đề tổng hợp mới không lặp câu đã làm trong 30 lần gần nhất"
+                  >
+                    <Sparkles className="w-4 h-4 text-amber-300" />
+                    <span>Sinh đề mới (không trùng)</span>
+                  </button>
+                )}
               </div>
             ) : null}
           </div>

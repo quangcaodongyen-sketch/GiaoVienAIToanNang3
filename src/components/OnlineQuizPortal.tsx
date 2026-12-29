@@ -25,6 +25,7 @@ import {
   Lightbulb
 } from 'lucide-react';
 import { studentGradebookService, StudentProfile } from '../services/studentGradebookService';
+import { hashQuestionContent, recordSeenQuestions, selectNonRepeatingQuestions } from '../services/questionHistoryService';
 import { 
   GRADES_QUIZ_DATA, 
   GradeQuizInfo, 
@@ -231,8 +232,13 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
 
     saveQuizAttempt(result);
     setSubmittedResult(result);
-    // Lưu kết quả vào Sổ Điểm Lớp Online
+    // Lưu lịch sử 30 lần gần nhất & Sổ Điểm Lớp Online
     const curStudent = studentGradebookService.getActiveStudent();
+    recordSeenQuestions(
+      curStudent?.id,
+      `oquiz_g${selectedGradeNum}_u${selectedUnitNum}`,
+      activeTest.questions.map(q => hashQuestionContent(q.question, q.options))
+    );
     if (curStudent) {
       studentGradebookService.recordSubmission({
         studentId: curStudent.id,
@@ -255,9 +261,22 @@ export const OnlineQuizPortal: React.FC<OnlineQuizPortalProps> = ({ studentGrade
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Reset test to retake
+  // Reset test to retake (chọn câu chưa gặp trong 30 lần gần nhất từ ngân hàng Unit)
   const handleRetakeTest = () => {
     if (!activeTest) return;
+    const curStudent = studentGradebookService.getActiveStudent();
+    const unitPool = currentUnit.tests.flatMap(t => t.questions);
+    const hasPassage = activeTest.questions.some(q => !!q.passage);
+    if (!hasPassage && unitPool.length >= activeTest.questions.length) {
+      const picked = selectNonRepeatingQuestions(
+        curStudent?.id,
+        `oquiz_g${selectedGradeNum}_u${selectedUnitNum}`,
+        unitPool,
+        activeTest.questions.length,
+        q => hashQuestionContent(q.question, q.options)
+      );
+      setActiveTest({ ...activeTest, questions: picked.items });
+    }
     setSelectedAnswers({});
     setIsSubmitted(false);
     setTimeLeft(activeTest.timeMinutes * 60);

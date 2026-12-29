@@ -4338,15 +4338,16 @@
           "qNumber": 31,
           "id": "g6_ck1_b2_601_q31",
           "type": "choice",
-          "text": "What is the passage mainly about?",
+          "text": "There is a traditional _______ near the lake where people buy fresh seafood.",
           "options": [
-            "Anna's life at an international school",
-            "How to learn Vietnamese",
-            "A music club in Ha Noi"
+            "fish market",
+            "art gallery",
+            "railway station",
+            "chemist's"
           ],
-          "correct": "Anna's life at an international school",
+          "correct": "fish market",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Anna's life at an international school)\n💡 Giải thích chi tiết: Toàn bài kể về bạn học, giờ học, môn yêu thích, câu lạc bộ của Anna ở trường quốc tế → 'Anna's life at an international school'."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Chợ cá truyền thống gần hồ: fish market."
         },
         {
           "part": "D",
@@ -5022,15 +5023,16 @@
           "qNumber": 34,
           "id": "g6_ck1_b2_602_q34",
           "type": "choice",
-          "text": "never / late / He / is / for / school.",
+          "text": "peaceful / My / is / suburb / green / and / .",
           "options": [
-            "He never is late for school.",
-            "He is late never for school.",
-            "He is never late for school."
+            "Green and peaceful is my suburb.",
+            "My suburb peaceful is and green.",
+            "My suburb is peaceful and green.",
+            "Is my suburb peaceful and green."
           ],
-          "correct": "He is never late for school.",
+          "correct": "My suburb is peaceful and green.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (He is never late for school.)\n💡 Giải thích chi tiết: Trạng từ tần suất 'never' đứng SAU động từ 'to be' (is): 'He is never late for school.'"
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • S + be + adj + and + adj."
         },
         {
           "part": "D",
@@ -5039,15 +5041,16 @@
           "qNumber": 35,
           "id": "g6_ck1_b2_602_q35",
           "type": "choice",
-          "text": "than / city / quieter / countryside / the / is / the.",
+          "text": "turning / the / Take / left / second / on / the / .",
           "options": [
-            "The countryside quieter is than the city.",
-            "The countryside is quieter than the city.",
-            "The city is quieter than the countryside the."
+            "The second turning take on the left.",
+            "Left on the second turning take.",
+            "Take the second turning on the left.",
+            "Take on the left the second turning."
           ],
-          "correct": "The countryside is quieter than the city.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (The countryside is quieter than the city.)\n💡 Giải thích chi tiết: So sánh hơn tính từ ngắn: 'The countryside is quieter than the city.'"
+          "correct": "Take the second turning on the left.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Cụm chỉ đường chuẩn: Take the second turning on the left."
         },
         {
           "part": "D",
@@ -5655,15 +5658,16 @@
           "qNumber": 34,
           "id": "g6_ck1_b2_603_q34",
           "type": "choice",
-          "text": "wonder / is / a / natural / Ha Long Bay / famous.",
+          "text": "mustn't / Visitors / touch / inside / the / statues / temple / the / .",
           "options": [
-            "Ha Long Bay is a famous natural wonder.",
-            "A famous natural wonder is Ha Long Bay.",
-            "Ha Long Bay famous is a natural wonder."
+            "Mustn't visitors touch the statues inside the temple.",
+            "Inside the temple touch mustn't visitors the statues.",
+            "Visitors mustn't touch the statues inside the temple.",
+            "Visitors touch mustn't the statues inside the temple."
           ],
-          "correct": "Ha Long Bay is a famous natural wonder.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Ha Long Bay is a famous natural wonder.)\n💡 Giải thích chi tiết: Trật tự cụm danh từ: mạo từ (a) + tính từ ý kiến (famous) + tính từ phân loại (natural) + danh từ (wonder)."
+          "correct": "Visitors mustn't touch the statues inside the temple.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • S + mustn't + V + O + nơi chốn."
         },
         {
           "part": "D",
@@ -5672,15 +5676,16 @@
           "qNumber": 35,
           "id": "g6_ck1_b2_603_q35",
           "type": "choice",
-          "text": "Students / wear / uniforms / on / Mondays / to / school.",
+          "text": "water / How / do / much / we / need / hiking / for / ?",
           "options": [
-            "Students wear uniforms to school Mondays on.",
-            "Students wear uniforms to school on Mondays.",
-            "Wear students uniforms to school on Mondays."
+            "How much do we water need for hiking?",
+            "How water much do we need for hiking?",
+            "How much water do we need for hiking?",
+            "Do we need how much water for hiking?"
           ],
-          "correct": "Students wear uniforms to school on Mondays.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Students wear uniforms to school on Mondays.)\n💡 Giải thích chi tiết: Trật tự câu: S (Students) + V (wear) + O (uniforms) + nơi chốn (to school) + thời gian (on Mondays)."
+          "correct": "How much water do we need for hiking?",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • How much + danh từ không đếm được + do + S + V?"
         },
         {
           "part": "D",
@@ -5713,8 +5718,8 @@
       "audioScriptPart1": "Mum: Nam, can you help me clean the house today? Tet is coming.\nNam: Sure, Mum. What should I do first?\nMum: Please clean the windows in the living room. Then help your dad decorate the house.\nNam: OK. Are we buying a peach tree this year?\nMum: Yes, your dad is buying one at the flower market this afternoon.\nNam: Can I go with him? I love the flower market.\nMum: Of course. And remember, we mustn't break anything at Tet. It brings bad luck.\nNam: I know, Mum. What are we cooking for Tet?\nMum: Banh chung, spring rolls and boiled chicken. Your grandmother is coming to help us.\nNam: Great! I love her banh chung.\nMum: Then you should help her wrap them tomorrow.",
       "audioScriptPart2": "Ha Long Bay is one of the most famous natural wonders of Viet Nam.\nIt is in Quang Ninh Province, in the north-east of the country.\nThe bay has about two thousand islands of different shapes and sizes.\nMany islands have beautiful caves, such as Thien Cung Cave and Dau Go Cave.\nTourists can explore the bay by boat or by kayak.\nThey can also swim, go fishing or relax on the small beaches.\nThe best time to visit is from April to October, when the weather is warm and sunny.\nVisitors should take a hat and sun cream.\nThey mustn't throw rubbish into the water because it harms the sea animals.",
       "clozeText": "Minh is a new student at Hoa Binh Boarding School. The school is in the mountains, so the air is fresh and the view is beautiful. Minh lives and studies there from Monday (22) ________ Friday. Every morning, he gets up at half past five and does exercise with his friends. After breakfast, the students go to (23) ________ classrooms. Minh studies many subjects, but he likes English best. In the afternoon, he plays football or reads books in the school library. The library has (24) ________ computer room, so students can look for information there. Minh misses his parents, (25) ________ his teachers and friends are very kind. At weekends, he goes home and tells his family about his (26) ________ school life.",
-      "readingText": "Like Viet Nam, Korea celebrates Lunar New Year. Koreans call it Seollal. It is one of the most important holidays in Korea. On the first morning of the new year, families wear traditional clothes called hanbok. Children bow to their grandparents and parents to wish them good health. Then the adults give them some money in small bags. Families eat a special soup called tteokguk. Koreans believe that eating this soup makes you one year older. After that, people play traditional games like yutnori, and they fly kites. People should be kind and polite during Seollal, because they want good luck for the whole year. I think Seollal is quite similar to our Tet.",
-      "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nMinh is a new student at Hoa Binh Boarding School. The school is in the mountains, so the air is fresh and the view is beautiful. Minh lives and studies there from Monday (22) ________ Friday. Every morning, he gets up at half past five and does exercise with his friends. After breakfast, the students go to (23) ________ classrooms. Minh studies many subjects, but he likes English best. In the afternoon, he plays football or reads books in the school library. The library has (24) ________ computer room, so students can look for information there. Minh misses his parents, (25) ________ his teachers and friends are very kind. At weekends, he goes home and tells his family about his (26) ________ school life.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nLike Viet Nam, Korea celebrates Lunar New Year. Koreans call it Seollal. It is one of the most important holidays in Korea. On the first morning of the new year, families wear traditional clothes called hanbok. Children bow to their grandparents and parents to wish them good health. Then the adults give them some money in small bags. Families eat a special soup called tteokguk. Koreans believe that eating this soup makes you one year older. After that, people play traditional games like yutnori, and they fly kites. People should be kind and polite during Seollal, because they want good luck for the whole year. I think Seollal is quite similar to our Tet.",
+      "readingText": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles.",
+      "passageText": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
       "sampleWritingText": "My bedroom is on the second floor of my house. It is small but very tidy. There is a bed, a wardrobe and a desk in my bedroom. The desk is in front of the window and the wardrobe is next to the bed. I usually read books and do my homework in my bedroom.",
       "downloadUrl": "/exams_ck1/grade6/CK1_Anh6_Bo2_Ma604.docx",
@@ -5999,15 +6004,16 @@
           "qNumber": 17,
           "id": "g6_ck1_b2_604_q17",
           "type": "choice",
-          "text": "Duy: 'What should I take to Sa Pa?' - Teacher: '________'",
+          "text": "The air in our mountain town is _______ than the air in the industrial zone.",
           "options": [
-            "You should take warm clothes.",
-            "You must not take it.",
-            "It is cold there."
+            "more clean",
+            "most clean",
+            "cleaner",
+            "cleanest"
           ],
-          "correct": "You should take warm clothes.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (You should take warm clothes.)\n💡 Giải thích chi tiết: Hỏi lời khuyên nên mang gì đi Sa Pa → 'You should take warm clothes.'"
+          "correct": "cleaner",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • clean là tính từ ngắn -> cleaner than."
         },
         {
           "part": "B",
@@ -6169,15 +6175,17 @@
           "qNumber": 27,
           "id": "g6_ck1_b2_604_q27",
           "type": "choice",
-          "text": "What do Koreans call Lunar New Year?",
+          "text": "Where is Phu Quoc Island located?",
           "options": [
-            "Seollal",
-            "Tteokguk",
-            "Hanbok"
+            "In Quang Ninh Province",
+            "In Quang Nam Province",
+            "In Lao Cai Province",
+            "In Kien Giang Province"
           ],
-          "correct": "Seollal",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Seollal)\n💡 Giải thích chi tiết: Câu thứ 2 nêu rõ: \"Koreans call it Seollal.\""
+          "correct": "In Kien Giang Province",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Đoạn văn nêu Phu Quoc belongs to Kien Giang Province.",
+          "passage": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles."
         },
         {
           "part": "C",
@@ -6186,15 +6194,17 @@
           "qNumber": 28,
           "id": "g6_ck1_b2_604_q28",
           "type": "choice",
-          "text": "What is hanbok?",
+          "text": "How do tourists often travel to Phu Quoc?",
           "options": [
-            "A traditional game",
-            "Traditional clothes",
-            "A kind of soup"
+            "By train or bicycle",
+            "By camel or bus",
+            "By plane or speedboat",
+            "On foot only"
           ],
-          "correct": "Traditional clothes",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Traditional clothes)\n💡 Giải thích chi tiết: Trong bài: \"families wear traditional clothes called hanbok\" → trang phục truyền thống."
+          "correct": "By plane or speedboat",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Thông tin ở câu 3: by plane or speedboat.",
+          "passage": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles."
         },
         {
           "part": "C",
@@ -6203,15 +6213,17 @@
           "qNumber": 29,
           "id": "g6_ck1_b2_604_q29",
           "type": "choice",
-          "text": "What do children do on the first morning of the new year?",
+          "text": "What can visitors see when they go snorkelling?",
           "options": [
-            "Cook a special soup",
-            "Fly kites with friends",
-            "Bow to their grandparents and parents"
+            "Ancient temples",
+            "Snowy peaks",
+            "Colourful fish",
+            "Peach blossoms"
           ],
-          "correct": "Bow to their grandparents and parents",
+          "correct": "Colourful fish",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Bow to their grandparents and parents)\n💡 Giải thích chi tiết: Trong bài: \"Children bow to their grandparents and parents to wish them good health.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • go snorkelling to see colourful fish.",
+          "passage": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles."
         },
         {
           "part": "C",
@@ -6220,15 +6232,17 @@
           "qNumber": 30,
           "id": "g6_ck1_b2_604_q30",
           "type": "choice",
-          "text": "What do Koreans believe about tteokguk?",
+          "text": "What is busy at the Dinh Cau night market?",
           "options": [
-            "Eating it makes you one year older",
-            "It makes you healthy",
-            "It brings a lot of money"
+            "Factories making warm coats",
+            "Stalls selling fresh seafood and souvenirs",
+            "Bookshops and schools",
+            "Mountains and waterfalls"
           ],
-          "correct": "Eating it makes you one year older",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Eating it makes you one year older)\n💡 Giải thích chi tiết: Bài đọc nêu: \"Koreans believe that eating this soup makes you one year older.\""
+          "correct": "Stalls selling fresh seafood and souvenirs",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Thông tin ở câu 5.",
+          "passage": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles."
         },
         {
           "part": "C",
@@ -6237,15 +6251,17 @@
           "qNumber": 31,
           "id": "g6_ck1_b2_604_q31",
           "type": "choice",
-          "text": "What does the writer think about Seollal?",
+          "text": "Why mustn't visitors drop plastic bottles on the beach?",
           "options": [
-            "It is boring",
-            "It is quite similar to Tet",
-            "It is very different from Tet"
+            "Because bottles cost a lot",
+            "To protect sea turtles and keep the island clean",
+            "Because the market closes early",
+            "To catch more fish"
           ],
-          "correct": "It is quite similar to Tet",
+          "correct": "To protect sea turtles and keep the island clean",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (It is quite similar to Tet)\n💡 Giải thích chi tiết: Câu cuối đoạn văn: \"I think Seollal is quite similar to our Tet.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu cuối: keeping the island clean protects sea turtles.",
+          "passage": "Phu Quoc is the largest island in Viet Nam and belongs to Kien Giang Province. It is famous for its white sandy beaches, clear blue sea, and green national park. Tourists often travel there by plane or speedboat. During the day, visitors can swim, go snorkelling to see colourful fish, or visit traditional pepper farms and fish sauce factories. At night, the Dinh Cau night market is busy with stalls selling fresh seafood and lovely souvenirs. Remember: visitors mustn't drop plastic bottles on the beach because keeping the island clean protects sea turtles."
         },
         {
           "part": "D",
@@ -6254,15 +6270,16 @@
           "qNumber": 32,
           "id": "g6_ck1_b2_604_q32",
           "type": "choice",
-          "text": "It is necessary to finish homework before going to bed.",
+          "text": "This narrow alley is quieter than the main street.",
           "options": [
-            "You shouldn't finish your homework before going to bed.",
-            "You mustn't finish your homework before going to bed.",
-            "You must finish your homework before going to bed."
+            "This narrow alley is as noisy as the main street.",
+            "The main street is the quietest.",
+            "The main street is noisier than this narrow alley.",
+            "The main street is quieter than this narrow alley."
           ],
-          "correct": "You must finish your homework before going to bed.",
+          "correct": "The main street is noisier than this narrow alley.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (You must finish your homework before going to bed.)\n💡 Giải thích chi tiết: 'It is necessary to V' tương đương nghĩa bắt buộc với 'You must + V'."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • quieter ngược nghĩa với noisier."
         },
         {
           "part": "D",
@@ -6271,15 +6288,16 @@
           "qNumber": 33,
           "id": "g6_ck1_b2_604_q33",
           "type": "choice",
-          "text": "What about going to the bookshop?",
+          "text": "Visitors are forbidden to make a campfire in this forest.",
           "options": [
-            "Let's to go to the bookshop.",
-            "Let's going to the bookshop.",
-            "Let's go to the bookshop."
+            "Visitors should make a campfire in this forest.",
+            "Visitors must make a campfire in this forest.",
+            "Visitors mustn't make a campfire in this forest.",
+            "Visitors can make a campfire in this forest."
           ],
-          "correct": "Let's go to the bookshop.",
+          "correct": "Visitors mustn't make a campfire in this forest.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Let's go to the bookshop.)\n💡 Giải thích chi tiết: Câu rủ rê/đề nghị: 'What about + V-ing?' = 'Let's + V-inf' (Hãy cùng đi đến hiệu sách nào)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • forbidden = mustn't."
         },
         {
           "part": "D",
@@ -6288,15 +6306,16 @@
           "qNumber": 34,
           "id": "g6_ck1_b2_604_q34",
           "type": "choice",
-          "text": "like / I / eating / apples.",
+          "text": "peach / Buy / blossoms / some / Tet / for / .",
           "options": [
-            "I like eating apples.",
-            "I like apples eating.",
-            "Apples I eating like."
+            "Buy some peach blossoms for Tet.",
+            "Some buy peach blossoms for Tet.",
+            "For Tet some peach blossoms buy.",
+            "Buy peach some blossoms for Tet."
           ],
-          "correct": "I like eating apples.",
+          "correct": "Buy some peach blossoms for Tet.",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (I like eating apples.)\n💡 Giải thích chi tiết: Trật tự câu đơn: Chủ ngữ (I) + động từ (like) + V-ing (eating apples)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu mệnh lệnh + some + N."
         },
         {
           "part": "D",
@@ -6305,15 +6324,16 @@
           "qNumber": 35,
           "id": "g6_ck1_b2_604_q35",
           "type": "choice",
-          "text": "mustn't / students / during / talk / the / examination.",
+          "text": "clean / Should / before / we / Tet / windows / the / ?",
           "options": [
-            "During the examination talk mustn't students.",
-            "Students talk mustn't during the examination.",
-            "Students mustn't talk during the examination."
+            "Should we clean the windows before Tet?",
+            "We should clean the windows before Tet?",
+            "Clean should we the windows before Tet?",
+            "Should clean we the windows before Tet?"
           ],
-          "correct": "Students mustn't talk during the examination.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Students mustn't talk during the examination.)\n💡 Giải thích chi tiết: Cấu trúc: S (Students) + mustn't + V-inf (talk) + cụm trạng ngữ (during the examination)."
+          "correct": "Should we clean the windows before Tet?",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu hỏi Should + S + V?"
         },
         {
           "part": "D",
@@ -6345,9 +6365,9 @@
       "audioScript": "Mum: Nam, can you help me clean the house today? Tet is coming.\nNam: Sure, Mum. What should I do first?\nMum: Please clean the windows in the living room. Then help your dad decorate the house.\nNam: OK. Are we buying a peach tree this year?\nMum: Yes, your dad is buying one at the flower market this afternoon.\nNam: Can I go with him? I love the flower market.\nMum: Of course. And remember, we mustn't break anything at Tet. It brings bad luck.\nNam: I know, Mum. What are we cooking for Tet?\nMum: Banh chung, spring rolls and boiled chicken. Your grandmother is coming to help us.\nNam: Great! I love her banh chung.\nMum: Then you should help her wrap them tomorrow.\nHa Long Bay is one of the most famous natural wonders of Viet Nam.\nIt is in Quang Ninh Province, in the north-east of the country.\nThe bay has about two thousand islands of different shapes and sizes.\nMany islands have beautiful caves, such as Thien Cung Cave and Dau Go Cave.\nTourists can explore the bay by boat or by kayak.\nThey can also swim, go fishing or relax on the small beaches.\nThe best time to visit is from April to October, when the weather is warm and sunny.\nVisitors should take a hat and sun cream.\nThey mustn't throw rubbish into the water because it harms the sea animals.",
       "audioScriptPart1": "Mum: Nam, can you help me clean the house today? Tet is coming.\nNam: Sure, Mum. What should I do first?\nMum: Please clean the windows in the living room. Then help your dad decorate the house.\nNam: OK. Are we buying a peach tree this year?\nMum: Yes, your dad is buying one at the flower market this afternoon.\nNam: Can I go with him? I love the flower market.\nMum: Of course. And remember, we mustn't break anything at Tet. It brings bad luck.\nNam: I know, Mum. What are we cooking for Tet?\nMum: Banh chung, spring rolls and boiled chicken. Your grandmother is coming to help us.\nNam: Great! I love her banh chung.\nMum: Then you should help her wrap them tomorrow.",
       "audioScriptPart2": "Ha Long Bay is one of the most famous natural wonders of Viet Nam.\nIt is in Quang Ninh Province, in the north-east of the country.\nThe bay has about two thousand islands of different shapes and sizes.\nMany islands have beautiful caves, such as Thien Cung Cave and Dau Go Cave.\nTourists can explore the bay by boat or by kayak.\nThey can also swim, go fishing or relax on the small beaches.\nThe best time to visit is from April to October, when the weather is warm and sunny.\nVisitors should take a hat and sun cream.\nThey mustn't throw rubbish into the water because it harms the sea animals.",
-      "clozeText": "Ha Long Bay is in Quang Ninh Province. It is one of the most famous natural wonders of Viet Nam. The bay has about two thousand islands of different shapes and sizes. Some of (22) ________ look like animals. There are also many beautiful caves. Tourists usually take (23) ________ boat trip to see the islands and caves. They can also swim, kayak or eat fresh seafood. The best time to visit Ha Long Bay is (24) ________ April to October. Before you go, you must bring sun cream and a hat (25) ________ it is very sunny. You mustn't throw rubbish into the water. We should keep this (26) ________ clean and beautiful for the future.",
-      "readingText": "Tet is the biggest holiday of the year in Viet Nam. A week before Tet, my family is very busy. My father goes to the flower market to buy a peach blossom tree. My mother and my grandmother make banh chung, a traditional cake of Tet. On New Year's Eve, we watch fireworks on TV and wait for the first moment of the new year. On the first day of Tet, we visit our grandparents and give them our best wishes. Adults give children lucky money in red envelopes. People believe that a happy start brings good luck for the whole year. Tet is my favourite holiday because my family can spend time together.",
-      "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nHa Long Bay is in Quang Ninh Province. It is one of the most famous natural wonders of Viet Nam. The bay has about two thousand islands of different shapes and sizes. Some of (22) ________ look like animals. There are also many beautiful caves. Tourists usually take (23) ________ boat trip to see the islands and caves. They can also swim, kayak or eat fresh seafood. The best time to visit Ha Long Bay is (24) ________ April to October. Before you go, you must bring sun cream and a hat (25) ________ it is very sunny. You mustn't throw rubbish into the water. We should keep this (26) ________ clean and beautiful for the future.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nTet is the biggest holiday of the year in Viet Nam. A week before Tet, my family is very busy. My father goes to the flower market to buy a peach blossom tree. My mother and my grandmother make banh chung, a traditional cake of Tet. On New Year's Eve, we watch fireworks on TV and wait for the first moment of the new year. On the first day of Tet, we visit our grandparents and give them our best wishes. Adults give children lucky money in red envelopes. People believe that a happy start brings good luck for the whole year. Tet is my favourite holiday because my family can spend time together.",
+      "clozeText": "Da Lat is a lovely mountain town in Lam Dong Province. Because it sits high in the Central Highlands, its weather is much (22) ______ than Ho Chi Minh City. Many tourists visit Da Lat in December to admire bright yellow wild sunflowers and colourful flower gardens. You (23) ______ pack a warm sweater and comfortable walking shoes before going there. In the town centre, there is a peaceful lake (24) ______ a busy night market and the main square. Visitors can rent bicycles to ride around the lake, (25) ______ remember to follow traffic rules. Da Lat also has (26) ______ fresh strawberries and green tea to buy as gifts.",
+      "readingText": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness.",
+      "passageText": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
       "sampleWritingText": "I live in a town house in Bac Giang with my family. My house has three floors and six rooms. My favourite room is my bedroom. There is a bed, a desk and a bookshelf in it. My desk is next to the window. I love my house because it is bright and comfortable.",
       "downloadUrl": "/exams_ck1/grade6/CK1_Anh6_Bo2_Ma605.docx",
@@ -6564,15 +6584,16 @@
           "qNumber": 13,
           "id": "g6_ck1_b2_605_q13",
           "type": "choice",
-          "text": "Choose the word OPPOSITE in meaning to 'hard-working'.",
+          "text": "Visitors _______ touch the ancient sculptures inside the temple.",
           "options": [
-            "active",
-            "kind",
-            "lazy"
+            "mustn't",
+            "can",
+            "should",
+            "must"
           ],
-          "correct": "lazy",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (lazy)\n💡 Giải thích chi tiết: 'hard-working' (chăm chỉ) trái nghĩa (OPPOSITE) với 'lazy' (lười biếng)."
+          "correct": "mustn't",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Cấm chạm vào tượng cổ -> mustn't."
         },
         {
           "part": "B",
@@ -6700,15 +6721,16 @@
           "qNumber": 21,
           "id": "g6_ck1_b2_605_q21",
           "type": "choice",
-          "text": "Nam: 'Is Ha Noi bigger than Hue?' - Lan: '________'",
+          "text": "How _______ time do we need to cross the river by ferry?",
           "options": [
-            "Yes, they are.",
-            "No, it does not.",
-            "Yes, it is. Ha Noi is much bigger."
+            "a few",
+            "many",
+            "much",
+            "few"
           ],
-          "correct": "Yes, it is. Ha Noi is much bigger.",
+          "correct": "much",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Yes, it is. Ha Noi is much bigger.)\n💡 Giải thích chi tiết: Câu hỏi Yes/No với động từ 'Is Ha Noi...?' → trả lời 'Yes, it is. Ha Noi is much bigger.'"
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • time không đếm được -> How much."
         },
         {
           "part": "C",
@@ -6717,15 +6739,16 @@
           "qNumber": 22,
           "id": "g6_ck1_b2_605_q22",
           "type": "choice",
-          "text": "",
+          "text": "(22)",
           "options": [
-            "they",
-            "them",
-            "their"
+            "cooler",
+            "hotter",
+            "coolest",
+            "more cool"
           ],
-          "correct": "them",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (them)\n💡 Giải thích chi tiết: Sau giới từ 'of' cần đại từ tân ngữ thay cho 'two thousand islands' → 'them'."
+          "correct": "cooler",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • So sánh hơn tính từ ngắn cool -> cooler."
         },
         {
           "part": "C",
@@ -6734,15 +6757,16 @@
           "qNumber": 23,
           "id": "g6_ck1_b2_605_q23",
           "type": "choice",
-          "text": "",
+          "text": "(23)",
           "options": [
-            "the",
-            "a",
-            "an"
+            "mustn't",
+            "shouldn't",
+            "can't",
+            "should"
           ],
-          "correct": "a",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (a)\n💡 Giải thích chi tiết: Cụm từ cố định: 'take a boat trip' (đi tham quan bằng thuyền)."
+          "correct": "should",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Lời khuyên nên mang áo ấm -> should."
         },
         {
           "part": "C",
@@ -6751,15 +6775,16 @@
           "qNumber": 24,
           "id": "g6_ck1_b2_605_q24",
           "type": "choice",
-          "text": "",
+          "text": "(24)",
           "options": [
-            "on",
-            "from",
-            "at"
+            "inside",
+            "next",
+            "between",
+            "under"
           ],
-          "correct": "from",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (from)\n💡 Giải thích chi tiết: Cặp giới từ thời gian: 'from April to October' (từ tháng 4 đến tháng 10)."
+          "correct": "between",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • between A and B."
         },
         {
           "part": "C",
@@ -6768,15 +6793,16 @@
           "qNumber": 25,
           "id": "g6_ck1_b2_605_q25",
           "type": "choice",
-          "text": "",
+          "text": "(25)",
           "options": [
+            "or",
+            "so",
             "because",
-            "but",
-            "or"
+            "but"
           ],
-          "correct": "because",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (because)\n💡 Giải thích chi tiết: Vế sau nêu lý do phải mang kem chống nắng và mũ → dùng 'because' (vì trời rất nắng)."
+          "correct": "but",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Hai ý nối tiếp lưu ý -> but."
         },
         {
           "part": "C",
@@ -6785,15 +6811,16 @@
           "qNumber": 26,
           "id": "g6_ck1_b2_605_q26",
           "type": "choice",
-          "text": "",
+          "text": "(26)",
           "options": [
-            "forest",
-            "desert",
-            "wonder"
+            "many",
+            "a little",
+            "lots of",
+            "much"
           ],
-          "correct": "wonder",
+          "correct": "lots of",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (wonder)\n💡 Giải thích chi tiết: Vịnh Hạ Long là kỳ quan thiên nhiên → dùng danh từ 'wonder' (kỳ quan)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • strawberries (đếm được) + green tea (không đếm được) -> lots of."
         },
         {
           "part": "C",
@@ -6802,15 +6829,17 @@
           "qNumber": 27,
           "id": "g6_ck1_b2_605_q27",
           "type": "choice",
-          "text": "When is the writer's family busy?",
+          "text": "How long does Mrs Lan's family prepare before Tet?",
           "options": [
-            "On New Year's Eve only",
-            "A week before Tet",
-            "A week after Tet"
+            "For a month",
+            "For a week",
+            "For one day",
+            "For two hours"
           ],
-          "correct": "A week before Tet",
+          "correct": "For a week",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (A week before Tet)\n💡 Giải thích chi tiết: Câu thứ 2: \"A week before Tet, my family is very busy.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu đầu: prepares carefully for a week.",
+          "passage": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness."
         },
         {
           "part": "C",
@@ -6819,15 +6848,17 @@
           "qNumber": 28,
           "id": "g6_ck1_b2_605_q28",
           "type": "choice",
-          "text": "Who makes banh chung in the writer's family?",
+          "text": "What do they hang along the front porch?",
           "options": [
-            "The writer and her father",
-            "Her grandparents",
-            "Her mother and her grandmother"
+            "School flags",
+            "Yellow umbrellas",
+            "Red lanterns",
+            "Paper kites"
           ],
-          "correct": "Her mother and her grandmother",
+          "correct": "Red lanterns",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Her mother and her grandmother)\n💡 Giải thích chi tiết: Trong bài: \"My mother and my grandmother make banh chung, a traditional cake of Tet.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • hang red lanterns along the front porch.",
+          "passage": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness."
         },
         {
           "part": "C",
@@ -6836,15 +6867,17 @@
           "qNumber": 29,
           "id": "g6_ck1_b2_605_q29",
           "type": "choice",
-          "text": "What do they do on New Year's Eve?",
+          "text": "Where does Mrs Lan's husband buy the peach blossom branch?",
           "options": [
-            "They visit their relatives",
-            "They watch fireworks on TV",
-            "They go to the flower market"
+            "From a bakery",
+            "From the village flower market",
+            "From an art gallery",
+            "From a supermarket"
           ],
-          "correct": "They watch fireworks on TV",
+          "correct": "From the village flower market",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (They watch fireworks on TV)\n💡 Giải thích chi tiết: Trong bài: \"On New Year's Eve, we watch fireworks on TV...\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Thông tin ở câu 3.",
+          "passage": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness."
         },
         {
           "part": "C",
@@ -6853,15 +6886,17 @@
           "qNumber": 30,
           "id": "g6_ck1_b2_605_q30",
           "type": "choice",
-          "text": "What do people believe about Tet?",
+          "text": "Which ingredient is NOT mentioned for wrapping banh chung?",
           "options": [
-            "Fighting brings good luck",
-            "Red envelopes bring bad luck",
-            "A happy start brings good luck"
+            "Chicken",
+            "Mung beans",
+            "Pork",
+            "Sticky rice"
           ],
-          "correct": "A happy start brings good luck",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (A happy start brings good luck)\n💡 Giải thích chi tiết: Trong bài: \"People believe that a happy start brings good luck for the whole year.\""
+          "correct": "Chicken",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Đoạn văn nhắc sticky rice, mung beans, and pork (không có chicken).",
+          "passage": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness."
         },
         {
           "part": "C",
@@ -6870,15 +6905,17 @@
           "qNumber": 31,
           "id": "g6_ck1_b2_605_q31",
           "type": "choice",
-          "text": "Why is Tet the writer's favourite holiday?",
+          "text": "What do they do on the first morning of the New Year?",
           "options": [
-            "She doesn't have to clean the house",
-            "Her family can spend time together",
-            "She can go to school"
+            "Go swimming at the beach",
+            "Visit the railway station",
+            "Wear new clothes and greet grandparents respectfully",
+            "Clean the windows again"
           ],
-          "correct": "Her family can spend time together",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Her family can spend time together)\n💡 Giải thích chi tiết: Câu cuối: \"Tet is my favourite holiday because my family can spend time together.\""
+          "correct": "Wear new clothes and greet grandparents respectfully",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Thông tin ở câu cuối.",
+          "passage": "Before Tet arrives, Mrs Lan's family in Nam Dinh always prepares carefully for a week. First, they clean every corner of the house and hang red lanterns along the front porch. On the 28th day of the lunar month, her husband buys a pink peach blossom branch from the village flower market. Together with their two children, they wrap square banh chung using green dong leaves, sticky rice, mung beans, and pork. On the first morning of the New Year, everyone wears smart new clothes, greets grandparents respectfully, and shares warm wishes for health and happiness."
         },
         {
           "part": "D",
@@ -6904,15 +6941,16 @@
           "qNumber": 33,
           "id": "g6_ck1_b2_605_q33",
           "type": "choice",
-          "text": "It is necessary for us to wear helmets when riding motorbikes.",
+          "text": "It is a good idea to clean your desk before Tet arrives.",
           "options": [
-            "We shouldn't wear helmets when riding motorbikes.",
-            "We might wear helmets.",
-            "We must wear helmets when riding motorbikes."
+            "You should clean your desk before Tet arrives.",
+            "You shouldn't clean your desk before Tet arrives.",
+            "You don't clean your desk before Tet arrives.",
+            "You mustn't clean your desk before Tet arrives."
           ],
-          "correct": "We must wear helmets when riding motorbikes.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (We must wear helmets when riding motorbikes.)\n💡 Giải thích chi tiết: 'It is necessary for us to V' (việc gì đó là cần thiết/bắt buộc) viết lại bằng động từ khuyết thiếu 'must + V' (phải làm gì)."
+          "correct": "You should clean your desk before Tet arrives.",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • It is a good idea = should."
         },
         {
           "part": "D",
@@ -6921,15 +6959,16 @@
           "qNumber": 34,
           "id": "g6_ck1_b2_605_q34",
           "type": "choice",
-          "text": "like / I / eating / apples.",
+          "text": "higher / is / Fansipan / Ba Vi / than / Mount / .",
           "options": [
-            "Apples I eating like.",
-            "I like apples eating.",
-            "I like eating apples."
+            "Higher is Fansipan than Mount Ba Vi.",
+            "Mount Ba Vi is higher than Fansipan.",
+            "Fansipan is higher than Mount Ba Vi.",
+            "Fansipan higher is than Mount Ba Vi."
           ],
-          "correct": "I like eating apples.",
+          "correct": "Fansipan is higher than Mount Ba Vi.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (I like eating apples.)\n💡 Giải thích chi tiết: Trật tự câu đơn: Chủ ngữ (I) + động từ (like) + V-ing (eating apples)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • So sánh hơn: Fansipan is higher than Mount Ba Vi."
         },
         {
           "part": "D",
@@ -6938,15 +6977,16 @@
           "qNumber": 35,
           "id": "g6_ck1_b2_605_q35",
           "type": "choice",
-          "text": "mustn't / visitors / leave / on / rubbish / the / mountain.",
+          "text": "is / There / between / bakery / a / bank / and / the / school / the / .",
           "options": [
-            "Visitors leave mustn't rubbish on the mountain.",
-            "Visitors mustn't leave rubbish on the mountain.",
-            "Visitors mustn't rubbish leave on the mountain."
+            "There is between the bank and the school a bakery.",
+            "A bakery there is between the bank and the school.",
+            "Is there a bakery between the bank and the school.",
+            "There is a bakery between the bank and the school."
           ],
-          "correct": "Visitors mustn't leave rubbish on the mountain.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Visitors mustn't leave rubbish on the mountain.)\n💡 Giải thích chi tiết: Cấu trúc: Visitors + mustn't + leave + rubbish + on the mountain."
+          "correct": "There is a bakery between the bank and the school.",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • There is + N + between A and B."
         },
         {
           "part": "D",
@@ -6978,9 +7018,9 @@
       "audioScript": "Mum: Nam, can you help me clean the house today? Tet is coming.\nNam: Sure, Mum. What should I do first?\nMum: Please clean the windows in the living room. Then help your dad decorate the house.\nNam: OK. Are we buying a peach tree this year?\nMum: Yes, your dad is buying one at the flower market this afternoon.\nNam: Can I go with him? I love the flower market.\nMum: Of course. And remember, we mustn't break anything at Tet. It brings bad luck.\nNam: I know, Mum. What are we cooking for Tet?\nMum: Banh chung, spring rolls and boiled chicken. Your grandmother is coming to help us.\nNam: Great! I love her banh chung.\nMum: Then you should help her wrap them tomorrow.\nHa Long Bay is one of the most famous natural wonders of Viet Nam.\nIt is in Quang Ninh Province, in the north-east of the country.\nThe bay has about two thousand islands of different shapes and sizes.\nMany islands have beautiful caves, such as Thien Cung Cave and Dau Go Cave.\nTourists can explore the bay by boat or by kayak.\nThey can also swim, go fishing or relax on the small beaches.\nThe best time to visit is from April to October, when the weather is warm and sunny.\nVisitors should take a hat and sun cream.\nThey mustn't throw rubbish into the water because it harms the sea animals.",
       "audioScriptPart1": "Mum: Nam, can you help me clean the house today? Tet is coming.\nNam: Sure, Mum. What should I do first?\nMum: Please clean the windows in the living room. Then help your dad decorate the house.\nNam: OK. Are we buying a peach tree this year?\nMum: Yes, your dad is buying one at the flower market this afternoon.\nNam: Can I go with him? I love the flower market.\nMum: Of course. And remember, we mustn't break anything at Tet. It brings bad luck.\nNam: I know, Mum. What are we cooking for Tet?\nMum: Banh chung, spring rolls and boiled chicken. Your grandmother is coming to help us.\nNam: Great! I love her banh chung.\nMum: Then you should help her wrap them tomorrow.",
       "audioScriptPart2": "Ha Long Bay is one of the most famous natural wonders of Viet Nam.\nIt is in Quang Ninh Province, in the north-east of the country.\nThe bay has about two thousand islands of different shapes and sizes.\nMany islands have beautiful caves, such as Thien Cung Cave and Dau Go Cave.\nTourists can explore the bay by boat or by kayak.\nThey can also swim, go fishing or relax on the small beaches.\nThe best time to visit is from April to October, when the weather is warm and sunny.\nVisitors should take a hat and sun cream.\nThey mustn't throw rubbish into the water because it harms the sea animals.",
-      "clozeText": "Sa Pa is a small town in the mountains of Lao Cai Province. Sa Pa is famous for its terraced rice fields and Mount Fansipan, the highest mountain in Viet Nam. The weather in Sa Pa is (22) ________ than in other places, and it is sometimes snowy in winter. Visitors can walk through small villages (23) ________ learn about the life of ethnic people. They can also take a cable car to the top of Fansipan. The view from the top (24) ________ amazing. If you go trekking in Sa Pa, you should wear good shoes and take warm clothes. You mustn't leave rubbish (25) ________ the mountain. Sa Pa is one of the most (26) ________ places in Viet Nam.",
-      "readingText": "I live in a busy neighbourhood in Ho Chi Minh City. It is very convenient. There are a lot of shops, restaurants, schools and hospitals near my house. I can walk to school in ten minutes. However, my neighbourhood is noisy and the air is polluted because there are too many motorbikes. My grandparents live in a village in Ben Tre. Their neighbourhood is quieter and greener than mine. There are rice fields, coconut trees and a long river. The people there are friendly and the food is cheaper. But there aren't any cinemas or shopping centres. I like visiting my grandparents, but I think the city is more convenient for me.",
-      "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nSa Pa is a small town in the mountains of Lao Cai Province. Sa Pa is famous for its terraced rice fields and Mount Fansipan, the highest mountain in Viet Nam. The weather in Sa Pa is (22) ________ than in other places, and it is sometimes snowy in winter. Visitors can walk through small villages (23) ________ learn about the life of ethnic people. They can also take a cable car to the top of Fansipan. The view from the top (24) ________ amazing. If you go trekking in Sa Pa, you should wear good shoes and take warm clothes. You mustn't leave rubbish (25) ________ the mountain. Sa Pa is one of the most (26) ________ places in Viet Nam.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nI live in a busy neighbourhood in Ho Chi Minh City. It is very convenient. There are a lot of shops, restaurants, schools and hospitals near my house. I can walk to school in ten minutes. However, my neighbourhood is noisy and the air is polluted because there are too many motorbikes. My grandparents live in a village in Ben Tre. Their neighbourhood is quieter and greener than mine. There are rice fields, coconut trees and a long river. The people there are friendly and the food is cheaper. But there aren't any cinemas or shopping centres. I like visiting my grandparents, but I think the city is more convenient for me.",
+      "clozeText": "Welcome to Con Dao, a quiet group of islands in southern Viet Nam! Life here is much (22) ______ than in crowded cities because there are very few motorbikes. Along the main coastal road, visitors can see tall green trees, small seafood restaurants, and (23) ______ historic museum. If you want to explore the national park, you (24) ______ bring plenty of drinking water and a hat. Tourists (25) ______ disturb the sea turtles when they lay eggs on the sandy beach at night. Visiting Con Dao is wonderful if you have (26) ______ free days to relax in nature.",
+      "readingText": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway.",
+      "passageText": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
       "sampleWritingText": "Tet is my favourite holiday. Before Tet, my family cleans and decorates the house. My mother makes banh chung and spring rolls. On the first day of Tet, we wear new clothes and visit our grandparents. I get lucky money from my relatives. I love Tet because my family is together.",
       "downloadUrl": "/exams_ck1/grade6/CK1_Anh6_Bo2_Ma606.docx",
@@ -7197,15 +7237,16 @@
           "qNumber": 13,
           "id": "g6_ck1_b2_606_q13",
           "type": "choice",
-          "text": "My grandparents live in a peaceful ________ with a large vegetable garden.",
+          "text": "Before Tet, families buy _______ kumquat trees to bring luck to the home.",
           "options": [
-            "town house",
-            "swimming pool",
-            "country house"
+            "much",
+            "some",
+            "a little",
+            "any"
           ],
-          "correct": "country house",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (country house)\n💡 Giải thích chi tiết: 'country house' = ngôi nhà ở vùng quê (yên bình, có vườn rau rộng)."
+          "correct": "some",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu khẳng định với danh từ đếm được số nhiều -> some."
         },
         {
           "part": "B",
@@ -7265,15 +7306,16 @@
           "qNumber": 17,
           "id": "g6_ck1_b2_606_q17",
           "type": "choice",
-          "text": "Duy: 'What should I take to Sa Pa?' - Teacher: '________'",
+          "text": "Children _______ help their parents tidy the living room before New Year's Eve.",
           "options": [
-            "It is cold there.",
-            "You must not take it.",
-            "You should take warm clothes."
+            "should",
+            "mustn't",
+            "aren't",
+            "shouldn't"
           ],
-          "correct": "You should take warm clothes.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (You should take warm clothes.)\n💡 Giải thích chi tiết: Hỏi lời khuyên nên mang gì đi Sa Pa → 'You should take warm clothes.'"
+          "correct": "should",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Lời khuyên nên làm -> should."
         },
         {
           "part": "B",
@@ -7299,15 +7341,16 @@
           "qNumber": 19,
           "id": "g6_ck1_b2_606_q19",
           "type": "choice",
-          "text": "Tourist: 'How far is it to the museum?' - Nam: '________'",
+          "text": "Walk past the cathedral and take the third _______ on the right.",
           "options": [
-            "About two hours.",
-            "Yes, it is.",
-            "About two kilometres."
+            "suburb",
+            "desert",
+            "square",
+            "turning"
           ],
-          "correct": "About two kilometres.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (About two kilometres.)\n💡 Giải thích chi tiết: Câu hỏi 'How far...?' hỏi về khoảng cách → trả lời bằng quãng đường: 'About two kilometres.' (Khoảng 2 km)."
+          "correct": "turning",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Rẽ ở ngã rẽ thứ ba bên phải: third turning."
         },
         {
           "part": "B",
@@ -7350,15 +7393,16 @@
           "qNumber": 22,
           "id": "g6_ck1_b2_606_q22",
           "type": "choice",
-          "text": "",
+          "text": "(22)",
           "options": [
-            "cooler",
-            "coolest",
-            "cool"
+            "more peaceful",
+            "peacefuller",
+            "most peaceful",
+            "peaceful"
           ],
-          "correct": "cooler",
+          "correct": "more peaceful",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (cooler)\n💡 Giải thích chi tiết: Có từ 'than' phía sau → dùng tính từ so sánh hơn 'cooler' (mát mẻ hơn)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Tính từ dài peaceful -> more peaceful than."
         },
         {
           "part": "C",
@@ -7367,15 +7411,16 @@
           "qNumber": 23,
           "id": "g6_ck1_b2_606_q23",
           "type": "choice",
-          "text": "",
+          "text": "(23)",
           "options": [
-            "or",
-            "but",
-            "and"
+            "an",
+            "many",
+            "any",
+            "a"
           ],
-          "correct": "and",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (and)\n💡 Giải thích chi tiết: Nối hai hành động nối tiếp 'walk... and learn...' (đi dạo qua bản làng và tìm hiểu đời sống)."
+          "correct": "a",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • historic bắt đầu bằng phụ âm /h/ -> a."
         },
         {
           "part": "C",
@@ -7384,15 +7429,16 @@
           "qNumber": 24,
           "id": "g6_ck1_b2_606_q24",
           "type": "choice",
-          "text": "",
+          "text": "(24)",
           "options": [
-            "is",
-            "are",
-            "be"
+            "shouldn't",
+            "aren't",
+            "should",
+            "mustn't"
           ],
-          "correct": "is",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (is)\n💡 Giải thích chi tiết: Chủ ngữ 'The view from the top' là danh từ số ít → chia động từ 'is'."
+          "correct": "should",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Lời khuyên nên mang nước và mũ -> should."
         },
         {
           "part": "C",
@@ -7401,15 +7447,16 @@
           "qNumber": 25,
           "id": "g6_ck1_b2_606_q25",
           "type": "choice",
-          "text": "",
+          "text": "(25)",
           "options": [
-            "on",
-            "in",
-            "at"
+            "can",
+            "should",
+            "must",
+            "mustn't"
           ],
-          "correct": "on",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (on)\n💡 Giải thích chi tiết: Với địa hình bề mặt núi dùng giới từ 'on': 'on the mountain' (trên núi)."
+          "correct": "mustn't",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Cấm làm phiền rùa biển đẻ trứng -> mustn't."
         },
         {
           "part": "C",
@@ -7418,15 +7465,16 @@
           "qNumber": 26,
           "id": "g6_ck1_b2_606_q26",
           "type": "choice",
-          "text": "",
+          "text": "(26)",
           "options": [
-            "ugly",
-            "boring",
-            "beautiful"
+            "a few",
+            "much",
+            "any",
+            "a little"
           ],
-          "correct": "beautiful",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (beautiful)\n💡 Giải thích chi tiết: Dựa vào nghĩa ca ngợi cảnh đẹp Sa Pa → 'beautiful' (đẹp nhất)."
+          "correct": "a few",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • free days đếm được số nhiều -> a few."
         },
         {
           "part": "C",
@@ -7435,15 +7483,17 @@
           "qNumber": 27,
           "id": "g6_ck1_b2_606_q27",
           "type": "choice",
-          "text": "Where does the writer live?",
+          "text": "Where is the uncle's house located?",
           "options": [
-            "In a village in Ben Tre",
-            "In a small town near the sea",
-            "In a busy neighbourhood in Ho Chi Minh City"
+            "Next to a factory",
+            "Between a bookshop and a fruit stall",
+            "Opposite a railway station",
+            "Behind a big airport"
           ],
-          "correct": "In a busy neighbourhood in Ho Chi Minh City",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (In a busy neighbourhood in Ho Chi Minh City)\n💡 Giải thích chi tiết: Câu đầu: \"I live in a busy neighbourhood in Ho Chi Minh City.\""
+          "correct": "Between a bookshop and a fruit stall",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu 2: between a quiet bookshop and a busy fruit stall.",
+          "passage": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway."
         },
         {
           "part": "C",
@@ -7452,15 +7502,17 @@
           "qNumber": 28,
           "id": "g6_ck1_b2_606_q28",
           "type": "choice",
-          "text": "Why is the writer's neighbourhood noisy and polluted?",
+          "text": "What do boats sell at the floating market?",
           "options": [
-            "There are too many motorbikes",
-            "People play music all day",
-            "There are a lot of factories"
+            "Pineapples, mangoes, and fresh flowers",
+            "Bikes and helmets",
+            "Computers and books",
+            "Shoes and jackets"
           ],
-          "correct": "There are too many motorbikes",
+          "correct": "Pineapples, mangoes, and fresh flowers",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (There are too many motorbikes)\n💡 Giải thích chi tiết: Trong bài: \"...my neighbourhood is noisy and the air is polluted because there are too many motorbikes.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Thông tin ở câu 3.",
+          "passage": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway."
         },
         {
           "part": "C",
@@ -7469,15 +7521,17 @@
           "qNumber": 29,
           "id": "g6_ck1_b2_606_q29",
           "type": "choice",
-          "text": "What is there in the grandparents' neighbourhood?",
+          "text": "How is his neighbourhood different from Ho Chi Minh City?",
           "options": [
-            "Cinemas and shopping centres",
-            "Tall buildings and wide roads",
-            "Rice fields, coconut trees and a long river"
+            "It has taller skyscrapers",
+            "It has cleaner air and narrower lanes",
+            "It has wider highways",
+            "It is much noisier"
           ],
-          "correct": "Rice fields, coconut trees and a long river",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Rice fields, coconut trees and a long river)\n💡 Giải thích chi tiết: Trong bài: \"There are rice fields, coconut trees and a long river.\""
+          "correct": "It has cleaner air and narrower lanes",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Thông tin ở câu 4.",
+          "passage": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway."
         },
         {
           "part": "C",
@@ -7486,15 +7540,17 @@
           "qNumber": 30,
           "id": "g6_ck1_b2_606_q30",
           "type": "choice",
-          "text": "Which sentence is TRUE about the village?",
+          "text": "Where does the uncle buy warm bread at weekends?",
           "options": [
-            "The food there is cheaper",
-            "It is noisier than the city",
-            "It has a lot of cinemas"
+            "From a museum",
+            "From a chemist's",
+            "From a temple",
+            "From the local bakery"
           ],
-          "correct": "The food there is cheaper",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (The food there is cheaper)\n💡 Giải thích chi tiết: Trong bài: \"The people there are friendly and the food is cheaper.\""
+          "correct": "From the local bakery",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Câu 5: from the local bakery.",
+          "passage": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway."
         },
         {
           "part": "C",
@@ -7503,15 +7559,17 @@
           "qNumber": 31,
           "id": "g6_ck1_b2_606_q31",
           "type": "choice",
-          "text": "What does the writer think?",
+          "text": "Why does he prefer living near the river?",
           "options": [
-            "The village is boring",
-            "The city is more convenient for the writer",
-            "The writer wants to move to Ben Tre"
+            "Because it is more relaxing than living near a highway",
+            "Because he works in a bank",
+            "Because it snows there",
+            "Because there is a metro station"
           ],
-          "correct": "The city is more convenient for the writer",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (The city is more convenient for the writer)\n💡 Giải thích chi tiết: Câu cuối: \"...I think the city is more convenient for me.\""
+          "correct": "Because it is more relaxing than living near a highway",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu cuối cùng.",
+          "passage": "My uncle lives in a friendly riverside neighbourhood in Can Tho City. His house stands between a quiet bookshop and a busy fruit stall. Every morning at six, colourful boats gather on the river nearby to sell pineapples, mangoes, and fresh flowers at the floating market. Compared to Ho Chi Minh City, his neighbourhood has cleaner air and narrower lanes lined with coconut palms. At weekends, my uncle walks along the riverbank, chats with neighbours, and buys warm bread from the local bakery. He says living near the river is more relaxing than living next to a noisy highway."
         },
         {
           "part": "D",
@@ -7520,15 +7578,16 @@
           "qNumber": 32,
           "id": "g6_ck1_b2_606_q32",
           "type": "choice",
-          "text": "No river in Viet Nam is longer than the Dong Nai River.",
+          "text": "No cave in the world is larger than Son Doong Cave.",
           "options": [
-            "The Dong Nai River is as long as other rivers.",
-            "The Dong Nai River is longer than the longest river.",
-            "The Dong Nai River is the longest river in Viet Nam."
+            "Son Doong Cave is smaller than other caves.",
+            "No cave is as small as Son Doong.",
+            "Son Doong Cave is the largest cave in the world.",
+            "Son Doong Cave is larger than one cave."
           ],
-          "correct": "The Dong Nai River is the longest river in Viet Nam.",
+          "correct": "Son Doong Cave is the largest cave in the world.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (The Dong Nai River is the longest river in Viet Nam.)\n💡 Giải thích chi tiết: So sánh nhất: 'Không sông nào dài hơn sông Đồng Nai' = 'Sông Đồng Nai là con sông dài nhất Việt Nam'."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • So sánh nhất của large -> the largest."
         },
         {
           "part": "D",
@@ -7537,15 +7596,16 @@
           "qNumber": 33,
           "id": "g6_ck1_b2_606_q33",
           "type": "choice",
-          "text": "There are four bedrooms in my house.",
+          "text": "Go straight on and you will see the bakery on the left.",
           "options": [
-            "My house has four bedrooms.",
-            "My house is four bedrooms.",
-            "My house have four bedrooms."
+            "You mustn't go to the bakery.",
+            "Turn back to see the bakery.",
+            "If you go straight on, the bakery is on your left.",
+            "The bakery is behind the street."
           ],
-          "correct": "My house has four bedrooms.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (My house has four bedrooms.)\n💡 Giải thích chi tiết: 'There are + N + in + địa điểm' (có cái gì ở đâu) viết lại bằng 'Địa điểm + has + N'."
+          "correct": "If you go straight on, the bakery is on your left.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Diễn đạt lại câu chỉ đường."
         },
         {
           "part": "D",
@@ -7554,15 +7614,16 @@
           "qNumber": 34,
           "id": "g6_ck1_b2_606_q34",
           "type": "choice",
-          "text": "mustn't / students / during / talk / the / examination.",
+          "text": "pack / compass / a / Remember / forest / the / for / to / .",
           "options": [
-            "Students talk mustn't during the examination.",
-            "During the examination talk mustn't students.",
-            "Students mustn't talk during the examination."
+            "Remember to pack a compass for the forest.",
+            "Remember pack to a compass for the forest.",
+            "To pack a compass remember for the forest.",
+            "For the forest pack remember to a compass."
           ],
-          "correct": "Students mustn't talk during the examination.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Students mustn't talk during the examination.)\n💡 Giải thích chi tiết: Cấu trúc: S (Students) + mustn't + V-inf (talk) + cụm trạng ngữ (during the examination)."
+          "correct": "Remember to pack a compass for the forest.",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Remember to V + O."
         },
         {
           "part": "D",
@@ -7571,15 +7632,16 @@
           "qNumber": 35,
           "id": "g6_ck1_b2_606_q35",
           "type": "choice",
-          "text": "than / city / quieter / countryside / the / is / the.",
+          "text": "relatives / often / People / at / visit / Tet / .",
           "options": [
-            "The city is quieter than the countryside the.",
-            "The countryside is quieter than the city.",
-            "The countryside quieter is than the city."
+            "People visit often relatives at Tet.",
+            "Often people at Tet relatives visit.",
+            "Relatives visit people often at Tet.",
+            "People often visit relatives at Tet."
           ],
-          "correct": "The countryside is quieter than the city.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (The countryside is quieter than the city.)\n💡 Giải thích chi tiết: So sánh hơn tính từ ngắn: 'The countryside is quieter than the city.'"
+          "correct": "People often visit relatives at Tet.",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • S + often + V + O + at Tet."
         },
         {
           "part": "D",
@@ -9701,15 +9763,16 @@
           "qNumber": 11,
           "id": "g8_ck1_b1_804_q11",
           "type": "choice",
-          "text": "If you visit Sa Pa, you ________ see terraced fields.",
+          "text": "Among Viet Nam's 54 ethnic groups, the Tay are well known for their _______ folk songs.",
           "options": [
-            "would",
-            "could",
-            "can"
+            "Gamelan",
+            "Then",
+            "Quan Ho",
+            "Jazz"
           ],
-          "correct": "can",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (can)\n💡 Giải thích chi tiết: Câu điều kiện loại 1 với động từ khuyết thiếu: If + Hiện tại đơn, S + can/will + V."
+          "correct": "Then",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Hát Then là nét văn hóa đặc sắc của dân tộc Tày."
         },
         {
           "part": "B",
@@ -10092,15 +10155,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b1_804_q34",
           "type": "choice",
-          "text": "ethnic / distinct / Viet Nam / groups / 54 / has.",
+          "text": "stilt / live / in / The / houses / Tay / wooden / .",
           "options": [
-            "Viet Nam has 54 distinct ethnic groups.",
-            "54 distinct ethnic groups Viet Nam has.",
-            "Viet Nam 54 distinct ethnic groups has."
+            "The Tay in wooden stilt houses live.",
+            "Wooden stilt houses live in the Tay.",
+            "Live the Tay in wooden stilt houses.",
+            "The Tay live in wooden stilt houses."
           ],
-          "correct": "Viet Nam has 54 distinct ethnic groups.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Viet Nam has 54 distinct ethnic groups.)\n💡 Giải thích chi tiết: S (Viet Nam) + has + 54 distinct ethnic groups (54 dân tộc riêng biệt)."
+          "correct": "The Tay live in wooden stilt houses.",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • S + V + in + Adj + N."
         },
         {
           "part": "D",
@@ -10386,15 +10450,16 @@
           "qNumber": 14,
           "id": "g8_ck1_b1_805_q14",
           "type": "choice",
-          "text": "The Tay and Hmong build traditional ________ houses using wood and bamboo.",
+          "text": "Hmong artisans spend weeks sewing intricate patterns onto festive _______.",
           "options": [
-            "glass",
-            "stilt",
-            "brick"
+            "laptops",
+            "skirts",
+            "canals",
+            "harvesters"
           ],
-          "correct": "stilt",
+          "correct": "skirts",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (stilt)\n💡 Giải thích chi tiết: 'stilt houses' = nhà sàn (làm bằng gỗ và tre)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Váy thổ cẩm truyền thống của người H'Mông."
         },
         {
           "part": "B",
@@ -10471,15 +10536,16 @@
           "qNumber": 19,
           "id": "g8_ck1_b1_805_q19",
           "type": "choice",
-          "text": "It is a Vietnamese tradition to show deep respect to ________ members and grandparents.",
+          "text": "_______ do villagers in Bac Ninh celebrate the Lim Festival? - In January (lunar calendar).",
           "options": [
-            "young",
-            "baby",
-            "elderly"
+            "When",
+            "Who",
+            "How many",
+            "Where"
           ],
-          "correct": "elderly",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (elderly)\n💡 Giải thích chi tiết: 'elderly members' = các thành viên lớn tuổi / người cao tuổi trong gia đình."
+          "correct": "When",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu trả lời là thời gian -> When."
         },
         {
           "part": "B",
@@ -10726,15 +10792,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b1_805_q34",
           "type": "choice",
-          "text": "keen / is / on / brother / my / photography.",
+          "text": "celebrate / When / the / do / Hmong / New Year / their / ?",
           "options": [
-            "My brother is keen on photography.",
-            "My brother is on keen photography.",
-            "My brother keen is on photography."
+            "When celebrate the Hmong do their New Year?",
+            "When the Hmong do celebrate their New Year?",
+            "When do the Hmong celebrate their New Year?",
+            "Do when the Hmong celebrate their New Year?"
           ],
-          "correct": "My brother is keen on photography.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (My brother is keen on photography.)\n💡 Giải thích chi tiết: Cụm tính từ 'be keen on + N' (yêu thích cái gì): 'My brother is keen on photography.'"
+          "correct": "When do the Hmong celebrate their New Year?",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • When + do + S + V?"
         },
         {
           "part": "D",
@@ -11020,15 +11087,16 @@
           "qNumber": 14,
           "id": "g8_ck1_b1_806_q14",
           "type": "choice",
-          "text": "Terraced rice fields in northern Viet Nam are recognized as famous national ________.",
+          "text": "Every village festival starts with _______ colourful procession along the main road.",
           "options": [
-            "schools",
-            "heritage",
-            "hospitals"
+            "an",
+            "Ø (no article)",
+            "the",
+            "a"
           ],
-          "correct": "heritage",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (heritage)\n💡 Giải thích chi tiết: 'national heritage' = di sản quốc gia (ruộng bậc thang là di sản nổi tiếng)."
+          "correct": "a",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • colourful bắt đầu bằng phụ âm /k/, nhắc lần đầu -> a."
         },
         {
           "part": "B",
@@ -11326,15 +11394,16 @@
           "qNumber": 32,
           "id": "g8_ck1_b1_806_q32",
           "type": "choice",
-          "text": "It is customary for Vietnamese people to visit pagodas during Tet.",
+          "text": "If we don't protect minority languages, they will fade away.",
           "options": [
-            "Vietnamese people never visit pagodas during Tet.",
-            "Vietnamese people have a custom of visiting pagodas during Tet.",
-            "Visiting pagodas during Tet is forbidden."
+            "Unless we protect minority languages, they will fade away.",
+            "Unless we don't protect minority languages, they will fade.",
+            "Minority languages faded away yesterday.",
+            "If we protect minority languages, they will fade."
           ],
-          "correct": "Vietnamese people have a custom of visiting pagodas during Tet.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Vietnamese people have a custom of visiting pagodas during Tet.)\n💡 Giải thích chi tiết: 'It is customary for sb to V' = 'S + have a custom of + V-ing' (có phong tục làm gì)."
+          "correct": "Unless we protect minority languages, they will fade away.",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Unless = If ... not."
         },
         {
           "part": "D",
@@ -11343,15 +11412,16 @@
           "qNumber": 33,
           "id": "g8_ck1_b1_806_q33",
           "type": "choice",
-          "text": "Do not wear shorts when you visit the pagoda.",
+          "text": "It is customary for Vietnamese children to greet elders with folded arms.",
           "options": [
-            "You should not wear shorts when you visit the pagoda.",
-            "You must wear shorts when you visit the pagoda.",
-            "You should wear shorts when you visit the pagoda."
+            "Children shouldn't greet elders.",
+            "Vietnamese children never greet elders.",
+            "Vietnamese children have the custom of greeting elders with folded arms.",
+            "It is forbidden for children to greet elders."
           ],
-          "correct": "You should not wear shorts when you visit the pagoda.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (You should not wear shorts when you visit the pagoda.)\n💡 Giải thích chi tiết: Lời khuyên lịch sự thay cho 'Do not + V' là 'You should not (shouldn't) + V'."
+          "correct": "Vietnamese children have the custom of greeting elders with folded arms.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • It is customary = have the custom of."
         },
         {
           "part": "D",
@@ -13262,15 +13332,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b2_803_q34",
           "type": "choice",
-          "text": "costumes / minority / colourful / wear / ethnic / women.",
+          "text": "custom / It / is / greet / to / a / elders / politely / .",
           "options": [
-            "Ethnic minority women wear colourful costumes.",
-            "Colourful costumes ethnic minority women wear.",
-            "Ethnic minority colourful women wear costumes."
+            "It is a custom to greet elders politely.",
+            "To greet elders is a custom politely it.",
+            "It is custom a to greet elders politely.",
+            "A custom it is to greet elders politely."
           ],
-          "correct": "Ethnic minority women wear colourful costumes.",
+          "correct": "It is a custom to greet elders politely.",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Ethnic minority women wear colourful costumes.)\n💡 Giải thích chi tiết: Chủ ngữ 'Ethnic minority women' (phụ nữ dân tộc thiểu số) + wear + colourful costumes."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • It is a custom to V."
         },
         {
           "part": "D",
@@ -13279,15 +13350,16 @@
           "qNumber": 35,
           "id": "g8_ck1_b2_803_q35",
           "type": "choice",
-          "text": "the / is / Hmong / New Year / in / December / celebrated.",
+          "text": "will / If / rains, / it / study / we / online / .",
           "options": [
-            "The Hmong New Year is celebrated in December.",
-            "The Hmong New Year celebrated is in December.",
-            "The Hmong New Year is in celebrated December."
+            "It rains if we will study online.",
+            "If it rains, we will study online.",
+            "If it will study online, it rains.",
+            "We study online if it will rain."
           ],
-          "correct": "The Hmong New Year is celebrated in December.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (The Hmong New Year is celebrated in December.)\n💡 Giải thích chi tiết: Câu bị động thì hiện tại đơn: 'The Hmong New Year is celebrated in December.'"
+          "correct": "If it rains, we will study online.",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Điều kiện loại 1."
         },
         {
           "part": "D",
@@ -13319,7 +13391,7 @@
       "audioScript": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.\nMy name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
       "audioScriptPart1": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.",
       "audioScriptPart2": "My name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
-      "clozeText": "Table manners are an important part of Vietnamese family customs. They show respect for other family members, especially the elderly. Guests are always served first. Before a meal, the children set the table and wait for everyone to sit down. The youngest members of the family have to invite the older ones to eat first, using polite phrases. During the meal, people share dishes from (22) ________ middle of the table. You should not take the best pieces of food for yourself. Instead, you can pick some (23) ________ your grandparents or parents. It is also impolite to talk with your mouth full or to make noise while eating. When you finish your meal, you should put your chopsticks neatly on (24) ________ bowl and wait for others. Some young people think these customs are old-fashioned, (25) ________ many families still follow them today. They believe that good table manners help children learn to be (26) ________ and caring.",
+      "clozeText": "The Co Tu are an ethnic group living mainly in Quang Nam and Thua Thien Hue provinces. Every Co Tu village is built around (22) ______ traditional communal Guol house with a tall curved roof. Inside the Guol house, villagers hold important meetings and store sacred drums and gongs. (23) ______ do Co Tu women decorate their indigo costumes? They sew tiny white beads into neat geometric patterns. During the New Rice Festival, villagers dance the 'Tung Tung Ya Ya' while playing gongs. (24) ______ you visit their villages, you will admire (25) ______ rich heritage. Local elders hope young people (26) ______ pass down these beautiful customs.",
       "readingText": "Iceland is a small island country in the North Atlantic Ocean. It has a population of about three hundred and seventy thousand people, and most of them live in the capital, Reykjavik. Because the country is near the Arctic Circle, winter is very long and dark. In December, there are only four or five hours of daylight a day. In summer, however, the sun hardly sets, so people can enjoy daylight almost all night. Icelanders have an interesting lifestyle. They love swimming, even in winter, because the country has many natural hot springs. Almost every town has a public swimming pool with warm water from underground. Reading is also very popular. Icelanders read more books than people in most other countries, and many people give books as gifts on Christmas Eve. Families often spend time together outdoors, and they enjoy hiking, horse riding and watching the northern lights. Icelanders care about the environment and most of their electricity comes from renewable sources like hot water and rivers. Life there is calm, safe and close to nature.",
       "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nTable manners are an important part of Vietnamese family customs. They show respect for other family members, especially the elderly. Guests are always served first. Before a meal, the children set the table and wait for everyone to sit down. The youngest members of the family have to invite the older ones to eat first, using polite phrases. During the meal, people share dishes from (22) ________ middle of the table. You should not take the best pieces of food for yourself. Instead, you can pick some (23) ________ your grandparents or parents. It is also impolite to talk with your mouth full or to make noise while eating. When you finish your meal, you should put your chopsticks neatly on (24) ________ bowl and wait for others. Some young people think these customs are old-fashioned, (25) ________ many families still follow them today. They believe that good table manners help children learn to be (26) ________ and caring.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nIceland is a small island country in the North Atlantic Ocean. It has a population of about three hundred and seventy thousand people, and most of them live in the capital, Reykjavik. Because the country is near the Arctic Circle, winter is very long and dark. In December, there are only four or five hours of daylight a day. In summer, however, the sun hardly sets, so people can enjoy daylight almost all night. Icelanders have an interesting lifestyle. They love swimming, even in winter, because the country has many natural hot springs. Almost every town has a public swimming pool with warm water from underground. Reading is also very popular. Icelanders read more books than people in most other countries, and many people give books as gifts on Christmas Eve. Families often spend time together outdoors, and they enjoy hiking, horse riding and watching the northern lights. Icelanders care about the environment and most of their electricity comes from renewable sources like hot water and rivers. Life there is calm, safe and close to nature.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
@@ -13692,15 +13764,16 @@
           "qNumber": 22,
           "id": "g8_ck1_b2_804_q22",
           "type": "choice",
-          "text": "",
+          "text": "(22)",
           "options": [
-            "an",
             "a",
-            "the"
+            "many",
+            "Ø",
+            "an"
           ],
-          "correct": "the",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (the)\n💡 Giải thích chi tiết: Cụm từ xác định vị trí giữa bàn ăn: 'the middle of the table' → mạo từ 'the'."
+          "correct": "a",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • traditional bắt đầu bằng phụ âm -> a."
         },
         {
           "part": "C",
@@ -13709,15 +13782,16 @@
           "qNumber": 23,
           "id": "g8_ck1_b2_804_q23",
           "type": "choice",
-          "text": "",
+          "text": "(23)",
           "options": [
-            "at",
-            "for",
-            "to"
+            "When",
+            "Who",
+            "How many",
+            "How"
           ],
-          "correct": "for",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (for)\n💡 Giải thích chi tiết: Gắp thức ăn CHO ông bà hoặc bố mẹ → giới từ 'for'."
+          "correct": "How",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Câu trả lời chỉ cách thức (They sew...) -> How."
         },
         {
           "part": "C",
@@ -13726,15 +13800,16 @@
           "qNumber": 24,
           "id": "g8_ck1_b2_804_q24",
           "type": "choice",
-          "text": "",
+          "text": "(24)",
           "options": [
-            "you",
-            "your",
-            "yours"
+            "Although",
+            "Because of",
+            "If",
+            "Unless"
           ],
-          "correct": "your",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (your)\n💡 Giải thích chi tiết: Trước danh từ 'bowl' cần tính từ sở hữu: 'your bowl' (trên bát của bạn)."
+          "correct": "If",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Câu điều kiện loại 1 khẳng định -> If."
         },
         {
           "part": "C",
@@ -13743,15 +13818,16 @@
           "qNumber": 25,
           "id": "g8_ck1_b2_804_q25",
           "type": "choice",
-          "text": "",
+          "text": "(25)",
           "options": [
-            "but",
-            "or",
-            "so"
+            "theirs",
+            "they",
+            "them",
+            "their"
           ],
-          "correct": "but",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (but)\n💡 Giải thích chi tiết: Hai vế tương phản (một số bạn trẻ thấy cổ hủ NHƯNG nhiều gia đình vẫn giữ) → 'but'."
+          "correct": "their",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • tính từ sở hữu trước heritage -> their."
         },
         {
           "part": "C",
@@ -13760,15 +13836,16 @@
           "qNumber": 26,
           "id": "g8_ck1_b2_804_q26",
           "type": "choice",
-          "text": "",
+          "text": "(26)",
           "options": [
-            "polite",
-            "rude",
-            "selfish"
+            "will",
+            "were",
+            "was",
+            "did"
           ],
-          "correct": "polite",
+          "correct": "will",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (polite)\n💡 Giải thích chi tiết: Phép lịch sự trên bàn ăn giúp trẻ học cách cư xử lễ phép ('polite') và biết quan tâm."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • hope + tương lai đơn -> will."
         },
         {
           "part": "C",
@@ -13879,15 +13956,16 @@
           "qNumber": 33,
           "id": "g8_ck1_b2_804_q33",
           "type": "choice",
-          "text": "No festival in the Central Highlands is more vibrant than the Elephant Race Festival.",
+          "text": "Eat more green vegetables, or you won't have enough vitamins.",
           "options": [
-            "The Elephant Race Festival is as vibrant as other festivals.",
-            "The Elephant Race Festival is the most vibrant festival in the Central Highlands.",
-            "The Elephant Race Festival is less vibrant than any festival."
+            "Eating vegetables reduces vitamins.",
+            "If you don't eat more green vegetables, you won't have enough vitamins.",
+            "If you eat more green vegetables, you won't have vitamins.",
+            "Unless you don't eat vegetables, you'll be fine."
           ],
-          "correct": "The Elephant Race Festival is the most vibrant festival in the Central Highlands.",
+          "correct": "If you don't eat more green vegetables, you won't have enough vitamins.",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (The Elephant Race Festival is the most vibrant festival in the Central Highlands.)\n💡 Giải thích chi tiết: So sánh nhất với tính từ dài 'vibrant': 'the most vibrant' (náo nhiệt/sôi động nhất)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Mệnh lệnh, or ... = If you don't ..."
         },
         {
           "part": "D",
@@ -13896,15 +13974,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b2_804_q34",
           "type": "choice",
-          "text": "keen / is / on / brother / my / photography.",
+          "text": "unless / Miss / hurry, / the / we / ferry / will / we / .",
           "options": [
-            "My brother is keen on photography.",
-            "My brother is on keen photography.",
-            "My brother keen is on photography."
+            "Unless we hurry, we will miss the ferry.",
+            "Unless we will miss the ferry, we hurry.",
+            "We hurry unless we will miss the ferry.",
+            "Miss the ferry unless we will hurry we."
           ],
-          "correct": "My brother is keen on photography.",
+          "correct": "Unless we hurry, we will miss the ferry.",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (My brother is keen on photography.)\n💡 Giải thích chi tiết: Cụm tính từ 'be keen on + N' (yêu thích cái gì): 'My brother is keen on photography.'"
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Unless + S + V(HTĐ), S + will + V."
         },
         {
           "part": "D",
@@ -13913,15 +13992,16 @@
           "qNumber": 35,
           "id": "g8_ck1_b2_804_q35",
           "type": "choice",
-          "text": "ethnic / distinct / Viet Nam / groups / 54 / has.",
+          "text": "festivals / spring / Many / take / place / in / village / .",
           "options": [
-            "Viet Nam has 54 distinct ethnic groups.",
-            "54 distinct ethnic groups Viet Nam has.",
-            "Viet Nam 54 distinct ethnic groups has."
+            "In spring take place village many festivals.",
+            "Many festivals village take place in spring.",
+            "Many village festivals take place in spring.",
+            "Take place in spring many village festivals."
           ],
-          "correct": "Viet Nam has 54 distinct ethnic groups.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (Viet Nam has 54 distinct ethnic groups.)\n💡 Giải thích chi tiết: S (Viet Nam) + has + 54 distinct ethnic groups (54 dân tộc riêng biệt)."
+          "correct": "Many village festivals take place in spring.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • S + take place + in spring."
         },
         {
           "part": "D",
@@ -13953,9 +14033,9 @@
       "audioScript": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.\nMy name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
       "audioScriptPart1": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.",
       "audioScriptPart2": "My name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
-      "clozeText": "During the summer holiday, my cousin Khoa decided to learn to play the guitar. His parents could not afford private lessons, so he looked for free video lessons online. Every day, he watched a short lesson and practised for about forty-five minutes. At first, his fingers hurt and he played very slowly. He wanted to give up after the first week. However, he kept practising (22) ________ he really wanted to play songs for his friends. After a month, he could play some simple songs, and after three months, he played (23) ________ than many students in the music club at his school. Khoa says that online lessons have both advantages and disadvantages. They are free and you can learn (24) ________ your own speed. You can watch a difficult part again and again. On the other hand, nobody corrects your mistakes, so you need to be very patient and (25) ________. Now Khoa is teaching his younger sister, and he wants to start a small music group (26) ________ his classmates.",
-      "readingText": "The Cham are an ethnic group with a long history and a rich culture. Most Cham people live in the south-central provinces of Ninh Thuan and Binh Thuan, and there are also Cham communities in An Giang and Ho Chi Minh City. In the past, the Cham built the Kingdom of Champa, and they left many beautiful brick towers. The most famous ones are the My Son Sanctuary in Quang Nam and the Po Nagar Towers in Nha Trang. The Cham are skilful at pottery and weaving. In Bau Truc Village, Cham women make pots by hand without a potter's wheel. They walk around the clay while they shape it, and then they bake the pots in an open fire. The Cham also have many festivals. The most important one is the Kate Festival, which takes place in October. During the festival, people wear traditional costumes, sing, dance and pray for good crops. If you visit Ninh Thuan, you can join the festival and learn more about this unique culture.",
-      "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nDuring the summer holiday, my cousin Khoa decided to learn to play the guitar. His parents could not afford private lessons, so he looked for free video lessons online. Every day, he watched a short lesson and practised for about forty-five minutes. At first, his fingers hurt and he played very slowly. He wanted to give up after the first week. However, he kept practising (22) ________ he really wanted to play songs for his friends. After a month, he could play some simple songs, and after three months, he played (23) ________ than many students in the music club at his school. Khoa says that online lessons have both advantages and disadvantages. They are free and you can learn (24) ________ your own speed. You can watch a difficult part again and again. On the other hand, nobody corrects your mistakes, so you need to be very patient and (25) ________. Now Khoa is teaching his younger sister, and he wants to start a small music group (26) ________ his classmates.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nThe Cham are an ethnic group with a long history and a rich culture. Most Cham people live in the south-central provinces of Ninh Thuan and Binh Thuan, and there are also Cham communities in An Giang and Ho Chi Minh City. In the past, the Cham built the Kingdom of Champa, and they left many beautiful brick towers. The most famous ones are the My Son Sanctuary in Quang Nam and the Po Nagar Towers in Nha Trang. The Cham are skilful at pottery and weaving. In Bau Truc Village, Cham women make pots by hand without a potter's wheel. They walk around the clay while they shape it, and then they bake the pots in an open fire. The Cham also have many festivals. The most important one is the Kate Festival, which takes place in October. During the festival, people wear traditional costumes, sing, dance and pray for good crops. If you visit Ninh Thuan, you can join the festival and learn more about this unique culture.",
+      "clozeText": "In many Asian countries, taking off your shoes before entering someone's home is (22) ______ polite custom. It keeps the floor clean and shows respect to the host family. When visiting grandparents during (23) ______ Tet holiday, young people often bring fruit baskets and greet elders first. At the dining table, you should wait until older people start eating, and never point chopsticks at anyone. (24) ______ you follow these simple manners, hosts will feel very pleased. Maintaining thoughtful (25) ______ helps guests feel comfortable. Remember that (26) ______ respect costs nothing yet means everything.",
+      "readingText": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage.",
+      "passageText": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
       "sampleWritingText": "The lifestyle of teenagers today is very different from that of their parents. Most teenagers spend a lot of time studying, and they also go to extra classes after school. In their free time, many of them use smartphones to chat, watch videos and play games. They often eat fast food and drink sugary drinks because these are quick and tasty. However, this lifestyle can cause health problems. I think teenagers should eat more fruit and vegetables, do exercise every day and spend less time in front of screens. If they do so, they will be healthier and happier.",
       "downloadUrl": "/exams_ck1/grade8/CK1_Anh8_Bo2_Ma805.docx",
@@ -14326,15 +14406,16 @@
           "qNumber": 22,
           "id": "g8_ck1_b2_805_q22",
           "type": "choice",
-          "text": "",
+          "text": "(22)",
           "options": [
-            "because",
-            "although",
-            "so"
+            "a",
+            "Ø",
+            "the",
+            "an"
           ],
-          "correct": "because",
+          "correct": "a",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (because)\n💡 Giải thích chi tiết: Mệnh đề sau nêu lý do Khoa kiên trì luyện tập → dùng 'because'."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • polite bắt đầu bằng /p/, nhắc lần đầu -> a."
         },
         {
           "part": "C",
@@ -14343,15 +14424,16 @@
           "qNumber": 23,
           "id": "g8_ck1_b2_805_q23",
           "type": "choice",
-          "text": "",
+          "text": "(23)",
           "options": [
-            "confident",
-            "more confidently",
-            "most confidently"
+            "a",
+            "an",
+            "the",
+            "Ø (no article)"
           ],
-          "correct": "more confidently",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (more confidently)\n💡 Giải thích chi tiết: Sau động từ 'played' và có 'than' phía sau → dùng dạng so sánh hơn của trạng từ: 'more confidently'."
+          "correct": "Ø (no article)",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Trước tên ngày lễ Tet holiday không dùng mạo từ."
         },
         {
           "part": "C",
@@ -14360,15 +14442,16 @@
           "qNumber": 24,
           "id": "g8_ck1_b2_805_q24",
           "type": "choice",
-          "text": "",
+          "text": "(24)",
           "options": [
-            "on",
-            "in",
-            "at"
+            "However",
+            "Otherwise",
+            "If",
+            "Unless"
           ],
-          "correct": "at",
+          "correct": "If",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (at)\n💡 Giải thích chi tiết: Cụm giới từ cố định: 'at your own speed' (theo tốc độ riêng của bạn)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Điều kiện loại 1 khẳng định -> If."
         },
         {
           "part": "C",
@@ -14377,15 +14460,16 @@
           "qNumber": 25,
           "id": "g8_ck1_b2_805_q25",
           "type": "choice",
-          "text": "",
+          "text": "(25)",
           "options": [
-            "lazy",
-            "careless",
-            "disciplined"
+            "terraces",
+            "gadgets",
+            "harvesters",
+            "manners"
           ],
-          "correct": "disciplined",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (disciplined)\n💡 Giải thích chi tiết: Tự học cần kiên nhẫn và có kỷ luật → 'disciplined' (có tính kỷ luật)."
+          "correct": "manners",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Phép lịch sự chu đáo: thoughtful manners."
         },
         {
           "part": "C",
@@ -14394,15 +14478,16 @@
           "qNumber": 26,
           "id": "g8_ck1_b2_805_q26",
           "type": "choice",
-          "text": "",
+          "text": "(26)",
           "options": [
-            "for",
-            "to",
-            "with"
+            "showing",
+            "showed",
+            "shows",
+            "show"
           ],
-          "correct": "with",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (with)\n💡 Giải thích chi tiết: Lập nhóm nhạc cùng với bạn cùng lớp → giới từ 'with' ('with his classmates')."
+          "correct": "showing",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Danh động từ làm chủ ngữ số ít: showing respect."
         },
         {
           "part": "C",
@@ -14411,15 +14496,17 @@
           "qNumber": 27,
           "id": "g8_ck1_b2_805_q27",
           "type": "choice",
-          "text": "Where do most Cham people live?",
+          "text": "Where do most Dao people live in Viet Nam?",
           "options": [
-            "In Ha Noi",
-            "In Ha Giang and Lao Cai",
-            "In Ninh Thuan and Binh Thuan"
+            "On southern islands",
+            "In coastal cities",
+            "In the northern mountainous provinces",
+            "In the Mekong Delta"
           ],
-          "correct": "In Ninh Thuan and Binh Thuan",
+          "correct": "In the northern mountainous provinces",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (In Ninh Thuan and Binh Thuan)\n💡 Giải thích chi tiết: Câu 2: \"Most Cham people live in the south-central provinces of Ninh Thuan and Binh Thuan...\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Câu 1 nêu các tỉnh miền núi phía Bắc.",
+          "passage": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage."
         },
         {
           "part": "C",
@@ -14428,15 +14515,17 @@
           "qNumber": 28,
           "id": "g8_ck1_b2_805_q28",
           "type": "choice",
-          "text": "What did the Cham leave from the Kingdom of Champa?",
+          "text": "What are Dao handmade costumes decorated with?",
           "options": [
-            "Large wooden houses",
-            "Beautiful brick towers",
-            "Long walls"
+            "Gold coins and glass",
+            "Metal buttons",
+            "Red, white, and indigo embroidery",
+            "Plastic beads only"
           ],
-          "correct": "Beautiful brick towers",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Beautiful brick towers)\n💡 Giải thích chi tiết: Trong bài: \"In the past, the Cham built the Kingdom of Champa, and they left many beautiful brick towers.\""
+          "correct": "Red, white, and indigo embroidery",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Câu 2: embroidered with red, white, and indigo threads.",
+          "passage": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage."
         },
         {
           "part": "C",
@@ -14445,15 +14534,17 @@
           "qNumber": 29,
           "id": "g8_ck1_b2_805_q29",
           "type": "choice",
-          "text": "How do Cham women in Bau Truc make pots?",
+          "text": "What traditional knowledge are many Dao communities known for?",
           "options": [
-            "By hand without a potter's wheel",
-            "With a potter's wheel",
-            "With modern machines"
+            "Herbal medicine from forest plants",
+            "Making electric cars",
+            "Building skyscrapers",
+            "Sailing ocean ships"
           ],
-          "correct": "By hand without a potter's wheel",
+          "correct": "Herbal medicine from forest plants",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (By hand without a potter's wheel)\n💡 Giải thích chi tiết: Trong bài: \"In Bau Truc Village, Cham women make pots by hand without a potter's wheel.\""
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu 3: traditional herbal medicine.",
+          "passage": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage."
         },
         {
           "part": "C",
@@ -14462,15 +14553,17 @@
           "qNumber": 30,
           "id": "g8_ck1_b2_805_q30",
           "type": "choice",
-          "text": "When does the Kate Festival take place?",
+          "text": "What does the Cap Sac ceremony teach young men?",
           "options": [
-            "In January",
-            "In October",
-            "In May"
+            "Moral values and responsibility",
+            "How to surf social media",
+            "How to drive tractors",
+            "Foreign languages"
           ],
-          "correct": "In October",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (In October)\n💡 Giải thích chi tiết: Trong bài: \"The most important one is the Kate Festival, which takes place in October.\""
+          "correct": "Moral values and responsibility",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu 4: moral values and responsibility.",
+          "passage": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage."
         },
         {
           "part": "C",
@@ -14479,15 +14572,17 @@
           "qNumber": 31,
           "id": "g8_ck1_b2_805_q31",
           "type": "choice",
-          "text": "The word 'unique' in the last sentence is closest in meaning to ________.",
+          "text": "How does tourism benefit Dao villages today?",
           "options": [
-            "very old and boring",
-            "modern and popular",
-            "special and different from others"
+            "It replaces all farming",
+            "It brings extra income while preserving heritage",
+            "It removes old customs",
+            "It closes mountain schools"
           ],
-          "correct": "special and different from others",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (special and different from others)\n💡 Giải thích chi tiết: 'unique' (độc đáo, có một không hai) đồng nghĩa với 'special and different from others'."
+          "correct": "It brings extra income while preserving heritage",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu cuối cùng.",
+          "passage": "The Dao ethnic group lives mainly in the northern mountainous provinces of Viet Nam, such as Ha Giang, Lao Cai, and Quang Ninh. They are well known for their colourful handmade costumes embroidered with red, white, and indigo threads. Many Dao communities also possess rich knowledge of traditional herbal medicine gathered from forest plants. An unforgettable ritual in Dao culture is the Cap Sac coming-of-age ceremony for young men, which teaches moral values and responsibility toward family and community. Today, tourism helps Dao villages earn extra income while preserving their unique heritage."
         },
         {
           "part": "D",
@@ -14496,15 +14591,16 @@
           "qNumber": 32,
           "id": "g8_ck1_b2_805_q32",
           "type": "choice",
-          "text": "People should preserve ancient handicraft traditions or they will vanish forever.",
+          "text": "No traditional dish in Hue is more famous than bun bo Hue.",
           "options": [
-            "If we preserve handicraft traditions, they will vanish forever.",
-            "Unless we preserve handicraft traditions, they will not vanish.",
-            "If we do not preserve ancient handicraft traditions, they will vanish forever."
+            "Other dishes are more famous than bun bo Hue.",
+            "Bun bo Hue is less famous than other dishes.",
+            "Bun bo Hue is the most famous traditional dish in Hue.",
+            "Bun bo Hue is as famous as one dish."
           ],
-          "correct": "If we do not preserve ancient handicraft traditions, they will vanish forever.",
+          "correct": "Bun bo Hue is the most famous traditional dish in Hue.",
           "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (If we do not preserve ancient handicraft traditions, they will vanish forever.)\n💡 Giải thích chi tiết: Câu điều kiện loại 1 diễn tả hệ quả nếu không bảo tồn truyền thống: 'If + S + do not V, S + will V'."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • So sánh nhất với the most famous."
         },
         {
           "part": "D",
@@ -14530,15 +14626,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b2_805_q34",
           "type": "choice",
-          "text": "ethnic / distinct / Viet Nam / groups / 54 / has.",
+          "text": "a / communal / Every / village / house / has / Rong / .",
           "options": [
-            "Viet Nam 54 distinct ethnic groups has.",
-            "Viet Nam has 54 distinct ethnic groups.",
-            "54 distinct ethnic groups Viet Nam has."
+            "Has every village a communal Rong house.",
+            "Every communal village has a Rong house.",
+            "Every village has a communal Rong house.",
+            "A communal Rong house every village has."
           ],
-          "correct": "Viet Nam has 54 distinct ethnic groups.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Viet Nam has 54 distinct ethnic groups.)\n💡 Giải thích chi tiết: S (Viet Nam) + has + 54 distinct ethnic groups (54 dân tộc riêng biệt)."
+          "correct": "Every village has a communal Rong house.",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Every + N + has + a + N."
         },
         {
           "part": "D",
@@ -14547,15 +14644,16 @@
           "qNumber": 35,
           "id": "g8_ck1_b2_805_q35",
           "type": "choice",
-          "text": "Students / wear / uniforms / on / Mondays / to / school.",
+          "text": "keep / Healthy / habits / lifestyle / a / balanced / help / .",
           "options": [
-            "Students wear uniforms to school Mondays on.",
-            "Students wear uniforms to school on Mondays.",
-            "Wear students uniforms to school on Mondays."
+            "Help healthy habits keep a balanced lifestyle.",
+            "Healthy habits help keep a balanced lifestyle.",
+            "Healthy lifestyle help keep a balanced habits.",
+            "Keep a balanced lifestyle healthy habits help."
           ],
-          "correct": "Students wear uniforms to school on Mondays.",
+          "correct": "Healthy habits help keep a balanced lifestyle.",
           "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Students wear uniforms to school on Mondays.)\n💡 Giải thích chi tiết: Trật tự câu: S (Students) + V (wear) + O (uniforms) + nơi chốn (to school) + thời gian (on Mondays)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • S + help + V + O."
         },
         {
           "part": "D",
@@ -14587,9 +14685,9 @@
       "audioScript": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.\nMy name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
       "audioScriptPart1": "Teacher: Today, each group will present a project about teenagers. Mai, what is your group's topic?\nMai: Our topic is peer pressure. We did a survey with fifty students in our school.\nTeacher: Interesting. What did you find out?\nMai: Most students feel pressure from their friends. For example, some students buy expensive clothes because their friends do.\nTeacher: How do they deal with it?\nMai: Some students talk to their parents, and others just follow their friends. We think talking to an adult is the best way.\nTeacher: Good point. Nam, what about your group?\nNam: We researched how teenagers use their pocket money. Many students spend most of it on snacks and online games.\nTeacher: Did you give them any advice?\nNam: Yes. We made a poster about saving money. Students should plan their spending and save a little every week.\nTeacher: Excellent work, both groups. Please put your posters on the noticeboard.",
       "audioScriptPart2": "My name is Lan, and I live in a small village in Nam Dinh.\nLife in the countryside is slower and more peaceful than life in the city.\nEvery morning, I wake up early to the sound of roosters and the smell of fresh air.\nMost people here are farmers.\nThey grow rice and vegetables, and some families raise cattle.\nDuring the harvest season, everyone works harder than usual.\nMy parents work in the paddy fields from dawn to dusk, and I often help them carry the rice home after school.\nIn the afternoon, children fly kites on the river bank or herd buffaloes in the fields.\nAlthough we don't have big shopping centres or cinemas, the people here are friendly and always ready to help each other.\nMy favourite time of day is the evening, when the village is quiet.\nI love my village because it is peaceful and beautiful.",
-      "clozeText": "Last spring, my class went on a two-day trip to Mai Chau, a peaceful valley in Hoa Binh Province. We stayed in a stilt house with a Thai family. The house was large and made of wood, and there were no beds, so we slept on mats on the floor. On the first day, our host, Mr Lo, showed us around the village. We walked through green rice fields (22) ________ watched local women weaving colourful fabrics. Some of my friends bought scarves as souvenirs. In the afternoon, we helped Mr Lo catch fish in a stream. He caught fish (23) ________ than all of us together! In the evening, his wife cooked a delicious dinner with bamboo-tube rice (24) ________ grilled fish. After dinner, the villagers performed traditional dances, and we joined in. The next morning, we cycled around the valley before we went back to Ha Noi. The trip helped us understand more (25) ________ rural life. Life in Mai Chau is simpler than in the city, but people there seem very (26) ________.",
-      "readingText": "In recent years, online learning has become a part of many students' lifestyles. With a computer or a smartphone and an Internet connection, students can attend classes from home. Online learning has several advantages. Students can study at their own pace and watch the lessons again if they don't understand. They can also save time because they don't have to travel to school. In addition, there are many free online courses, so learners can study a wide range of subjects. However, online learning also has some disadvantages. Some students find it hard to concentrate when they study alone at home. They may get distracted by games and social media. Sitting in front of a screen for a long time can also cause eye problems and backache. Moreover, students miss the chance to communicate face-to-face with their teachers and classmates. In my opinion, online learning is useful, but it should be combined with traditional classes. This will help students get the best of both worlds and develop a healthy lifestyle.",
-      "passageText": "📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\nLast spring, my class went on a two-day trip to Mai Chau, a peaceful valley in Hoa Binh Province. We stayed in a stilt house with a Thai family. The house was large and made of wood, and there were no beds, so we slept on mats on the floor. On the first day, our host, Mr Lo, showed us around the village. We walked through green rice fields (22) ________ watched local women weaving colourful fabrics. Some of my friends bought scarves as souvenirs. In the afternoon, we helped Mr Lo catch fish in a stream. He caught fish (23) ________ than all of us together! In the evening, his wife cooked a delicious dinner with bamboo-tube rice (24) ________ grilled fish. After dinner, the villagers performed traditional dances, and we joined in. The next morning, we cycled around the valley before we went back to Ha Noi. The trip helped us understand more (25) ________ rural life. Life in Mai Chau is simpler than in the city, but people there seem very (26) ________.\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\nIn recent years, online learning has become a part of many students' lifestyles. With a computer or a smartphone and an Internet connection, students can attend classes from home. Online learning has several advantages. Students can study at their own pace and watch the lessons again if they don't understand. They can also save time because they don't have to travel to school. In addition, there are many free online courses, so learners can study a wide range of subjects. However, online learning also has some disadvantages. Some students find it hard to concentrate when they study alone at home. They may get distracted by games and social media. Sitting in front of a screen for a long time can also cause eye problems and backache. Moreover, students miss the chance to communicate face-to-face with their teachers and classmates. In my opinion, online learning is useful, but it should be combined with traditional classes. This will help students get the best of both worlds and develop a healthy lifestyle.",
+      "clozeText": "Living on houseboats or in floating villages is a fascinating lifestyle found on lakes and rivers across Asia. Children in these villages often row small wooden boats to attend (22) ______ floating school every morning. Because fresh vegetables are hard to grow on water, families buy them from passing market boats or grow herbs in pots. Today, solar panels provide electricity so residents can watch news and join (23) ______ classes online. (24) ______ storms hit the area, neighbours quickly help secure each other's homes. Unless we protect river water from plastic waste, this unique (25) ______ of life (26) ______ face serious trouble.",
+      "readingText": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong.",
+      "passageText": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong.",
       "writingRubric": "Đánh giá đoạn văn viết (1.0 điểm): Bám sát chủ đề & đủ ý (0.3đ) • Từ vựng & cấu trúc đúng thì (0.4đ) • Liên kết câu & chính tả (0.3đ).",
       "sampleWritingText": "There are many things I like about life in the countryside. Firstly, the environment is clean and peaceful. The air is fresh, and there are green paddy fields and beautiful rivers everywhere. Secondly, the people in the countryside are very friendly. They often help each other and welcome visitors warmly. Thirdly, I can do many interesting outdoor activities there, such as flying kites, fishing and riding a bike along the village roads. Life in the countryside makes me feel relaxed and happy, so I always look forward to visiting my grandparents' village.",
       "downloadUrl": "/exams_ck1/grade8/CK1_Anh8_Bo2_Ma806.docx",
@@ -14841,15 +14939,16 @@
           "qNumber": 15,
           "id": "g8_ck1_b2_806_q15",
           "type": "choice",
-          "text": "Young teenagers often face peer ________ to fit in with their classmates.",
+          "text": "During the Lunar New Year, families offer fruit and incense on _______ family altar.",
           "options": [
-            "club",
-            "leisure",
-            "pressure"
+            "a",
+            "the",
+            "Ø (no article)",
+            "an"
           ],
-          "correct": "pressure",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (pressure)\n💡 Giải thích chi tiết: 'peer pressure' = áp lực đồng trang lứa."
+          "correct": "the",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Bàn thờ gia tiên xác định trong nhà -> the."
         },
         {
           "part": "B",
@@ -14943,15 +15042,16 @@
           "qNumber": 21,
           "id": "g8_ck1_b2_806_q21",
           "type": "choice",
-          "text": "If you visit Sa Pa, you ________ see terraced fields.",
+          "text": "Unless students _______ healthy breakfasts, they will feel tired before noon.",
           "options": [
-            "can",
-            "could",
-            "would"
+            "ate",
+            "will eat",
+            "eat",
+            "eating"
           ],
-          "correct": "can",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (can)\n💡 Giải thích chi tiết: Câu điều kiện loại 1 với động từ khuyết thiếu: If + Hiện tại đơn, S + can/will + V."
+          "correct": "eat",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Unless + hiện tại đơn (students -> eat)."
         },
         {
           "part": "C",
@@ -14960,15 +15060,16 @@
           "qNumber": 22,
           "id": "g8_ck1_b2_806_q22",
           "type": "choice",
-          "text": "",
+          "text": "(22)",
           "options": [
-            "or",
-            "but",
-            "and"
+            "a",
+            "many",
+            "Ø",
+            "an"
           ],
-          "correct": "and",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (and)\n💡 Giải thích chi tiết: Nối hai động từ nối tiếp cùng chủ ngữ: 'walked... and watched...' → 'and'."
+          "correct": "a",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • floating bắt đầu bằng phụ âm -> a."
         },
         {
           "part": "C",
@@ -14977,15 +15078,16 @@
           "qNumber": 23,
           "id": "g8_ck1_b2_806_q23",
           "type": "choice",
-          "text": "",
+          "text": "(23)",
           "options": [
-            "quick",
-            "the most quickly",
-            "more quickly"
+            "nomadic",
+            "stressful",
+            "ancient",
+            "extra"
           ],
-          "correct": "more quickly",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (more quickly)\n💡 Giải thích chi tiết: Có 'than' phía sau, bổ nghĩa cho động từ 'caught' → trạng từ so sánh hơn 'more quickly'."
+          "correct": "extra",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • join extra classes online."
         },
         {
           "part": "C",
@@ -14994,15 +15096,16 @@
           "qNumber": 24,
           "id": "g8_ck1_b2_806_q24",
           "type": "choice",
-          "text": "",
+          "text": "(24)",
           "options": [
-            "or",
-            "and",
-            "but"
+            "Although",
+            "Because of",
+            "If",
+            "Unless"
           ],
-          "correct": "and",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (and)\n💡 Giải thích chi tiết: Nối hai món ăn đặc sản: 'bamboo-tube rice and grilled fish' → 'and'."
+          "correct": "If",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Câu điều kiện loại 1: If storms hit..."
         },
         {
           "part": "C",
@@ -15011,15 +15114,16 @@
           "qNumber": 25,
           "id": "g8_ck1_b2_806_q25",
           "type": "choice",
-          "text": "",
+          "text": "(25)",
           "options": [
-            "about",
-            "of",
-            "for"
+            "custom",
+            "gadget",
+            "hobby",
+            "way"
           ],
-          "correct": "about",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (about)\n💡 Giải thích chi tiết: Cấu trúc 'understand more about...' (hiểu thêm về cuộc sống nông thôn) → 'about'."
+          "correct": "way",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • way of life: lối sống."
         },
         {
           "part": "C",
@@ -15028,15 +15132,16 @@
           "qNumber": 26,
           "id": "g8_ck1_b2_806_q26",
           "type": "choice",
-          "text": "",
+          "text": "(26)",
           "options": [
-            "angry",
-            "content",
-            "busy"
+            "will",
+            "was",
+            "were",
+            "did"
           ],
-          "correct": "content",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (content)\n💡 Giải thích chi tiết: Người dân nơi đây sống giản dị nhưng rất hài lòng, mãn nguyện → 'content'."
+          "correct": "will",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Mệnh đề chính của Unless -> will face."
         },
         {
           "part": "C",
@@ -15045,15 +15150,17 @@
           "qNumber": 27,
           "id": "g8_ck1_b2_806_q27",
           "type": "choice",
-          "text": "What do students need for online learning?",
+          "text": "What shapes the Sami lifestyle in northern Finland?",
           "options": [
-            "A computer or a smartphone and an Internet connection",
-            "A printer and paper",
-            "A school bus"
+            "Crowded subways",
+            "Freezing winters and short daylight hours",
+            "Hot desert winds",
+            "Tropical monsoons"
           ],
-          "correct": "A computer or a smartphone and an Internet connection",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (A computer or a smartphone and an Internet connection)\n💡 Giải thích chi tiết: Câu thứ 2: \"With a computer or a smartphone and an Internet connection, students can attend classes from home.\""
+          "correct": "Freezing winters and short daylight hours",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu 1 nêu thời tiết mùa đông lạnh và ngày ngắn.",
+          "passage": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong."
         },
         {
           "part": "C",
@@ -15062,15 +15169,17 @@
           "qNumber": 28,
           "id": "g8_ck1_b2_806_q28",
           "type": "choice",
-          "text": "Why can students save time with online learning?",
+          "text": "What animals have Sami families herded for generations?",
           "options": [
-            "They don't have to travel to school",
-            "Lessons are shorter",
-            "They don't do homework"
+            "Elephants",
+            "Reindeer",
+            "Water buffaloes",
+            "Camels"
           ],
-          "correct": "They don't have to travel to school",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (They don't have to travel to school)\n💡 Giải thích chi tiết: Trong bài: \"They can also save time because they don't have to travel to school.\""
+          "correct": "Reindeer",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu 2: herded reindeer.",
+          "passage": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong."
         },
         {
           "part": "C",
@@ -15079,15 +15188,17 @@
           "qNumber": 29,
           "id": "g8_ck1_b2_806_q29",
           "type": "choice",
-          "text": "Which is NOT a disadvantage of online learning mentioned in the passage?",
+          "text": "What modern vehicle makes winter travel faster today?",
           "options": [
-            "It is very expensive",
-            "It can cause eye problems",
-            "Students may get distracted"
+            "Snowmobiles",
+            "Wooden skis",
+            "Rowboats",
+            "Bicycles"
           ],
-          "correct": "It is very expensive",
+          "correct": "Snowmobiles",
           "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (It is very expensive)\n💡 Giải thích chi tiết: Bài đọc đề cập các bất lợi là mất tập trung, mỏi mắt, đau lưng, thiếu tương tác; KHÔNG nói việc học trực tuyến đắt đỏ (thậm chí có nhiều khóa học miễn phí)."
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Câu 3: modern snowmobiles.",
+          "passage": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong."
         },
         {
           "part": "C",
@@ -15096,15 +15207,17 @@
           "qNumber": 30,
           "id": "g8_ck1_b2_806_q30",
           "type": "choice",
-          "text": "The word 'They' in sentence 7 refers to ________.",
+          "text": "How do Sami teenagers attend university lectures from afar?",
           "options": [
-            "students who study alone at home",
-            "teachers",
-            "online courses"
+            "By flying every morning",
+            "Through fast Internet in warm wooden cabins",
+            "By living in tents without power",
+            "By writing postal letters"
           ],
-          "correct": "students who study alone at home",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (students who study alone at home)\n💡 Giải thích chi tiết: Câu trước: \"Some students find it hard to concentrate when they study alone at home.\" → 'They' chỉ những học sinh tự học ở nhà."
+          "correct": "Through fast Internet in warm wooden cabins",
+          "correctLetter": "B",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B • Câu 4.",
+          "passage": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong."
         },
         {
           "part": "C",
@@ -15113,15 +15226,17 @@
           "qNumber": 31,
           "id": "g8_ck1_b2_806_q31",
           "type": "choice",
-          "text": "What is the writer's opinion about online learning?",
+          "text": "What keeps the Sami community strong according to the passage?",
           "options": [
-            "It should be combined with traditional classes",
-            "It should replace traditional classes",
-            "It is completely useless"
+            "Forgetting traditional crafts",
+            "Moving to megacities",
+            "Balancing modern technology with ancestral traditions",
+            "Stopping winter herding"
           ],
-          "correct": "It should be combined with traditional classes",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (It should be combined with traditional classes)\n💡 Giải thích chi tiết: Trong bài: \"In my opinion, online learning is useful, but it should be combined with traditional classes.\""
+          "correct": "Balancing modern technology with ancestral traditions",
+          "correctLetter": "C",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C • Câu cuối cùng.",
+          "passage": "In remote parts of northern Finland, winter brings freezing temperatures and short daylight hours, shaping a distinct Arctic lifestyle. Local Sami families have herded reindeer across snowy tundra for generations. Although modern snowmobiles now make winter travel much faster than wooden skis, many families still pass down traditional crafts, songs, and reindeer-herding skills to their children. Warm wooden cabins equipped with fast fibre-optic Internet allow Sami teenagers to attend university lectures from afar without leaving their hometowns. Balancing modern technology with ancestral traditions keeps their community strong."
         },
         {
           "part": "D",
@@ -15130,15 +15245,16 @@
           "qNumber": 32,
           "id": "g8_ck1_b2_806_q32",
           "type": "choice",
-          "text": "You are obliged to remove your shoes before entering the prayer hall.",
+          "text": "Remember to bow slightly when thanking older guests.",
           "options": [
-            "You must remove your shoes before entering the prayer hall.",
-            "Removing shoes is unnecessary.",
-            "You should not remove your shoes."
+            "Forget bowing when thanking older guests.",
+            "You mustn't bow to older guests.",
+            "Bowing is not a Vietnamese custom.",
+            "Don't forget to bow slightly when thanking older guests."
           ],
-          "correct": "You must remove your shoes before entering the prayer hall.",
-          "correctLetter": "A",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A (You must remove your shoes before entering the prayer hall.)\n💡 Giải thích chi tiết: 'be obliged to V' (bắt buộc phải) đồng nghĩa với 'must + V'."
+          "correct": "Don't forget to bow slightly when thanking older guests.",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • Remember to V = Don't forget to V."
         },
         {
           "part": "D",
@@ -15147,15 +15263,16 @@
           "qNumber": 33,
           "id": "g8_ck1_b2_806_q33",
           "type": "choice",
-          "text": "How many people are there in an extended Vietnamese family?",
+          "text": "What is the number of ethnic groups in Viet Nam?",
           "options": [
-            "What is the number of people are there in a family?",
-            "How many members has an extended Vietnamese family?",
-            "How many members does an extended Vietnamese family have?"
+            "How much ethnic groups are there in Viet Nam?",
+            "Which ethnic group is in Viet Nam?",
+            "Where are ethnic groups in Viet Nam?",
+            "How many ethnic groups are there in Viet Nam?"
           ],
-          "correct": "How many members does an extended Vietnamese family have?",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (How many members does an extended Vietnamese family have?)\n💡 Giải thích chi tiết: 'How many + N + are there in X?' viết lại bằng 'How many + N + does X have?'."
+          "correct": "How many ethnic groups are there in Viet Nam?",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • What is the number of = How many ... are there?"
         },
         {
           "part": "D",
@@ -15164,15 +15281,16 @@
           "qNumber": 34,
           "id": "g8_ck1_b2_806_q34",
           "type": "choice",
-          "text": "ethnic / distinct / Viet Nam / groups / 54 / has.",
+          "text": "table / Important / manners / respect / show / elders / to / .",
           "options": [
-            "Viet Nam 54 distinct ethnic groups has.",
-            "Viet Nam has 54 distinct ethnic groups.",
-            "54 distinct ethnic groups Viet Nam has."
+            "Important manners show table respect to elders.",
+            "Show respect to elders table important manners.",
+            "Respect to elders show important table manners.",
+            "Important table manners show respect to elders."
           ],
-          "correct": "Viet Nam has 54 distinct ethnic groups.",
-          "correctLetter": "B",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: B (Viet Nam has 54 distinct ethnic groups.)\n💡 Giải thích chi tiết: S (Viet Nam) + has + 54 distinct ethnic groups (54 dân tộc riêng biệt)."
+          "correct": "Important table manners show respect to elders.",
+          "correctLetter": "D",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: D • S + show respect to + O."
         },
         {
           "part": "D",
@@ -15181,15 +15299,16 @@
           "qNumber": 35,
           "id": "g8_ck1_b2_806_q35",
           "type": "choice",
-          "text": "ethnic / 54 / Viet Nam / groups / has / distinct / diverse.",
+          "text": "native / people / Alaskan / still / some / hunt / seals / .",
           "options": [
-            "Distinct 54 ethnic groups Viet Nam has diverse.",
-            "Viet Nam has 54 ethnic distinct diverse groups.",
-            "Viet Nam has 54 distinct diverse ethnic groups."
+            "Some Alaskan native people still hunt seals.",
+            "Alaskan some native people still hunt seals.",
+            "Still hunt seals some Alaskan native people.",
+            "Hunt seals some Alaskan native people still."
           ],
-          "correct": "Viet Nam has 54 distinct diverse ethnic groups.",
-          "correctLetter": "C",
-          "explanation": "🎯 ĐÁP ÁN ĐÚNG: C (Viet Nam has 54 distinct diverse ethnic groups.)\n💡 Giải thích chi tiết: Trật tự tính từ trước danh từ 'ethnic groups': '54 distinct diverse ethnic groups'."
+          "correct": "Some Alaskan native people still hunt seals.",
+          "correctLetter": "A",
+          "explanation": "🎯 ĐÁP ÁN ĐÚNG: A • Some + N + still + V + O."
         },
         {
           "part": "D",
