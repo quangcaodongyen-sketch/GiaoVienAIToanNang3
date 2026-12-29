@@ -74,6 +74,7 @@ import { BangChonLoTrinh, ChonLoTrinh, TEN_CT, type ChuongTrinh } from './ChonLo
 import { LyThuyet } from './LyThuyet';
 import { LuyenNoi } from './LuyenNoi';
 import { KiemTraNoi } from './KiemTraNoi';
+import { OnNoiCk1 } from './OnNoiCk1';
 import { DeCuongCk1, coDeCuongCk1 } from './DeCuongCk1';
 import { ThongKe } from './ThongKe';
 import { DAU_TU_VUNG, mucCua, type BuocId, type MucId } from '../services/loTrinh';
@@ -355,7 +356,7 @@ export interface StudentPortalProps {
 
 
 
-const LEARN_TABS = ['ly_thuyet', 'luyen_noi', 'vocab', 'sgk', 'decuong_e6', 'decuong_e7', 'decuong_e8', 'decuong_e9', 'missions', 'luyen_anh', 'dau_truong'];
+const LEARN_TABS = ['ly_thuyet', 'luyen_noi', 'on_noi_ck1', 'vocab', 'sgk', 'decuong_e6', 'decuong_e7', 'decuong_e8', 'decuong_e9', 'missions', 'luyen_anh', 'dau_truong'];
 const TEST_TABS = ['kt_noi', 'exam', 'quiz', 'quiz15m'];
 
 export const StudentPortal: React.FC<StudentPortalProps> = ({
@@ -3113,7 +3114,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
   const [competitionSubTab, setCompetitionSubTab] = useState<'all' | 'grade' | 'class' | 'teams'>('all');
   const [kyDeCuong, setKyDeCuong] = useState<'ck' | 'gk'>('ck');
   const [vocabTargetUnit, setVocabTargetUnit] = useState<number>(4);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'ly_thuyet' | 'luyen_noi' | 'kt_noi' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh' | 'dau_truong'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'ly_thuyet' | 'luyen_noi' | 'on_noi_ck1' | 'kt_noi' | 'missions' | 'vocab' | 'sgk' | 'quiz' | 'quiz15m' | 'exam' | 'hsg' | 'downloads' | 'leaderboard' | 'tracking' | 'forum' | 'messages' | 'decuong_e8' | 'decuong_e7' | 'decuong_e6' | 'decuong_e9' | 'teams' | 'luyen_anh' | 'dau_truong'>(() => {
 
     try {
 
@@ -3258,6 +3259,8 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
     const actionText =
       activeTab === 'vocab'
         ? 'Đang luyện Từ Vựng Tiếng Anh'
+        : activeTab === 'on_noi_ck1'
+        ? 'Đang ôn luyện Nói cuối HK1'
         : activeTab === 'hsg'
         ? 'Đang vào mục Ôn thi HSG (6-9)'
         : activeTab === 'exam'
@@ -3893,6 +3896,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                   submissions={currentStudent ? studentGradebookService.getSubmissions({ studentId: currentStudent.id }) : []}
                   onBuoc={moBuoc}
                   onNoi={() => { setActiveTab('kt_noi'); window.scrollTo({ top: 0 }); }}
+                  onNoiCk1={currentStudent && currentStudent.studyTrack !== 'hsg' && (currentStudent.grade === 6 || currentStudent.grade === 8) ? () => { setActiveTab('on_noi_ck1'); window.scrollTo({ top: 0 }); } : undefined}
                   onDeCuong={currentStudent && coDeCuongCk1(currentStudent.grade) ? () => { setKyDeCuong('ck'); setActiveTab(`decuong_e${currentStudent.grade}` as any); window.scrollTo({ top: 0 }); } : undefined}
                   onGoExam={() => setActiveTab('exam')}
                   onGoHsg={(bai) => { try { window.history.replaceState(null, '', `/hocsinh?tab=hsg&bai=${encodeURIComponent(bai)}`); } catch {} setActiveTab('hsg'); window.scrollTo({ top: 0 }); }}
@@ -3910,6 +3914,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
                 ['ly_thuyet', 'Lý thuyết'],
                 ['vocab', 'Từ vựng'],
                 ['luyen_noi', 'Luyện nói'],
+                ...(!currentStudent || (currentStudent.studyTrack !== 'hsg' && (currentStudent.grade === 6 || currentStudent.grade === 8)) ? [['on_noi_ck1', 'Ôn Nói CK1']] : []),
                 ['sgk', 'Bài tập SGK'],
                 ...[6, 7, 8, 9].filter(g => !currentStudent || currentStudent.grade === g).map(g => [`decuong_e${g}`, currentStudent ? 'Đề cương' : `Đề cương lớp ${g}`]),
                 ['luyen_anh', 'Thẻ nhớ, chính tả'],
@@ -4020,6 +4025,16 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({
           grade={currentStudent?.grade || selectedGrade}
           unit={vocabTargetUnit}
           onUnit={setVocabTargetUnit}
+          onHome={() => { setActiveTab('dashboard'); window.scrollTo({ top: 0 }); }}
+          onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
+        />
+      )}
+
+      {activeTab === 'on_noi_ck1' && (
+        <OnNoiCk1
+          key={currentStudent?.id || selectedGrade}
+          student={currentStudent}
+          grade={currentStudent?.grade || selectedGrade}
           onHome={() => { setActiveTab('dashboard'); window.scrollTo({ top: 0 }); }}
           onSaved={() => { const fresh = studentGradebookService.getStudents().find(s => s.id === currentStudent?.id); if (fresh) setCurrentStudent({ ...fresh }); }}
         />

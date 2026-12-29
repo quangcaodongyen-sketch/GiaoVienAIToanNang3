@@ -40,7 +40,7 @@ const Dau: React.FC<{ student: StudentProfile; ten: string; muc: Muc; p: number;
   );
 };
 
-const MAU_BUOC: Record<BuocId | 'de', string> = { lyThuyet: '#0f766e', tuVung: '#1d4ed8', noi: '#be185d', baiTap: '#6d28d9', nghe: '#0e7490', bai15: '#c2410c', de: '#b91c1c' };
+const MAU_BUOC: Record<BuocId | 'de' | 'noiCk1', string> = { lyThuyet: '#0f766e', tuVung: '#1d4ed8', noi: '#be185d', baiTap: '#6d28d9', nghe: '#0e7490', bai15: '#c2410c', de: '#b91c1c', noiCk1: '#be185d' };
 
 export interface LoTrinhProps {
   student: StudentProfile;
@@ -48,6 +48,8 @@ export interface LoTrinhProps {
   onBuoc: (b: BuocId, unit: number) => void;
   onExam: () => void;
   onNoi: () => void;
+  /** mở mục Ôn luyện Nói cuối HK1 (lớp 6, lớp 8) */
+  onNoiCk1?: () => void;
   /** mở đề cương cuối kì 1 có bài làm và tệp tải về (lớp đã có) */
   onDeCuong?: () => void;
   onDoi: () => void;
@@ -55,7 +57,7 @@ export interface LoTrinhProps {
 }
 
 /** Lộ trình Học Phổ thông: việc hôm nay, từng Unit đủ 5 bước, rồi đề thi */
-export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, onBuoc, onExam, onNoi, onDeCuong, onDoi, onNang }) => {
+export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, onBuoc, onExam, onNoi, onNoiCk1, onDeCuong, onDoi, onNang }) => {
   const [ky, setKy] = useState<KyId>(kyHienTai());
   // Số đề yêu cầu không được nhiều hơn số đề đang có trên web cho đúng kì, đúng khối
   const [coDe, setCoDe] = useState<{ ky: KyId; so: number } | null>(null);
@@ -75,9 +77,11 @@ export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, 
   const yeuCau: Record<BuocId, string> = {
     lyThuyet: `đúng ${m.lyThuyet}/5 câu`, tuVung: `đúng ${m.tuVung * 10}%`, noi: `đọc đúng ${m.noi * 10}% số từ`, baiTap: `${m.baiTap} phần đạt ${vn(m.diem)} điểm`, nghe: `${m.nghe} điểm`, bai15: `${vn(m.diem)} điểm`,
   };
-  const chu = (v: { unit: number; buoc: BuocId | 'de' }) => v.buoc === 'de'
+  const chu = (v: { unit: number; buoc: BuocId | 'de' | 'noiCk1' }) => v.buoc === 'de'
     ? { a: `Làm đề ${thuong(lt.ky.ten)}`, b: `Cần ${vn(m.diem)} điểm trở lên` }
-    : { a: `${BUOC.find(b => b.id === v.buoc)!.ten} Unit ${v.unit}`, b: `Cần ${yeuCau[v.buoc]}` };
+    : v.buoc === 'noiCk1'
+      ? { a: 'Ôn luyện Nói cuối HK1', b: `Đã đạt ${lt.noiCk1?.completed || 0}/${lt.noiCk1?.total || 8} bước (2 đề nói lớp ${student.grade})` }
+      : { a: `${BUOC.find(b => b.id === v.buoc)!.ten} Unit ${v.unit}`, b: `Cần ${yeuCau[v.buoc]}` };
 
   const tenBuoc = (b: BuocId) => BUOC.find(x => x.id === b)!.ten;
   if (moDeCuong) return <DeCuongKy lt={lt} khoi={student.grade} yeuCau={yeuCau} onBuoc={onBuoc} onExam={onExam} onDong={() => { setMoDeCuong(false); window.scrollTo({ top: 0 }); }} />;
@@ -97,7 +101,7 @@ export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, 
           <ol className="space-y-2">
             {viec.map((v, i) => { const c = chu(v), mau = MAU_BUOC[v.buoc]; return (
               <li key={`${v.unit}${v.buoc}`}>
-                <button type="button" onClick={() => (v.buoc === 'de' ? onExam() : onBuoc(v.buoc, v.unit))} style={i === 0 ? { background: mau, borderColor: mau } : { borderColor: mau }} className={`w-full min-h-[64px] flex items-center gap-3 rounded-xl border-2 px-4 py-2 text-left cursor-pointer ${i === 0 ? 'text-white' : 'bg-white text-slate-900'}`}>
+                <button type="button" onClick={() => (v.buoc === 'de' ? onExam() : v.buoc === 'noiCk1' ? (onNoiCk1 || onNoi)() : onBuoc(v.buoc, v.unit))} style={i === 0 ? { background: mau, borderColor: mau } : { borderColor: mau }} className={`w-full min-h-[64px] flex items-center gap-3 rounded-xl border-2 px-4 py-2 text-left cursor-pointer ${i === 0 ? 'text-white' : 'bg-white text-slate-900'}`}>
                   <span className="text-2xl font-black tabular-nums" style={i === 0 ? undefined : { color: mau }}>{i + 1}</span>
                   <span className="min-w-0 flex-1"><b className="block text-lg leading-snug">{c.a}</b><span className="block">{c.b}</span></span>
                   <ChevronRight className="w-6 h-6 shrink-0" />
@@ -169,6 +173,18 @@ export const LoTrinhPhoThong: React.FC<LoTrinhProps> = ({ student, submissions, 
               </li>
             );
           })}
+          {lt.noiCk1 && onNoiCk1 && (
+            <li>
+              <button type="button" onClick={onNoiCk1} className={`w-full rounded-xl bg-white border-2 px-4 py-3 flex items-center gap-3 text-left cursor-pointer ${lt.noiCk1.ratio >= 1 ? 'border-emerald-700' : 'border-[#be185d]'}`}>
+                <span className="min-w-0 flex-1">
+                  <b className="block text-lg text-[#10245c]">Ôn luyện Nói cuối HK1 (lớp {student.grade})</b>
+                  <span className="block text-slate-700">2 đề ôn từng bước (Nghe – đọc theo, Gợi ý, Khung câu, Thi thử) + tải đề Word. Chiếm {vn(lt.noiCk1.chiem)}%.</span>
+                  <span className="block mt-1.5"><Thanh v={Math.round(lt.noiCk1.ratio * 100)} mau="#be185d" ten="Tiến độ Ôn luyện Nói cuối HK1" nho /></span>
+                </span>
+                <b className="whitespace-nowrap text-right text-[#be185d]">{lt.noiCk1.completed}/{lt.noiCk1.total} bước<span className="block text-[15px] font-semibold text-slate-600">{Math.round(lt.noiCk1.ratio * 100)}%</span></b>
+              </button>
+            </li>
+          )}
           {lt.soDe > 0 && (
             <li>
               <button type="button" onClick={onExam} className={`w-full rounded-xl bg-white border-2 px-4 py-3 flex items-center gap-3 text-left cursor-pointer ${lt.deDat >= lt.soDe ? 'border-emerald-700' : 'border-[#b91c1c]'}`}>

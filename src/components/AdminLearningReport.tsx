@@ -31,7 +31,7 @@ const ago = (t: number) => {
 const TYPE: Record<string, string> = {
   online_quiz: 'Trắc nghiệm theo bài', gk_ck_exam: 'Kiểm tra giữa kì, cuối kì', hsg_exam: 'Đề HSG', hsg_practice: 'Luyện HSG', sgk_exercise: 'Bài tập SGK',
 };
-const typeOf = (x: StudentSubmission) => (x.testTitle?.startsWith('[Đấu trường]') ? 'Đấu trường' : TYPE[x.testType] || 'Bài khác');
+const typeOf = (x: StudentSubmission) => (x.testTitle?.startsWith('[Đấu trường]') ? 'Đấu trường' : x.testTitle?.startsWith('[Ôn nói CK1]') ? 'Ôn nói cuối HK1' : TYPE[x.testType] || 'Bài khác');
 
 const Bars: React.FC<{ data: { d: string; v: number }[]; unit: string }> = ({ data, unit }) => {
   const max = Math.max(1, ...data.map(x => x.v));

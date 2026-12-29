@@ -39,6 +39,26 @@ export const NEN_LAM_DE = 80;
 export const DAU_TU_VUNG = 'Từ vựng Unit ';
 export const DAU_LY_THUYET = 'Lý thuyết Unit ';
 export const DAU_NOI = 'Luyện nói Unit ';
+export const DAU_NOI_CK1 = '[Ôn nói CK1]';
+
+/** Đọc các bước Ôn luyện Nói cuối HK1 đã đạt (tối đa 2 đề × 4 bước = 8 bước) từ danh sách bài nộp */
+export function tienDoNoiCk1(submissions: StudentSubmission[], khoi: number) {
+  const done = new Set<string>();
+  const deDone: Record<1 | 2, Set<number>> = { 1: new Set(), 2: new Set() };
+  if (khoi !== 6 && khoi !== 8) return { done, deDone, completed: 0, total: 0, ratio: 1 };
+  for (const s of submissions) {
+    const t = s.testTitle || '';
+    if (!t.startsWith(DAU_NOI_CK1)) continue;
+    if (s.grade && s.grade !== khoi) continue;
+    const m = /Đề\s*([12])\s*-\s*Bước\s*([1-4])/.exec(t);
+    if (m) {
+      const d = Number(m[1]) as 1 | 2, b = Number(m[2]);
+      done.add(`${d}-${b}`);
+      deDone[d].add(b);
+    }
+  }
+  return { done, deDone, completed: done.size, total: 8, ratio: done.size / 8 };
+}
 
 export const kyHienTai = (d = new Date()): KyId => {
   const m = d.getMonth() + 1;
@@ -110,10 +130,14 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
   const deDat = Math.min(soDe, new Set(deThi.filter(s => Number(s.score) >= muc.diem).map(ten)).size);
   const ngay = Math.min(muc.soNgay, Object.entries(student.studyDaily || {}).filter(([d, m]) => m >= PHUT_MOI_NGAY && new Date(d + 'T00:00:00').getTime() >= tu).length);
   const klDe = soDe * KL.de, klNgay = muc.soNgay * KL.ngay;
-  const klTong = units.reduce((a, u) => a + u.chiem, 0) + klDe + klNgay;
+  const coNoiCk1 = kyId === 'ck1' && (khoi === 6 || khoi === 8);
+  const noiCk1Info = coNoiCk1 ? tienDoNoiCk1(subs, khoi) : null;
+  const klNoiCk1 = coNoiCk1 ? 40 : 0;
+  const klTong = units.reduce((a, u) => a + u.chiem, 0) + klDe + klNgay + klNoiCk1;
   const pt = (x: number) => Math.round((x / klTong) * 1000) / 10;
   // Từng phần tính riêng để học sinh thấy mình thiếu phần nào
-  const phan = BUOC.map(b => { const kl = units.reduce((a, u) => a + u.buoc[b.id].kl, 0); return { id: b.id as BuocId | 'de' | 'ngay', ten: b.ten, chiem: pt(kl), v: kl ? units.reduce((a, u) => a + u.buoc[b.id].phan * u.buoc[b.id].kl, 0) / kl : 1 }; });
+  const phan: { id: BuocId | 'de' | 'ngay' | 'noiCk1'; ten: string; chiem: number; v: number }[] = BUOC.map(b => { const kl = units.reduce((a, u) => a + u.buoc[b.id].kl, 0); return { id: b.id, ten: b.ten, chiem: pt(kl), v: kl ? units.reduce((a, u) => a + u.buoc[b.id].phan * u.buoc[b.id].kl, 0) / kl : 1 }; });
+  if (noiCk1Info) phan.push({ id: 'noiCk1', ten: 'Ôn Nói cuối HK1', chiem: pt(klNoiCk1), v: noiCk1Info.ratio });
   if (soDe > 0) phan.push({ id: 'de', ten: `Đề ${ky.ten.charAt(0).toLowerCase()}${ky.ten.slice(1)}`, chiem: pt(klDe), v: deDat / soDe });
   phan.push({ id: 'ngay', ten: 'Chuyên cần', chiem: pt(klNgay), v: ngay / muc.soNgay });
   const tong = phan.reduce((a, p) => a + p.v * p.chiem, 0) / phan.reduce((a, p) => a + p.chiem, 0);
@@ -121,14 +145,16 @@ export function tinhLoTrinh(kyId: KyId, student: Pick<StudentProfile, 'grade' | 
   const klUnit = units.reduce((a, u) => a + u.chiem, 0);
   const on = Math.round(units.reduce((a, u) => a + u.phanTram * u.chiem, 0) / klUnit);
   for (const u of units) { for (const b of BUOC) u.buoc[b.id].chiem = pt(u.buoc[b.id].kl); u.chiem = pt(u.chiem); }
-  return { ky, muc, units, soDe, deDat, deCao: cao(deThi), ngay, phan, phanTram, on };
+  const noiCk1 = noiCk1Info ? { completed: noiCk1Info.completed, total: noiCk1Info.total, ratio: noiCk1Info.ratio, chiem: pt(klNoiCk1) } : null;
+  return { ky, muc, units, soDe, deDat, deCao: cao(deThi), ngay, phan, phanTram, on, noiCk1 };
 }
 export type LoTrinhKq = ReturnType<typeof tinhLoTrinh>;
 
-/** Việc nên làm tiếp: đi lần lượt từng Unit, đủ các bước của Unit này mới sang Unit sau; cuối cùng là đề thi */
-export function viecTiep(lt: LoTrinhKq, soViec = 3): { unit: number; buoc: BuocId | 'de' }[] {
-  const ra: { unit: number; buoc: BuocId | 'de' }[] = [];
+/** Việc nên làm tiếp: đi lần lượt từng Unit, đủ các bước của Unit này mới sang Unit sau; ôn nói CK1; cuối cùng là đề thi */
+export function viecTiep(lt: LoTrinhKq, soViec = 3): { unit: number; buoc: BuocId | 'de' | 'noiCk1' }[] {
+  const ra: { unit: number; buoc: BuocId | 'de' | 'noiCk1' }[] = [];
   for (const u of lt.units) for (const b of BUOC) if (!u.buoc[b.id].xong) ra.push({ unit: u.unit, buoc: b.id });
+  if (lt.noiCk1 && lt.noiCk1.ratio < 1) ra.push({ unit: 0, buoc: 'noiCk1' });
   if (lt.deDat < lt.soDe) {
     if (lt.on >= NEN_LAM_DE) ra.unshift({ unit: 0, buoc: 'de' }); else ra.push({ unit: 0, buoc: 'de' });
   }
