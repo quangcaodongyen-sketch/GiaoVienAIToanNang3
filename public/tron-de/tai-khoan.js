@@ -25,10 +25,35 @@
   const tenMay = () => { const u = navigator.userAgent; const o = /Windows/.test(u) ? 'Windows' : /Android/.test(u) ? 'Android' : /iPhone|iPad/.test(u) ? 'iPhone/iPad' : /Mac/.test(u) ? 'macOS' : 'Linux'; const b = /coc_coc/i.test(u) ? 'Cốc Cốc' : /Edg\//.test(u) ? 'Edge' : /Firefox/.test(u) ? 'Firefox' : /Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Trình duyệt'; return `${o} · ${b} · Trộn đề`; };
 
   // ---------------------------------------------------------------- gọi máy chủ
-  async function goi(duong, body, chu) {
-    const h = { 'X-Device-Id': MAY }; if (body) h['Content-Type'] = 'application/json'; const dung = new AbortController(); const het = setTimeout(() => dung.abort(), 100000);
-    const nhac = setTimeout(() => { const e = $('cong-cho'); if (e) { e.hidden = false; e.textContent = 'Máy chủ đang khởi động, lần đầu trong ngày mất khoảng 1 phút. Thầy/cô chờ một chút.'; } }, 3500);
-    try { const r = await fetch(API + duong, { method: body ? 'POST' : 'GET', credentials: 'include', cache: 'no-store', headers: h, body: body ? JSON.stringify(body) : undefined, signal: dung.signal }); if (chu && r.ok) return { ok: true, chu: await r.text() }; const j = await r.json(); if (j && j.issued_device_id) ghiMay(j.issued_device_id); j.http = r.status; return j; } catch (e) { return { ok: false, http: 0, error: 'Chưa kết nối được máy chủ. Thầy/cô kiểm tra mạng rồi thử lại.' }; } finally { clearTimeout(het); clearTimeout(nhac); const e = $('cong-cho'); if (e) e.hidden = true; }
+  async function goi(duong, body, chu, tuyChon = {}) {
+    const h = { 'X-Device-Id': MAY }; if (body) h['Content-Type'] = 'application/json';
+    const dung = new AbortController();
+    const onExtAbort = () => dung.abort('ext');
+    if (tuyChon.signal) {
+      if (tuyChon.signal.aborted) dung.abort('ext');
+      else tuyChon.signal.addEventListener('abort', onExtAbort, { once: true });
+    }
+    const het = setTimeout(() => dung.abort('timeout'), 60000);
+    const nhac = setTimeout(() => { const e = $('cong-cho'); if (e) { e.hidden = false; e.textContent = 'Máy chủ đang khởi động, vui lòng chờ…'; } }, 5000);
+    try {
+      const r = await fetch(API + duong, { method: body ? 'POST' : 'GET', credentials: 'include', cache: 'no-store', headers: h, body: body ? JSON.stringify(body) : undefined, signal: dung.signal });
+      if (chu && r.ok) return { ok: true, chu: await r.text() };
+      let j;
+      try { j = await r.json(); } catch (e2) {
+        j = { ok: false, error: (r.status === 502 || r.status === 503 || r.status === 504) ? `Máy chủ đang khởi động (Render ngủ, HTTP ${r.status}).` : `Lỗi máy chủ (HTTP ${r.status}).` };
+      }
+      if (r.status === 401) j = { ok: false, error: 'Mất phiên đăng nhập – vui lòng đăng nhập lại.' };
+      if (j && j.issued_device_id) ghiMay(j.issued_device_id);
+      j.http = r.status;
+      return j;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return { ok: false, http: 0, error: 'Máy chủ đang khởi động quá lâu (hết 60 giây – Render ngủ). Vui lòng thử lại.' };
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ok: false, http: 0, error: 'Mất kết nối mạng. Thầy/cô kiểm tra Internet rồi thử lại.' };
+      return { ok: false, http: 0, error: 'Chưa kết nối được máy chủ (mất mạng hoặc máy chủ đang khởi động).' };
+    } finally {
+      if (tuyChon.signal) tuyChon.signal.removeEventListener('abort', onExtAbort);
+      clearTimeout(het); clearTimeout(nhac); const e = $('cong-cho'); if (e) e.hidden = true;
+    }
   }
 
   // ---------------------------------------------------------------- chuyển màn hình
@@ -48,12 +73,31 @@
   // ---------------------------------------------------------------- đăng ký, đăng nhập, quên mật khẩu
   const mau = (k) => { ['dn', 'dk', 'qm'].forEach((x) => { $('f-' + x).hidden = x !== k; }); $('t-dn').classList.toggle('on', k === 'dn'); $('t-dk').classList.toggle('on', k === 'dk'); loi('vao-loi', ''); };
   $('t-dn').addEventListener('click', () => mau('dn')); $('t-dk').addEventListener('click', () => mau('dk')); $('b-quen').addEventListener('click', () => mau('qm')); $('b-ve').addEventListener('click', () => mau('dn'));
-  async function gui(f, duong, them) { const d = Object.assign(Object.fromEntries(new FormData(f)), { device_label: tenMay(), device_fp: FP }, them); const b = f.querySelector('[type=submit]'); b.disabled = true; loi('vao-loi', ''); const j = await goi(duong, d); b.disabled = false; if (j.code === 'device_pending') { $('ma-may').textContent = j.device_id; cho('cong-may'); return null; } if (!j.ok) { loi('vao-loi', j.error); return null; } return j; }
-  $('f-dn').addEventListener('submit', async (e) => { e.preventDefault(); if (await gui(e.target, '/api/tk/dang-nhap')) { e.target.reset(); vao(); } });
-  $('f-dk').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; if (f.password.value !== f.password2.value) { loi('vao-loi', 'Hai lần nhập mật khẩu chưa giống nhau.'); return; } if (await gui(f, '/api/tk/dang-ky')) { f.reset(); vao(); } });
-  $('f-qm').addEventListener('submit', async (e) => { e.preventDefault(); const j = await gui(e.target, '/api/tk/quen'); if (!j) return; mau('dn'); loi('vao-loi', j.mode === 'reset' ? 'Đã đặt mật khẩu mới. Mời thầy/cô đăng nhập.' : 'Đã gửi yêu cầu. Thầy Thành sẽ cấp lại mật khẩu qua Zalo của thầy/cô.', true); });
-  document.querySelectorAll('[data-lam-lai]').forEach((b) => b.addEventListener('click', () => { cho('cong-vao'); mau('dn'); })); document.querySelectorAll('[data-thoat]').forEach((b) => b.addEventListener('click', thoat));
-  async function thoat() { await goi('/api/tk/thoat', {}); nho('td_da_vao', null); location.reload(); }
+  async function gui(f, duong, them, okText) {
+    const d = Object.assign(Object.fromEntries(new FormData(f)), { device_label: tenMay(), device_fp: FP }, them);
+    const b = f.querySelector('[type=submit]');
+    loi('vao-loi', '');
+    let kq = null;
+    await adminAction(b, (signal) => goi(duong, d, false, { signal }), {
+      okText: okText || '✓ Đã lưu',
+      onError: (j) => {
+        if (j && j.code === 'device_pending') { $('ma-may').textContent = j.device_id; cho('cong-may'); return; }
+        loi('vao-loi', j.error);
+      },
+      onSuccess: (j) => { kq = j; }
+    });
+    return kq;
+  }
+  $('f-dn').addEventListener('submit', async (e) => { e.preventDefault(); if (await gui(e.target, '/api/tk/dang-nhap', undefined, '✓ Đã vào')) { e.target.reset(); vao(); } });
+  $('f-dk').addEventListener('submit', async (e) => { e.preventDefault(); const f = e.target; if (f.password.value !== f.password2.value) { loi('vao-loi', 'Hai lần nhập mật khẩu chưa giống nhau.'); return; } if (await gui(f, '/api/tk/dang-ky', undefined, '✓ Đã đăng ký')) { f.reset(); vao(); } });
+  $('f-qm').addEventListener('submit', async (e) => { e.preventDefault(); const j = await gui(e.target, '/api/tk/quen', undefined, '✓ Đã gửi'); if (!j) return; mau('dn'); loi('vao-loi', j.mode === 'reset' ? 'Đã đặt mật khẩu mới. Mời thầy/cô đăng nhập.' : 'Đã gửi yêu cầu. Thầy Thành sẽ cấp lại mật khẩu qua Zalo của thầy/cô.', true); adminToast('✓ ' + (j.mode === 'reset' ? 'Đã đặt mật khẩu mới.' : 'Đã gửi yêu cầu cấp lại mật khẩu.'), 'ok'); });
+  document.querySelectorAll('[data-lam-lai]').forEach((b) => b.addEventListener('click', () => { cho('cong-vao'); mau('dn'); })); document.querySelectorAll('[data-thoat]').forEach((b) => b.addEventListener('click', () => thoat(b)));
+  async function thoat(btn) {
+    await adminAction(btn, (signal) => goi('/api/tk/thoat', {}, false, { signal }), {
+      okText: '✓ Đã thoát',
+      onSuccess: () => { nho('td_da_vao', null); location.reload(); }
+    });
+  }
 
   // mã giới thiệu trên đường dẫn: ?ref=GT-XXXXXX
   const ref = (new URLSearchParams(location.search).get('ref') || nho('td_ma_gt') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20);
@@ -68,7 +112,18 @@
   const gioiThieu = () => `<h3>Giới thiệu đồng nghiệp, thêm ${Q.thuong} ngày dùng</h3><p class="muted small">Gửi đường dẫn này. Khi người được mời nâng Pro, thời hạn của thầy/cô tự cộng ${Q.thuong} ngày.</p><div class="lien-ket"><input class="input" readonly value="${esc(Q.link)}" aria-label="Đường dẫn giới thiệu"><button type="button" class="btn btn-primary" data-chep="${esc(Q.link)}">Chép</button></div><p class="small">Mã của thầy/cô: <b>${esc(TK.referral_code)}</b></p>`;
   function gan(o) {
     o.querySelectorAll('[data-chep]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.chep); b.textContent = 'Đã chép'; } catch (e) { prompt('Chép đường dẫn:', b.dataset.chep); } }));
-    o.querySelectorAll('[data-nang]').forEach((b) => b.addEventListener('click', async () => { const id = b.dataset.nang; b.disabled = true; const j = await goi('/api/tronde/nang-cap', { months: +o.querySelector(`[name="goi-${id}"]:checked`).value, message: $('nhan-' + id).value }); b.disabled = false; if (j.ok) { Q = j.quyen; loi('kq-' + id, 'Đã gửi yêu cầu. Thầy Thành duyệt xong là dùng được ngay, thầy/cô mở lại trang này.', true); } else loi('kq-' + id, j.error); }));
+    o.querySelectorAll('[data-nang]').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.nang;
+      adminAction(b, (signal) => goi('/api/tronde/nang-cap', { months: +o.querySelector(`[name="goi-${id}"]:checked`).value, message: $('nhan-' + id).value }, false, { signal }), {
+        okText: '✓ Đã gửi',
+        onError: (j) => loi('kq-' + id, j.error),
+        onSuccess: (j) => {
+          Q = j.quyen;
+          loi('kq-' + id, 'Đã gửi yêu cầu. Thầy Thành duyệt xong là dùng được ngay, thầy/cô mở lại trang này.', true);
+          adminToast('✓ Đã gửi yêu cầu nâng cấp Pro. Thầy Thành duyệt xong là dùng ngay.', 'ok');
+        }
+      });
+    }));
   }
   async function moTk() {
     const j = await goi('/api/tronde/toi'); if (j.ok && j.tk) { TK = j.tk; Q = j.quyen; nhapMa = j.nhap_ma; ve(); } const d = $('hop-tk');
@@ -77,9 +132,21 @@
       ${nhapMa ? '<div class="lien-ket"><input class="input" id="nm" placeholder="Mã người giới thiệu thầy/cô" maxlength="20"><button type="button" class="btn btn-light" id="b-nm">Nhập mã</button></div><p class="status" id="kq-nm"></p>' : TK.referred_by_code ? `<p class="small muted">Thầy/cô được giới thiệu bằng mã ${esc(TK.referred_by_code)}.</p>` : ''}
       <details><summary>Đổi mật khẩu</summary><form id="f-mk" class="mau"><input class="input" type="password" name="old" placeholder="Mật khẩu hiện tại" autocomplete="current-password" required><input class="input" type="password" name="new" placeholder="Mật khẩu mới, ít nhất 8 ký tự" minlength="8" autocomplete="new-password" required><button type="submit" class="btn btn-light">Đổi mật khẩu</button><p class="status" id="kq-mk"></p></form></details>
       <div class="row"><button type="button" class="btn btn-light" id="b-thoat">Đăng xuất</button></div>`;
-    gan($('tk-noi')); $('b-thoat').addEventListener('click', thoat); if (!d.open) d.showModal();
-    $('f-mk').addEventListener('submit', async (e) => { e.preventDefault(); const r = await goi('/api/tk/doi-mat-khau', Object.fromEntries(new FormData(e.target))); if (r.ok) e.target.reset(); loi('kq-mk', r.ok ? 'Đã đổi. Các máy khác phải đăng nhập lại.' : r.error, r.ok); });
-    if ($('b-nm')) $('b-nm').addEventListener('click', async () => { const r = await goi('/api/tronde/nhap-ma', { ma: $('nm').value, device_fp: FP }); loi('kq-nm', r.ok ? `Đã gắn mã của ${r.ten}.` : r.error, r.ok); });
+    gan($('tk-noi')); $('b-thoat').addEventListener('click', (e) => thoat(e.currentTarget)); if (!d.open) d.showModal();
+    $('f-mk').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const b = e.target.querySelector('[type=submit]');
+      adminAction(b, (signal) => goi('/api/tk/doi-mat-khau', Object.fromEntries(new FormData(e.target)), false, { signal }), {
+        onError: (r) => loi('kq-mk', r.error, false),
+        onSuccess: () => { e.target.reset(); loi('kq-mk', 'Đã đổi. Các máy khác phải đăng nhập lại.', true); adminToast('✓ Đã đổi mật khẩu', 'ok'); }
+      });
+    });
+    if ($('b-nm')) $('b-nm').addEventListener('click', (e) => {
+      adminAction(e.currentTarget, (signal) => goi('/api/tronde/nhap-ma', { ma: $('nm').value, device_fp: FP }, false, { signal }), {
+        onError: (r) => loi('kq-nm', r.error, false),
+        onSuccess: (r) => { loi('kq-nm', `Đã gắn mã của ${r.ten}.`, true); adminToast(`✓ Đã gắn mã giới thiệu của ${r.ten}`, 'ok'); }
+      });
+    });
     const g = await goi('/api/tronde/gioi-thieu'); if (g.ok && g.ds.length) $('ds-moi').innerHTML = `Đã mời ${g.ds.length} người, được cộng ${g.tong} ngày.<ul>${g.ds.slice(0, 20).map((x) => `<li>${esc(x.ten)} (${esc(x.sdt)}): ${x.cong ? `đã nâng Pro, cộng ${x.cong} ngày` : 'đang dùng thử'}</li>`).join('')}</ul>`;
   }
   $('nut-tk').addEventListener('click', moTk); $('dong-tk').addEventListener('click', () => $('hop-tk').close()); $('hop-tk').addEventListener('click', (e) => { if (e.target === $('hop-tk')) $('hop-tk').close(); });

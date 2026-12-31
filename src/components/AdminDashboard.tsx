@@ -111,6 +111,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
   const [logSearch, setLogSearch] = useState('');
   const [reqFilter, setReqFilter] = useState<'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED'>('ALL');
   const [approvingId, setApprovingId] = useState<string | null>(null);
+  const [savedOpKey, setSavedOpKey] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<{ type: 'success' | 'error' | 'loading'; title: string; message: string } | null>(null);
   const [activationSuccessData, setActivationSuccessData] = useState<{
     machineId: string;
@@ -654,6 +655,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
 
     const opKey = `${cleanMid}_${pkg}`;
     setApprovingId(opKey);
+    try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(15); } catch {}
 
     const years = pkg === '3YEAR' ? 3 : pkg === '2YEAR' ? 2 : pkg === 'LIFETIME' ? 99 : 1;
     const durationDays = years === 99 ? 36500 : years * 365;
@@ -904,10 +906,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
       }));
 
       // 4. Hiển thị thông báo thành công và Modal Key NGAY LẬP TỨC
+      try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate([18, 30, 22]); } catch {}
+      setSavedOpKey(opKey);
+      setTimeout(() => setSavedOpKey(prev => (prev === opKey ? null : prev)), 2000);
       setActionNotice({
         type: 'success',
-        title: 'Kích Hoạt Thành Công!',
-        message: `Đã kích hoạt ${pkgLabel} cho máy [${cleanMid}]. Đã tạo mã Key và sẵn sàng gửi qua Zalo!`
+        title: '✓ Đã kích hoạt Pro!',
+        message: `✓ Đã kích hoạt Pro cho ${effectiveFullName} đến ngày ${expDateStr}`
       });
 
       setActivationSuccessData({
@@ -3647,14 +3652,14 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                             reqId: req.id
                                           }
                                         )}
-                                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-green-600 to-emerald-500 hover:from-emerald-500 hover:to-green-500 text-white font-black text-xs shadow-lg shadow-emerald-600/40 border border-emerald-400/60 flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
+                                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-green-600 to-emerald-500 hover:from-emerald-500 hover:to-green-500 text-white font-black text-xs shadow-lg shadow-emerald-600/40 border border-emerald-400/60 flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer disabled:opacity-50"
                                       >
                                         {approvingId === `${req.machineId}_1YEAR` ? (
                                           <RefreshCw className="w-4 h-4 animate-spin text-white" />
                                         ) : (
                                           <CheckCircle2 className="w-4 h-4 text-white" />
                                         )}
-                                        <span>{approvingId === `${req.machineId}_1YEAR` ? 'Đang duyệt & Ký số...' : '✅ DUYỆT & CẤP KEY 1 NĂM'}</span>
+                                        <span>{approvingId === `${req.machineId}_1YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_1YEAR` ? '✓ Đã lưu' : '✅ DUYỆT & CẤP KEY 1 NĂM'}</span>
                                       </button>
 
                                       {/* Hàng nút gói phụ: 2 Năm, 3 Năm, Trọn Đời, Mở Hồ Sơ, Khóa, Xóa */}
@@ -3675,11 +3680,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition"
+                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95 disabled:opacity-50"
                                           title="Duyệt gói 2 Năm VIP"
                                         >
-                                          <Crown className="w-3 h-3 text-yellow-300" />
-                                          <span>2 Năm</span>
+                                          {approvingId === `${req.machineId}_2YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Crown className="w-3 h-3 text-yellow-300" />}
+                                          <span>{approvingId === `${req.machineId}_2YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_2YEAR` ? '✓ Đã lưu' : '2 Năm'}</span>
                                         </button>
 
                                         <button
@@ -3698,11 +3703,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold text-xs flex items-center justify-center gap-1 transition"
+                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-cyan-700/80 hover:bg-cyan-600 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95 disabled:opacity-50"
                                           title="Duyệt gói 3 Năm Pro"
                                         >
-                                          <Sparkles className="w-3 h-3 text-cyan-200" />
-                                          <span>3 Năm</span>
+                                          {approvingId === `${req.machineId}_3YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3 text-cyan-200" />}
+                                          <span>{approvingId === `${req.machineId}_3YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_3YEAR` ? '✓ Đã lưu' : '3 Năm'}</span>
                                         </button>
 
                                         <button
@@ -3721,11 +3726,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-purple-700/80 hover:bg-purple-600 text-white font-bold text-xs flex items-center justify-center gap-1 transition"
+                                          className="flex-1 py-1.5 px-1.5 rounded-xl bg-purple-700/80 hover:bg-purple-600 text-white font-bold text-xs flex items-center justify-center gap-1 transition active:scale-95 disabled:opacity-50"
                                           title="Duyệt gói Trọn Đời (Vĩnh viễn)"
                                         >
-                                          <Sparkles className="w-3 h-3 text-purple-300" />
-                                          <span>Trọn Đời</span>
+                                          {approvingId === `${req.machineId}_LIFETIME` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3 text-purple-300" />}
+                                          <span>{approvingId === `${req.machineId}_LIFETIME` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_LIFETIME` ? '✓ Đã lưu' : 'Trọn Đời'}</span>
                                         </button>
 
                                         <button
@@ -3799,15 +3804,15 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
+                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1 cursor-pointer border disabled:opacity-50 ${
                                             req.packageType === '1YEAR' || !req.packageType
                                               ? 'bg-emerald-600 text-white border-emerald-400 font-black shadow-md ring-1 ring-emerald-300'
                                               : 'bg-slate-950/80 hover:bg-emerald-900/60 text-slate-300 border-slate-700'
                                           }`}
                                           title="Duyệt / Đổi sang Gói 1 Năm"
                                         >
-                                          <CheckCircle2 className="w-3 h-3 text-emerald-300" />
-                                          <span>1 Năm</span>
+                                          {approvingId === `${req.machineId}_1YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <CheckCircle2 className="w-3 h-3 text-emerald-300" />}
+                                          <span>{approvingId === `${req.machineId}_1YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_1YEAR` ? '✓ Đã lưu' : '1 Năm'}</span>
                                         </button>
 
                                         <button
@@ -3826,15 +3831,15 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
+                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1 cursor-pointer border disabled:opacity-50 ${
                                             req.packageType === '2YEAR'
                                               ? 'bg-amber-600 text-white border-amber-400 font-black shadow-md ring-1 ring-amber-300'
                                               : 'bg-slate-950/80 hover:bg-amber-900/60 text-slate-300 border-slate-700'
                                           }`}
                                           title="Duyệt / Đổi sang Gói 2 Năm VIP"
                                         >
-                                          <Crown className="w-3 h-3 text-yellow-300" />
-                                          <span>2 Năm</span>
+                                          {approvingId === `${req.machineId}_2YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Crown className="w-3 h-3 text-yellow-300" />}
+                                          <span>{approvingId === `${req.machineId}_2YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_2YEAR` ? '✓ Đã lưu' : '2 Năm'}</span>
                                         </button>
 
                                         <button
@@ -3853,15 +3858,15 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                               reqId: req.id
                                             }
                                           )}
-                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
+                                          className={`flex-1 py-1.5 px-1.5 rounded-xl text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1 cursor-pointer border disabled:opacity-50 ${
                                             req.packageType === '3YEAR'
                                               ? 'bg-cyan-600 text-white border-cyan-400 font-black shadow-md ring-1 ring-cyan-300'
                                               : 'bg-slate-950/80 hover:bg-cyan-900/60 text-slate-300 border-slate-700'
                                           }`}
                                           title="Duyệt / Đổi sang Gói 3 Năm Pro"
                                         >
-                                          <Sparkles className="w-3 h-3 text-cyan-300" />
-                                          <span>3 Năm</span>
+                                          {approvingId === `${req.machineId}_3YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3 text-cyan-300" />}
+                                          <span>{approvingId === `${req.machineId}_3YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_3YEAR` ? '✓ Đã lưu' : '3 Năm'}</span>
                                         </button>
 
                                         <button
@@ -4108,7 +4113,7 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                             reqId: req.id
                                           }
                                         )}
-                                        className="px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                        className="px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition active:scale-95 cursor-pointer disabled:opacity-50"
                                         title={isApproved ? "Gia hạn thêm 1 Năm" : "Duyệt & Cấp bản quyền 1 Năm"}
                                       >
                                         {approvingId === `${req.machineId}_1YEAR` ? (
@@ -4116,7 +4121,7 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                         ) : (
                                           <CheckCircle2 className="w-3 h-3" />
                                         )}
-                                        <span>1 Năm</span>
+                                        <span>{approvingId === `${req.machineId}_1YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_1YEAR` ? '✓ Đã lưu' : '1 Năm'}</span>
                                       </button>
 
                                       {/* Nút 2 NĂM */}
@@ -4136,11 +4141,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                             reqId: req.id
                                           }
                                         )}
-                                        className="px-2 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                        className="px-2 py-1 rounded-md bg-amber-600 hover:bg-amber-500 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition active:scale-95 cursor-pointer disabled:opacity-50"
                                         title="Cấp bản quyền 2 Năm VIP"
                                       >
-                                        <Crown className="w-3 h-3 text-yellow-200" />
-                                        <span>2 Năm</span>
+                                        {approvingId === `${req.machineId}_2YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Crown className="w-3 h-3 text-yellow-200" />}
+                                        <span>{approvingId === `${req.machineId}_2YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_2YEAR` ? '✓ Đã lưu' : '2 Năm'}</span>
                                       </button>
 
                                       {/* Nút 3 NĂM */}
@@ -4160,11 +4165,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                             reqId: req.id
                                           }
                                         )}
-                                        className="px-2 py-1 rounded-md bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                        className="px-2 py-1 rounded-md bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition active:scale-95 cursor-pointer disabled:opacity-50"
                                         title="Cấp bản quyền 3 Năm Pro"
                                       >
-                                        <Sparkles className="w-3 h-3 text-cyan-200" />
-                                        <span>3 Năm</span>
+                                        {approvingId === `${req.machineId}_3YEAR` ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3 text-cyan-200" />}
+                                        <span>{approvingId === `${req.machineId}_3YEAR` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_3YEAR` ? '✓ Đã lưu' : '3 Năm'}</span>
                                       </button>
 
                                       {/* Nút TRỌN ĐỜI */}
@@ -4184,10 +4189,11 @@ Nhằm hỗ trợ Thầy/Cô giảm tải tối đa áp lực hồ sơ sổ sác
                                             reqId: req.id
                                           }
                                         )}
-                                        className="px-2 py-1 rounded-md bg-purple-700 hover:bg-purple-600 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition cursor-pointer disabled:opacity-50"
+                                        className="px-2 py-1 rounded-md bg-purple-700 hover:bg-purple-600 text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition active:scale-95 cursor-pointer disabled:opacity-50"
                                         title="Cấp bản quyền Vĩnh Viễn Trọn Đời"
                                       >
-                                        <span>Vô Hạn</span>
+                                        {approvingId === `${req.machineId}_LIFETIME` ? <RefreshCw className="w-3 h-3 animate-spin" /> : null}
+                                        <span>{approvingId === `${req.machineId}_LIFETIME` ? 'Đang xử lý…' : savedOpKey === `${req.machineId}_LIFETIME` ? '✓ Đã lưu' : 'Vô Hạn'}</span>
                                       </button>
 
                                       {/* Nút XEM KEY & ZALO (Hiển thị nổi bật nếu đã cấp Pro) */}

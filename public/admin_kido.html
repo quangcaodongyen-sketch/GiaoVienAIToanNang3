@@ -59,7 +59,14 @@
     .tier.sel { border-color: var(--brand); background: #eef2ff; box-shadow: 0 0 0 3px rgba(67,56,202,.12); }
 
     button { font: inherit; cursor: pointer; }
-    .btn { border: none; border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: .9rem; }
+    .btn { border: none; border-radius: 12px; padding: 12px 14px; font-weight: 800; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform .12s cubic-bezier(.22,1,.36,1), background-color .2s, filter .15s; }
+    .btn:active:not(:disabled) { transform: scale(0.95) translateY(1px); }
+    .btn.is-busy { opacity: .88; cursor: wait; }
+    .btn.is-ok { background: #16a34a !important; color: #fff !important; opacity: 1 !important; box-shadow: 0 4px 14px -4px rgba(22,163,74,.55); }
+    .adm-spin { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; display: inline-block; flex: none; animation: admSpin .65s linear infinite; }
+    @keyframes admSpin { to { transform: rotate(360deg); } }
+    .cust.row-updated { animation: kidoGlow 2.8s ease-out; }
+    @keyframes kidoGlow { 0% { background: #dcfce7; box-shadow: 0 0 0 2px #22c55e; } 100% { background: #fff; box-shadow: none; } }
     .b-main { background: var(--brand); color: #fff; }
     .b-green { background: var(--green); color: #fff; }
     .b-blue { background: var(--blue); color: #fff; }
@@ -125,8 +132,11 @@
     .sheet .in { background: #fff; width: 100%; max-width: 760px; max-height: 88vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); }
     .sheet h3 { margin: 0 0 6px; color: var(--brand); }
     .sheet p { margin: 0 0 8px; color: var(--sub); font-size: .86rem; }
-    .toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translate(-50%, -220%); background: #1e1b4b; color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: .88rem; z-index: 80; transition: transform .25s; max-width: 92vw; text-align: center; }
+    .toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translate(-50%, -220%); background: #1e1b4b; color: #fff; padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: .88rem; z-index: 80; transition: transform .25s; max-width: 92vw; text-align: center; box-shadow: 0 12px 28px -8px rgba(15,23,42,.38); }
     .toast.show { transform: translate(-50%, 0); }
+    .toast.ok { background: #15803d; border: 1px solid #86efac; }
+    .toast.err { background: #dc2626; border: 1px solid #fecaca; }
+    .toast.warn { background: #b45309; border: 1px solid #fde68a; }
     .foot { text-align: center; color: var(--muted); font-size: .72rem; margin: 8px 0 18px; }
   </style>
 </head>
@@ -160,11 +170,11 @@
       <label>Ghi chú hoá đơn / giao dịch (tuỳ chọn)</label>
       <input id="fNote" placeholder="Ví dụ: Đã chuyển khoản VCB 299k">
       <div class="acts">
-        <button class="btn b-green" id="btnOnline" onclick="activateOnline()">⚡ KÍCH HOẠT ONLINE</button>
-        <button class="btn b-main" id="btnKey" onclick="makeKeyOnly()">🔑 TẠO KEY BÀN GIAO</button>
+        <button class="btn b-green" id="btnOnline" onclick="activateOnline(this)">⚡ KÍCH HOẠT ONLINE</button>
+        <button class="btn b-main" id="btnKey" onclick="makeKeyOnly(this)">🔑 TẠO KEY BÀN GIAO</button>
       </div>
       <div class="acts" style="margin-top:8px">
-        <button class="btn b-g sm" onclick="saveProfile()">💾 Cập nhật họ tên / SĐT</button>
+        <button class="btn b-g sm" onclick="saveProfile(this)">💾 Cập nhật họ tên / SĐT</button>
         <button class="btn b-g sm" onclick="showTab('reg')">🌐 Yêu cầu đăng ký online</button>
       </div>
 
@@ -281,7 +291,56 @@ let selTier = "YEAR1";
 
 const $ = id => document.getElementById(id);
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2800); }
+function kidoVibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function toast(m, type = "") { const t = $("toast"); t.textContent = m; t.className = "toast show" + (type ? " " + type : ""); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), type === "err" ? 5000 : 3400); }
+function flashKidoCard(mid) {
+  const el = document.querySelector(`.cust[data-mid="${CSS.escape(mid)}"]`);
+  if (!el) return;
+  el.classList.remove("row-updated"); void el.offsetWidth; el.classList.add("row-updated");
+  setTimeout(() => el.classList.remove("row-updated"), 3000);
+}
+async function adminAction(btn, fetchFn, opts = {}) {
+  if (btn && btn.dataset.admBusy === "1") return;
+  kidoVibrate(15);
+  const origHtml = btn ? (btn.dataset.admOrigHtml || btn.innerHTML) : "";
+  if (btn) {
+    clearTimeout(btn._admOkTimer);
+    btn.dataset.admOrigHtml = origHtml;
+    btn.dataset.admBusy = "1";
+    btn.classList.remove("is-ok"); btn.classList.add("is-busy"); btn.disabled = true;
+    btn.innerHTML = `<span class="adm-spin"></span><span class="adm-lbl">${esc(opts.loadingText || "Đang xử lý…")}</span>`;
+  }
+  const scope = btn && (btn.closest(".c-acts, .acts, .row"));
+  const sibs = scope ? [...scope.querySelectorAll("button")].filter(x => x !== btn && !x.disabled) : [];
+  sibs.forEach(x => { x.disabled = true; });
+  const ctl = new AbortController();
+  let timedOut = false;
+  const coldT = setTimeout(() => {
+    const l = btn && btn.querySelector(".adm-lbl");
+    if (l && btn.dataset.admBusy === "1") l.textContent = "Máy chủ đang khởi động, vui lòng chờ…";
+  }, 5000);
+  const abortT = setTimeout(() => { timedOut = true; ctl.abort(); }, 60000);
+  try {
+    const res = await fetchFn(ctl.signal);
+    kidoVibrate([18, 30, 22]);
+    if (btn && btn.isConnected) {
+      btn.classList.remove("is-busy"); btn.classList.add("is-ok");
+      btn.innerHTML = `<span class="adm-lbl">${esc(opts.okText || "✓ Đã lưu")}</span>`;
+      btn._admOkTimer = setTimeout(() => { btn.classList.remove("is-ok"); btn.innerHTML = origHtml; }, 2000);
+    }
+    return res;
+  } catch (e) {
+    kidoVibrate([45, 35, 45]);
+    if (btn && btn.isConnected) { btn.classList.remove("is-busy"); btn.innerHTML = origHtml; }
+    const msg = timedOut ? "Hết thời gian chờ (60s) – máy chủ chưa phản hồi." : (!navigator.onLine ? "Mất kết nối mạng." : (e && e.message) || "Lỗi thao tác.");
+    toast("⚠️ " + msg, "err");
+    throw e;
+  } finally {
+    clearTimeout(coldT); clearTimeout(abortT);
+    if (btn) { delete btn.dataset.admBusy; btn.disabled = false; }
+    sibs.forEach(x => { x.disabled = false; });
+  }
+}
 function closeSheet() { $("sheet").classList.remove("show"); }
 function showSheet(html) { $("sheetBody").innerHTML = html; $("sheet").classList.add("show"); }
 function fmtDate(ms) { return ms ? new Date(ms).toLocaleDateString("vi-VN") : "—"; }
@@ -296,12 +355,12 @@ function showTab(k) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function api(method, path, body) {
+async function api(method, path, body, signal) {
   if (!CFG.cloud || !CFG.token) { showTab("set"); throw new Error("Chưa cài đặt ADMIN_TOKEN"); }
-  const r = await fetch(CFG.cloud + path, { method, cache:"no-store", headers:{ "Authorization":"Bearer " + CFG.token, "Content-Type":"application/json" }, body: body ? JSON.stringify(body) : undefined });
-  if (r.status === 403) { toast("❌ Sai ADMIN_TOKEN"); showTab("set"); throw new Error("Sai ADMIN_TOKEN"); }
+  const r = await fetch(CFG.cloud + path, { method, cache:"no-store", headers:{ "Authorization":"Bearer " + CFG.token, "Content-Type":"application/json" }, body: body ? JSON.stringify(body) : undefined, signal });
+  if (r.status === 401 || r.status === 403) { showTab("set"); throw new Error("Mất phiên hoặc sai ADMIN_TOKEN"); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+  if (!r.ok || j.ok === false) throw new Error(j.error || ("Lỗi dữ liệu / HTTP " + r.status));
   return j;
 }
 
@@ -458,7 +517,7 @@ function renderList() {
     const lic = c.license || {};
     const exp = lic.expire ? new Date(lic.expire).toLocaleDateString("vi-VN") : "";
     const revoked = c.state === "REVOKED";
-    return `<div class="cust s-${esc(c.state)} ${c.pending ? "pending" : ""}">
+    return `<div class="cust s-${esc(c.state)} ${c.pending ? "pending" : ""}" data-mid="${mid}">
       <div class="c-top">
         <div class="av">${laptop ? "💻" : "🖥️"}<i class="${c.online ? "on" : ""}"></i></div>
         <div style="flex:1;min-width:0">
@@ -479,8 +538,8 @@ function renderList() {
       ${c.note ? `<div class="sub" style="margin-top:8px">📝 ${esc(c.note)}</div>` : ""}
       <div class="c-acts">
         <button class="btn b-green" onclick="renew('${mid}')">⚡ ${c.pending ? "Duyệt" : "Gia hạn"}</button>
-        ${revoked ? `<button class="btn b-green" onclick="restore('${mid}')">🟢 Khôi phục</button>` : `<button class="btn b-red" onclick="doRevoke('${mid}')">🚫 Thu hồi</button>`}
-        <button class="btn b-g" onclick="trial7('${mid}')">🎁 +7N thử</button>
+        ${revoked ? `<button class="btn b-green" onclick="restore('${mid}', this)">🟢 Khôi phục</button>` : `<button class="btn b-red" onclick="doRevoke('${mid}', this)">🚫 Thu hồi</button>`}
+        <button class="btn b-g" onclick="trial7('${mid}', this)">🎁 +7N thử</button>
         <button class="btn b-zalo" onclick="remindZalo('${mid}')">💬 Nhắc Zalo</button>
         <button class="btn b-g" onclick="editCust('${mid}')">✏️ Sửa</button>
         <button class="btn b-g" onclick="moreCust('${mid}')">⋯ Thêm</button>
@@ -516,29 +575,32 @@ function fillForm(c, tier) {
   $("fMid").value = c.machine_id || ""; $("fName").value = c.fullname || ""; $("fPhone").value = c.phone || ""; $("fNote").value = c.note || "";
   selTier = tier || "YEAR1"; renderTiers(); $("keybox").classList.remove("show");
 }
-async function issue(online) {
+async function issue(online, btnEl) {
   const v = formVals(); if (!v) return;
-  if (!CFG.key) { toast("⚠️ Chưa có Khoá ký – vào Cài đặt"); showTab("set"); return; }
-  const btn = online ? $("btnOnline") : $("btnKey"); const old = btn.textContent; btn.disabled = true; btn.textContent = "Đang ký số…";
-  try {
+  if (!CFG.key) { toast("⚠️ Chưa có Khoá ký – vào Cài đặt", "err"); showTab("set"); return; }
+  const btn = btnEl || (online ? $("btnOnline") : $("btnKey"));
+  await adminAction(btn, async (signal) => {
     const { key, exp } = await signKey(v.mid, v.t.t, v.t.days);
     lastKey = key; lastExp = expText(v.t.t, exp); lastTier = v.t.t;
     if (online) {
-      await api("POST", "/v1/admin/license", { machine_id: v.mid, license_key: key, tier: v.t.t, tier_name: TIER_NAME[v.t.t], fullname: v.fullname, phone: v.phone, status: "APPROVED" });
+      await api("POST", "/v1/admin/license", { machine_id: v.mid, license_key: key, tier: v.t.t, tier_name: TIER_NAME[v.t.t], fullname: v.fullname, phone: v.phone, status: "APPROVED" }, signal);
     }
-    if (v.fullname || v.phone || v.note) await api("POST", "/v1/admin/customer", { machine_id: v.mid, fullname: v.fullname, phone: v.phone, note: v.note });
+    if (v.fullname || v.phone || v.note) await api("POST", "/v1/admin/customer", { machine_id: v.mid, fullname: v.fullname, phone: v.phone, note: v.note }, signal);
     $("keyOut").textContent = key; $("keybox").classList.add("show");
     $("msg").value = zaloText("ACTIVATED", { fullname: v.fullname, machine_id: v.mid }, { tier: TIER_NAME[v.t.t], exp: lastExp, key, online });
-    toast(online ? `✅ Đã kích hoạt ${TIER_NAME[v.t.t]} · HSD ${lastExp}` : "🔑 Đã tạo key bàn giao");
-    load(true);
-  } catch (e) { toast("❌ " + e.message); }
-  btn.disabled = false; btn.textContent = old;
+    toast(online ? `✓ Đã kích hoạt Pro cho ${v.fullname || v.mid} đến ngày ${lastExp}` : "🔑 Đã tạo key bàn giao", "ok");
+    await load(true);
+    flashKidoCard(v.mid);
+  }).catch(() => {});
 }
-const activateOnline = () => issue(true), makeKeyOnly = () => issue(false);
-async function saveProfile() {
+const activateOnline = (btn) => issue(true, btn), makeKeyOnly = (btn) => issue(false, btn);
+async function saveProfile(btn) {
   const v = formVals(); if (!v) return;
-  try { await api("POST", "/v1/admin/customer", { machine_id: v.mid, fullname: v.fullname, phone: v.phone, note: v.note }); toast("💾 Đã cập nhật khách hàng"); load(true); }
-  catch (e) { toast("❌ " + e.message); }
+  await adminAction(btn, async (signal) => {
+    await api("POST", "/v1/admin/customer", { machine_id: v.mid, fullname: v.fullname, phone: v.phone, note: v.note }, signal);
+    toast("✓ Đã cập nhật thông tin khách hàng", "ok");
+    await load(true); flashKidoCard(v.mid);
+  }).catch(() => {});
 }
 function tplNewKey() {
   const v = formVals(); if (!v) return;
@@ -558,25 +620,32 @@ function renew(mid) {
   fillForm(c, (c.pending && c.pending.tier && TIERS.some(t => t.t === c.pending.tier)) ? c.pending.tier : "YEAR1");
   showTab("key"); toast("Đã điền sẵn – chọn gói rồi bấm Kích hoạt");
 }
-async function restore(mid) {
+async function restore(mid, btn) {
   if (!confirm("Khôi phục Pro cho máy " + mid + "?")) return;
-  try { await api("POST", "/v1/admin/license", { machine_id: mid, status: "APPROVED", revoke_reason: "" }); toast("🟢 Đã khôi phục Pro"); load(true); }
-  catch (e) { toast("❌ " + e.message); }
+  await adminAction(btn, async (signal) => {
+    await api("POST", "/v1/admin/license", { machine_id: mid, status: "APPROVED", revoke_reason: "" }, signal);
+    toast("✓ Đã khôi phục Pro cho " + custName(mid), "ok");
+    await load(true); flashKidoCard(mid);
+  }).catch(() => {});
 }
-async function trial7(mid) {
-  if (!CFG.key) { toast("⚠️ Chưa có Khoá ký – vào Cài đặt"); showTab("set"); return; }
+async function trial7(mid, btn) {
+  if (!CFG.key) { toast("⚠️ Chưa có Khoá ký – vào Cài đặt", "err"); showTab("set"); return; }
   if (!confirm("Tặng thêm 7 ngày dùng thử cho " + mid + "?")) return;
   const c = findC(mid);
-  try {
-    const { key } = await signKey(mid, "TRIAL7", 7);
-    await api("POST", "/v1/admin/license", { machine_id: mid, license_key: key, tier: "TRIAL7", tier_name: TIER_NAME.TRIAL7, fullname: c.fullname || "", phone: c.phone || "", status: "APPROVED" });
-    toast("🎁 Đã tặng 7 ngày dùng thử"); load(true);
-  } catch (e) { toast("❌ " + e.message); }
+  await adminAction(btn, async (signal) => {
+    const { key, exp } = await signKey(mid, "TRIAL7", 7);
+    await api("POST", "/v1/admin/license", { machine_id: mid, license_key: key, tier: "TRIAL7", tier_name: TIER_NAME.TRIAL7, fullname: c.fullname || "", phone: c.phone || "", status: "APPROVED" }, signal);
+    toast(`✓ Đã tặng 7 ngày dùng thử cho ${c.fullname || mid} đến ngày ${expText("TRIAL7", exp)}`, "ok");
+    await load(true); flashKidoCard(mid);
+  }).catch(() => {});
 }
-async function doRevoke(mid) {
+async function doRevoke(mid, btn) {
   const reason = prompt("Lý do thu hồi (khách sẽ thấy):", "Chưa hoàn tất thanh toán"); if (reason === null) return;
-  try { await api("POST", "/v1/admin/license", { machine_id: mid, status: "REVOKED", revoke_reason: reason }); toast("🚫 Đã thu hồi Pro"); closeSheet(); load(true); }
-  catch (e) { toast("❌ " + e.message); }
+  await adminAction(btn, async (signal) => {
+    await api("POST", "/v1/admin/license", { machine_id: mid, status: "REVOKED", revoke_reason: reason }, signal);
+    toast("🚫 Đã thu hồi Pro của " + custName(mid), "ok");
+    closeSheet(); await load(true); flashKidoCard(mid);
+  }).catch(() => {});
 }
 function remindZalo(mid) {
   const c = findC(mid);
@@ -593,11 +662,13 @@ function editCust(mid) {
     <label>Họ tên</label><input id="eName" value="${esc(c.fullname || "")}">
     <label>SĐT / Zalo</label><input id="ePhone" inputmode="tel" value="${esc(c.phone || "")}">
     <label>Ghi chú (đã thu tiền, gói đã chọn…)</label><input id="eNote" value="${esc(c.note || "")}">
-    <div class="acts"><button class="btn b-g" onclick="closeSheet()">Huỷ</button><button class="btn b-main" onclick="saveInfo('${esc(mid)}')">💾 Lưu</button></div>`);
+    <div class="acts"><button class="btn b-g" onclick="closeSheet()">Huỷ</button><button class="btn b-main" onclick="saveInfo('${esc(mid)}', this)">💾 Lưu</button></div>`);
 }
-async function saveInfo(mid) {
-  try { await api("POST", "/v1/admin/customer", { machine_id: mid, fullname: eName.value.trim(), phone: ePhone.value.trim(), note: eNote.value.trim() }); toast("✅ Đã lưu"); closeSheet(); load(true); }
-  catch (e) { toast("❌ " + e.message); }
+async function saveInfo(mid, btn) {
+  await adminAction(btn, async (signal) => {
+    await api("POST", "/v1/admin/customer", { machine_id: mid, fullname: eName.value.trim(), phone: ePhone.value.trim(), note: eNote.value.trim() }, signal);
+    toast("✓ Đã lưu thông tin khách", "ok"); closeSheet(); await load(true); flashKidoCard(mid);
+  }).catch(() => {});
 }
 function moreCust(mid) {
   const c = findC(mid), lic = c.license || {};
@@ -609,7 +680,7 @@ function moreCust(mid) {
     <div class="sub" style="margin-top:4px">Đã mời ${(c.invites || {}).total || 0} người · ${(c.invites || {}).rewarded || 0} người đã mua Pro</div>
     <label>Người giới thiệu máy này ${c.referred_by && c.referred_by.status !== "PENDING" ? "(đã chốt)" : ""}</label>
     <div class="row"><input id="refSet" class="mid" placeholder="KD-XXXXXX" value="${esc(c.referred_by ? prettyCode(c.referred_by.code) : "")}" ${c.referred_by && c.referred_by.status !== "PENDING" ? "disabled" : ""}>
-      ${c.referred_by && c.referred_by.status !== "PENDING" ? "" : `<button class="btn b-main sm" onclick="setReferrer('${esc(mid)}')">💾 Lưu</button>`}</div>
+      ${c.referred_by && c.referred_by.status !== "PENDING" ? "" : `<button class="btn b-main sm" onclick="setReferrer('${esc(mid)}', this)">💾 Lưu</button>`}</div>
     ${c.referred_by ? `<div class="sub" style="margin-top:4px">👤 ${esc(custName(c.referred_by.mid))} · ${c.referred_by.source === "LINK" ? "qua link" : c.referred_by.source === "ADMIN" ? "Thầy gán" : "khách tự nhập"} · ${fmtDate(c.referred_by.at)}</div>` : ""}
     <div class="acts">
       ${lic.license_key ? `<button class="btn b-g" onclick="copyText('${esc(lic.license_key)}','📋 Đã chép key')">📋 Chép key</button>` : ""}
@@ -617,13 +688,13 @@ function moreCust(mid) {
       <button class="btn b-g" onclick="copyText('${esc(mid)}','📋 Đã chép mã máy')">📋 Chép mã máy</button>
     </div>`);
 }
-async function setReferrer(mid) {
+async function setReferrer(mid, btn) {
   const code = $("refSet").value.trim();
-  try {
-    const r = await api("POST", "/v1/admin/referral/set", { machine_id: mid, code });
-    toast(r.removed ? "Đã bỏ người giới thiệu" : "✅ Đã gán người giới thiệu: " + custName(r.referrer_mid));
-    closeSheet(); load(true);
-  } catch (e) { toast("❌ " + e.message); }
+  await adminAction(btn, async (signal) => {
+    const r = await api("POST", "/v1/admin/referral/set", { machine_id: mid, code }, signal);
+    toast(r.removed ? "✓ Đã bỏ người giới thiệu" : "✓ Đã gán người giới thiệu: " + custName(r.referrer_mid), "ok");
+    closeSheet(); await load(true); flashKidoCard(mid);
+  }).catch(() => {});
 }
 async function doRescue(mid) {
   try {
