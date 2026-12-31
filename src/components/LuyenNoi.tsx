@@ -61,7 +61,14 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
   const rec = useRef<any>(null), thu = useRef<MediaRecorder | null>(null), url = useRef<string | null>(null), song = useRef(true);
   const SR = boNghe();
   const c = ds[i], k = kq[i];
-  const dung = () => { try { rec.current?.stop(); } catch { /* đã dừng */ } };
+  // iPhone (Safari, Cốc Cốc, Chrome iOS đều là WebKit) đôi khi bấm dừng mà không báo onend → nút treo.
+  // Bấm dừng: gọi stop(), sau 1,2 giây chưa kết thúc thì abort() và tự chốt kết quả.
+  const chot = useRef<(() => void) | null>(null);
+  const dung = () => {
+    const r = rec.current;
+    try { r?.stop(); } catch { /* đã dừng */ }
+    window.setTimeout(() => { if (rec.current === r && chot.current) { try { r?.abort?.(); } catch { /* bỏ qua */ } chot.current?.(); } }, 1200);
+  };
   const boGhi = () => { if (url.current) URL.revokeObjectURL(url.current); url.current = null; setGhiAm(null); };
   useEffect(() => { song.current = true; void napGiong(`${grade}-${unit}`); return () => { song.current = false; try { rec.current?.abort?.(); thu.current?.stop(); } catch { /* bỏ qua */ } dungDoc(); if (url.current) URL.revokeObjectURL(url.current); }; }, []);
 
@@ -84,17 +91,23 @@ const Trang: React.FC<Props> = ({ student, grade, unit, onUnit, onHome, onSaved 
     }
     const r = new SR(); rec.current = r;
     r.lang = audioPronunciationService.getAccent() === 'UK' ? 'en-GB' : 'en-US'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
-    let hay: Kq | null = null, coLoi = false;
+    let hay: Kq | null = null, coLoi = false, xong = false, tamCuoi = '';
     r.onresult = (e: any) => {
       const ket = Array.from(e.results as ArrayLike<any>);
-      setTam(ket.map(x => x[0].transcript).join(' '));
+      tamCuoi = ket.map(x => x[0].transcript).join(' ');
+      setTam(tamCuoi);
       if (!ket.every(x => x.isFinal)) return;
       const n = Math.max(...ket.map(x => x.length));
       for (let a = 0; a < n; a++) { const t = chamPhatAm(c.en, ket.map(x => (x[a] || x[0]).transcript).join(' ')); if (!hay || t.phan > hay.phan) hay = t; }
     };
     r.onerror = (e: any) => { coLoi = true; if (song.current) setLoi(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Em bấm cho phép dùng micro ở thanh địa chỉ rồi thử lại.' : e.error === 'network' ? 'Trình duyệt này không chấm được giọng nói. Em mở web bằng Chrome, Edge hoặc Safari nhé.' : 'Máy chưa nghe rõ. Em đọc to hơn, gần micro hơn nhé.'); };
-    r.onend = () => { try { if (thu.current?.state === 'recording') thu.current.stop(); } catch { /* bỏ qua */ } if (!song.current) return; setDangNghe(false); if (hay) setKq(x => ({ ...x, [i]: !x[i] || hay!.phan >= x[i].phan ? hay! : { ...hay!, phan: x[i].phan } })); else if (!coLoi) setLoi('Máy chưa nghe thấy gì. Em bấm micro rồi đọc ngay nhé.'); };
-    try { r.start(); setDangNghe(true); window.setTimeout(() => { if (rec.current === r) dung(); }, 12000); } catch { setLoi('Chưa bật được micro, em thử lại nhé.'); }
+    const ketThuc = () => {
+      if (xong) return; xong = true; chot.current = null; if (rec.current === r) rec.current = null;
+      // iPhone hay không trả kết quả "chốt" (isFinal): chấm luôn theo phần đã nghe được
+      if (!hay && tamCuoi.trim()) hay = chamPhatAm(c.en, tamCuoi);
+      try { if (thu.current?.state === 'recording') thu.current.stop(); } catch { /* bỏ qua */ } if (!song.current) return; setDangNghe(false); if (hay) setKq(x => ({ ...x, [i]: !x[i] || hay!.phan >= x[i].phan ? hay! : { ...hay!, phan: x[i].phan } })); else if (!coLoi) setLoi('Máy chưa nghe thấy gì. Em bấm micro rồi đọc ngay nhé.'); };
+    r.onend = ketThuc; chot.current = ketThuc;
+    try { r.start(); setDangNghe(true); window.setTimeout(() => { if (rec.current === r) dung(); }, 12000); } catch { xong = true; chot.current = null; rec.current = null; setDangNghe(false); setLoi('Chưa bật được micro, em thử lại nhé.'); }
   };
 
   const tb = Math.round(ds.reduce((a, _, j) => a + (kq[j]?.phan || 0), 0) / (ds.length || 1));

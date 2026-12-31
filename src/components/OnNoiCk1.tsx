@@ -1108,13 +1108,27 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
 
   // HS tự bấm nút vuông để dừng: không tự ngắt khi em ngừng giữa các câu
   const manualStopRef = useRef(false);
+  const forceFinishRef = useRef<((r: any) => void) | null>(null);
   const stopMic = () => {
     manualStopRef.current = true;
+    const r = recRef.current;
     try {
-      recRef.current?.stop();
+      r?.stop();
     } catch {
       /* bỏ qua */
     }
+    // iPhone (WebKit: Safari, Cốc Cốc, Chrome iOS) đôi khi không báo onend sau stop() → nút treo.
+    // Sau 1,2 giây chưa kết thúc thì abort() và tự chốt kết quả.
+    window.setTimeout(() => {
+      if (r && recRef.current === r) {
+        try {
+          r.abort?.();
+        } catch {
+          /* bỏ qua */
+        }
+        forceFinishRef.current?.(r);
+      }
+    }, 1200);
   };
 
   const markStepCompleteIfAllDone = (updated: LocalCk1State) => {
@@ -1241,6 +1255,7 @@ const StepPracticeRunner: React.FC<StepPracticeProps> = ({
         setMicErr('Máy chưa nghe thấy gì. Em bấm micro rồi nói ngay nhé.');
       }
     };
+    forceFinishRef.current = finish;
 
     const startSegment = () => {
       const r = new SR();
