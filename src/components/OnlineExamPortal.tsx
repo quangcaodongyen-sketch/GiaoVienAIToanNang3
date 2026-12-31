@@ -51,6 +51,8 @@ export interface GeneratedExam {
   examCode: string;
   durationMinutes: number;
   totalQuestions: number;
+  clozeText?: string;
+  readingText?: string;
   passageText: string;
   audioUrl?: string;
   audioUrlPart1?: string;
@@ -1419,6 +1421,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
             examCode: `MÃ ĐỀ ${targetCode}`,
             durationMinutes: offExam.durationMinutes || 60,
             totalQuestions: convertedQuestions.length,
+            clozeText: offExam.clozeText,
+            readingText: offExam.readingText,
             passageText: offExam.passageText,
             audioUrl: offExam.audioUrl,
             audioUrlPart1: offExam.audioUrlPart1,
@@ -1489,13 +1493,25 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
     for (const c of codes) {
       const ex = gradeExams[c];
+      let exCloze = (ex.clozeText || '').trim();
+      let exRead = (ex.readingText || '').trim();
+      if ((!exCloze || !exRead) && ex.passageText) {
+        const rawPt = ex.passageText;
+        if (rawPt.includes('ĐOẠN VĂN ĐỌC HIỂU')) {
+          const splitPt = rawPt.split(/📖?\s*ĐOẠN VĂN ĐỌC HIỂU[^\n]*\n?/);
+          if (!exCloze) exCloze = splitPt[0].replace(/^📖?\s*ĐOẠN VĂN ĐIỀN TỪ[^\n]*\n?/, '').trim();
+          if (!exRead) exRead = (splitPt[1] || '').trim();
+        } else if (!exRead) {
+          exRead = rawPt.trim();
+        }
+      }
       const p4 = ex.questions.filter(q => getQuestionPartNumber(q) === 4);
-      if (p4.length > 0 && ex.clozeText) {
-        clozeGroups.push({ key: hashQuestionContent(ex.clozeText), text: ex.clozeText, qs: p4 });
+      if (p4.length > 0 && exCloze) {
+        clozeGroups.push({ key: hashQuestionContent(exCloze), text: exCloze, qs: p4 });
       }
       const p5 = ex.questions.filter(q => getQuestionPartNumber(q) === 5);
-      if (p5.length > 0 && ex.readingText) {
-        readGroups.push({ key: hashQuestionContent(ex.readingText), text: ex.readingText, qs: p5 });
+      if (p5.length > 0 && exRead) {
+        readGroups.push({ key: hashQuestionContent(exRead), text: exRead, qs: p5 });
       }
       for (const q of ex.questions) {
         const pn = getQuestionPartNumber(q);
@@ -1535,6 +1551,13 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     setShuffleNotice(`✨ Đề tổng hợp CK1 mới (${freshTotal} câu chưa gặp trong 30 lần gần nhất) đã sẵn sàng!`);
 
     const baseEx = chosenListening.data.ex;
+    const chosenClozeText = (p4Pick.items[0]?.text || baseEx.clozeText || '').trim();
+    const chosenReadingText = (p5Pick.items[0]?.text || baseEx.readingText || '').trim();
+    const combinedPassageText =
+      chosenClozeText && chosenReadingText
+        ? `📖 ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4):\n${chosenClozeText}\n\n📖 ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5):\n${chosenReadingText}`
+        : (chosenReadingText || chosenClozeText || baseEx.passageText || '');
+
     setCurrentExam({
       grade: selectedGrade,
       examType: 'cuoi-ky-1',
@@ -1542,7 +1565,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
       examCode: `ĐỀ TỔNG HỢP CK1 MỚI`,
       durationMinutes: baseEx.durationMinutes || 60,
       totalQuestions: convertedQuestions.length,
-      passageText: p5Pick.items[0]?.text || baseEx.passageText,
+      clozeText: chosenClozeText,
+      readingText: chosenReadingText,
+      passageText: combinedPassageText,
       audioUrl: baseEx.audioUrl,
       audioUrlPart1: baseEx.audioUrlPart1,
       audioUrlPart2: baseEx.audioUrlPart2,
@@ -1560,6 +1585,47 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     });
   };
 
+  const getOptionAnswerIndices = (q: ExamQuestion, rawAns: string) => {
+    const userAns = (rawAns || '').trim().toLowerCase();
+    const rightAns = (q.correct || '').trim().toLowerCase();
+    const opts = q.options || [];
+    const optLetters = ['a', 'b', 'c', 'd', 'e'].slice(0, opts.length);
+
+    let userIdx = -1;
+    if (userAns) {
+      const letterPos = optLetters.indexOf(userAns);
+      if (letterPos !== -1) {
+        userIdx = letterPos;
+      } else {
+        userIdx = opts.findIndex((o: string) => String(o).trim().toLowerCase() === userAns);
+      }
+    }
+
+    let rightIdx = -1;
+    const cl = (q.correctLetter || '').trim().toLowerCase();
+    if (cl && optLetters.includes(cl)) {
+      rightIdx = optLetters.indexOf(cl);
+    } else if (rightAns) {
+      rightIdx = opts.findIndex((o: string) => String(o).trim().toLowerCase() === rightAns);
+    }
+
+    return { userIdx, rightIdx };
+  };
+
+  const isQuestionCorrect = (q: ExamQuestion, rawAns: string): boolean => {
+    const trimmed = (rawAns || '').trim();
+    if (!trimmed) return false;
+    if (q.type === 'essay') {
+      const words = trimmed.match(/\S+/g) || [];
+      return words.length >= 15;
+    }
+    if (q.options && q.options.length > 0) {
+      const { userIdx, rightIdx } = getOptionAnswerIndices(q, trimmed);
+      return userIdx !== -1 && userIdx === rightIdx;
+    }
+    return trimmed.toLowerCase() === (q.correct || '').trim().toLowerCase();
+  };
+
   const handleSubmitExam = () => {
     if (!currentExam) return;
     let correctCount = 0;
@@ -1569,33 +1635,13 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
     let earnedPoints = 0;
     currentExam.questions.forEach(q => {
       const rawAns = (userAnswers[q.id] || '').trim();
-      const userAns = rawAns.toLowerCase();
-      const rightAns = (q.correct || '').trim().toLowerCase();
 
       if (!rawAns) {
         skippedCount++;
         return;
       }
 
-      let isQCorrect = false;
-      if (q.type === 'essay') {
-        const words = rawAns.match(/\S+/g) || [];
-        if (words.length >= 15) {
-          isQCorrect = true;
-        }
-      } else if (userAns === rightAns) {
-        isQCorrect = true;
-      } else if (q.options) {
-        const userIdx = q.options.findIndex((o: any) => o.trim().toLowerCase() === userAns);
-        const rightIdx = q.options.findIndex((o: any) => o.trim().toLowerCase() === rightAns);
-        if (userIdx !== -1 && userIdx === rightIdx) {
-          isQCorrect = true;
-        } else if (q.correctLetter && userAns === q.correctLetter.toLowerCase()) {
-          isQCorrect = true;
-        }
-      }
-
-      if (isQCorrect) {
+      if (isQuestionCorrect(q, rawAns)) {
         correctCount++;
         earnedPoints += (q.type === 'essay' ? 1.0 : 0.25);
       } else {
@@ -2294,15 +2340,19 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
               // Tách văn bản bài đọc thành 2 đoạn riêng biệt chuẩn đề kiểm tra mẫu:
               // 1. Đoạn văn điền từ (Cloze Text) cho Part 4
               // 2. Đoạn văn đọc hiểu (Reading Passage) cho Part 5
-              let clozePassage = '';
-              let readingPassage = '';
-              if (currentExam.passageText) {
+              let clozePassage = (currentExam.clozeText || '').trim();
+              let readingPassage = (currentExam.readingText || '').trim();
+              if ((!clozePassage || !readingPassage) && currentExam.passageText) {
                 const raw = currentExam.passageText;
                 if (raw.includes('ĐOẠN VĂN ĐỌC HIỂU')) {
-                  const parts = raw.split(/📖?\s*ĐOẠN VĂN ĐỌC HIỂU.*?:?/);
-                  clozePassage = parts[0].replace(/^📖?\s*ĐOẠN VĂN ĐIỀN TỪ.*?:?\s*/, '').trim();
-                  readingPassage = (parts[1] || '').trim();
-                } else {
+                  const parts = raw.split(/📖?\s*ĐOẠN VĂN ĐỌC HIỂU[^\n]*\n?/);
+                  if (!clozePassage) {
+                    clozePassage = parts[0].replace(/^📖?\s*ĐOẠN VĂN ĐIỀN TỪ[^\n]*\n?/, '').trim();
+                  }
+                  if (!readingPassage) {
+                    readingPassage = (parts[1] || '').trim();
+                  }
+                } else if (!readingPassage) {
                   readingPassage = raw.trim();
                 }
               }
@@ -2336,20 +2386,20 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
 
                   // Part 4: Reading Cloze (Điền từ) -> Ưu tiên khớp tiêu đề Part 4 trước để không nhầm câu 27 của Part 5
                   if (titleLower.includes('cloze') || titleLower.includes('part 4')) {
-                    snippet = clozePassage;
+                    snippet = clozePassage || q.passage;
                     pTitle = 'ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT - PART 4): Đọc kỹ đoạn văn và chọn từ thích hợp điền vào các chỗ trống';
                   }
                   // Part 5: Reading Comprehension (Đọc hiểu)
                   else if (titleLower.includes('comprehension') || titleLower.includes('part 5')) {
-                    snippet = readingPassage;
+                    snippet = readingPassage || q.passage;
                     pTitle = 'ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION - PART 5): Đọc đoạn văn sau và chọn câu trả lời đúng';
                   }
-                  else if (!isKnownNonReadingPart && q.qNumber >= 23 && q.qNumber <= 27) {
-                    snippet = clozePassage;
+                  else if (!isKnownNonReadingPart && q.qNumber >= 22 && q.qNumber <= 27) {
+                    snippet = clozePassage || q.passage;
                     pTitle = 'ĐOẠN VĂN ĐIỀN TỪ (CLOZE TEXT): Đọc kỹ đoạn văn và chọn từ thích hợp điền vào các chỗ trống';
                   }
                   else if (!isKnownNonReadingPart && q.qNumber >= 28 && q.qNumber <= 32) {
-                    snippet = readingPassage;
+                    snippet = readingPassage || q.passage;
                     pTitle = 'ĐOẠN VĂN ĐỌC HIỂU (READING COMPREHENSION): Đọc đoạn văn sau và chọn câu trả lời đúng';
                   }
 
@@ -2361,6 +2411,8 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                     questions: []
                   };
                   distinctPartGroups.push(group);
+                } else if (!group.passageSnippet && q.passage) {
+                  group.passageSnippet = q.passage;
                 }
                 group.questions.push(q);
               });
@@ -2418,24 +2470,12 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                   {/* Danh sách các câu hỏi trong Part */}
                   <div className="space-y-3 sm:space-y-4">
                     {group.questions.map((q: any) => {
-                      const userAns = (userAnswers[q.id] || '').trim().toLowerCase();
+                      const rawUserAns = (userAnswers[q.id] || '').trim();
+                      const userAns = rawUserAns.toLowerCase();
                       const rightAns = (q.correct || '').trim().toLowerCase();
-                      const isAnswered = Boolean(userAns && userAns.length > 0);
-
-                      let isCorrect = false;
-                      if (isAnswered) {
-                        if (userAns === rightAns) {
-                          isCorrect = true;
-                        } else if (q.options) {
-                          const userIdx = q.options.findIndex((o: any) => o.trim().toLowerCase() === userAns);
-                          const rightIdx = q.options.findIndex((o: any) => o.trim().toLowerCase() === rightAns);
-                          if (userIdx !== -1 && userIdx === rightIdx) {
-                            isCorrect = true;
-                          } else if (q.correctLetter && userAns === q.correctLetter.toLowerCase()) {
-                            isCorrect = true;
-                          }
-                        }
-                      }
+                      const isAnswered = Boolean(rawUserAns.length > 0);
+                      const isCorrect = isAnswered && isQuestionCorrect(q, rawUserAns);
+                      const { rightIdx } = getOptionAnswerIndices(q, rawUserAns);
 
                       // Trạng thái câu hỏi: Correct, Wrong, hoặc Skipped
                       const isSkipped = isSubmitted && !isAnswered;
@@ -2460,7 +2500,9 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                               <span className="font-black text-sky-800 shrink-0 text-base sm:text-xl">
                                 Câu {q.qNumber}:
                               </span>
-                              <span className="leading-snug">{q.text}</span>
+                              <span className="leading-snug">
+                                {(q.text || '').trim() || (getQuestionPartNumber(q) === 4 ? `Ô trống (${q.qNumber}) trong đoạn văn trên` : '')}
+                              </span>
                             </div>
 
                             {/* HUY HIỆU ĐÁNH GIÁ ĐÚNG / SAI / BỎ QUA RÕ RÀNG */}
@@ -2500,13 +2542,20 @@ export const OnlineExamPortal: React.FC<OnlineExamPortalProps> = ({ onGoToLeader
                           {q.options && q.options.length > 0 && (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 mt-3 sm:mt-4">
                               {q.options.map((opt: any, optIdx: number) => {
-                                const letters = ['A', 'B', 'C', 'D'];
+                                const letters = ['A', 'B', 'C', 'D', 'E'];
                                 const letter = letters[optIdx] || 'A';
-                                
-                                const isOptSelected = userAns === opt.trim().toLowerCase() || userAns === letter.toLowerCase();
+                                const validLowerLetters = letters.slice(0, q.options.length).map(l => l.toLowerCase());
+                                const isLetterStored = Boolean(userAns) && validLowerLetters.includes(userAns);
+
+                                const isOptSelected = Boolean(userAns) && (
+                                  isLetterStored
+                                    ? userAns === letter.toLowerCase()
+                                    : userAns === String(opt).trim().toLowerCase()
+                                );
                                 const isOptRight = isSubmitted && (
-                                  opt.trim().toLowerCase() === q.correct.toLowerCase() || 
-                                  (q.correctLetter && letter.toLowerCase() === q.correctLetter.toLowerCase())
+                                  rightIdx !== -1
+                                    ? optIdx === rightIdx
+                                    : String(opt).trim().toLowerCase() === rightAns
                                 );
 
                                 return (
